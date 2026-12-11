@@ -164,7 +164,8 @@
   .sc-eiken-list > [data-content-kind="units"] {
     grid-column: span 4;
   }
-  /* 下段4枚（通し模試・考察ラボ・暗記帳・4択スピード確認）は3カラムずつ使って横幅いっぱいに揃える */
+  /* 下段カード（過去問分析・通し模試・考察ラボ・暗記帳・4択）は3カラムずつ使って横幅いっぱいに揃える */
+  .sc-eiken-list > [data-content-kind="pastAnalysis"],
   .sc-eiken-list > [data-content-kind="mock"],
   .sc-eiken-list > [data-content-kind="writing"],
   .sc-eiken-list > [data-content-kind="foundation"],
@@ -196,6 +197,7 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .sc-eiken-list > [data-content-kind="units"],
+  .sc-eiken-list > [data-content-kind="pastAnalysis"],
   .sc-eiken-list > [data-content-kind="mock"],
   .sc-eiken-list > [data-content-kind="writing"],
   .sc-eiken-list > [data-content-kind="foundation"],
