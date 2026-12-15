@@ -25,6 +25,8 @@ export type StudyIcon = 'headphones' | 'pen' | 'letters' | 'book' | 'flask' | 's
 export interface StudyContent {
   id: string;
   title: string;
+  /** 一覧（スマホの密なグリッド）用の短い名前。無ければ title */
+  shortTitle?: string;
   /** 1行の説明（何が学べるか） */
   description: string;
   /** 規模（単元数・問題数など）。データから作る */
@@ -95,6 +97,7 @@ export const STUDY_CATALOG: readonly StudySubject[] = [{
     {
       id: 'chem_past_spotlight',
       title: '37年過去問分析＆PDF冊子',
+      shortTitle: '過去問分析＆PDF',
       icon: 'book',
       badge: '1990-2026',
       section: 'spotlight',
@@ -105,6 +108,7 @@ export const STUDY_CATALOG: readonly StudySubject[] = [{
     {
       id: 'chem_past_bible',
       title: 'センター〜共テ37年 過去問徹底分析＆本番形式PDF冊子スタジオ',
+      shortTitle: '過去問分析＆PDF',
       icon: 'book',
       badge: '満点バイブル＋39冊PDF',
       section: 'memorize',
@@ -115,6 +119,7 @@ export const STUDY_CATALOG: readonly StudySubject[] = [{
     {
       id: 'chem_mock',
       title: '共通テスト実戦 通し模試',
+      shortTitle: '共通テスト実戦 通し模試',
       icon: 'briefcase',
       badge: '冊子＋第6問B式スマホ対応',
       section: 'memorize',
@@ -125,6 +130,7 @@ export const STUDY_CATALOG: readonly StudySubject[] = [{
     {
       id: 'chem_lab',
       title: '実験考察・構造決定ラボ',
+      shortTitle: '実験考察ラボ',
       icon: 'pen',
       section: 'memorize',
       description: '気液平衡P–V境界・五水和物再結晶・熱量計t₀外挿・オストワルトNO循環・油脂けん化価/ヨウ素価・ビニロン＋12則まで全40題を記述整理＆自己採点',
@@ -134,6 +140,7 @@ export const STUDY_CATALOG: readonly StudySubject[] = [{
     {
       id: 'chem_wordbook',
       title: '重要用語・化学式・反応式帳',
+      shortTitle: '用語・反応式帳',
       icon: 'letters',
       section: 'memorize',
       description: '化学基礎〜高分子の必須用語・半反応式・工業製法・検出反応を分野×重要度別に赤シート感覚で確認',
@@ -143,6 +150,7 @@ export const STUDY_CATALOG: readonly StudySubject[] = [{
     {
       id: 'chem_vocab_quiz',
       title: '用語・化学式の4択スピード確認',
+      shortTitle: '4択スピード確認',
       icon: 'flask',
       section: 'memorize',
       description: '定義→用語・用語→定義の双方向4択で共通テスト第1問の知識抜けを素早くチェック',

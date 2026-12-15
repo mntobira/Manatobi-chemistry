@@ -261,3 +261,91 @@
   }
   .sc-chem-list .sc-title strong { font-size: 16.5px; }
 }
+
+/* ==========================================================================
+   2026-12-15 化学：科目選択を「1画面・スクロールなし」に収める（390×780 / 360×640 / 412×915 で確認）
+   カード＝［アイコン］＋右に3行［小見出し／タイトル／規模＋進捗］。説明文・バッジ・矢印は一覧では出さない。
+   通し模試は横いっぱいの主役カード。
+   ========================================================================== */
+.sc-page:has(.sc-chem-list) { gap: 4px; padding-top: 6px; }
+.sc-page:has(.sc-chem-list) .sc-head { min-height: 38px; }
+.sc-page:has(.sc-chem-list) .sc-crumb,
+.sc-page:has(.sc-chem-list) .sc-head-title > p:last-child { display: none; }
+.sc-page:has(.sc-chem-list) .sc-head-title h1 { font-size: 21px; }
+.sc-chem-list { align-content: start; gap: 6px 8px; overflow-y: auto; padding: 1px 2px 4px; }
+.sc-chem-list .sc-section { margin: 3px 2px 0; font-size: 11.5px; line-height: 1.2; letter-spacing: .04em; }
+.sc-chem-list .sc-card { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; grid-auto-rows: auto; align-content: center; align-items: center; column-gap: 7px; row-gap: 1px;
+  min-height: 0; padding: 7px 11px 8px; border-radius: 15px; }
+.sc-chem-list .sc-body, .sc-chem-list .sc-meta { display: contents; }
+/* アイコンは小見出しと同じ行（左上）。タイトルと規模表示はカード幅いっぱいを使えるので省略記号が出ない */
+.sc-page .sc-chem-list .sc-card .sc-icon { display: grid !important; grid-column: 1; grid-row: 1; width: 24px; height: 24px; border-radius: 8px; }
+.sc-page .sc-chem-list .sc-card .sc-icon svg { width: 14px; height: 14px; }
+.sc-chem-list .sc-letters { font-size: 13px; }
+.sc-chem-list .sc-kicker { grid-column: 2; grid-row: 1; font: 800 11.5px/1.25 var(--mt-font-body); letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-chem-list [data-chem-tier="basic"] .sc-kicker { color: #0f766e; }
+.sc-chem-list [data-chem-tier="advanced"] .sc-kicker { color: #855a14; }
+.sc-chem-list .sc-title { grid-column: 1 / -1; grid-row: 2; display: block; min-width: 0; margin-top: 2px; }
+.sc-chem-list .sc-title strong { display: block; font-size: 17px; line-height: 1.25; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-chem-list .sc-title em, .sc-chem-list .sc-desc, .sc-chem-list .sc-arrow { display: none; }
+.sc-chem-list .sc-meta small { grid-column: 1 / -1; grid-row: 3; font-size: 11.5px; line-height: 1.3; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-chem-list .sc-progress { grid-column: 3; grid-row: 1; display: inline-flex; align-items: center; gap: 4px; flex: none; min-width: 0; max-width: none; margin: 0; }
+.sc-chem-list .sc-track { display: block; width: 26px; flex: none; height: 5px; }
+.sc-chem-list .sc-progress b { min-width: 0; font-size: 11px; }
+/* 小見出しの無いカード（模試・過去問・ラボ・暗記帳・4択）：［アイコン＋タイトル］／規模 の2行 */
+.sc-chem-list .sc-card:not([data-has-kicker]) { padding: 7px 11px 8px; }
+.sc-page .sc-chem-list .sc-card:not([data-has-kicker]) .sc-icon { grid-row: 1; }
+.sc-chem-list .sc-card:not([data-has-kicker]) .sc-title { grid-column: 2 / -1; grid-row: 1; margin-top: 0; }
+.sc-chem-list .sc-card:not([data-has-kicker]) .sc-title strong { font-size: 14.5px; }
+.sc-chem-list .sc-card:not([data-has-kicker]) .sc-meta small { grid-column: 1 / -1; grid-row: 2; }
+.sc-eiken-list.sc-chem-list > [data-content-kind="mock"] { grid-column: 1 / -1; }
+.sc-eiken-list.sc-chem-list > [data-content-kind="mock"] .sc-title strong { font-size: 16px; }
+@media (max-height: 820px) {
+  .sc-chem-list { gap: 5px 8px; }
+  .sc-chem-list .sc-card { padding-top: 5px; padding-bottom: 6px; row-gap: 0; }
+  .sc-chem-list .sc-title { margin-top: 1px; }
+  .sc-chem-list .sc-section { margin-top: 2px; }
+}
+@media (max-height: 700px) {
+  .sc-chem-list { gap: 3px 7px; }
+  .sc-chem-list .sc-card { padding-top: 3px; padding-bottom: 4px; row-gap: 0; }
+  .sc-chem-list .sc-card:not([data-has-kicker]) .sc-icon { display: none !important; }
+  .sc-chem-list .sc-card:not([data-has-kicker]) .sc-title { grid-column: 1 / -1; }
+  .sc-chem-list .sc-title { margin-top: 0; }
+  .sc-chem-list .sc-card[data-has-kicker] .sc-meta small { display: none; }  /* 背の低い端末は規模表示を省き2段に */
+  .sc-chem-list .sc-card:not([data-has-kicker]):not([data-content-kind="mock"]) .sc-meta small { display: none; }
+  .sc-chem-list .sc-card:not([data-has-kicker]) .sc-meta small { font-size: 10.5px; }
+  .sc-chem-list .sc-section { margin-top: 1px; }
+  .sc-page:has(.sc-chem-list) { gap: 1px; padding-top: 3px; padding-bottom: 4px; }
+  .sc-page:has(.sc-chem-list) .sc-head { min-height: 28px; }
+  .sc-page:has(.sc-chem-list) .sc-head-title h1 { font-size: 18px; margin: 0; }
+  .sc-chem-list .sc-section { margin: 0 2px; }
+  .sc-chem-list .sc-card:not([data-has-kicker]) { padding-top: 2px; padding-bottom: 3px; }
+}
+@media (max-width: 759px) {
+  .sc-chem-list .sc-track { display: none; }  /* 進捗は%だけ：小見出しを省略させない */
+  .sc-chem-list .sc-card:not([data-has-kicker]) .sc-title strong { font-size: 13.5px; letter-spacing: -.01em; }
+}
+@media (max-width: 380px) {
+  .sc-chem-list .sc-card { padding: 6px 10px 7px; column-gap: 6px; }
+  .sc-chem-list .sc-title strong { font-size: 16px; }
+  .sc-page .sc-chem-list .sc-card:not([data-has-kicker]) .sc-icon { display: none !important; }
+  .sc-chem-list .sc-card:not([data-has-kicker]) .sc-title { grid-column: 1 / -1; }
+  .sc-chem-list .sc-card:not([data-has-kicker]) .sc-title strong { font-size: 14px; }
+}
+@media (min-width: 760px) {
+  .sc-eiken-list.sc-chem-list > [data-content-kind="mock"] { grid-column: span 12; }
+  /* 下段の4ツールは12列を3列ずつ（均等・省略なし）。span 3 は列の終端指定で書く */
+  .sc-eiken-list.sc-chem-list > [data-content-kind="pastAnalysis"],
+  .sc-eiken-list.sc-chem-list > [data-content-kind="writing"],
+  .sc-eiken-list.sc-chem-list > [data-content-kind="foundation"],
+  .sc-eiken-list.sc-chem-list > [data-content-kind="vocabQuiz"] { grid-column: auto; grid-column-end: span 3; }
+  .sc-chem-list .sc-card { min-height: 84px; padding: 12px 16px; }
+  .sc-chem-list .sc-title strong { font-size: 18px; }
+  .sc-page .sc-chem-list .sc-card .sc-icon { width: 30px; height: 30px; }
+  .sc-page .sc-chem-list .sc-card .sc-icon svg { width: 17px; height: 17px; }
+  .sc-chem-list .sc-card { grid-template-columns: 30px minmax(0, 1fr) auto; }
+  .sc-chem-list .sc-kicker { font-size: 12.5px; }
+  .sc-chem-list .sc-meta small { font-size: 12.5px; }
+  .sc-chem-list .sc-card:not([data-has-kicker]) { min-height: 72px; }
+  .sc-chem-list .sc-card:not([data-has-kicker]) .sc-title strong { font-size: 16px; }
+}
