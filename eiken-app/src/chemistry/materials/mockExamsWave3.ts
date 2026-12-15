@@ -4,8 +4,8 @@ import {
   FIG_COMPRESSIBILITY_FACTOR,
   FIG_CONDUCTIVITY_TITRATION,
   FIG_CRYSTAL_LATTICES,
-  FIG_ION_EXCHANGE_ELECTROLYSIS,
-  FIG_SOLUBILITY_CURVE,
+  FIG_SERIES_ELECTROLYSIS,
+  FIG_COOLING_CURVE,
   FIG_ORGANIC_EXTRACTION,
   FIG_ORGANIC_STRUCTURE_PUZZLE,
   FIG_PRECIPITATE_EXCESS_CURVE,
@@ -56,7 +56,7 @@ export const CHEM_MOCK_EXAMS_WAVE3: readonly ChemMockExamSpec[] = [
             caption: '図1：結晶の単位格子モデル（金属結晶・イオン結晶）',
           },
           {
-            url: FIG_SOLUBILITY_CURVE,
+            url: FIG_COOLING_CURVE,
             label: '図2 状態変化曲線',
             caption: '図2：冷却・状態変化に伴う温度推移の模式図',
           },
@@ -410,7 +410,7 @@ export const CHEM_MOCK_EXAMS_WAVE3: readonly ChemMockExamSpec[] = [
             caption: '図1：H₂（300 K）および CH₄（250 K, 500 K）の Z ＝ PV/(nRT)',
           },
           {
-            url: FIG_SOLUBILITY_CURVE,
+            url: FIG_COOLING_CURVE,
             label: '図2 冷却曲線',
             caption: '図2：純溶媒と希薄溶液の冷却曲線',
           },
@@ -627,9 +627,9 @@ export const CHEM_MOCK_EXAMS_WAVE3: readonly ChemMockExamSpec[] = [
             caption: '図1：金属イオン n₀ mol にアンモニア水を滴下したときの沈殿物質量',
           },
           {
-            url: FIG_ION_EXCHANGE_ELECTROLYSIS,
-            label: '図2 電気分解モデル',
-            caption: '図2：電気分解における電極反応と電子移動',
+            url: FIG_SERIES_ELECTROLYSIS,
+            label: '図2 直列電解槽',
+            caption: '図2：Pt｜AgNO₃ 水溶液の槽Ⅰと Cu｜CuSO₄ 水溶液の槽Ⅱを直列に接続した装置',
           },
         ],
         items: [

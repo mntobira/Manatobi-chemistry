@@ -1,5 +1,5 @@
 import type { ChemChapterSpec } from '../../types';
-import { FIG_MAXWELL_BOLTZMANN, FIG_ENTHALPY_ENTROPY, FIG_TITRATION_CURVE } from '../../figures';
+import { FIG_MAXWELL_BOLTZMANN, FIG_ENTHALPY_ENTROPY, FIG_WEAK_ACID_TITRATION } from '../../figures';
 
 export const THEORY_UNITS_4: readonly ChemChapterSpec[] = [
   {
@@ -339,8 +339,8 @@ export const THEORY_UNITS_4: readonly ChemChapterSpec[] = [
         title: '弱酸の中和滴定曲線から電離定数 Ka を読み取る問題（半中和点と中和点加水分解）',
         format: 'calculation',
         stem: `0.10 mol/L の1価の弱酸 HA 水溶液 20.0 mL を、0.10 mol/L の水酸化ナトリウム NaOH 水溶液で滴定した。NaOH 水溶液を 10.0 mL 滴下した時点における混合溶液の pH を pH メーターで測定したところ、ちょうど pH = 4.70 であった（水のイオン積 Kw = 1.0×10⁻¹⁴ (mol/L)²、log₁₀ 2 = 0.30 とする）。`,
-        imageUrl: FIG_TITRATION_CURVE,
-        imageCaption: '弱酸＋強塩基の滴定曲線（半中和点付近のなだらかな緩衝領域と弱塩基性側へ寄る中和点）',
+        imageUrl: FIG_WEAK_ACID_TITRATION,
+        imageCaption: '弱酸 HA（0.10 mol/L・20.0 mL）を NaOH（0.10 mol/L）で滴定する曲線：半中和点で pH＝pKa＝4.70、中和点（20.0 mL）は pH 8.70',
         subItems: [
           {
             id: 'chem_theory_ch19_p1_q1',

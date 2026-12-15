@@ -4,8 +4,8 @@ import {
   FIG_COMPRESSIBILITY_FACTOR,
   FIG_CONDUCTIVITY_TITRATION,
   FIG_CRYSTAL_LATTICES,
-  FIG_ION_EXCHANGE_ELECTROLYSIS,
-  FIG_SOLUBILITY_CURVE,
+  FIG_CU_ELECTROREFINING,
+  FIG_COOLING_CURVE,
   FIG_GLYCINE_TITRATION,
   FIG_IONIZATION_ENERGY,
   FIG_ORGANIC_EXTRACTION,
@@ -449,7 +449,7 @@ export const WAVE3_THEORY_UNITS: readonly ChemChapterSpec[] = [
             caption: '図1：水素 H₂（300 K）およびメタン CH₄（250 K, 500 K）の圧縮因子 Z',
           },
           {
-            url: FIG_SOLUBILITY_CURVE,
+            url: FIG_COOLING_CURVE,
             label: '図2 冷却曲線',
             caption: '図2：純溶媒と溶液の冷却曲線および過冷却状態',
           },
@@ -632,9 +632,9 @@ export const WAVE3_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
             caption: '図1：金属イオン n₀ mol にアンモニア水を滴下したときの沈殿物質量変化',
           },
           {
-            url: FIG_ION_EXCHANGE_ELECTROLYSIS,
+            url: FIG_CU_ELECTROREFINING,
             label: '図2 電解精錬・電解槽',
-            caption: '図2：電気分解・電解精錬におけるイオンと電子の移動モデル',
+            caption: '図2：粗銅の電解精錬装置（陽極：粗銅、陰極：純銅、陽極泥）',
           },
         ],
         subItems: [

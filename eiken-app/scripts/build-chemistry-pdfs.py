@@ -1,7 +1,7 @@
 """Offline PDF generator for Manatobi Chemistry (化学基礎・化学):
 1) 8 Common Test Full Mock Exam Booklets (basic 1-4, adv 1-4):
    - _questions.pdf : Authentic Common Test Cover + Problem Booklet (SVG figures, data tables, dialogues, atomic weights)
-   - _answers.pdf   : Landscape A4 Optical-style Mark Sheet (katakana ア〜ト slots + oval ①〜④ + self-scoring box)
+   - _answers.pdf   : Landscape A4 Optical-style Mark Sheet (katakana ア〜ト slots + oval ①〜⑥ + self-scoring box)
    - _explanations.pdf : Answer Summary Table + Full Step-by-Step Explanations & Distractor Diagnosis
    - .pdf           : Combined all-in-one print pack
 2) 6 Course Complete Summary Sheet Compendiums (全114単元の1ページまとめプリント総集編 PDF)
@@ -74,7 +74,21 @@ KATAKANA_SLOTS = [
     "サ", "シ", "ス", "セ", "ソ",
     "タ", "チ", "ツ", "テ", "ト",
 ]
-CIRCLED = ["①", "②", "③", "④"]
+CIRCLED = ["①", "②", "③", "④", "⑤", "⑥"]
+
+
+def correct_set(it: dict) -> list:
+    """正解の 0-based index リスト（完答問題は multiAnswer、通常は answer 1つ）"""
+    ma = it.get("multiAnswer")
+    if ma and len(ma) >= 2:
+        return list(ma)
+    return [it["answer"]]
+
+
+def correct_text(it: dict) -> str:
+    """「①」または「①・③」"""
+    return "・".join(CIRCLED[i] for i in correct_set(it))
+
 
 SUB_MAP = str.maketrans("₀₁₂₃₄₅₆₇₈₉₊₋", "0123456789+-")
 SUP_MAP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "0123456789+-")
@@ -314,8 +328,33 @@ def rasterize_svg_data_uri(data_uri: str, target_dpi: int = 180) -> tuple[bytes,
         return res
 
 
+_STATIC_CACHE: dict[str, tuple[bytes, int, int]] = {}
+
+
+def load_static_figure(url: str, max_px: int = 1600) -> tuple[bytes, int, int] | None:
+    """Load `/chemistry/figures/*.png` (public/ 配下の静的画像) をPDF用に縮小して返す。"""
+    if not url or url.startswith("data:") or not url.startswith("/"):
+        return None
+    if url in _STATIC_CACHE:
+        return _STATIC_CACHE[url]
+    path = Path(__file__).resolve().parent.parent / "public" / url.lstrip("/")
+    if not path.exists():
+        return None
+    from PIL import Image as PILImage
+
+    with PILImage.open(path) as im:
+        im = im.convert("RGB")
+        if im.width > max_px:
+            im = im.resize((max_px, round(im.height * max_px / im.width)), PILImage.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "PNG", optimize=True)
+        res = (buf.getvalue(), im.width, im.height)
+    _STATIC_CACHE[url] = res
+    return res
+
+
 def make_rl_image(data_uri: str, max_w: float = 360.0, max_h: float = 158.0) -> RLImage | None:
-    ras = rasterize_svg_data_uri(data_uri)
+    ras = rasterize_svg_data_uri(data_uri) or load_static_figure(data_uri)
     if not ras:
         return None
     png_bytes, pw, ph = ras
@@ -406,7 +445,7 @@ def build_mock_cover_pdf(path: Path, exam: dict) -> None:
 
     notes = [
         f"1. 試験開始の合図があるまで、この問題冊子の中を見てはいけません（解答欄は【 ア 】〜【 {last_slot} 】の全{len(items_flat)}マーク）。",
-        "2. 解答はすべて別紙の「マークシート解答用紙（A4横）」の該当番号（①〜④）を濃く塗りつぶしなさい。",
+        "2. 解答はすべて別紙の「マークシート解答用紙（A4横）」の該当番号（①〜⑥）を濃く塗りつぶしなさい。",
         "3. 問題冊子の余白は、化学反応式・mol収支表・構造異性体の書き出し計算メモとして自由に使いなさい。",
         "4. 【満点への鉄則】1周目でA・B標準問題を確実に仕留め、時間を食う逆推論・異性体数え上げは印をつけて2周目で回収せよ。",
     ]
@@ -611,6 +650,8 @@ def build_mock_questions_pdf(path: Path, exam: dict) -> int:
                     if item.get("imageCaption"):
                         q_block.append(P(item["imageCaption"], "caption"))
 
+            if len(correct_set(item)) > 1:
+                q_block.append(P(f"※ 正しいものを {len(correct_set(item))} つ選べ（完答：すべて選べて初めて正解）", "caption"))
             for ci, ch_txt in enumerate(item["choices"]):
                 q_block.append(
                     Paragraph(
@@ -718,7 +759,7 @@ def build_mock_marksheet_pdf(path: Path, exam: dict) -> int:
     for sec in exam["sections"]:
         for it in sec["items"]:
             slot = it.get("markSlot") or KATAKANA_SLOTS[min(s_idx, len(KATAKANA_SLOTS) - 1)]
-            flat_items.append((sec["daimonLabel"], it["label"], slot, it["points"]))
+            flat_items.append((sec["daimonLabel"], it["label"], slot, it["points"], len(it["choices"])))
             s_idx += 1
 
     col_w = 248
@@ -740,10 +781,10 @@ def build_mock_marksheet_pdf(path: Path, exam: dict) -> int:
         c.setFont("ChemSansBold", 8.6)
         c.drawString(cx + 8, top_y - 15, "大問・設問")
         c.drawCentredString(cx + 86, top_y - 15, "解答番号")
-        c.drawCentredString(cx + 168, top_y - 15, "マーク欄（①〜④）")
+        c.drawCentredString(cx + 168, top_y - 15, "マーク欄（①〜⑥）")
         c.drawRightString(cx + col_w - 6, top_y - 15, "配点")
 
-        for r_i, (d_lbl, q_lbl, slot, pts) in enumerate(chunk):
+        for r_i, (d_lbl, q_lbl, slot, pts, n_ch) in enumerate(chunk):
             ry = top_y - 22 - (r_i + 1) * row_h
             if r_i % 2 == 1:
                 c.setFillColor(colors.HexColor("#f8fafc"))
@@ -764,8 +805,8 @@ def build_mock_marksheet_pdf(path: Path, exam: dict) -> int:
             c.drawCentredString(cx + 86, ry + 13, slot)
 
             # 4 Optical Mark Ovals
-            for opt_i in range(4):
-                ox = cx + 122 + opt_i * 25
+            for opt_i in range(n_ch):
+                ox = cx + 116 + opt_i * 21
                 oy = ry + 17
                 c.setStrokeColor(colors.HexColor("#0f766e"))
                 c.setFillColor(colors.white)
@@ -875,7 +916,7 @@ def build_mock_explanations_pdf(path: Path, exam: dict) -> int:
             ans_rows.append([
                 Paragraph(f'<font name="ChemSansBold">【 {escape(slot)} 】</font>', STYLES["tbl_cell"]),
                 P(f"{sec['daimonLabel']} {it['label']}", "tbl_cell"),
-                Paragraph(f'<font name="ChemSansBold">{CIRCLED[it["answer"]]}</font>', STYLES["tbl_cell"]),
+                Paragraph(f'<font name="ChemSansBold">{correct_text(it)}</font>', STYLES["tbl_cell"]),
                 P(f"{it['points']}点", "tbl_cell"),
                 P(diff_jp.get(it.get("difficulty", "kyotsu_standard"), "★★標準"), "tbl_cell"),
                 P(it.get("skill", ""), "tbl_cell"),
@@ -916,7 +957,7 @@ def build_mock_explanations_pdf(path: Path, exam: dict) -> int:
             s_idx += 1
             block: list = []
             block.append(Paragraph(
-                f'{escape(it["label"])}　解答番号【 {escape(slot)} 】　正答：{CIRCLED[it["answer"]]}（配点 {it["points"]}点）｜テーマ：{chem_markup(it.get("skill", ""))}',
+                f'{escape(it["label"])}　解答番号【 {escape(slot)} 】　正答：{correct_text(it)}{"（完答）" if len(correct_set(it)) > 1 else ""}（配点 {it["points"]}点）｜テーマ：{chem_markup(it.get("skill", ""))}',
                 STYLES["exp_head"],
             ))
             block.append(Spacer(1, 2))
@@ -928,7 +969,7 @@ def build_mock_explanations_pdf(path: Path, exam: dict) -> int:
                     ))
             block.append(P(it["explanation"], "exp_body"))
             for r_i, r_txt in enumerate(it["reasons"]):
-                mark = "◎" if r_i == it["answer"] else "×"
+                mark = "◎" if r_i in correct_set(it) else "×"
                 block.append(Paragraph(
                     f'<font name="ChemSansBold">{CIRCLED[r_i]} ({mark}):</font> {chem_markup(r_txt)}',
                     STYLES["exp_reason"],

@@ -27,9 +27,20 @@ export interface ChemSubItem {
   /** 共通テスト本番形式のマーク番号ラベル（例: "ア", "イ", "1", "2"）。省略時は通し番号から自動付与 */
   markSlot?: string;
   /** 4択の選択肢（①〜④） */
-  choices: readonly [string, string, string, string];
-  /** 正解の 0-based index (0..3) */
-  answer: 0 | 1 | 2 | 3;
+  choices: readonly string[];
+  /** 正解の 0-based index (0..3)。multiAnswer を使う設問では「正解のうち最小の index」を入れる */
+  answer: number;
+  /**
+   * 「正しいものをすべて選べ」形式の正解（0-based index・昇順・2個以上）。
+   * 指定すると解答UIはチェックボックス式の複数選択になり、完答（全一致）のときだけ正解になる。
+   * 例: ①と③が正解 → [0, 2]（answer は 0 にしておく）
+   */
+  multiAnswer?: readonly number[];
+  /**
+   * 共通テスト形式への変換で選択肢を 4 → 5〜6 個に増やした設問の「元の選択肢数」（=4）。
+   * 対戦モードなど 4 択固定の画面では、先頭 baseChoiceCount 個だけを使う。
+   */
+  baseChoiceCount?: number;
   /** 分野・スキルタグ（弱点分析に表示） */
   skill: string;
   /** 対策プリント流の鉄則・解法フレーム（例: "酸チーム H⁺ mol ＝ 塩基チーム OH⁻ mol"） */
@@ -37,7 +48,7 @@ export interface ChemSubItem {
   /** 解法の根拠・計算過程 */
   explanation: string;
   /** ①〜④ それぞれの正誤理由 */
-  reasons: readonly [string, string, string, string];
+  reasons: readonly string[];
   /** 解き方のステップ（解説画面のステップ表示用） */
   steps?: readonly string[];
   /** 配点（共通テスト換算の目安） */

@@ -5,13 +5,14 @@ import {
   FIG_CRYSTAL_LATTICES,
   FIG_DIAZO_COUPLING_MAP,
   FIG_GAS_COLLECTION_DRYING,
-  FIG_INORGANIC_COLOR_MAP,
+  FIG_GAS_PRECIPITATE_COLORS,
   FIG_IONIZATION_ENERGY,
   FIG_LEAD_ACID_BATTERY,
   FIG_LI_ION_BATTERY,
   FIG_MICHAELIS_INHIBITION,
   FIG_ORGANIC_EXTRACTION,
-  FIG_TITRATION_CURVE,
+  FIG_BAOH2_H2SO4_CONDUCTIVITY,
+  FIG_DNA_DOUBLE_HELIX,
   FIG_VAPOR_BOILING_ELEVATION,
 } from '../figures';
 
@@ -222,9 +223,9 @@ export const CHEM_MOCK_EXAMS_WAVE5: readonly ChemMockExamSpec[] = [
         },
         figures: [
           {
-            url: FIG_TITRATION_CURVE,
-            label: '図1 滴定当量点の変化',
-            caption: '図1：中和当量点における pH および溶存イオン組成の急変',
+            url: FIG_BAOH2_H2SO4_CONDUCTIVITY,
+            label: '図1 電気伝導度と沈殿量の変化',
+            caption: '図1：Ba(OH)₂ への H₂SO₄ 滴下に伴う電気伝導度（V字型）・BaSO₄ 沈殿量・主なイオン',
           },
           {
             url: FIG_LI_ION_BATTERY,
@@ -640,9 +641,9 @@ export const CHEM_MOCK_EXAMS_WAVE5: readonly ChemMockExamSpec[] = [
             caption: '図1：塩素発生時の洗気びん順序（水→濃硫酸）と気体×乾燥剤の可否表',
           },
           {
-            url: FIG_INORGANIC_COLOR_MAP,
-            label: '図2 気体・沈殿の色調整理',
-            caption: '図2：無機化学における代表的な気体・イオン・沈殿の色調',
+            url: FIG_GAS_PRECIPITATE_COLORS,
+            label: '図2 気体・沈殿の色のまとめ',
+            caption: '図2：代表的な気体の色・におい・発生法・捕集法と、主な沈殿の色（白・黄・黒・赤褐など）のまとめ',
           },
         ],
         items: [
@@ -869,9 +870,9 @@ export const CHEM_MOCK_EXAMS_WAVE5: readonly ChemMockExamSpec[] = [
             caption: '図1：R−SO₃H 型カラムによる Na⁺（1価）・Cu²⁺（2価）と H⁺ の電荷等量交換',
           },
           {
-            url: FIG_MICHAELIS_INHIBITION,
-            label: '図2 生体触媒の基質特異性',
-            caption: '図2：生体高分子の立体構造に基づく分子認識',
+            url: FIG_DNA_DOUBLE_HELIX,
+            label: '図2 DNA の二重らせんと塩基対',
+            caption: '図2：DNA の二重らせん構造と塩基対（A＝T 2本・G≡C 3本の水素結合）、シャルガフの規則',
           },
         ],
         items: [

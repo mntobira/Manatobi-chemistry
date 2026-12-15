@@ -388,7 +388,7 @@ export const THEORY_UNITS_1: readonly ChemChapterSpec[] = [
         id: 'chem_theory_ch03_p2',
         title: '純物質の状態図（水 vs 二酸化炭素・三重点・沸騰と減圧沸騰）',
         format: 'experiment_inquiry',
-        stem: `図1は純物質の圧力 P と温度 T の状態図であり、一般の物質（青実線の融解曲線）と水 H₂O（赤破線の融解曲線）を示している。`,
+        stem: `図1は純物質の圧力 P と温度 T の状態図であり、一般の物質（実線の融解曲線）と水 H₂O（破線の融解曲線）を示している。`,
         imageUrl: FIG_PHASE_DIAGRAM,
         imageCaption: '図1 純物質の状態図（三重点 T・臨界点 C）',
         subItems: [

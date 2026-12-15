@@ -2034,10 +2034,16 @@
 }
 
 .em-booklet-figure {
-  border: 1.5px solid #cbd5e1;
-  border-radius: 8px;
+  border: 2px solid #94a3b8;
+  border-radius: 10px;
   background: #ffffff;
-  padding: 12px;
+  padding: 14px;
+}
+
+.em-booklet-figure img {
+  width: 100%;
+  height: auto;
+  image-rendering: -webkit-optimize-contrast;
 }
 
 .em-booklet-table-wrap {
@@ -2204,14 +2210,14 @@
 .em-booklet-choice {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 9px;
-  border: 1.5px solid #ded6c5;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid #ded6c5;
   background: #fffefb;
   color: #111827;
-  font-size: 14px;
-  line-height: 1.58;
+  font-size: 15.5px;
+  line-height: 1.7;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.12s ease;
@@ -3283,3 +3289,37 @@
 }
 
 
+
+/* ===== 「正しいものをすべて選べ」（完答）形式：見落とし防止バッジ＋チェックボックス表示 ===== */
+.em-multi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 2.5px solid #b45309;
+  border-radius: 8px;
+  background: #fff4cc;
+  color: #78350f;
+  font-size: 14.5px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.em-booklet-choice.is-multi::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin-top: 3px;
+  border: 2px solid #64748b;
+  border-radius: 4px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.em-booklet-choice.is-multi.is-selected::before {
+  border-color: #1f5c53;
+  background: #1f5c53
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+    center / 100% 100% no-repeat;
+}

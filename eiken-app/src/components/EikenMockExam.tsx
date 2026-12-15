@@ -28,6 +28,17 @@ import {
 import { DoorMascot } from './DoorMascot';
 import { FigureCarousel } from './ListeningMaterials';
 import { ChemMaterialDeck, MarkableChemTable } from './ChemMaterialDeck';
+import {
+  correctText as multiCorrectText,
+  isAnswered as isItemAnswered,
+  isChoiceSelected,
+  isCorrectChoice,
+  isMultiItem,
+  isPickedCorrect,
+  multiBadgeText,
+  nextPicked,
+  pickedText,
+} from '../chemistry/multiSelect';
 import { derivePrintRule } from '../chemistry/printMethod';
 import { subjectTheme } from '../data/subjectTheme';
 import { CHEM_COURSES, type ChemCourseId, type EikenGrade } from '../eiken/config';
@@ -59,7 +70,7 @@ const KATAKANA_SLOTS = [
   'タ', 'チ', 'ツ', 'テ', 'ト',
 ] as const;
 
-const CIRCLED_NUMS = ['①', '②', '③', '④'] as const;
+const CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥'] as const;
 
 const DIFFICULTY_META: Record<
   ChemDifficultyLevel | 'basic' | 'kyotsu' | 'nijii',
@@ -127,6 +138,19 @@ function flattenExam(exam: ChemMockExamSpec): FlatMockEntry[] {
   return out;
 }
 
+/** 解答 state を更新する（単一選択は上書き・複数選択はトグル） */
+function withPicked(
+  prev: Record<string, number>,
+  item: ChemMockItem,
+  idx: number,
+): Record<string, number> {
+  const next = nextPicked(item, prev[item.id], idx);
+  const out = { ...prev };
+  if (next === undefined) delete out[item.id];
+  else out[item.id] = next;
+  return out;
+}
+
 function scoreChemMock(exam: ChemMockExamSpec, answers: Record<string, number>) {
   let earnedPoints = 0;
   let totalPoints = 0;
@@ -143,9 +167,9 @@ function scoreChemMock(exam: ChemMockExamSpec, answers: Record<string, number>) 
       totalPoints += item.points;
       secMax += item.points;
       const picked = answers[item.id];
-      if (Number.isInteger(picked) && picked >= 0 && picked < item.choices.length) {
+      if (isItemAnswered(item, picked)) {
         answeredCount += 1;
-        if (picked === item.answer) {
+        if (isPickedCorrect(item, picked)) {
           earnedPoints += item.points;
           secPts += item.points;
           correctCount += 1;
@@ -324,7 +348,7 @@ export function EikenMockExam({
     for (const sec of activeExam.sections) {
       for (const item of sec.items) {
         const picked = answers[item.id];
-        if (picked !== item.answer) {
+        if (!isPickedCorrect(item, picked)) {
           wrongInputs.push({
             chapterId: `${activeExam.course}_ch01`,
             chapterTitle: activeExam.title,
@@ -332,8 +356,10 @@ export function EikenMockExam({
             subQuestionId: item.id,
             subLabel: `${sec.daimonLabel} ${item.label}`,
             questionText: item.stem.slice(0, 120),
-            wrongAnswer: Number.isInteger(picked) ? CIRCLED_NUMS[picked] ?? String(picked + 1) : '未解答',
-            correctAnswer: `${CIRCLED_NUMS[item.answer] ?? item.answer + 1} ${item.choices[item.answer]}`,
+            wrongAnswer: isItemAnswered(item, picked) ? pickedText(item, picked) : '未解答',
+            correctAnswer: isMultiItem(item)
+              ? `${multiCorrectText(item)} ${item.multiAnswer!.map(i => item.choices[i]).join(' ／ ')}`
+              : `${CIRCLED_NUMS[item.answer] ?? item.answer + 1} ${item.choices[item.answer]}`,
           });
         }
       }
@@ -395,11 +421,11 @@ export function EikenMockExam({
         const choiceIdx = Number(ev.key) - 1;
         const targetItem =
           sec.items.find(it => it.id === focusedItemId) ??
-          sec.items.find(it => !Number.isInteger(answers[it.id])) ??
+          sec.items.find(it => !isItemAnswered(it, answers[it.id])) ??
           sec.items[0];
         if (targetItem && choiceIdx < targetItem.choices.length) {
           ev.preventDefault();
-          setAnswers(prev => ({ ...prev, [targetItem.id]: choiceIdx }));
+          setAnswers(prev => withPicked(prev, targetItem, choiceIdx));
           setFocusedItemId(targetItem.id);
         }
       } else if (ev.key === 'ArrowRight' && ev.altKey && sectionIdx < activeExam.sections.length - 1) {
@@ -632,7 +658,7 @@ export function EikenMockExam({
   const limitSec = activeExam.timeLimitMinutes * 60;
   const remainingSec = Math.max(0, limitSec - elapsedSec);
   const isTimeOver = timedMode && elapsedSec >= limitSec;
-  const answeredTotal = flatEntries.filter(e => Number.isInteger(answers[e.item.id])).length;
+  const answeredTotal = flatEntries.filter(e => isItemAnswered(e.item, answers[e.item.id])).length;
   const activePdfEntry = CHEM_PDF_CATALOG.find(p => p.examId === activeExam.id);
   const cumulativeTargetSec = activeExam.sections
     .slice(0, sectionIdx + 1)
@@ -760,7 +786,7 @@ export function EikenMockExam({
           {/* 大問ナビゲーション（目安時間・マーク進捗つき） */}
           <nav className="em-kyotsu-daimon-bar" role="tablist" aria-label="大問切替">
             {activeExam.sections.map((sec, idx) => {
-              const secDone = sec.items.filter(it => Number.isInteger(answers[it.id])).length;
+              const secDone = sec.items.filter(it => isItemAnswered(it, answers[it.id])).length;
               const secAllDone = secDone === sec.items.length;
               const firstSlot = slotByItemId.get(sec.items[0]?.id ?? '') ?? '';
               const lastSlot = slotByItemId.get(sec.items[sec.items.length - 1]?.id ?? '') ?? '';
@@ -877,12 +903,12 @@ export function EikenMockExam({
                     </button>
                     <div className="em-marksheet-bubbles">
                       {entry.item.choices.map((_, cIdx) => {
-                        const isMarked = picked === cIdx;
+                        const isMarked = isChoiceSelected(entry.item, picked, cIdx);
                         return (
                           <button
                             key={cIdx}
                             type="button"
-                            onClick={() => setAnswers(prev => ({ ...prev, [entry.item.id]: cIdx }))}
+                            onClick={() => setAnswers(prev => withPicked(prev, entry.item, cIdx))}
                             className={`em-oval-bubble ${isMarked ? 'is-marked' : ''}`}
                             aria-label={`解答欄${entry.markSlot}の選択肢${cIdx + 1}`}
                             aria-pressed={isMarked}
@@ -1077,18 +1103,23 @@ export function EikenMockExam({
                 <p className="mt-1.5 mb-1.5 text-[13.5px] font-bold leading-snug text-slate-900 whitespace-pre-line">
                   {formatText(mobItem.stem)}
                 </p>
+                {multiBadgeText(mobItem) && (
+                  <p className="em-multi-badge mb-1.5" role="note">
+                    <span aria-hidden="true">☑</span> {multiBadgeText(mobItem)}　タップで複数マーク
+                  </p>
+                )}
 
                 <div className="space-y-1.5">
                   {mobItem.choices.map((choice, cIdx) => {
-                    const selected = mobPicked === cIdx;
+                    const selected = isChoiceSelected(mobItem, mobPicked, cIdx);
                     const isElim = mobElims.includes(cIdx) && !selected;
                     return (
                       <div key={cIdx} className="flex items-stretch gap-1">
                         <button
                           type="button"
                           aria-pressed={selected}
-                          onClick={() => setAnswers(prev => ({ ...prev, [mobItem.id]: cIdx }))}
-                          className={`em-booklet-choice flex-1 !py-2 !px-2.5 !min-h-[44px] ${
+                          onClick={() => setAnswers(prev => withPicked(prev, mobItem, cIdx))}
+                          className={`em-booklet-choice flex-1 !py-2 !px-2.5 !min-h-[44px] ${isMultiItem(mobItem) ? 'is-multi' : ''} ${
                             selected ? 'is-selected' : ''
                           } ${isElim ? 'is-eliminated' : ''}`}
                         >
@@ -1253,7 +1284,7 @@ export function EikenMockExam({
                   <article
                     key={item.id}
                     onClick={() => setFocusedItemId(item.id)}
-                    className={`em-booklet-question ${Number.isInteger(picked) ? 'is-answered' : ''} ${
+                    className={`em-booklet-question ${isItemAnswered(item, picked) ? 'is-answered' : ''} ${
                       focusedItemId === item.id ? 'is-focused' : ''
                     }`}
                     data-mock-question={item.id}
@@ -1300,6 +1331,11 @@ export function EikenMockExam({
                     <div className="em-booklet-stem whitespace-pre-line">
                       {formatText(item.stem)}
                     </div>
+                    {multiBadgeText(item) && (
+                      <p className="em-multi-badge mt-2" role="note">
+                        <span aria-hidden="true">☑</span> {multiBadgeText(item)}　該当する番号をすべてマークすること（部分点なし）
+                      </p>
+                    )}
 
                     {item.imageUrl && (
                       <figure className="em-booklet-figure my-3">
@@ -1318,15 +1354,15 @@ export function EikenMockExam({
 
                     <div className="mt-3 space-y-2">
                       {item.choices.map((choice, cIdx) => {
-                        const selected = picked === cIdx;
+                        const selected = isChoiceSelected(item, picked, cIdx);
                         const isEliminated = itemElims.includes(cIdx) && !selected;
                         return (
                           <div key={cIdx} className="flex items-stretch gap-1.5">
                             <button
                               type="button"
                               aria-pressed={selected}
-                              onClick={() => setAnswers(prev => ({ ...prev, [item.id]: cIdx }))}
-                              className={`em-booklet-choice flex-1 ${selected ? 'is-selected' : ''} ${
+                              onClick={() => setAnswers(prev => withPicked(prev, item, cIdx))}
+                              className={`em-booklet-choice flex-1 ${isMultiItem(item) ? 'is-multi' : ''} ${selected ? 'is-selected' : ''} ${
                                 isEliminated ? 'is-eliminated' : ''
                               }`}
                             >
@@ -1453,12 +1489,12 @@ export function EikenMockExam({
 
                       <div className="em-marksheet-bubbles">
                         {entry.item.choices.map((_, cIdx) => {
-                          const isMarked = picked === cIdx;
+                          const isMarked = isChoiceSelected(entry.item, picked, cIdx);
                           return (
                             <button
                               key={cIdx}
                               type="button"
-                              onClick={() => setAnswers(prev => ({ ...prev, [entry.item.id]: cIdx }))}
+                              onClick={() => setAnswers(prev => withPicked(prev, entry.item, cIdx))}
                               className={`em-oval-bubble ${isMarked ? 'is-marked' : ''}`}
                               aria-label={`解答欄${entry.markSlot} 選択肢${cIdx + 1}`}
                               aria-pressed={isMarked}
@@ -1492,7 +1528,7 @@ export function EikenMockExam({
 
   const score = scoreChemMock(activeExam, answers);
   const filteredEntries = flatEntries.filter(({ item }) => {
-    if (resultFilter === 'wrong') return answers[item.id] !== item.answer;
+    if (resultFilter === 'wrong') return !isPickedCorrect(item, answers[item.id]);
     if (resultFilter === 'flagged') return flags.includes(item.id);
     return true;
   });
@@ -1618,7 +1654,7 @@ export function EikenMockExam({
         <div className="flex flex-wrap gap-1.5 pt-1">
           {flatEntries.map(entry => {
             const picked = answers[entry.item.id];
-            const ok = picked === entry.item.answer;
+            const ok = isPickedCorrect(entry.item, picked);
             return (
               <a
                 key={entry.item.id}
@@ -1666,7 +1702,7 @@ export function EikenMockExam({
         {/* 弱点スキル＆最優先復習処方箋（ワンタップで該当単元コースへ直行） */}
         {(() => {
           const missedEntries = flatEntries
-            .filter(({ item }) => answers[item.id] !== item.answer)
+            .filter(({ item }) => !isPickedCorrect(item, answers[item.id]))
             .sort((a, b) => b.item.points - a.item.points)
             .slice(0, 3);
           if (missedEntries.length === 0) {
@@ -1753,7 +1789,7 @@ export function EikenMockExam({
       <section className="space-y-4">
         {filteredEntries.map(({ section, item, markSlot }) => {
           const picked = answers[item.id];
-          const isCorrect = picked === item.answer;
+          const isCorrect = isPickedCorrect(item, picked);
           return (
             <article
               id={`rev-${item.id}`}
@@ -1787,7 +1823,7 @@ export function EikenMockExam({
                     isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
                   }`}
                 >
-                  あなたのマーク：{Number.isInteger(picked) ? CIRCLED_NUMS[picked] : '未マーク'} ／ 正解：{CIRCLED_NUMS[item.answer]}
+                  あなたのマーク：{pickedText(item, picked)} ／ 正解：{multiCorrectText(item)}
                 </span>
               </div>
 
@@ -1818,7 +1854,7 @@ export function EikenMockExam({
                     : item.steps && item.steps.length === 1
                       ? [
                           item.steps[0]!,
-                          `検算と選択肢の確定：${CIRCLED_NUMS[item.answer]}（${item.reasons[item.answer]}）が条件を満たすことを確認し、他選択肢の誤りを消去する。`,
+                          `検算と選択肢の確定：${multiCorrectText(item)}（${item.reasons[item.answer]}）が条件を満たすことを確認し、他選択肢の誤りを消去する。`,
                         ]
                       : item.explanation
                           .split('\n')
@@ -1830,7 +1866,7 @@ export function EikenMockExam({
                     ? rawSteps
                     : [
                         `型の適用：${printRule.replace(/^【[^】]+】/, '').trim()}`,
-                        `結論と誤答消去：${CIRCLED_NUMS[item.answer]}（${item.reasons[item.answer]}）を選び、他選択肢の数値・条件の誤りを除外する。`,
+                        `結論と誤答消去：${multiCorrectText(item)}（${item.reasons[item.answer]}）を選び、他選択肢の数値・条件の誤りを除外する。`,
                       ];
                 return (
                   <>
@@ -1872,8 +1908,8 @@ export function EikenMockExam({
 
               <ul className="space-y-1.5 text-xs leading-relaxed text-slate-700">
                 {item.choices.map((choice, cIdx) => {
-                  const isAns = cIdx === item.answer;
-                  const isUserPick = cIdx === picked;
+                  const isAns = isCorrectChoice(item, cIdx);
+                  const isUserPick = isChoiceSelected(item, picked, cIdx);
                   return (
                     <li
                       key={cIdx}
