@@ -21,6 +21,9 @@ import { AnswerPane } from './AnswerPane';
 import { QuizHeader } from './QuizHeader';
 // スマホ下部の固定バー2本（ナビ／入力）は components/MobileFloatingBar.tsx へ
 import { MobileFloatingBar } from './MobileFloatingBar';
+// 化学の「文章・図・選択肢が多い問題」用の読解型UI（英文解釈と同じ作法）
+import { ChemReadingView } from './ChemReadingView';
+import { chemPresentationMode } from '../chemistry/presentationMode';
 // 図・音源プレイヤー・イオン化エネルギーのグラフは、いずれも
 // 問題文ペイン（ProblemPane.tsx）が直接 import して描画している。
 // このファイルは「何番の図か」の対応表を作って渡すだけ。
@@ -250,6 +253,14 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
   // たたむと下の解答ペインがほぼ全画面になり、入力に集中できる。
   // 短い問題（もともと h-auto で収まる）には影響しない。
   const [isProblemCollapsed, setIsProblemCollapsed] = useState(false);
+  // 化学（スマホ）：長い問題は読解型UIで出す。「従来表示」を選んだ人は次回以降もそのまま（端末に保存）。
+  const [chemPreferDeck, setChemPreferDeck] = useState(() => {
+    try { return localStorage.getItem('chem_prefer_deck_ui') === '1'; } catch { return false; }
+  });
+  const setChemDeckPref = (v: boolean) => {
+    setChemPreferDeck(v);
+    try { localStorage.setItem('chem_prefer_deck_ui', v ? '1' : '0'); } catch { /* 保存できなくても動作は続ける */ }
+  };
   const [highlights, setHighlights] = useState<string[]>([]);
   // 現在フォーカス中の短答穴埋め設問ID（フローティング入力欄・空欄ハイライト用）
   const [focusedSubId, setFocusedSubId] = useState<string | null>(null);
@@ -600,6 +611,15 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
     mobileAnsIdx,
   });
 
+  // 読解型UIを使うか（スマホ・化学・選択式のみ・文章/図/選択肢が多い問題）。キーボード表示中は従来どおり。
+  const chemReadingMobile =
+    !isDesktop &&
+    !keyboardVisible &&
+    !chemPreferDeck &&
+    Boolean(currentQuestion?.isChemistryProblem) &&
+    currentQuestion !== undefined &&
+    chemPresentationMode(currentQuestion) === 'reading';
+
   // ────────────────────────────────────────────────────────────────
   // リスニング：回のはじまりに「問題の説明ページ」を出す
   // ────────────────────────────────────────────────────────────────
@@ -898,7 +918,7 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
           「問題と選択肢を同時に見る」は、リスニング時の問題ペインの
           高さ上限（下記 max-h-[40vh]）と再生ボタンのスリム化で満たす。
           PC は従来どおり「問題＝左 / 解答＝右」。 */}
-      <div className={`flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden relative ${(listeningMaterialsMobile || chemMaterialsMobile) ? 'pb-[calc(4.75rem+env(safe-area-inset-bottom))]' : ''}`}>
+      <div className={`flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden relative ${(listeningMaterialsMobile || chemMaterialsMobile) && !chemReadingMobile ? 'pb-[calc(4.75rem+env(safe-area-inset-bottom))]' : ''}`}>
 
         {/*
           Section 1: 問題文ペイン（左 58% ／スマホでは上）
@@ -906,6 +926,18 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
           高さの取り合い（listeningMobileSplit）や max-h の根拠コメントも
           そちらに一緒に移してある。
         */}
+        {chemReadingMobile ? (
+          <ChemReadingView
+            currentQuestion={currentQuestion}
+            answers={answers}
+            renderMultipleChoiceControl={renderMultipleChoiceControl}
+            canGoPrevious={canGoPrevious}
+            handlePrevious={handlePrevious}
+            handleNext={handleNext}
+            onUseDeck={() => setChemDeckPref(true)}
+          />
+        ) : (
+          <>
         <ProblemPane
           currentQuestion={currentQuestion}
           currentQuestionIndex={currentQuestionIndex}
@@ -969,6 +1001,8 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
           handlePrevious={handlePrevious}
           handleNext={handleNext}
         />
+          </>
+        )}
       </div>
 
       {/* スマホの下部固定バー2本（ナビ／入力）の JSX は
@@ -977,7 +1011,7 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
       <MobileFloatingBar
         currentQuestion={currentQuestion}
         isDesktop={isDesktop}
-        isProblemExpanded={isProblemExpanded}
+        isProblemExpanded={isProblemExpanded || chemReadingMobile}
         keyboardVisible={keyboardVisible}
         keyboardOffset={keyboardOffset}
         focusedSub={focusedSub}

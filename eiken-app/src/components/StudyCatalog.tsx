@@ -35,16 +35,17 @@ const ICONS: Record<StudyIcon, React.ComponentType<{ size?: number; 'aria-hidden
 };
 
 /** 科目カード・コンテンツカード共通（B5：タイトル／説明／規模／進捗／矢印／アイコン） */
-export function StudyCard({ icon, title, description, meta, progress, primary, badge, onClick, dataId }: {
-  icon: StudyIcon; title: string; description: string; meta?: string; progress?: StudyProgress;
+export function StudyCard({ icon, title, kicker, description, meta, progress, primary, badge, onClick, dataId }: {
+  icon: StudyIcon; title: string; /** 小見出し（例：化学基礎①）。あるときはタイトルの上に小さく出す */ kicker?: string; description: string; meta?: string; progress?: StudyProgress;
   primary?: boolean; badge?: string; onClick: () => void; dataId?: string;
 }) {
   const Icon = ICONS[icon];
   const pct = progress && progress.total > 0 ? Math.round((progress.solved / progress.total) * 100) : null;
   return (
-    <button type="button" className="sc-card" data-primary={primary || undefined} data-study-card={dataId} onClick={onClick}>
+    <button type="button" className="sc-card" data-primary={primary || undefined} data-has-kicker={kicker ? '' : undefined} data-study-card={dataId} onClick={onClick}>
       <span className="sc-icon"><Icon size={24} aria-hidden /></span>
       <span className="sc-body">
+        {kicker && <span className="sc-kicker">{kicker}</span>}
         <span className="sc-title"><strong>{title}</strong>{badge && <em data-badge={badge === 'NEW' ? 'new' : undefined}>{badge}</em>}</span>
         <span className="sc-desc">{description}</span>
         {(meta || pct !== null) && <span className="sc-meta">
@@ -57,6 +58,20 @@ export function StudyCard({ icon, title, description, meta, progress, primary, b
       <ArrowRight className="sc-arrow" size={20} aria-hidden="true" />
     </button>
   );
+}
+
+/** 化学の下段：通し模試（主役・横いっぱい）→ 過去問分析 → ラボ → 用語帳 → 4択 の順（2×2＋1枚で端数なし） */
+const CHEM_MEMORIZE_ORDER: readonly StudyContent['action']['kind'][] = ['mock', 'pastAnalysis', 'writing', 'foundation', 'vocabQuiz'];
+function memorizeRank(c: StudyContent): number {
+  const i = CHEM_MEMORIZE_ORDER.indexOf(c.action.kind);
+  return i < 0 ? CHEM_MEMORIZE_ORDER.length : i;
+}
+
+/** 「化学基礎① 物質の構成と結合」→ 小見出し「化学基礎①」＋タイトル「物質の構成と結合」。短縮名があればそれを優先 */
+function splitCourseTitle(c: StudyContent): { title: string; kicker?: string } {
+  if (c.shortTitle) return { title: c.shortTitle };
+  const m = /^(\S+)\s+(.+)$/.exec(c.title);
+  return c.action.kind === 'units' && m ? { kicker: m[1], title: m[2]! } : { title: c.title };
 }
 
 function subjectMeta(s: StudySubject): string {
@@ -111,22 +126,22 @@ export function StudyCatalog({ subjectId, onSubject, onContent, onBack, progress
           ? <>
               <h2 className="sc-section" role="presentation" data-study-section="basic">化学基礎（共通テスト 30分・50点満点）</h2>
               {subject.contents.filter(c => c.section !== 'memorize' && c.section !== 'spotlight' && c.id.startsWith('chem_basic_')).map(c => <div role="listitem" key={c.id} data-content-kind={c.action.kind} data-chem-tier="basic">
-                <StudyCard dataId={c.id} icon={c.icon} title={c.title} description={c.description} meta={c.meta}
+                <StudyCard dataId={c.id} icon={c.icon} {...splitCourseTitle(c)} description={c.description} meta={c.meta}
                   primary={c.primary} badge={lastContentId === c.id ? '前回' : c.badge}
                   progress={c.progressSubject ? progressOf?.(c.progressSubject) : undefined}
                   onClick={() => onContent(c)} />
               </div>)}
-              <h2 className="sc-section" role="presentation" data-study-section="advanced">化学（共通テスト 60分・100点満点／国公立2次基礎）</h2>
+              <h2 className="sc-section" role="presentation" data-study-section="advanced">化学（共通テスト 60分・100点満点）</h2>
               {subject.contents.filter(c => c.section !== 'memorize' && c.section !== 'spotlight' && !c.id.startsWith('chem_basic_')).map(c => <div role="listitem" key={c.id} data-content-kind={c.action.kind} data-chem-tier="advanced">
-                <StudyCard dataId={c.id} icon={c.icon} title={c.title} description={c.description} meta={c.meta}
+                <StudyCard dataId={c.id} icon={c.icon} {...splitCourseTitle(c)} description={c.description} meta={c.meta}
                   primary={c.primary} badge={lastContentId === c.id ? '前回' : c.badge}
                   progress={c.progressSubject ? progressOf?.(c.progressSubject) : undefined}
                   onClick={() => onContent(c)} />
               </div>)}
               {subject.contents.some(c => c.section === 'memorize') && <>
-                <h2 className="sc-section" role="presentation" data-study-section="memorize">実戦通し模試・記述考察ラボ・重要用語暗記</h2>
-                {subject.contents.filter(c => c.section === 'memorize').map(c => <div role="listitem" key={c.id} data-content-kind={c.action.kind}>
-                  <StudyCard dataId={c.id} icon={c.icon} title={c.title} description={c.description} meta={c.meta}
+                <h2 className="sc-section" role="presentation" data-study-section="memorize">模試・過去問分析・ラボ・暗記</h2>
+                {[...subject.contents.filter(c => c.section === 'memorize')].sort((a, b) => memorizeRank(a) - memorizeRank(b)).map(c => <div role="listitem" key={c.id} data-content-kind={c.action.kind}>
+                  <StudyCard dataId={c.id} icon={c.icon} {...splitCourseTitle(c)} description={c.description} meta={c.meta}
                     badge={lastContentId === c.id ? '前回' : c.badge} onClick={() => onContent(c)} />
                 </div>)}
               </>}

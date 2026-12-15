@@ -60,6 +60,22 @@ export interface ChemMaterialDeckProps {
   compactMaxHeightClass?: string;
 }
 
+/**
+ * リード文を「本文」と「Markdown表」に分ける（デッキ・読解型UIの両方で使う）。
+ * 表は構造化データ表と同じ形（headers/rows）に変換して返す。
+ */
+export function parseChemLead(leadText: string): { proseText: string; tables: ChemStructuredTable[] } {
+  const cleaned = cleanQuestionText(leadText || '');
+  const blocks = parseExplanationBlocks(cleaned);
+  const tables: ChemStructuredTable[] = [];
+  const prose: string[] = [];
+  for (const b of blocks) {
+    if (b.kind === 'table') tables.push({ headers: b.header, rows: b.rows });
+    else if (b.text.trim()) prose.push(b.text.trim());
+  }
+  return { proseText: prose.join('\n\n'), tables };
+}
+
 /** 図を空き領域いっぱいにアスペクト比維持で収め、タップ ○/× スタンプと 44px 拡大モーダルを備える */
 export function ChemFitFigure({
   src,
@@ -269,10 +285,13 @@ export function MarkableChemTable({
   caption,
   headers,
   rows,
+  large = false,
 }: {
   caption?: string;
   headers: readonly string[];
   rows: readonly (readonly string[])[];
+  /** 読解型UI用：表の文字を大きくする */
+  large?: boolean;
 }) {
   const [marks, setMarks] = useState<Record<string, Mark>>({});
   const hasAnyMark = Object.values(marks).some(Boolean);
@@ -302,7 +321,7 @@ export function MarkableChemTable({
       </div>
 
       <div className="overflow-x-auto rounded-md border border-slate-400 bg-white shadow-2xs">
-        <table className="w-full border-collapse text-left text-xs">
+        <table className={`w-full border-collapse text-left ${large ? 'text-[14.5px]' : 'text-xs'}`}>
           <thead>
             <tr className="bg-slate-100 text-slate-800">
               {headers.map((h, hi) => (
@@ -526,7 +545,7 @@ export function ChemMaterialDeck({
             />
           </div>
         ) : (
-          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-2 text-[14.5px] leading-[1.75] text-[#2C3E50]">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-2 text-[16px] leading-[1.75] text-[#2C3E50]">
             <div className="whitespace-pre-wrap">{formatText(parsedLead.proseText, highlights)}</div>
           </div>
         )}
@@ -651,7 +670,7 @@ export function ChemMaterialDeck({
       {/* タブの中身：選択中の資料に残り高さを 100% 渡す */}
       <div className="flex flex-1 min-h-0 flex-col overflow-hidden bg-white">
         {activeTab === 'text' && (
-          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-2 text-[14.5px] leading-[1.75] text-[#2C3E50]">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-2 text-[16px] leading-[1.75] text-[#2C3E50]">
             <div className="whitespace-pre-wrap">{formatText(parsedLead.proseText, highlights)}</div>
             {/* 1タップで隣の資料へ気づける小さなショートカットチップ */}
             <div className="mt-2.5 flex flex-wrap gap-1.5">
