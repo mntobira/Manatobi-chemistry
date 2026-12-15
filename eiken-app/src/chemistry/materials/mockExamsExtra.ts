@@ -1,13 +1,13 @@
 import type { ChemMockExamSpec } from '../types';
 import {
-  FIG_AMINO_ELECTROPHORESIS,
   FIG_CRYSTAL_LATTICES,
+  FIG_DNA_DOUBLE_HELIX,
   FIG_EXCESS_LIMITING_GRAPH,
   FIG_GLYCINE_TITRATION,
   FIG_INDUSTRIAL_INORGANIC_FLOW,
   FIG_INORGANIC_COLOR_MAP,
   FIG_IONIZATION_ENERGY,
-  FIG_ION_EXCHANGE_ELECTROLYSIS,
+  FIG_SERIES_ELECTROLYSIS,
   FIG_ORGANIC_EXTRACTION,
   FIG_PETROLEUM_FRACTIONATION,
   FIG_RATE_YIELD_SHIFT,
@@ -1140,8 +1140,8 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         title: '化学反応とエネルギー・エントロピー・直列電気分解・電離平衡［20点］',
         recommendedMinutes: 13,
         leadText: '反応の自発性とエントロピー変化 ΔS、直列電解槽におけるファラデー計算、および酢酸緩衝液に関する次の各問いに答えよ（ファラデー定数 F = 9.65×10⁴ C/mol、原子量 H = 1.0, O = 16, Cu = 64, Ag = 108）。',
-        imageUrl: FIG_ION_EXCHANGE_ELECTROLYSIS,
-        imageCaption: '図2　電気分解における電子の流れと電極反応の量的関係',
+        imageUrl: FIG_SERIES_ELECTROLYSIS,
+        imageCaption: '図2　直列電解槽（Pt｜AgNO₃ 水溶液 ＋ Cu｜CuSO₄ 水溶液）と電子の物質量の関係',
         items: [
           {
             id: 'chem_mock_adv_06_q4',
@@ -1394,8 +1394,8 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         title: '高分子化合物（デンプン発酵・DNA二重らせん水素結合・機能性高分子）［20点］',
         recommendedMinutes: 12,
         leadText: 'デンプンの加水分解とアルコール発酵の量的計算、二本鎖 DNA のシャルガフ則と水素結合数、および機能性高分子に関する次の各問いに答えよ（原子量 H = 1.0, C = 12, N = 14, O = 16）。',
-        imageUrl: FIG_AMINO_ELECTROPHORESIS,
-        imageCaption: '図5　生体高分子（糖・アミノ酸・核酸）の構造と機能性高分子の架橋網目',
+        imageUrl: FIG_DNA_DOUBLE_HELIX,
+        imageCaption: '図5　DNA の二重らせんと塩基対の水素結合（A＝T 2本・G≡C 3本）、シャルガフの規則',
         items: [
           {
             id: 'chem_mock_adv_06_q13',

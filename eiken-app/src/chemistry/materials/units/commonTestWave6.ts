@@ -2,15 +2,15 @@ import type { ChemChapterSpec } from '../../types';
 import {
   FIG_CRYSTAL_LATTICES,
   FIG_FAT_SAPONIFICATION_IODINE,
-  FIG_HEATING_CURVE,
+  FIG_GLASSWARE_RINSE,
+  FIG_GAS_STP_CONVERSION,
   FIG_INDUSTRIAL_INORGANIC_FLOW,
   FIG_IONIZATION_ENERGY,
-  FIG_ORGANIC_EXTRACTION,
   FIG_OSTWALD_HABER_FLOW,
   FIG_REVERSE_OSMOSIS_VAPOR,
   FIG_SOLUBILITY_HYDRATE_STEP,
-  FIG_TITRATION_CURVE,
   FIG_VAPOR_PISTON_BOYLE,
+  FIG_SOAP_SAPONIFICATION_MICELLE,
 } from '../../figures';
 
 /**
@@ -262,14 +262,14 @@ export const WAVE6_BASIC_CHANGE_UNITS: readonly ChemChapterSpec[] = [
         },
         figures: [
           {
-            url: FIG_TITRATION_CURVE,
-            label: '図1 滴定器具と当量点',
-            caption: '図1：ホールピペット（共洗い）・コニカルビーカー（純水洗浄）・ビュレット（共洗い）の使い分け',
+            url: FIG_GLASSWARE_RINSE,
+            label: '図1 滴定器具の洗い方',
+            caption: '図1：ビュレット・ホールピペットは使う溶液で共洗い、コニカルビーカー・メスフラスコは純水洗浄のみ',
           },
           {
-            url: FIG_HEATING_CURVE,
-            label: '図2 状態変化と気体体積',
-            caption: '図2：気体・液体の状態と標準状態換算の整理',
+            url: FIG_GAS_STP_CONVERSION,
+            label: '図2 標準状態の気体と換算',
+            caption: '図2：標準状態（22.4 L/mol）での物質量・体積・質量の換算と、CH₄・C₃H₈ 混合気体の燃焼の整理',
           },
         ],
         subItems: [
@@ -819,9 +819,9 @@ export const WAVE6_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
             caption: '図1：油脂 1 mol (M g) を基準としたけん化価 S とヨウ素価 I の関係',
           },
           {
-            url: FIG_ORGANIC_EXTRACTION,
-            label: '図2 酸・塩基性と水溶性',
-            caption: '図2：カルボン酸塩・スルホン酸塩の電離と液性の考え方',
+            url: FIG_SOAP_SAPONIFICATION_MICELLE,
+            label: '図2 けん化・セッケンとミセル',
+            caption: '図2：油脂のけん化、セッケンのミセル形成、硬水中でのセッケンと合成洗剤の比較',
           },
         ],
         subItems: [

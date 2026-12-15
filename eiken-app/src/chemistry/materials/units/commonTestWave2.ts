@@ -1,11 +1,10 @@
 import type { ChemChapterSpec } from '../../types';
 import {
   FIG_COOLING_CURVE,
-  FIG_HABER_EQUILIBRIUM,
-  FIG_HEATING_CURVE,
-  FIG_ORGANIC_EXTRACTION,
-  FIG_REAL_GAS_Z,
+  FIG_OSTWALD_HABER_FLOW,
+  FIG_ICE_HBOND_NETWORK,
   FIG_TWO_STEP_TITRATION,
+  FIG_SOAP_SAPONIFICATION_MICELLE,
 } from '../../figures';
 
 /**
@@ -109,8 +108,8 @@ export const WAVE2_BASIC_MATTER_UNITS: readonly ChemChapterSpec[] = [
         title: '氷の結晶構造（正四面体4配位）と融解時の体積減少・密度最大（4℃）の探究',
         format: 'dialogue_inquiry',
         stem: `水 H₂O の特異な性質について、生徒と先生が議論している。\n生徒：「一般的な物質は液体が凍って固体になると体積が縮んで密度が大きくなり、固体は同じ物質の液体中に沈みますよね。でも氷は水に浮きます。なぜ水だけは凍ると体積が約 9 % も膨張するのですか？」\n先生：「氷の結晶の中で、1個の水分子が周囲の何個の水分子とどのような立体配置で水素結合しているかを考えると理由がわかりますよ。」`,
-        imageUrl: FIG_HEATING_CURVE,
-        imageCaption: '氷の融解と水分子間の水素結合ネットワークの変化',
+        imageUrl: FIG_ICE_HBOND_NETWORK,
+        imageCaption: '図1：氷の水素結合ネットワーク（正四面体4配位・六員環の隙間構造）と液体の水の比較',
         subItems: [
           {
             id: 'chem_basic_matter_ch21_p2_q1',
@@ -281,8 +280,6 @@ export const WAVE2_THEORY_UNITS: readonly ChemChapterSpec[] = [
         title: '異温度に保たれた連結容器における気体の移動と圧力計算',
         format: 'calculation',
         stem: `体積を無視できる細いコック付き連結管でつながれた容積 V₁ ＝ 3.0 L の容器Aと、容積 V₂ ＝ 2.0 L の容器Bがある。最初コックを閉じ、容器Aに理想気体のヘリウム He を入れ、容器Bは真空にした。両容器をともに 27 ℃（300 K）に保ってコックを開いたところ、全体の圧力は 1.20×10⁵ Pa になった。\n次にコックを開いたまま、容器Aの温度は 27 ℃（300 K）に保ち、容器Bだけを加熱して 127 ℃（400 K）に保って十分な時間放置した。`,
-        imageUrl: FIG_REAL_GAS_Z,
-        imageCaption: '気体の状態方程式と分子間力・温度による挙動',
         subItems: [
           {
             id: 'chem_theory_ch28_p1_q1',
@@ -416,8 +413,8 @@ export const WAVE2_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
         title: '接触法による 98 % 濃硫酸製造とオストワルト法による硝安製造の「原子保存即算法」',
         format: 'calculation',
         stem: `工業的な無機化合物の製造における原料と製品の量的関係を考える（原子量：H = 1.0, N = 14, O = 16, S = 32, Fe = 56）。\n【プロセスⅠ】純粋な硫黄 S 64 kg をすべて燃焼させて二酸化硫黄 SO₂ とし、接触法により 100 % の反応率で三酸化硫黄 SO₃ へ酸化して吸収・希釈し、「質量パーセント濃度 98 % の濃硫酸」を製造する。\n【プロセスⅡ】アンモニア NH₃ のみを窒素原料として用い、その一部をオストワルト法（副生する NO はすべて回収・再利用して反応率 100 % とする）で硝酸 HNO₃ に変え、残りのアンモニアと過不足なく中和させて硝酸アンモニウム NH₄NO₃（式量 80）を製造する。`,
-        imageUrl: FIG_HABER_EQUILIBRIUM,
-        imageCaption: '工業的触媒反応の収率と原子数保存による量的関係',
+        imageUrl: FIG_OSTWALD_HABER_FLOW,
+        imageCaption: '接触法・オストワルト法・ハーバー・ボッシュ法の工業的製造フロー',
         subItems: [
           {
             id: 'chem_inorganic_ch24_p1_q1',
@@ -517,8 +514,8 @@ export const WAVE2_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
         title: '不飽和油脂のけん化・水素付加（硬化油製造）の物質量・分子量計算',
         format: 'calculation',
         stem: `ある単一構造の油脂 X は、グリセリン 1分子に対してパルミチン酸 C₁₅H₃₁COOH（飽和）、オレイン酸 C₁₇H₃₃COOH（鎖中に C=C 二重結合を1個もつ）、リノール酸 C₁₇H₃₁COOH（鎖中に C=C 二重結合を2個もつ）が 1分子ずつエステル結合したトリグリセリドである（原子量：H = 1.0, C = 12, O = 16, Na = 23、グリセリン C₃H₈O₃ = 92）。`,
-        imageUrl: FIG_ORGANIC_EXTRACTION,
-        imageCaption: '有機化合物の加水分解・抽出と官能基の反応性',
+        imageUrl: FIG_SOAP_SAPONIFICATION_MICELLE,
+        imageCaption: '図1：油脂のけん化（グリセリン＋高級脂肪酸ナトリウム）とセッケンの性質',
         subItems: [
           {
             id: 'chem_organic_ch22_p1_q1',

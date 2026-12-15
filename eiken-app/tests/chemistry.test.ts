@@ -60,12 +60,13 @@ describe('Manatobi Chemistry Common Test Curriculum & Isolation', () => {
           if (prob.chemDataTable) tableProbCount++;
           expect(prob.subQuestions.length).toBeGreaterThan(0);
           for (const sq of prob.subQuestions) {
-            expect(sq.optionTexts).toHaveLength(4);
-            expect(sq.distractors).toHaveLength(4);
+            expect(sq.optionTexts!.length).toBeGreaterThanOrEqual(4);
+            expect(sq.optionTexts!.length).toBeLessThanOrEqual(6);
+            expect(sq.distractors).toHaveLength(sq.optionTexts!.length);
             for (const d of sq.distractors ?? []) {
               expect(d.why.length, `${sq.id} distractor ${d.label}`).toBeGreaterThanOrEqual(22);
             }
-            expect(['1', '2', '3', '4']).toContain(sq.correctAnswer);
+            expect(sq.correctAnswer).toMatch(/^[1-6](・[1-6])*$/);
             expect((sq.explainJa ?? '').length, `${sq.id} explainJa length`).toBeGreaterThanOrEqual(110);
             expect((sq.detailedExplanation?.steps ?? []).length, `${sq.id} steps count`).toBeGreaterThanOrEqual(2);
             const pr = sq.detailedExplanation?.printRule ?? '';
@@ -110,7 +111,7 @@ describe('Manatobi Chemistry Common Test Curriculum & Isolation', () => {
         expect((sec.leadText ?? '').length, `${sec.id} leadText`).toBeGreaterThanOrEqual(50);
         const primaryImg = sec.figures?.[0]?.url ?? sec.imageUrl;
         expect(primaryImg, `${sec.id} imageUrl/figures`).toBeTruthy();
-        expect(primaryImg?.startsWith('data:image/svg+xml')).toBe(true);
+        expect(/^(data:image\/svg\+xml|\/?chemistry\/figures\/.+\.png|.*\/chemistry\/figures\/.+\.png)/.test(primaryImg ?? ''), `${sec.id} figure source: ${primaryImg}`).toBe(true);
         if (sec.figures && sec.figures.length >= 2) multiFigSecCount++;
         if (sec.dataTable) {
           dataTableCount++;
@@ -122,10 +123,11 @@ describe('Manatobi Chemistry Common Test Curriculum & Isolation', () => {
           expect(sec.dialogue.length).toBeGreaterThanOrEqual(2);
         }
         for (const item of sec.items) {
-          expect(item.choices).toHaveLength(4);
+          expect(item.choices.length).toBeGreaterThanOrEqual(4);
+          expect(item.choices.length).toBeLessThanOrEqual(6);
           expect(item.answer).toBeGreaterThanOrEqual(0);
-          expect(item.answer).toBeLessThan(4);
-          expect(item.reasons).toHaveLength(4);
+          expect(item.answer).toBeLessThan(item.choices.length);
+          expect(item.reasons).toHaveLength(item.choices.length);
           if (item.difficulty) {
             expect(['foundation', 'kyotsu_standard', 'kyotsu_2ji']).toContain(item.difficulty);
           }

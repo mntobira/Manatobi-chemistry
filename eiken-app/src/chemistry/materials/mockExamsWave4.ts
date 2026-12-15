@@ -3,8 +3,6 @@ import {
   FIG_BEER_LAMBERT_CALIBRATION,
   FIG_BUFFER_SPECIES_FRACTION,
   FIG_CATION_SEPARATION,
-  FIG_INORGANIC_COLOR_MAP,
-  FIG_ENZYME_ACTIVITY,
   FIG_FIRST_ORDER_ARRHENIUS,
   FIG_LEAD_ACID_BATTERY,
   FIG_MICHAELIS_INHIBITION,
@@ -14,6 +12,8 @@ import {
   FIG_SPECTROPHOTOMETRY_MS,
   FIG_VAPOR_BOILING_ELEVATION,
   FIG_WARDER_DOUBLE_TITRATION,
+  FIG_ENZYME_TEMP_PH,
+  FIG_CHROMATE_PERMANGANATE,
 } from '../figures';
 
 /**
@@ -622,9 +622,9 @@ export const CHEM_MOCK_EXAMS_WAVE4: readonly ChemMockExamSpec[] = [
         },
         figures: [
           {
-            url: FIG_INORGANIC_COLOR_MAP,
+            url: FIG_CHROMATE_PERMANGANATE,
             label: '図5 クロム酸と沈殿',
-            caption: '図5：クロム酸イオンの液性平衡と難溶性塩の色マップ',
+            caption: '図5：クロム酸イオン・二クロム酸イオンの液性平衡、Ag₂CrO₄・BaCrO₄・PbCrO₄ の沈殿、MnO₄⁻ の還元生成物',
           },
           {
             url: FIG_CATION_SEPARATION,
@@ -850,7 +850,7 @@ export const CHEM_MOCK_EXAMS_WAVE4: readonly ChemMockExamSpec[] = [
             caption: '図9：阻害剤なし・競争的阻害・非競争的阻害における反応速度曲線',
           },
           {
-            url: FIG_ENZYME_ACTIVITY,
+            url: FIG_ENZYME_TEMP_PH,
             label: '図10 温度・pH依存性',
             caption: '図10：酵素反応の温度および pH 依存性',
           },

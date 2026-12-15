@@ -4,6 +4,7 @@ import { CHEM_MOCK_EXAMS_WAVE4 } from './mockExamsWave4';
 import { CHEM_MOCK_EXAMS_WAVE5 } from './mockExamsWave5';
 import { CHEM_MOCK_EXAMS_WAVE6 } from './mockExamsWave6';
 import type { ChemMockExamSpec } from '../types';
+import { convertMockItem } from '../kyotsuConvert';
 import {
   FIG_TITRATION_CURVE,
   FIG_DANIELL_CELL,
@@ -25,7 +26,7 @@ import {
   FIG_CHROMATOGRAPHY_ION_EXCHANGE,
   FIG_HEATING_CURVE,
   FIG_IONIZATION_ENERGY,
-  FIG_CRYSTAL_LATTICES,
+  FIG_NACL_CSCL_UNITCELLS,
   FIG_WARDER_DOUBLE_TITRATION,
   FIG_CORROSION_GALVANIC,
   FIG_INDUSTRIAL_INORGANIC_FLOW,
@@ -33,7 +34,7 @@ import {
   FIG_ORGANIC_STRUCTURE_PUZZLE,
 } from '../figures';
 
-export const CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
+const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
   {
     id: 'chem_mock_basic_01',
     course: 'chem_basic_matter',
@@ -645,8 +646,8 @@ export const CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         title: '物質の状態・結晶格子・希薄溶液の性質（配点 20点）',
         recommendedMinutes: 12,
         leadText: '気体の燃焼反応と状態方程式、高分子水溶液の浸透圧、およびイオン結晶の限界イオン半径比に関する次の問い（問1〜3）に答えよ。必要であれば図1の代表的な結晶格子モデルを参照せよ。',
-        imageUrl: FIG_CRYSTAL_LATTICES,
-        imageCaption: '図1 金属結晶およびイオン結晶（NaCl型6配位・CsCl型8配位）の単位格子モデル',
+        imageUrl: FIG_NACL_CSCL_UNITCELLS,
+        imageCaption: '図1 イオン結晶（NaCl型6配位・CsCl型8配位）の単位格子モデルと配位数・半径比',
         items: [
           {
             id: 'chem_mock_adv_01_q1',
@@ -3078,3 +3079,9 @@ export const CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
   ...CHEM_MOCK_EXAMS_WAVE5,
   ...CHEM_MOCK_EXAMS_WAVE6,
 ];
+
+/** 共通テスト本番の型（最も適当なもの／組合せ6択）へ非破壊変換した模試一式（図・表・配点はそのまま） */
+export const CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = RAW_CHEM_MOCK_EXAMS.map(exam => ({
+  ...exam,
+  sections: exam.sections.map(sec => ({ ...sec, items: sec.items.map(convertMockItem) })),
+}));

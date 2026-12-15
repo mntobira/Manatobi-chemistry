@@ -3,6 +3,7 @@ import { SQ_BODY_MARK, SQ_MARK } from '../utils/explanationFormat';
 import { CHEM_COURSES, type ChemCourseId } from '../eiken/config';
 import type { ChemChapterSpec, ChemDifficultyLevel, ChemProblemSpec, ChemSubItem } from './types';
 import { derivePrintRule } from './printMethod';
+import { convertProblemToKyotsu } from './kyotsuConvert';
 import { BASIC_MATTER_CHAPTERS } from './materials/basicMatter';
 import { BASIC_CHANGE_CHAPTERS } from './materials/basicChange';
 import { THEORY_CHAPTERS } from './materials/theory';
@@ -18,6 +19,7 @@ const FORMAT_LABELS: Record<ChemProblemSpec['format'], string> = {
   structure_synthesis: '系統分離・構造決定',
 };
 
+/** 既存の図・表・問題文は保ったまま、設問文と「組合せ」選択肢を共通テスト本番の型（最も適当なもの／6択）に揃える */
 export const ALL_CHEM_CHAPTER_SPECS: readonly ChemChapterSpec[] = [
   ...BASIC_MATTER_CHAPTERS,
   ...BASIC_CHANGE_CHAPTERS,
@@ -25,13 +27,32 @@ export const ALL_CHEM_CHAPTER_SPECS: readonly ChemChapterSpec[] = [
   ...INORGANIC_CHAPTERS,
   ...ORGANIC_CHAPTERS,
   ...POLYMER_CHAPTERS,
-];
+].map(ch => ({ ...ch, problems: ch.problems.map(convertProblemToKyotsu) }));
 
-const CIRCLED_NUMS = ['①', '②', '③', '④'] as const;
+const CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥'] as const;
+
+/** 「すべて選べ」形式（multiAnswer 指定）かどうか */
+export function isMultiSelectItem(sub: Pick<ChemSubItem, 'multiAnswer'>): boolean {
+  return !!sub.multiAnswer && sub.multiAnswer.length >= 2;
+}
+
+/** index が正解の1つか（単一選択・複数選択の両対応） */
+export function isCorrectIndex(sub: Pick<ChemSubItem, 'answer' | 'multiAnswer'>, index: number): boolean {
+  return isMultiSelectItem(sub) ? sub.multiAnswer!.includes(index) : index === sub.answer;
+}
+
+/** 「①・③」のような正解表示 */
+export function correctMarkText(sub: Pick<ChemSubItem, 'answer' | 'multiAnswer'>): string {
+  return isMultiSelectItem(sub)
+    ? sub.multiAnswer!.map(i => CIRCLED_NUMS[i] ?? String(i + 1)).join('・')
+    : CIRCLED_NUMS[sub.answer];
+}
 
 function deriveStructuredSteps(sub: ChemSubItem, printRule: string): string[] {
-  const correctCircle = CIRCLED_NUMS[sub.answer];
-  const correctReason = sub.reasons[sub.answer];
+  const correctCircle = correctMarkText(sub);
+  const correctReason = isMultiSelectItem(sub)
+    ? sub.multiAnswer!.map(i => `${CIRCLED_NUMS[i]}：${sub.reasons[i]}`).join(' ／ ')
+    : sub.reasons[sub.answer];
 
   if (sub.steps && sub.steps.length >= 2) {
     return [...sub.steps];
@@ -136,9 +157,11 @@ function toSubQuestion(
     id: sub.id,
     label: fullLabel,
     type: 'multiple_choice',
-    options: ['1', '2', '3', '4'],
+    options: sub.choices.map((_, i) => String(i + 1)),
     optionTexts: [...sub.choices],
-    correctAnswer: String(sub.answer + 1),
+    correctAnswer: sub.multiAnswer && sub.multiAnswer.length >= 2
+      ? sub.multiAnswer.map(i => String(i + 1)).join('・')
+      : String(sub.answer + 1),
     skill: sub.skill,
     examPoints: sub.points ?? 4,
     explainJa: sub.explanation,
@@ -150,7 +173,7 @@ function toSubQuestion(
     },
     distractors: sub.reasons.map((why, index) => ({
       no: index + 1,
-      why: enrichDistractorWhy(why, sub.choices[index] ?? '', index === sub.answer, printRule),
+      why: enrichDistractorWhy(why, sub.choices[index] ?? '', isCorrectIndex(sub, index), printRule),
     })),
   };
 }
@@ -257,10 +280,10 @@ export type FlatChemQuestion = FlatBattleItem;
 /** 対戦モード・マナラッシュで即座に使える 4択フラット問題プール */
 export const FLAT_CHEM_QUESTIONS: readonly FlatBattleItem[] = ALL_CHEM_CHAPTER_SPECS.flatMap(ch =>
   ch.problems.flatMap(prob =>
-    prob.subItems.map((sub, idx): FlatBattleItem => {
+    prob.subItems.filter(sub => !isMultiSelectItem(sub) && (sub.baseChoiceCount ?? sub.choices.length) === 4).map((sub, idx): FlatBattleItem => {
       const compactStem = prob.stem.split('\n')[0] ?? '';
       const instruction = sub.prompt
-        ? `${sub.prompt}`
+        ? `${sub.prompt.replace(/①〜⑥/g, '①〜④')}`
         : `${compactStem}\n${sub.label}`;
       return {
         id: sub.id,
@@ -270,10 +293,10 @@ export const FLAT_CHEM_QUESTIONS: readonly FlatBattleItem[] = ALL_CHEM_CHAPTER_S
         questionNumber: idx + 1,
         title: prob.title,
         instruction,
-        choices: sub.choices,
-        correctAnswer: sub.answer,
+        choices: sub.choices.slice(0, 4) as unknown as FlatBattleItem['choices'],
+        correctAnswer: sub.answer as FlatBattleItem['correctAnswer'],
         explanation: sub.explanation,
-        reasons: sub.reasons,
+        reasons: sub.reasons.slice(0, 4) as unknown as FlatBattleItem['reasons'],
         skill: sub.skill,
         published: true,
       };

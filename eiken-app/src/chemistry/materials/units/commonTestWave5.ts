@@ -4,14 +4,15 @@ import {
   FIG_CHROMATOGRAPHY_ION_EXCHANGE,
   FIG_CRYSTAL_LATTICES,
   FIG_DIAZO_COUPLING_MAP,
-  FIG_ENZYME_ACTIVITY,
   FIG_GAS_COLLECTION_DRYING,
-  FIG_INORGANIC_COLOR_MAP,
+  FIG_GAS_PRECIPITATE_COLORS,
   FIG_IONIZATION_ENERGY,
   FIG_LEAD_ACID_BATTERY,
   FIG_LI_ION_BATTERY,
   FIG_ORGANIC_EXTRACTION,
   FIG_TITRATION_CURVE,
+  FIG_DNA_DOUBLE_HELIX,
+  FIG_BAOH2_H2SO4_CONDUCTIVITY,
 } from '../../figures';
 
 /**
@@ -265,9 +266,9 @@ export const WAVE5_BASIC_CHANGE_UNITS: readonly ChemChapterSpec[] = [
         },
         figures: [
           {
-            url: FIG_TITRATION_CURVE,
-            label: '図1 中和当量点の判定',
-            caption: '図1：強酸・強塩基の中和における当量点での急変イメージ',
+            url: FIG_BAOH2_H2SO4_CONDUCTIVITY,
+            label: '図1 電気伝導度と沈殿量の変化',
+            caption: '図1：Ba(OH)₂ への H₂SO₄ 滴下に伴う電気伝導度（V字型）・BaSO₄ 沈殿量・主なイオン',
           },
           {
             url: FIG_LI_ION_BATTERY,
@@ -647,9 +648,9 @@ export const WAVE5_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
             caption: '図1：塩素発生時の洗気びん連結順（水→濃硫酸）と気体乾燥剤の可否マトリックス',
           },
           {
-            url: FIG_INORGANIC_COLOR_MAP,
-            label: '図2 無機反応・色調一覧',
-            caption: '図2：気体・沈殿・錯イオンの反応および色調の整理',
+            url: FIG_GAS_PRECIPITATE_COLORS,
+            label: '図2 気体・沈殿の色のまとめ',
+            caption: '図2：代表的な気体の色・におい・発生法・捕集法と、主な沈殿の色（白・黄・黒・赤褐など）のまとめ',
           },
         ],
         subItems: [
@@ -1022,9 +1023,9 @@ export const WAVE5_POLYMER_UNITS: readonly ChemChapterSpec[] = [
             caption: '図1：R−SO₃H 型強酸性陽イオン交換樹脂における電荷保存則',
           },
           {
-            url: FIG_ENZYME_ACTIVITY,
-            label: '図2 生体高分子の立体構造',
-            caption: '図2：水素結合などの分子間力に支えられる生体高分子の高次構造',
+            url: FIG_DNA_DOUBLE_HELIX,
+            label: '図2 DNA の二重らせんと塩基対',
+            caption: '図2：DNA の二重らせん構造と塩基対（A＝T 2本・G≡C 3本の水素結合）、シャルガフの規則',
           },
         ],
         subItems: [

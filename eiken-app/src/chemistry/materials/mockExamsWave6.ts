@@ -6,12 +6,12 @@ import {
   FIG_FAT_SAPONIFICATION_IODINE,
   FIG_INDUSTRIAL_INORGANIC_FLOW,
   FIG_IONIZATION_ENERGY,
-  FIG_ORGANIC_EXTRACTION,
   FIG_OSTWALD_HABER_FLOW,
   FIG_REVERSE_OSMOSIS_VAPOR,
   FIG_SOLUBILITY_HYDRATE_STEP,
   FIG_TITRATION_CURVE,
   FIG_VAPOR_PISTON_BOYLE,
+  FIG_SOAP_SAPONIFICATION_MICELLE,
 } from '../figures';
 
 /**
@@ -747,9 +747,9 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
             caption: '図1：油脂 1 mol を基準とした KOH 3 mol 消費と I₂ 付加量の関係',
           },
           {
-            url: FIG_ORGANIC_EXTRACTION,
-            label: '図2 エステル加水分解と液性',
-            caption: '図2：カルボン酸・アルコール・フェノール誘導体の反応整理',
+            url: FIG_SOAP_SAPONIFICATION_MICELLE,
+            label: '図2 けん化・エステル加水分解と液性',
+            caption: '図2：油脂のけん化、エステル加水分解（酸触媒：可逆／塩基：不可逆）、セッケンと合成洗剤の液性',
           },
         ],
         items: [

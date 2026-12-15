@@ -73,6 +73,7 @@ export function ChemFitFigure({
   const [box, setBox] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
   const [pts, setPts] = useState<StampPoint[]>([]);
   const [zoomed, setZoomed] = useState(false);
+  const [zoomScale, setZoomScale] = useState(1);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -89,6 +90,8 @@ export function ChemFitFigure({
     if (!zoomed) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setZoomed(false);
+      if (e.key === '+' || e.key === '=') setZoomScale(z => Math.min(4, +(z + 0.5).toFixed(1)));
+      if (e.key === '-') setZoomScale(z => Math.max(1, +(z - 0.5).toFixed(1)));
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -167,7 +170,10 @@ export function ChemFitFigure({
           )}
           <button
             type="button"
-            onClick={() => setZoomed(true)}
+            onClick={() => {
+              setZoomScale(1);
+              setZoomed(true);
+            }}
             aria-label="図を拡大表示"
             data-chem-fig-zoom
             className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-slate-300 bg-white/95 px-2.5 py-1 text-xs font-extrabold text-slate-800 shadow-xs active:bg-slate-100"
@@ -198,26 +204,57 @@ export function ChemFitFigure({
               className="flex items-center justify-between border-b border-white/15 px-3 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2"
               onClick={e => e.stopPropagation()}
             >
-              <span className="truncate text-xs font-bold text-slate-200">
-                {caption || '図・グラフの拡大表示（ピンチ操作で拡大できます）'}
+              <span className="min-w-0 flex-1 truncate text-xs font-bold text-slate-200">
+                {caption || '図・グラフの拡大表示'}
               </span>
+              <div className="mx-2 flex shrink-0 items-center gap-1" aria-label="拡大率の操作">
+                <button
+                  type="button"
+                  onClick={() => setZoomScale(z => Math.max(1, +(z - 0.5).toFixed(1)))}
+                  disabled={zoomScale <= 1}
+                  aria-label="縮小"
+                  className="min-h-[44px] min-w-[44px] rounded-lg bg-white/15 text-lg font-black text-white disabled:opacity-40"
+                >
+                  −
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoomScale(1)}
+                  aria-label="拡大率をリセット"
+                  className="min-h-[44px] min-w-[56px] rounded-lg bg-white/10 px-1 text-xs font-extrabold tabular-nums text-white"
+                >
+                  {Math.round(zoomScale * 100)}%
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoomScale(z => Math.min(4, +(z + 0.5).toFixed(1)))}
+                  disabled={zoomScale >= 4}
+                  aria-label="拡大"
+                  className="min-h-[44px] min-w-[44px] rounded-lg bg-white/15 text-lg font-black text-white disabled:opacity-40"
+                >
+                  ＋
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() => setZoomed(false)}
-                className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-white/15 px-3 text-xs font-extrabold text-white"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg bg-white/15 px-3 text-xs font-extrabold text-white"
               >
                 <X size={16} aria-hidden="true" />
                 <span>閉じる</span>
               </button>
             </header>
             <div
-              className="flex flex-1 items-center justify-center overflow-auto p-3"
+              className={`flex flex-1 overflow-auto p-3 ${zoomScale <= 1 ? 'items-center justify-center' : 'items-start justify-start'}`}
               onClick={e => e.stopPropagation()}
+              onDoubleClick={() => setZoomScale(z => (z >= 2 ? 1 : 2))}
+              style={{ touchAction: 'pan-x pan-y pinch-zoom' }}
             >
               <img
                 src={src}
                 alt={caption || '拡大図'}
-                className="max-h-full max-w-full rounded-lg bg-[#FCFBF8] p-2 object-contain"
+                style={zoomScale <= 1 ? undefined : { width: `${zoomScale * 100}%`, maxWidth: 'none', maxHeight: 'none' }}
+                className={`rounded-lg bg-[#FCFBF8] p-2 object-contain ${zoomScale <= 1 ? 'max-h-full max-w-full' : 'shrink-0'}`}
               />
             </div>
           </div>,

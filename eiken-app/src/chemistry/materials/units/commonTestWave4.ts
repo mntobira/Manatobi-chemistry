@@ -2,8 +2,6 @@ import type { ChemChapterSpec } from '../../types';
 import {
   FIG_BEER_LAMBERT_CALIBRATION,
   FIG_BUFFER_SPECIES_FRACTION,
-  FIG_INORGANIC_COLOR_MAP,
-  FIG_ENZYME_ACTIVITY,
   FIG_MICHAELIS_INHIBITION,
   FIG_ORGANIC_EXTRACTION,
   FIG_PETROLEUM_FRACTIONATION,
@@ -11,6 +9,8 @@ import {
   FIG_SPECTROPHOTOMETRY_MS,
   FIG_TITRATION_CURVE,
   FIG_VAPOR_BOILING_ELEVATION,
+  FIG_ENZYME_TEMP_PH,
+  FIG_CHROMATE_PERMANGANATE,
 } from '../../figures';
 
 /**
@@ -549,9 +549,9 @@ export const WAVE4_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
         },
         figures: [
           {
-            url: FIG_INORGANIC_COLOR_MAP,
-            label: '図1 クロム酸平衡と沈殿',
-            caption: '図1：CrO₄²⁻（黄）と Cr₂O₇²⁻（赤橙）の pH 平衡および難溶性塩の色マップ',
+            url: FIG_CHROMATE_PERMANGANATE,
+            label: '図1 クロム酸平衡と MnO₄⁻ の還元',
+            caption: '図1：CrO₄²⁻（黄）⇄ Cr₂O₇²⁻（赤橙）の液性による平衡、Ag₂CrO₄ の沈殿、MnO₄⁻ の液性別還元生成物',
           },
           {
             url: FIG_BEER_LAMBERT_CALIBRATION,
@@ -868,7 +868,7 @@ export const WAVE4_POLYMER_UNITS: readonly ChemChapterSpec[] = [
             caption: '図1：阻害剤なし（ア）・競争的阻害（イ）・非競争的阻害（ウ）の反応速度曲線',
           },
           {
-            url: FIG_ENZYME_ACTIVITY,
+            url: FIG_ENZYME_TEMP_PH,
             label: '図2 最適温度と最適pH',
             caption: '図2：酵素反応速度の温度依存性および酵素別の最適 pH（ペプシン・アミラーゼ・トリプシン）',
           },

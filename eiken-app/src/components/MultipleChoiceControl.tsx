@@ -173,6 +173,17 @@ export function MultipleChoiceControl({
       */}
       {/* order-1：スマホでは操作説明（order-2）より前に出す。
           これで説明文が何行に折り返しても選択肢が先頭に残る。 */}
+      {isMultiple && (
+        <p
+          role="note"
+          className="order-1 md:order-none inline-flex w-fit items-center gap-1.5 rounded-lg border-2 border-[#B45309] bg-[#FFF4CC] px-3 py-1.5 text-[15px] font-black text-[#78350F]"
+        >
+          <span aria-hidden="true">☑</span>
+          正しいものをすべて選べ（完答）
+          {(answers[sq.id] || '').split(multiSep as string).filter(Boolean).length > 0 &&
+            `　いま ${(answers[sq.id] || '').split(multiSep as string).filter(Boolean).length} つ選択中`}
+        </p>
+      )}
       <div className={`order-1 md:order-none ${optionImages
         // 図が選択肢：必ず 2×2（見比べて選ぶ問題なので縦1列にしない）
         ? 'grid grid-cols-2 gap-2 w-full'
@@ -418,7 +429,7 @@ export function MultipleChoiceControl({
                     }`}
                     aria-hidden="true"
                   >
-                    {optionMark}
+                    {isMultiple ? (isSelected ? '☑ ' : '☐ ') : ''}{optionMark}
                   </span>
                   <span className={`min-w-0 flex-1 text-left ${listeningMaterialsMobile ? 'leading-[1.4]' : 'leading-6'} break-words [overflow-wrap:anywhere]`}>
                     {formatText(opt)}
