@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AlphaCinematicClip, ALPHA_CINEMATIC_CLIPS, FULLFRAME_CINEMATIC_MOVIES, type AlphaClipSpec } from './AlphaCinematicClip';
 import { TitleBgmMuteButton, TITLE_SCREEN_BGM_SRC, useLaunchTitleBgm } from './TitleBgmControl';
 import { ArrowRight, BookHeart, FlaskConical, PenLine, Repeat2, Swords } from 'lucide-react';
@@ -79,12 +79,18 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
 
   const {
     audioRef: titleBgmRef,
+    needsSoundGesture,
+    startBgmFromBeginning,
     toggleMute: toggleTitleBgm,
     stopTitleBgm,
   } = useLaunchTitleBgm(gate === 'op' || gate === 'title', gate === 'op', !bgmEnabled);
   const toggleBgm = () => {
     toggleTitleBgm(bgmEnabled);
     onBgmToggle(!bgmEnabled);
+    if (!bgmEnabled && needsSoundGesture && opVideoRef.current?.paused) {
+      try { opVideoRef.current.currentTime = 0; } catch { /* ignore */ }
+      void opVideoRef.current.play().catch(() => finishOpToTitle());
+    }
   };
 
   const sfxTimers = useRef<number[]>([]);
@@ -129,7 +135,7 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
     return () => { alive = false; visualTimers.forEach(t => window.clearTimeout(t)); clearSfxTimers(); };
   }, [gate]);
 
-  const finishOpToTitle = () => {
+  const finishOpToTitle = useCallback(() => {
     if (opDoneRef.current) return;
     opDoneRef.current = true;
     opVideoRef.current?.pause();
@@ -137,37 +143,52 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
     window.setTimeout(() => {
       setGate(g => (g === 'op' ? 'title' : g));
     }, 320);
-  };
+  }, []);
+
+  const startSyncedOpFromGesture = useCallback(() => {
+    resumeSharedAudio();
+    const video = opVideoRef.current;
+    if (video) { try { video.currentTime = 0; } catch { /* ignore */ } }
+    void startBgmFromBeginning();
+    if (video) video.play().catch(() => finishOpToTitle());
+  }, [finishOpToTitle, startBgmFromBeginning]);
 
   useEffect(() => {
     if (gate !== 'op' || opDoneRef.current) return;
     setOpFadingOut(false);
     const el = opVideoRef.current;
-    if (!el) {
-      finishOpToTitle();
-      return;
-    }
+    if (!el) { finishOpToTitle(); return; }
     let disposed = false;
     let started = false;
-    const onPlay = () => { started = true; };
-    el.addEventListener('playing', onPlay);
-    const loadWatchdog = window.setTimeout(() => {
-      if (!disposed && !started) finishOpToTitle();
-    }, 4500);
-    const maxWatchdog = window.setTimeout(() => {
-      if (!disposed) finishOpToTitle();
-    }, Math.ceil(opMovie.durationSec * 1000) + 2500);
-    el.play().catch(() => {
-      if (!disposed) finishOpToTitle();
-    });
-    return () => {
-      disposed = true;
-      el.removeEventListener('playing', onPlay);
-      window.clearTimeout(loadWatchdog);
-      window.clearTimeout(maxWatchdog);
-      el.pause();
+    let loadWatchdog = 0;
+    let maxWatchdog = 0;
+    const clearWatchdogs = () => {
+      if (loadWatchdog) window.clearTimeout(loadWatchdog);
+      if (maxWatchdog) window.clearTimeout(maxWatchdog);
+      loadWatchdog = 0; maxWatchdog = 0;
     };
-  }, [gate, opMovie.mp4, opMovie.durationSec]);
+    const onPlay = () => {
+      started = true;
+      if (loadWatchdog) { window.clearTimeout(loadWatchdog); loadWatchdog = 0; }
+      if (!maxWatchdog) maxWatchdog = window.setTimeout(() => { if (!disposed) finishOpToTitle(); }, Math.ceil(opMovie.durationSec * 1000) + 2500);
+    };
+    el.addEventListener('playing', onPlay);
+    try { el.currentTime = 0; } catch { /* ignore */ }
+    void startBgmFromBeginning().then(status => {
+      if (disposed) return;
+      const headless = typeof navigator !== 'undefined' && navigator.webdriver === true;
+      if (status === 'blocked' && !headless) {
+        el.pause();
+        try { el.currentTime = 0; } catch { /* ignore */ }
+        return;
+      }
+      try { el.currentTime = 0; } catch { /* ignore */ }
+      loadWatchdog = window.setTimeout(() => { if (!disposed && !started) finishOpToTitle(); }, 4500);
+      maxWatchdog = window.setTimeout(() => { if (!disposed) finishOpToTitle(); }, Math.ceil(opMovie.durationSec * 1000) + 2500);
+      el.play().catch(() => { if (!disposed) finishOpToTitle(); });
+    });
+    return () => { disposed = true; el.removeEventListener('playing', onPlay); clearWatchdogs(); el.pause(); };
+  }, [finishOpToTitle, gate, opMovie.mp4, opMovie.durationSec, startBgmFromBeginning]);
 
   useEffect(() => {
     if (gate === 'philosophy') {
@@ -257,8 +278,8 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
           className={`launch-op-stage ${opFadingOut ? 'is-fading-out' : ''}`}
           data-launch-op
           data-orientation={isLandscape ? 'landscape' : 'portrait'}
-          aria-label="マナトビ オープニングムービー（タップでスキップ）"
-          onClick={finishOpToTitle}
+          aria-label={needsSoundGesture ? "マナトビ オープニングムービー（タップして最初から再生）" : "マナトビ オープニングムービー（タップでスキップ）"}
+          onClick={needsSoundGesture ? startSyncedOpFromGesture : finishOpToTitle}
         >
           <video
             key={opMovie.mp4}
@@ -276,6 +297,11 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
           <div className="launch-op-hud" onClick={e => e.stopPropagation()}>
             <TitleBgmMuteButton muted={!bgmEnabled} onToggle={toggleBgm} />
           </div>
+          {needsSoundGesture && (
+            <button type="button" className="launch-op-sound-start" onClick={e => { e.stopPropagation(); startSyncedOpFromGesture(); }}>
+              <span aria-hidden="true">▶</span><span>タップして音ありで再生</span>
+            </button>
+          )}
           <div className="launch-op-bottom">
             <img className="launch-op-brand" src="/brand/manatobi-logo.webp" width={1008} height={321} alt="マナトビ" draggable={false} />
             <button
@@ -321,8 +347,9 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
                     <AlphaCinematicClip
                       clip={TITLE_TOBIRA_CLIP}
                       className="launch-tobira-framing launch-tobira-cutout"
-                      hold
+                      keepLastFrame
                       eager
+                      skippable
                       fadeInMs={280}
                       label="とびら君の登場動画"
                       onActiveChange={active => { if (active) played.current = true; }}
