@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { setTitleBgmVolume, unlockTitleBgm } from '../battle/audio/titleMediaAudio';
 import { readAudioPreferences } from '../battle/audio/audioPreferences';
@@ -12,6 +12,7 @@ export const TITLE_SCREEN_BGM_SUBTLE_GAIN = 0.35;
 export const TITLE_OP_BGM_GAIN = 0.8;
 
 export function useLaunchTitleBgm(active: boolean, opening: boolean, muted: boolean) {
+  const [needsSoundGesture, setNeedsSoundGesture] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const gain = opening ? TITLE_OP_BGM_GAIN : TITLE_SCREEN_BGM_SUBTLE_GAIN;
   const gainRef = useRef(gain);
@@ -20,17 +21,43 @@ export function useLaunchTitleBgm(active: boolean, opening: boolean, muted: bool
   mutedRef.current = muted;
   const activeRef = useRef(active);
   activeRef.current = active;
+  const openingRef = useRef(opening);
+  openingRef.current = opening;
 
   const targetVolume = () => {
     if (mutedRef.current) return 0;
     return readAudioPreferences().volume * gainRef.current;
   };
 
+  /** Start the existing title bed at the opening's first frame; preserve its loop/transition behavior. */
+  const startBgmFromBeginning = useCallback(async (): Promise<'started' | 'muted' | 'blocked'> => {
+    const audio = audioRef.current;
+    const volume = targetVolume();
+    if (!audio || volume <= 0) {
+      setNeedsSoundGesture(false);
+      return 'muted';
+    }
+    try {
+      audio.currentTime = 0;
+    } catch { /* ignore before metadata */ }
+    unlockTitleBgm(audio, volume);
+    try {
+      await audio.play();
+      setNeedsSoundGesture(false);
+      return 'started';
+    } catch {
+      audio.pause();
+      try { audio.currentTime = 0; } catch { /* ignore */ }
+      setNeedsSoundGesture(true);
+      return 'blocked';
+    }
+  }, []);
+
   useEffect(() => {
     const onGesture = () => {
       const audio = audioRef.current;
       if (!audio || mutedRef.current || document.visibilityState === 'hidden') return;
-      if (activeRef.current) {
+      if (activeRef.current && !openingRef.current) {
         unlockTitleBgm(audio, targetVolume());
         if (audio.paused) void audio.play().catch(() => undefined);
       } else {
@@ -51,6 +78,9 @@ export function useLaunchTitleBgm(active: boolean, opening: boolean, muted: bool
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
+    // Opening BGM is explicitly started by LaunchScreen alongside the OP video,
+    // so an eager effect cannot drift its playback position ahead of the first frame.
+    if (active && opening) return;
     if (active && !muted && document.visibilityState !== 'hidden') {
       unlockTitleBgm(audio, targetVolume());
       if (audio.paused) {
@@ -59,7 +89,7 @@ export function useLaunchTitleBgm(active: boolean, opening: boolean, muted: bool
     } else if (!audio.paused) {
       audio.pause();
     }
-  }, [active, muted, gain]);
+  }, [active, muted, gain, opening]);
 
   useEffect(() => {
     const onVis = () => {
@@ -102,7 +132,7 @@ export function useLaunchTitleBgm(active: boolean, opening: boolean, muted: bool
     audio.pause();
   }, []);
 
-  return { audioRef, toggleMute, stopTitleBgm };
+  return { audioRef, needsSoundGesture, startBgmFromBeginning, toggleMute, stopTitleBgm };
 }
 
 export function TitleBgmMuteButton({ muted, onToggle }: { muted: boolean; onToggle: () => void }) {

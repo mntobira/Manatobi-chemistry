@@ -350,6 +350,7 @@ html[data-perf=lite] .launch-copy em::after, html[data-perf=lite] .launch-start:
   inset: 0;
 }
 .launch-box .launch-tobira-cutout.is-held :is(.alpha-cinematic-video, .alpha-cinematic-canvas) { visibility: hidden; }
+.launch-box .launch-tobira-cutout.is-kept :is(.alpha-cinematic-video, .alpha-cinematic-canvas) { visibility: visible; }
 @media (prefers-reduced-motion: no-preference) {
   .launch-cinematic-idle[data-visible=true] .launch-idle-actor { animation: launch-idle-breathe 4.8s ease-in-out infinite; }
   .launch-cinematic-idle[data-visible=true] .launch-idle-blink { animation: launch-idle-blink 8s linear infinite; }
@@ -377,3 +378,30 @@ html[data-perf=lite] .launch-copy em::after, html[data-perf=lite] .launch-start:
   transition: opacity .38s ease;
 }
 
+
+/* OPの音声自動再生が制限された端末では、映像とBGMを先頭から同時に始める入口を表示 */
+.launch-op-sound-start {
+  position: absolute;
+  z-index: 5;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 22px;
+  border: 1.5px solid rgba(255, 226, 162, .82);
+  border-radius: 999px;
+  background: rgba(12, 22, 44, .86);
+  color: #fff9ec;
+  font: 800 15px/1 var(--mt-font-body);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.launch-op-sound-start:hover { background: rgba(23, 42, 75, .94); }
+.launch-op-sound-start:focus-visible { outline: 3px solid #f6d48a; outline-offset: 3px; }
+@media (max-width: 380px) {
+  .launch-op-sound-start { min-height: 48px; padding: 0 16px; font-size: 13px; }
+}
