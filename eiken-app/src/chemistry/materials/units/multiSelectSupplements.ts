@@ -1,4 +1,5 @@
 import type { ChemDifficultyLevel, ChemProblemSpec } from '../../types';
+import { FIG_PHASE_DIAGRAM } from '../../figures';
 import { MULTI_DEFS_A } from './multiSelectMoreA';
 import { MULTI_DEFS_B } from './multiSelectMoreB';
 
@@ -19,6 +20,9 @@ export interface MultiDef {
   printRule: string;
   level?: ChemDifficultyLevel;
   knowledge?: readonly string[];
+  /** 図が必要な問題用（問題文の下・資料に表示） */
+  imageUrl?: string;
+  imageCaption?: string;
 }
 
 const MARKS = ['①', '②', '③', '④'] as const;
@@ -37,6 +41,7 @@ function build(def: MultiDef, seq: number): ChemProblemSpec {
     title: def.title,
     format: 'statement_judge',
     stem: def.stem,
+    ...(def.imageUrl ? { imageUrl: def.imageUrl, imageCaption: def.imageCaption } : {}),
     subItems: [
       {
         id: `${id}_q1`,
@@ -417,6 +422,8 @@ const DEFS: MultiDef[] = [
     chapter: 'chem_theory_ch03',
     title: '【完答】蒸気圧曲線と状態図（3つ選べ）',
     stem: '蒸気圧と物質の三態・状態図に関する次の記述について答えよ。',
+    imageUrl: FIG_PHASE_DIAGRAM,
+    imageCaption: '図 純物質の状態図（三重点・臨界点）',
     correct: [0, 1, 3],
     choices: [
       '液体の飽和蒸気圧は、温度が高いほど大きくなる。',

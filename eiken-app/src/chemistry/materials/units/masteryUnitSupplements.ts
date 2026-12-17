@@ -1,4 +1,5 @@
 import type { ChemProblemSpec } from '../../types';
+import { FIG_ENERGY_DIAGRAM_CATALYST } from '../../figures';
 
 /**
  * 第4章・第5章・第7章・第3章の共通テスト実戦単元（ch14以降）を全単元「4問以上」の充実構成にする追補マップ
@@ -314,6 +315,8 @@ export const MASTERY_UNIT_SUPPLEMENT_PROBLEMS: Readonly<Record<string, readonly 
       title: '活性化エネルギー Ea・反応エンタルピー ΔH とエネルギー図の読み取り',
       format: 'experiment_inquiry',
       stem: `ある可逆反応 A + B ⇄ C + D において、正反応の活性化エネルギーが「Ea(正) ＝ 80 kJ/mol」、逆反応（C + D → A + B）の活性化エネルギーが「Ea(逆) ＝ 130 kJ/mol」であった。ここに適切な正触媒を加えたところ、正反応の活性化エネルギーが「50 kJ/mol」に低下した。`,
+      imageUrl: FIG_ENERGY_DIAGRAM_CATALYST,
+      imageCaption: '図 A + B ⇄ C + D のエネルギー図（実線：触媒なし／破線：触媒あり）',
       subItems: [
         {
           id: 'chem_theory_ch26_p3_q1',

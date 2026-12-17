@@ -4,21 +4,23 @@ import './chem-reading.css';
 import type { Problem, SubQuestion } from '../types/curriculum';
 import { formatText } from '../utils/textFormatter';
 import { answerCardMarker, splitQuestionLabel } from '../utils/questionDisplay';
-import { ChemFitFigure, MarkableChemTable, parseChemLead, type ChemStructuredTable } from './ChemMaterialDeck';
+import { ChemFitFigure, MarkableChemTable, parseChemLead, tightText, type ChemStructuredTable } from './ChemMaterialDeck';
 import { FigureCarousel } from './ListeningMaterials';
 
 /**
- * 化学・読解型UI（スマホ）
+ * 化学・読解型UI（スマホ／PC）
  * ------------------------------------------------------------
  * マナトビリスニングの「英文解釈」（ReadingQuiz）と同じ作法で、
  * 文章・図・選択肢が多い問題を「1画面に1つのこと」で見せる。
  *
- *   ［問題・資料］ … 本文と図・表を、大きい文字のまま同時に読む（スクロールで全部見える）
- *   ［問1］［問2］… 設問文と選択肢だけを大きく見る。必要なら「問題・資料を見る」でその場に重ねて確認
+ *  スマホ
+ *   ［問題・資料］ … 本文と図・表を、大きい文字のまま同時に読む
+ *   ［問1］［問2］… 設問文・図表・選択肢をひと続きで見る（図表は問ごとのページにも常に出す）
  *   フッター       … 「問1へ ›」→「問2へ ›」→「解答と解説を見る ›」
+ *  PC
+ *   左＝問題・資料（本文・表・図を常時表示）／右＝問1・問2…のタブ＋設問＋選択肢＋「次へ」
  *
  * 解答の状態・採点・次へ／前へは Quiz.tsx のものをそのまま使う（解説の流れは従来どおり）。
- * 文章が短い問題は従来の「資料デッキ＋選択肢」のままにする（chemistry/presentationMode.ts が判定）。
  */
 export interface ChemReadingViewProps {
   currentQuestion: Problem;
@@ -27,13 +29,10 @@ export interface ChemReadingViewProps {
   canGoPrevious: boolean;
   handlePrevious: () => void;
   handleNext: () => void;
-  /** 従来の「資料デッキ＋選択肢」表示へ切り替える */
-  onUseDeck: () => void;
+  isDesktop?: boolean;
 }
 
-const FORMULA_MASSES = '頻出式量：H₂O=18 / CO₂=44 / NH₃=17 / NaOH=40 / H₂SO₄=98 / CaCO₃=100 / AgCl=143.5 / BaSO₄=233 / CuSO₄·5H₂O=250';
-
-function ChemMaterials({ problem }: { problem: Problem }) {
+function useChemParts(problem: Problem) {
   const lead = useMemo(() => parseChemLead(problem.text), [problem.text]);
   const tables = useMemo<ChemStructuredTable[]>(
     () => [...(problem.chemDataTable ? [problem.chemDataTable] : []), ...lead.tables],
@@ -48,9 +47,15 @@ function ChemMaterials({ problem }: { problem: Problem }) {
           : [],
     [problem.chemFigures, problem.imageUrl, problem.imageCaption],
   );
+  return { lead, tables, figs };
+}
+
+type Parts = ReturnType<typeof useChemParts>;
+
+function Visuals({ parts }: { parts: Parts }) {
+  const { tables, figs } = parts;
   return (
     <>
-      <p className="crq-text" data-crq-text>{formatText(lead.proseText)}</p>
       {tables.map((t, i) => (
         <div className="crq-block" key={`t${i}`}>
           <MarkableChemTable caption={t.caption} headers={t.headers} rows={t.rows} large />
@@ -58,7 +63,6 @@ function ChemMaterials({ problem }: { problem: Problem }) {
       ))}
       {figs.length > 0 && (
         <div className="crq-block" data-crq-figs>
-          <p className="crq-label">図・グラフ{figs.length > 1 ? `（${figs.length}枚・左右で切替）` : '（タップで○×・拡大可）'}</p>
           <div className="crq-fig">
             {figs.length === 1 ? (
               <ChemFitFigure src={figs[0]!.url} caption={figs[0]!.caption} />
@@ -74,6 +78,12 @@ function ChemMaterials({ problem }: { problem: Problem }) {
   );
 }
 
+function LeadText({ parts }: { parts: Parts }) {
+  const text = tightText(parts.lead.proseText);
+  if (!text.trim()) return null;
+  return <p className="crq-text" data-crq-text>{formatText(text)}</p>;
+}
+
 export function ChemReadingView({
   currentQuestion,
   answers,
@@ -81,18 +91,21 @@ export function ChemReadingView({
   canGoPrevious,
   handlePrevious,
   handleNext,
-  onUseDeck,
+  isDesktop = false,
 }: ChemReadingViewProps) {
   const subs = currentQuestion.subQuestions ?? [];
-  // 0 = 問題・資料 ／ 1..n = 問1..問n
-  const [page, setPage] = useState(0);
+  const minPage = isDesktop ? 1 : 0;
+  // 0 = 問題・資料（スマホのみ） ／ 1..n = 問1..問n
+  const [page, setPage] = useState(minPage);
   const [peek, setPeek] = useState(false);
-  const [memo, setMemo] = useState('');
   useEffect(() => {
-    setPage(0);
+    setPage(minPage);
     setPeek(false);
-    setMemo('');
-  }, [currentQuestion.id]);
+  }, [currentQuestion.id, minPage]);
+
+  const parts = useChemParts(currentQuestion);
+  const hasVisual = parts.tables.length > 0 || parts.figs.length > 0;
+  const hasText = parts.lead.proseText.trim().length > 0;
 
   const markers = subs.map((sq, i) => answerCardMarker(sq, i, currentQuestion));
   const sub = page > 0 ? subs[page - 1] : undefined;
@@ -102,7 +115,7 @@ export function ChemReadingView({
   };
 
   const goPage = (n: number) => {
-    setPage(Math.max(0, Math.min(subs.length, n)));
+    setPage(Math.max(minPage, Math.min(subs.length, n)));
     setPeek(false);
   };
   const isLast = page >= subs.length;
@@ -111,70 +124,82 @@ export function ChemReadingView({
     : isLast ? '解答と解説を見る' : `${markers[page] || `問${page + 1}`}へ`;
 
   const onNext = () => (page > 0 && isLast ? handleNext() : goPage(page + 1));
-  const onBack = () => (page === 0 ? handlePrevious() : goPage(page - 1));
+  const onBack = () => (page === minPage ? handlePrevious() : goPage(page - 1));
 
   const prompt = sub
     ? (sub.blankHint || splitQuestionLabel(sub.label || '', markers[page - 1] ?? '').body || '').trim()
     : '';
 
   return (
-    <section className="crq" data-chem-reading aria-label="化学 読解型の問題画面">
-      <div className="crq-top">
-        <div className="crq-tabs" role="tablist" aria-label="ページ">
-          <button type="button" role="tab" aria-selected={page === 0} data-crq-tab="material" onClick={() => goPage(0)}>
-            問題・資料
-          </button>
-          {subs.map((sq, i) => (
-            <button key={sq.id} type="button" role="tab" aria-selected={page === i + 1} data-crq-tab={`q${i + 1}`} onClick={() => goPage(i + 1)}>
-              {markers[i] || `問${i + 1}`}
-              {hasAnswer(sq) && <span className="crq-done" aria-label="回答済み">✓</span>}
-            </button>
-          ))}
-        </div>
-        <button type="button" className="crq-switch" onClick={onUseDeck} aria-label="従来の資料デッキ表示に切り替える">
-          従来表示
-        </button>
-      </div>
-
-      <div className="crq-body" data-crq-page={page === 0 ? 'material' : 'question'}>
-        {page === 0 ? (
-          <div className="crq-card">
-            <p className="crq-head"><i>{currentQuestion.category || '問題・資料'}</i><span>本文と図表を見ながら読もう</span></p>
-            <ChemMaterials problem={currentQuestion} />
+    <section className="crq" data-chem-reading data-desktop={isDesktop ? '' : undefined} aria-label="化学 読解型の問題画面">
+      {isDesktop && (
+        <aside className="crq-mat" aria-label="問題・資料">
+          <div className="crq-card crq-card-static">
+            <p className="crq-head"><i>{currentQuestion.category || '問題・資料'}</i><span>本文と図表</span></p>
+            <LeadText parts={parts} />
+            <Visuals parts={parts} />
           </div>
-        ) : sub ? (
-          <div className="crq-q" key={sub.id}>
-            <p className="crq-prompt" data-crq-prompt>
-              <span className="crq-qno">{markers[page - 1] || `問${page}`}</span>
-              <span>{prompt ? formatText(prompt) : '正しいものを選べ。'}</span>
-            </p>
-            <button type="button" className="crq-peek-btn" aria-expanded={peek} onClick={() => setPeek(v => !v)}>
-              {peek ? '問題・資料を閉じる ▲' : '問題・資料を見る ▼'}
-            </button>
-            {peek && (
-              <div className="crq-peek" data-crq-peek>
-                <ChemMaterials problem={currentQuestion} />
-              </div>
+        </aside>
+      )}
+
+      <div className="crq-main">
+        <div className="crq-top">
+          <div className="crq-tabs" role="tablist" aria-label="ページ">
+            {!isDesktop && (
+              <button type="button" role="tab" aria-selected={page === 0} data-crq-tab="material" onClick={() => goPage(0)}>
+                問題・資料
+              </button>
             )}
-            <div className="crq-choices" data-crq-choices>{renderMultipleChoiceControl(sub)}</div>
-            <details className="crq-memo">
-              <summary>計算メモ・式量{memo.trim() ? ' ●' : ''}</summary>
-              <p>{FORMULA_MASSES}</p>
-              <textarea value={memo} onChange={e => setMemo(e.target.value)} placeholder="モル比・連立式・構造候補などをメモ" />
-            </details>
+            {subs.map((sq, i) => (
+              <button key={sq.id} type="button" role="tab" aria-selected={page === i + 1} data-crq-tab={`q${i + 1}`} onClick={() => goPage(i + 1)}>
+                {markers[i] || `問${i + 1}`}
+                {hasAnswer(sq) && <span className="crq-done" aria-label="回答済み">✓</span>}
+              </button>
+            ))}
           </div>
-        ) : null}
-      </div>
+        </div>
 
-      <div className="crq-foot">
-        <button type="button" className="crq-back" onClick={onBack} disabled={page === 0 && !canGoPrevious} aria-label={page === 0 ? '前の問題へ' : '前のページへ'}>
-          <ChevronLeft size={18} aria-hidden="true" />
-          {page === 0 ? '前の問題' : '戻る'}
-        </button>
-        <button type="button" className="crq-next" data-final={page > 0 && isLast ? '' : undefined} onClick={onNext} data-crq-next>
-          <span>{nextLabel}</span>
-          <ChevronRight size={18} aria-hidden="true" />
-        </button>
+        <div className="crq-body" data-crq-page={page === 0 ? 'material' : 'question'}>
+          {page === 0 ? (
+            <div className="crq-card">
+              <p className="crq-head"><i>{currentQuestion.category || '問題・資料'}</i><span>本文と図表を見ながら読もう</span></p>
+              <LeadText parts={parts} />
+              <Visuals parts={parts} />
+            </div>
+          ) : sub ? (
+            <div className="crq-q" key={sub.id}>
+              <p className="crq-prompt" data-crq-prompt>
+                <span className="crq-qno">{markers[page - 1] || `問${page}`}</span>
+                <span>{prompt ? formatText(prompt) : '正しいものを選べ。'}</span>
+              </p>
+              {!isDesktop && hasVisual && <div className="crq-visual" data-crq-visual><Visuals parts={parts} /></div>}
+              {!isDesktop && hasText && (
+                <>
+                  <button type="button" className="crq-peek-btn" aria-expanded={peek} onClick={() => setPeek(v => !v)}>
+                    {peek ? '問題文を閉じる ▲' : '問題文を読む ▼'}
+                  </button>
+                  {peek && (
+                    <div className="crq-peek" data-crq-peek>
+                      <LeadText parts={parts} />
+                    </div>
+                  )}
+                </>
+              )}
+              <div className="crq-choices" data-crq-choices>{renderMultipleChoiceControl(sub)}</div>
+            </div>
+          ) : null}
+        </div>
+
+        <div className="crq-foot">
+          <button type="button" className="crq-back" onClick={onBack} disabled={page === minPage && !canGoPrevious} aria-label={page === minPage ? '前の問題へ' : '前のページへ'}>
+            <ChevronLeft size={18} aria-hidden="true" />
+            {page === minPage ? '前の問題' : '戻る'}
+          </button>
+          <button type="button" className="crq-next" data-final={page > 0 && isLast ? '' : undefined} onClick={onNext} data-crq-next>
+            <span>{nextLabel}</span>
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </section>
   );
