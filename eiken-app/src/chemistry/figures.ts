@@ -201,3 +201,6 @@ export const FIG_GAS_STP_CONVERSION = '/chemistry/figures/gas-stp-conversion-bw.
 
 /** 気体（Cl₂・SO₂・H₂S・NO₂・NO・NH₃・HCl・CO₂）の色・発生法・捕集法と、主な沈殿の色のまとめ */
 export const FIG_GAS_PRECIPITATE_COLORS = '/chemistry/figures/gas-precipitate-color-bw.png';
+
+/** 可逆反応のエネルギー図（Ea(正)・Ea(逆)・触媒で山が低くなる） */
+export const FIG_ENERGY_DIAGRAM_CATALYST = '/chemistry/figures/energy-diagram-catalyst-bw.png';

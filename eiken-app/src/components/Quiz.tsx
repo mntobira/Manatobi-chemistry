@@ -253,14 +253,6 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
   // たたむと下の解答ペインがほぼ全画面になり、入力に集中できる。
   // 短い問題（もともと h-auto で収まる）には影響しない。
   const [isProblemCollapsed, setIsProblemCollapsed] = useState(false);
-  // 化学（スマホ）：長い問題は読解型UIで出す。「従来表示」を選んだ人は次回以降もそのまま（端末に保存）。
-  const [chemPreferDeck, setChemPreferDeck] = useState(() => {
-    try { return localStorage.getItem('chem_prefer_deck_ui') === '1'; } catch { return false; }
-  });
-  const setChemDeckPref = (v: boolean) => {
-    setChemPreferDeck(v);
-    try { localStorage.setItem('chem_prefer_deck_ui', v ? '1' : '0'); } catch { /* 保存できなくても動作は続ける */ }
-  };
   const [highlights, setHighlights] = useState<string[]>([]);
   // 現在フォーカス中の短答穴埋め設問ID（フローティング入力欄・空欄ハイライト用）
   const [focusedSubId, setFocusedSubId] = useState<string | null>(null);
@@ -613,9 +605,7 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
 
   // 読解型UIを使うか（スマホ・化学・選択式のみ・文章/図/選択肢が多い問題）。キーボード表示中は従来どおり。
   const chemReadingMobile =
-    !isDesktop &&
-    !keyboardVisible &&
-    !chemPreferDeck &&
+    (isDesktop || !keyboardVisible) &&
     Boolean(currentQuestion?.isChemistryProblem) &&
     currentQuestion !== undefined &&
     chemPresentationMode(currentQuestion) === 'reading';
@@ -934,7 +924,7 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
             canGoPrevious={canGoPrevious}
             handlePrevious={handlePrevious}
             handleNext={handleNext}
-            onUseDeck={() => setChemDeckPref(true)}
+            isDesktop={isDesktop}
           />
         ) : (
           <>

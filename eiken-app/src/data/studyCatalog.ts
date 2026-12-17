@@ -113,7 +113,7 @@ export const STUDY_CATALOG: readonly StudySubject[] = [{
       badge: '満点バイブル＋39冊PDF',
       section: 'memorize',
       description: 'センター(1990-2020)〜共通テスト(2021-2026)の平均点・正答率30%台の壁・歴代ひっかけ誤文24選（赤シート＆単元直結）と、模試3分冊・A4横マークシート・全114単元まとめPDFを完備',
-      meta: '37年分析・全39冊PDF収録',
+      meta: '37年分析・39冊PDF',
       action: { kind: 'pastAnalysis', initialTab: 'pdfs' },
     },
     {

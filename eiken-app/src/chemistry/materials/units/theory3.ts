@@ -1,5 +1,5 @@
 import type { ChemChapterSpec } from '../../types';
-import { FIG_HABER_EQUILIBRIUM, FIG_ION_EXCHANGE_ELECTROLYSIS } from '../../figures';
+import { FIG_ENERGY_DIAGRAM_CATALYST, FIG_HABER_EQUILIBRIUM, FIG_ION_EXCHANGE_ELECTROLYSIS, FIG_MAXWELL_BOLTZMANN } from '../../figures';
 
 export const THEORY_UNITS_3: readonly ChemChapterSpec[] = [
   {
@@ -95,6 +95,10 @@ export const THEORY_UNITS_3: readonly ChemChapterSpec[] = [
         title: '活性化エネルギー・エネルギー図・ボルツマン分布と触媒',
         format: 'statement_judge',
         stem: `化学反応が進行する際には反応物が一度エネルギーの高い不安定な「活性化状態（遷移状態）」を経由する。反応物のエネルギーから活性化状態までのエネルギー差を活性化エネルギーという。`,
+        figures: [
+          { url: FIG_ENERGY_DIAGRAM_CATALYST, label: '図1 エネルギー図', caption: '図1：エネルギー図（実線：触媒なし／破線：触媒あり）' },
+          { url: FIG_MAXWELL_BOLTZMANN, label: '図2 分子の運動エネルギー分布', caption: '図2：低温 T₁・高温 T₂ における分子の運動エネルギー分布と活性化エネルギー Ea' },
+        ],
         subItems: [
           {
             id: 'chem_theory_ch11_p2_q1',

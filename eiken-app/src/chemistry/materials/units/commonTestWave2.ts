@@ -1,6 +1,7 @@
 import type { ChemChapterSpec } from '../../types';
 import {
   FIG_COOLING_CURVE,
+  FIG_REAL_GAS_Z,
   FIG_OSTWALD_HABER_FLOW,
   FIG_ICE_HBOND_NETWORK,
   FIG_TWO_STEP_TITRATION,
@@ -280,6 +281,8 @@ export const WAVE2_THEORY_UNITS: readonly ChemChapterSpec[] = [
         title: '異温度に保たれた連結容器における気体の移動と圧力計算',
         format: 'calculation',
         stem: `体積を無視できる細いコック付き連結管でつながれた容積 V₁ ＝ 3.0 L の容器Aと、容積 V₂ ＝ 2.0 L の容器Bがある。最初コックを閉じ、容器Aに理想気体のヘリウム He を入れ、容器Bは真空にした。両容器をともに 27 ℃（300 K）に保ってコックを開いたところ、全体の圧力は 1.20×10⁵ Pa になった。\n次にコックを開いたまま、容器Aの温度は 27 ℃（300 K）に保ち、容器Bだけを加熱して 127 ℃（400 K）に保って十分な時間放置した。`,
+        imageUrl: FIG_REAL_GAS_Z,
+        imageCaption: '図 実在気体 1 mol の Z ＝ PV／(nRT) と圧力 P の関係（問2で使用）',
         subItems: [
           {
             id: 'chem_theory_ch28_p1_q1',
