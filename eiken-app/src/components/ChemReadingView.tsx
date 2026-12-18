@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './chem-reading.css';
 import type { Problem, SubQuestion } from '../types/curriculum';
@@ -15,7 +15,7 @@ import { FigureCarousel } from './ListeningMaterials';
  *
  *  スマホ
  *   ［問題・資料］ … 本文と図・表を、大きい文字のまま同時に読む
- *   ［問1］［問2］… 設問文・図表・選択肢をひと続きで見る（図表は問ごとのページにも常に出す）
+ *   ［問1］［問2］… 設問文と選択肢だけ（図表は［問題・資料］に集約。選択肢をスクロールなしで1画面に収めるため）
  *   フッター       … 「問1へ ›」→「問2へ ›」→「解答と解説を見る ›」
  *  PC
  *   左＝問題・資料（本文・表・図を常時表示）／右＝問1・問2…のタブ＋設問＋選択肢＋「次へ」
@@ -31,6 +31,9 @@ export interface ChemReadingViewProps {
   handleNext: () => void;
   isDesktop?: boolean;
 }
+
+/** 自動フィットの最大段階（chem-reading.css の [data-fit] と対応） */
+const FIT_MAX = 6;
 
 function useChemParts(problem: Problem) {
   const lead = useMemo(() => parseChemLead(problem.text), [problem.text]);
@@ -97,15 +100,34 @@ export function ChemReadingView({
   const minPage = isDesktop ? 1 : 0;
   // 0 = 問題・資料（スマホのみ） ／ 1..n = 問1..問n
   const [page, setPage] = useState(minPage);
-  const [peek, setPeek] = useState(false);
   useEffect(() => {
     setPage(minPage);
-    setPeek(false);
   }, [currentQuestion.id, minPage]);
 
   const parts = useChemParts(currentQuestion);
-  const hasVisual = parts.tables.length > 0 || parts.figs.length > 0;
-  const hasText = parts.lead.proseText.trim().length > 0;
+
+  /*
+   * ［問N］ページの自動フィット（2026-12-17 ご指摘「選択肢が1画面に入らずスクロールが必要」）
+   * 選択肢の文章量は問題ごとに違うので、固定の文字サイズでは短い端末で溢れる。
+   * そこで「まず標準サイズで描画 → 溢れていたら文字・余白を段階的に縮める」を
+   * 描画直後（画面に出る前）に行い、1画面に収める。最小段階でも溢れる場合だけ内部スクロール。
+   */
+  const qRef = useRef<HTMLDivElement>(null);
+  const fitKey = page > 0 ? subs[page - 1]?.id : '';
+  useLayoutEffect(() => {
+    const el = qRef.current;
+    if (!el) return undefined;
+    const fit = () => {
+      el.removeAttribute('data-fit');
+      for (let lv = 0; lv <= FIT_MAX; lv++) {
+        if (lv > 0) el.setAttribute('data-fit', String(lv));
+        if (el.scrollHeight <= el.clientHeight + 1) return;
+      }
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [fitKey]);
 
   const markers = subs.map((sq, i) => answerCardMarker(sq, i, currentQuestion));
   const sub = page > 0 ? subs[page - 1] : undefined;
@@ -116,7 +138,6 @@ export function ChemReadingView({
 
   const goPage = (n: number) => {
     setPage(Math.max(minPage, Math.min(subs.length, n)));
-    setPeek(false);
   };
   const isLast = page >= subs.length;
   const nextLabel = page === 0
@@ -167,24 +188,11 @@ export function ChemReadingView({
               <Visuals parts={parts} />
             </div>
           ) : sub ? (
-            <div className="crq-q" key={sub.id}>
+            <div className="crq-q" key={sub.id} ref={qRef}>
               <p className="crq-prompt" data-crq-prompt>
                 <span className="crq-qno">{markers[page - 1] || `問${page}`}</span>
                 <span>{prompt ? formatText(prompt) : '正しいものを選べ。'}</span>
               </p>
-              {!isDesktop && hasVisual && <div className="crq-visual" data-crq-visual><Visuals parts={parts} /></div>}
-              {!isDesktop && hasText && (
-                <>
-                  <button type="button" className="crq-peek-btn" aria-expanded={peek} onClick={() => setPeek(v => !v)}>
-                    {peek ? '問題文を閉じる ▲' : '問題文を読む ▼'}
-                  </button>
-                  {peek && (
-                    <div className="crq-peek" data-crq-peek>
-                      <LeadText parts={parts} />
-                    </div>
-                  )}
-                </>
-              )}
               <div className="crq-choices" data-crq-choices>{renderMultipleChoiceControl(sub)}</div>
             </div>
           ) : null}
