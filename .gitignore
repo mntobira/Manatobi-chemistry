@@ -46,32 +46,30 @@ lerna-debug.log*
 
 # Original uploaded app snapshot and local fork build output
 .reference/
-eiken-app/dist/
-public/eiken/
+chem-app/dist/
 
 # uploaded reference PDFs / temp
 /*.pdf
-eiken-app/*.pdf
+chem-app/*.pdf
 shot.mjs
 check.mjs
 
 # Crash dumps and temporary original verification bundles
 core
 core.*
+# This is application source, not a crash dump.
+!chem-app/src/battle/core/
 .reference-preview/
 
 # Offline authoring diagnostics and third-party reference images (not app assets)
 __pycache__/
 *.pyc
-eiken-app/qa-*.png
+chem-app/qa-*.png
 qa-home.png
-eiken-app/deliverables/*.png
-eiken-app/deliverables/reference_*
-eiken-app/deliverables/listening-booklets.json
-eiken-app/deliverables/chemistry-pdf-source.json
-eiken-app/deliverables/eiken-elevenlabs-audio-prompts.json
-eiken-app/deliverables/eiken-chatgpt-image-prompts.json
-eiken-app/deliverables/eiken-listening-segments.tsv
-eiken-app/deliverables/pdfs/
-eiken-app/.vite-seq-cache/
+chem-app/deliverables/*.png
+chem-app/deliverables/reference_*
+chem-app/deliverables/listening-booklets.json
+chem-app/deliverables/chemistry-pdf-source.json
+chem-app/deliverables/pdfs/
+chem-app/.vite-seq-cache/
 spec/

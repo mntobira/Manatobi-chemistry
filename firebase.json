@@ -1,10 +1,10 @@
 {
   "firestore": {
-    "rules": "eiken-app/firestore.rules",
-    "indexes": "eiken-app/firestore.indexes.json"
+    "rules": "chem-app/firestore.rules",
+    "indexes": "chem-app/firestore.indexes.json"
   },
   "storage": {
-    "rules": "eiken-app/storage.rules"
+    "rules": "chem-app/storage.rules"
   },
   "emulators": {
     "auth": {
