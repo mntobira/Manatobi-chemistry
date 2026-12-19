@@ -1,0 +1,262 @@
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import './chem-reading.css';
+import type { Problem, SubQuestion } from '../types/curriculum';
+import { formatText } from '../utils/textFormatter';
+import { answerCardMarker, splitQuestionLabel } from '../utils/questionDisplay';
+import { ChemFitFigure, MarkableChemTable, parseChemLead, tightText, type ChemStructuredTable } from './ChemMaterialDeck';
+import { FigureCarousel } from './ChemMaterials';
+
+/**
+ * 化学・読解型UI（スマホ／PC）
+ * ------------------------------------------------------------
+ * マナトビリスニングの「英文解釈」（ReadingQuiz）と同じ作法で、
+ * 文章・図・選択肢が多い問題を「1画面に1つのこと」で見せる。
+ *
+ *  スマホ
+ *   ［問題・資料］ … 本文と図・表を、大きい文字のまま同時に読む
+ *   ［問1］［問2］… 設問文と選択肢だけ（図表は［問題・資料］に集約。選択肢をスクロールなしで1画面に収めるため）
+ *   フッター       … 「問1へ ›」→「問2へ ›」→「解答と解説を見る ›」
+ *  PC
+ *   左＝問題・資料（本文・表・図を常時表示）／右＝問1・問2…のタブ＋設問＋選択肢＋「次へ」
+ *
+ * 解答の状態・採点・次へ／前へは Quiz.tsx のものをそのまま使う（解説の流れは従来どおり）。
+ */
+export interface ChemReadingViewProps {
+  currentQuestion: Problem;
+  answers: Record<string, string | string[]>;
+  renderMultipleChoiceControl: (sq: SubQuestion) => React.ReactNode;
+  canGoPrevious: boolean;
+  handlePrevious: () => void;
+  handleNext: () => void;
+  isDesktop?: boolean;
+}
+
+/** 自動フィットの最大段階（chem-reading.css の [data-fit] と対応） */
+const FIT_MAX = 6;
+const MAT_FIT_MAX = 5;
+
+/** 最小段階でも溢れるときだけ「まだ下に続きがある」ことを示す（data-more）。末尾までスクロールすると消える */
+function watchMore(el: HTMLElement): () => void {
+  const upd = () => {
+    const rest = el.scrollHeight - el.clientHeight - el.scrollTop;
+    if (rest > 6) el.setAttribute('data-more', '');
+    else el.removeAttribute('data-more');
+  };
+  upd();
+  el.addEventListener('scroll', upd, { passive: true });
+  return () => el.removeEventListener('scroll', upd);
+}
+
+export function useChemParts(problem: Problem) {
+  const lead = useMemo(() => parseChemLead(problem.text), [problem.text]);
+  const tables = useMemo<ChemStructuredTable[]>(
+    () => [...(problem.chemDataTable ? [problem.chemDataTable] : []), ...lead.tables],
+    [problem.chemDataTable, lead.tables],
+  );
+  const figs = useMemo(
+    () =>
+      problem.chemFigures && problem.chemFigures.length > 0
+        ? problem.chemFigures.map((f, i) => ({ url: f.url, label: f.label || `図${i + 1}`, caption: f.caption }))
+        : problem.imageUrl
+          ? [{ url: problem.imageUrl, label: '図・グラフ', caption: problem.imageCaption }]
+          : [],
+    [problem.chemFigures, problem.imageUrl, problem.imageCaption],
+  );
+  return { lead, tables, figs };
+}
+
+export type ChemParts = ReturnType<typeof useChemParts>;
+
+export function Visuals({ parts }: { parts: ChemParts }) {
+  const { tables, figs } = parts;
+  return (
+    <>
+      {tables.map((t, i) => (
+        <div className="crq-block" key={`t${i}`}>
+          <MarkableChemTable caption={t.caption} headers={t.headers} rows={t.rows} large />
+        </div>
+      ))}
+      {figs.length > 0 && (
+        <div className="crq-block" data-crq-figs>
+          <div className="crq-fig">
+            {figs.length === 1 ? (
+              <ChemFitFigure src={figs[0]!.url} caption={figs[0]!.caption} />
+            ) : (
+              <FigureCarousel count={figs.length} labels={figs.map(f => f.label)}>
+                {idx => <ChemFitFigure src={figs[idx]!.url} caption={figs[idx]!.caption} />}
+              </FigureCarousel>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+export function LeadText({ parts }: { parts: ChemParts }) {
+  const text = tightText(parts.lead.proseText);
+  if (!text.trim()) return null;
+  return <p className="crq-text" data-crq-text>{formatText(text)}</p>;
+}
+
+export function ChemReadingView({
+  currentQuestion,
+  answers,
+  renderMultipleChoiceControl,
+  canGoPrevious,
+  handlePrevious,
+  handleNext,
+  isDesktop = false,
+}: ChemReadingViewProps) {
+  const subs = currentQuestion.subQuestions ?? [];
+  const minPage = isDesktop ? 1 : 0;
+  // 0 = 問題・資料（スマホのみ） ／ 1..n = 問1..問n
+  const [page, setPage] = useState(minPage);
+  useEffect(() => {
+    setPage(minPage);
+  }, [currentQuestion.id, minPage]);
+
+  const parts = useChemParts(currentQuestion);
+
+  /*
+   * ［問N］ページの自動フィット（2026-12-17 ご指摘「選択肢が1画面に入らずスクロールが必要」）
+   * 選択肢の文章量は問題ごとに違うので、固定の文字サイズでは短い端末で溢れる。
+   * そこで「まず標準サイズで描画 → 溢れていたら文字・余白を段階的に縮める」を
+   * 描画直後（画面に出る前）に行い、1画面に収める。最小段階でも溢れる場合だけ内部スクロール。
+   */
+  const qRef = useRef<HTMLDivElement>(null);
+  const fitKey = page > 0 ? subs[page - 1]?.id : '';
+  useLayoutEffect(() => {
+    const el = qRef.current;
+    if (!el) return undefined;
+    const fit = () => {
+      el.removeAttribute('data-fit');
+      for (let lv = 0; lv <= FIT_MAX; lv++) {
+        if (lv > 0) el.setAttribute('data-fit', String(lv));
+        if (el.scrollHeight <= el.clientHeight + 1) return;
+      }
+    };
+    let off = () => {};
+    const run = () => {
+      off();
+      fit();
+      off = watchMore(el);
+    };
+    run();
+    window.addEventListener('resize', run);
+    return () => {
+      off();
+      window.removeEventListener('resize', run);
+    };
+  }, [fitKey]);
+
+  /* ［問題・資料］ページも同様に、本文が長い・図が大きいときは文字と図の高さを縮めて1画面に収める（スマホのみ） */
+  const cardRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = cardRef.current;
+    if (!el || page !== 0 || isDesktop) return undefined;
+    const fit = () => {
+      el.removeAttribute('data-fit');
+      for (let lv = 0; lv <= MAT_FIT_MAX; lv++) {
+        if (lv > 0) el.setAttribute('data-fit', String(lv));
+        if (el.scrollHeight <= el.clientHeight + 1) return;
+      }
+    };
+    let off = () => {};
+    const run = () => {
+      off();
+      fit();
+      off = watchMore(el);
+    };
+    run();
+    window.addEventListener('resize', run);
+    return () => {
+      off();
+      window.removeEventListener('resize', run);
+    };
+  }, [page, isDesktop, currentQuestion.id]);
+
+  const markers = subs.map((sq, i) => answerCardMarker(sq, i, currentQuestion));
+  const sub = page > 0 ? subs[page - 1] : undefined;
+  const hasAnswer = (sq: SubQuestion) => {
+    const a = answers[sq.id];
+    return Array.isArray(a) ? a.length > 0 : Boolean(a);
+  };
+
+  const goPage = (n: number) => {
+    setPage(Math.max(minPage, Math.min(subs.length, n)));
+  };
+  const isLast = page >= subs.length;
+  const nextLabel = page === 0
+    ? `${markers[0] || '問1'}へ`
+    : isLast ? '解答と解説を見る' : `${markers[page] || `問${page + 1}`}へ`;
+
+  const onNext = () => (page > 0 && isLast ? handleNext() : goPage(page + 1));
+  const onBack = () => (page === minPage ? handlePrevious() : goPage(page - 1));
+
+  const prompt = sub
+    ? (sub.blankHint || splitQuestionLabel(sub.label || '', markers[page - 1] ?? '').body || '').trim()
+    : '';
+
+  return (
+    <section className="crq" data-chem-reading data-desktop={isDesktop ? '' : undefined} aria-label="化学 読解型の問題画面">
+      {isDesktop && (
+        <aside className="crq-mat" aria-label="問題・資料">
+          <div className="crq-card crq-card-static">
+            <p className="crq-head"><i>{currentQuestion.category || '問題・資料'}</i><span>本文と図表</span></p>
+            <LeadText parts={parts} />
+            <Visuals parts={parts} />
+          </div>
+        </aside>
+      )}
+
+      <div className="crq-main">
+        <div className="crq-top">
+          <div className="crq-tabs" role="tablist" aria-label="ページ">
+            {!isDesktop && (
+              <button type="button" role="tab" aria-selected={page === 0} data-crq-tab="material" onClick={() => goPage(0)}>
+                問題・資料
+              </button>
+            )}
+            {subs.map((sq, i) => (
+              <button key={sq.id} type="button" role="tab" aria-selected={page === i + 1} data-crq-tab={`q${i + 1}`} onClick={() => goPage(i + 1)}>
+                {markers[i] || `問${i + 1}`}
+                {hasAnswer(sq) && <span className="crq-done" aria-label="回答済み">✓</span>}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="crq-body" data-crq-page={page === 0 ? 'material' : 'question'}>
+          {page === 0 ? (
+            <div className="crq-card" ref={cardRef}>
+              <p className="crq-head"><i>{currentQuestion.category || '問題・資料'}</i><span>本文と図表を見ながら読もう</span></p>
+              <LeadText parts={parts} />
+              <Visuals parts={parts} />
+            </div>
+          ) : sub ? (
+            <div className="crq-q" key={sub.id} ref={qRef}>
+              <p className="crq-prompt" data-crq-prompt>
+                <span className="crq-qno">{markers[page - 1] || `問${page}`}</span>
+                <span>{prompt ? formatText(prompt) : '正しいものを選べ。'}</span>
+              </p>
+              <div className="crq-choices" data-crq-choices>{renderMultipleChoiceControl(sub)}</div>
+            </div>
+          ) : null}
+        </div>
+
+        <div className="crq-foot">
+          <button type="button" className="crq-back" onClick={onBack} disabled={page === minPage && !canGoPrevious} aria-label={page === minPage ? '前の問題へ' : '前のページへ'}>
+            <ChevronLeft size={18} aria-hidden="true" />
+            {page === minPage ? '前の問題' : '戻る'}
+          </button>
+          <button type="button" className="crq-next" data-final={page > 0 && isLast ? '' : undefined} onClick={onNext} data-crq-next>
+            <span>{nextLabel}</span>
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}

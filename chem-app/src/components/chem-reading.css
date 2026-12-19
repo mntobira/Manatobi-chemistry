@@ -1,0 +1,145 @@
+/*
+ * 化学・読解型UI（マナトビリスニング 英文解釈 ReadingQuiz の見せ方を化学に適用）2026-12-15
+ *   ページ1「問題・資料」… 本文と図・表を大きい文字で同時に読む
+ *   ページ2「問N」      … 設問文と選択肢だけを大きく見る（必要なら「問題・資料を見る」で重ねて確認）
+ * 文字は本文17px・設問16.5px・選択肢16.5px。タップ領域は44px以上。
+ */
+.crq { --crq-line: #e5dccc; --crq-card: #fffdf5; --crq-ink: #2c3e50; --crq-ink-2: #5a6573; --crq-brand: var(--mt-brand, #2458a6);
+  flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at 50% 15%, #fffdf8 12%, #f9f1ec 75%, #f4e8eb); color: var(--crq-ink); }
+.crq button { cursor: pointer; }
+.crq :focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(36, 88, 166, .35); }
+
+.crq-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.crq-mat { display: none; }
+.crq[data-desktop] .crq-mat { display: flex; }
+.crq-top { flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
+.crq-tabs { flex: 1; min-width: 0; display: flex; gap: 4px; padding: 3px; border-radius: 14px; background: #f1e8d7; overflow-x: auto; scrollbar-width: none; }
+.crq-tabs::-webkit-scrollbar { display: none; }
+.crq-tabs > button { flex: 1 0 auto; min-width: 0; min-height: 44px; padding: 0 10px; border-radius: 11px; border: 0; background: transparent; color: var(--crq-ink-2);
+  font: 800 14px/1.1 var(--mt-font-body, sans-serif); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.crq-tabs > button[aria-selected=true] { background: #fff; color: #14315f; box-shadow: 0 2px 0 #e2d4b8, inset 0 0 0 1.5px var(--crq-brand); }
+.crq-tabs > button .crq-done { font-size: 12px; color: #2f7a52; }
+
+.crq-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.crq-card { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; background: var(--crq-card);
+  box-shadow: inset 0 0 0 1.5px var(--crq-line), 0 3px 0 #e6d7b8; padding: 12px 14px 16px; }
+.crq-head { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font: 800 13px/1.3 var(--mt-font-body, sans-serif); color: #14315f; }
+.crq-head i { font-style: normal; padding: 2px 8px; border-radius: 99px; background: var(--mt-brand-soft, #e7eef8); }
+.crq-text { margin: 0; font: 500 16.5px/1.5 var(--mt-font-body, sans-serif); color: var(--crq-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.crq-block { margin-top: 8px; }
+.crq-text + .crq-block { margin-top: 10px; }
+.crq-fig { display: flex; flex-direction: column; height: clamp(200px, 36vh, 340px); }
+.crq-label { margin: 0 0 4px; font: 800 12px/1.3 var(--mt-font-body, sans-serif); color: #8b7a5c; letter-spacing: .04em; }
+
+.crq-q { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding: 2px 1px 8px; }
+.crq-prompt { margin: 0; display: flex; gap: 8px; align-items: baseline; font: 700 16.5px/1.45 var(--mt-font-body, sans-serif); color: var(--crq-ink); }
+.crq-qno { flex-shrink: 0; padding: 2px 9px; border-radius: 99px; background: linear-gradient(180deg, #172a4f, #2d4f8e); color: #fff; font: 800 13px/18px var(--mt-font-display, sans-serif); }
+.crq-q > * { flex-shrink: 0; }
+.crq-choices [class*="text-[15px]"] { font-size: 16.5px; line-height: 1.4; }
+.crq-choices button { min-height: 50px; }
+
+.crq-foot { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; }
+.crq-back { flex-shrink: 0; min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--crq-line); background: #fff; color: var(--crq-ink-2); font: 800 14px/1 var(--mt-font-body, sans-serif); display: inline-flex; align-items: center; gap: 2px; }
+.crq-back:disabled { opacity: .35; }
+.crq-next { flex: 1; min-height: 48px; padding: 0 16px; border-radius: 14px; border: 0; background: var(--crq-brand); color: #fff; font: 800 15.5px/1 var(--mt-font-display, sans-serif); box-shadow: 0 3px 0 #14315f; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.crq-next[data-final] { background: #2c3e50; box-shadow: 0 3px 0 #1b2631; }
+.crq-next:active, .crq-back:active { transform: translateY(2px); }
+@media (prefers-reduced-motion: reduce) { .crq-next:active, .crq-back:active { transform: none; } }
+
+/* ページ切替のやわらかい登場（英文解釈UIの「1画面に1つ」の切替感）。動きを減らす設定では無効 */
+@keyframes crq-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.crq-card, .crq-q { animation: crq-rise .26s cubic-bezier(.2, .8, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .crq-card, .crq-q { animation: none; } }
+
+.crq-text:empty { display: none; }
+.crq-choices > * + * { margin-top: 0; }
+
+/* ===== PC：左＝問題・資料 ／ 右＝問N（タブ＋設問＋選択肢＋次へ） ===== */
+.crq[data-desktop] { flex-direction: row; gap: 18px; padding: 16px 22px 18px; background: radial-gradient(ellipse at 30% 10%, #fffdf8 12%, #f9f1ec 78%, #f4e8eb); }
+.crq[data-desktop] .crq-mat { flex: 1.15 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.crq[data-desktop] .crq-main { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; max-width: 640px; }
+.crq[data-desktop] .crq-card { padding: 18px 22px 22px; }
+.crq[data-desktop] .crq-text { font-size: 17px; line-height: 1.6; }
+.crq[data-desktop] .crq-fig { height: clamp(260px, 44vh, 460px); }
+.crq[data-desktop] .crq-prompt { font-size: 17.5px; line-height: 1.5; }
+.crq[data-desktop] .crq-choices [class*="text-[15px]"] { font-size: 17px; }
+.crq[data-desktop] .crq-q { gap: 12px; }
+.crq[data-desktop] .crq-tabs > button { min-height: 46px; font-size: 15px; }
+.crq-mat .crq-card-static { animation: none; }
+
+/* ===== ［問N］自動フィット：溢れるときだけ段階的に縮める（JS が data-fit=1..5 を付ける）=====
+ *  level  文字   行間   選択肢の最小高  選択肢の上下余白  行の間隔
+ *    0    16.5   1.4    50              8               8      （標準）
+ *    1    15.5   1.35   44              6               6
+ *    2    14.5   1.3    40              5               5
+ *    3    13.5   1.28   36              4               4
+ *    4    12.8   1.25   34              3               3
+ *    5    12.2   1.2    32              2               2      （最小。ここでも溢れる問題だけ内部スクロール）
+ */
+.crq-q[data-fit] .crq-choices .flex.w-full.flex-col { gap: var(--fit-gap); }
+.crq-q[data-fit] .crq-choices .grid { gap: var(--fit-gap); }
+.crq-q[data-fit] { gap: var(--fit-gap); padding-bottom: 2px; }
+.crq-q[data-fit] .crq-prompt { font-size: var(--fit-prompt); line-height: var(--fit-lh); }
+.crq-q[data-fit] .crq-choices button { min-height: var(--fit-minh); padding-top: var(--fit-py); padding-bottom: var(--fit-py); font-size: var(--fit-fs); }
+.crq-q[data-fit] .crq-choices [class*="text-[15px]"],
+.crq-q[data-fit] .crq-choices button span { font-size: var(--fit-fs); line-height: var(--fit-lh); }
+.crq-q[data-fit] .crq-choices [class*="leading-"] { line-height: var(--fit-lh); }
+.crq-q[data-fit="1"] { --fit-fs: 15.5px; --fit-prompt: 15.5px; --fit-lh: 1.35; --fit-minh: 44px; --fit-py: 6px; --fit-gap: 6px; }
+.crq-q[data-fit="2"] { --fit-fs: 14.5px; --fit-prompt: 14.8px; --fit-lh: 1.3; --fit-minh: 40px; --fit-py: 5px; --fit-gap: 5px; }
+.crq-q[data-fit="3"] { --fit-fs: 13.5px; --fit-prompt: 14px; --fit-lh: 1.28; --fit-minh: 36px; --fit-py: 4px; --fit-gap: 4px; }
+.crq-q[data-fit="4"], .crq-q[data-fit="5"] { padding-bottom: 0; }
+.crq-q[data-fit="4"] { --fit-fs: 12.8px; --fit-prompt: 13.4px; --fit-lh: 1.25; --fit-minh: 34px; --fit-py: 3px; --fit-gap: 3px; }
+.crq-q[data-fit="5"] { --fit-fs: 12.2px; --fit-prompt: 12.8px; --fit-lh: 1.2; --fit-minh: 32px; --fit-py: 2px; --fit-gap: 2px; }
+/* 上の縮小は PC(data-desktop) では使わない（PC は十分に広い） */
+
+/* ===== 低い画面（高さ700px以下のスマホ）：上のタブと下のボタンを少し低くして、選択肢に高さを回す ===== */
+@media (max-height: 700px) {
+  .crq:not([data-desktop]) { gap: 6px; padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .crq:not([data-desktop]) .crq-main { gap: 6px; }
+  .crq:not([data-desktop]) .crq-tabs > button { min-height: 40px; }
+  .crq:not([data-desktop]) .crq-foot { min-height: 46px; }
+  .crq:not([data-desktop]) .crq-back, .crq:not([data-desktop]) .crq-next { min-height: 44px; }
+}
+/* level 6（最終段階）：設問文が極端に長い問題（ア〜エの記述が並ぶ無機・有機の総合問題）だけがここまで来る */
+.crq-q[data-fit="6"] { --fit-fs: 12px; --fit-prompt: 12.4px; --fit-lh: 1.16; --fit-minh: 32px; --fit-py: 2px; --fit-gap: 2px; padding-bottom: 0; }
+
+/* ===== ［問題・資料］自動フィット（スマホ）：本文が長い／図が大きいと溢れるので、文字と図の高さを段階的に縮める =====
+ *  level  本文   行間   図の高さ(vh)
+ *    1    15.5   1.42   30
+ *    2    14.5   1.36   25
+ *    3    13.5   1.3    21
+ *    4    12.8   1.25   18
+ *    5    12.2   1.2    15   （最小。ここでも溢れる問題だけ内部スクロール）
+ */
+.crq-card[data-fit] .crq-text { font-size: var(--mf-fs); line-height: var(--mf-lh); }
+.crq-card[data-fit] .crq-fig { height: var(--mf-fig); min-height: 120px; }
+.crq-card[data-fit] .crq-block { margin-top: var(--mf-gap); }
+.crq-card[data-fit] { padding: var(--mf-pad); }
+.crq-card[data-fit="1"] { --mf-fs: 15.5px; --mf-lh: 1.42; --mf-fig: clamp(170px, 30vh, 300px); --mf-gap: 6px; --mf-pad: 10px 12px 12px; }
+.crq-card[data-fit="2"] { --mf-fs: 14.5px; --mf-lh: 1.36; --mf-fig: clamp(150px, 25vh, 260px); --mf-gap: 5px; --mf-pad: 9px 11px 10px; }
+.crq-card[data-fit="3"] { --mf-fs: 13.5px; --mf-lh: 1.3; --mf-fig: clamp(130px, 21vh, 220px); --mf-gap: 4px; --mf-pad: 8px 10px 8px; }
+.crq-card[data-fit="4"] { --mf-fs: 12.8px; --mf-lh: 1.25; --mf-fig: clamp(120px, 18vh, 190px); --mf-gap: 3px; --mf-pad: 7px 9px 7px; }
+.crq-card[data-fit="5"] { --mf-fs: 12.2px; --mf-lh: 1.2; --mf-fig: clamp(110px, 15vh, 160px); --mf-gap: 2px; --mf-pad: 6px 8px 6px; }
+
+/* 最小段階でも1画面に収まらないときだけ：下端にフェードと「↓ 続きあり」を出す（末尾までスクロールすると消える） */
+.crq-card[data-more], .crq-q[data-more] { position: relative; }
+.crq-card[data-more]::after, .crq-q[data-more]::after {
+  content: '↓ 下に続きがあります'; display: block; position: sticky; bottom: -1px; left: 0; right: 0; margin: 0 -14px -16px; padding: 18px 0 5px;
+  text-align: center; font: 800 11.5px/1 var(--mt-font-body, sans-serif); color: #5a6573; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 253, 245, 0), rgba(255, 253, 245, .96) 55%);
+}
+.crq-q[data-more]::after { margin: 0 -1px -2px; background: linear-gradient(180deg, rgba(249, 241, 236, 0), rgba(249, 241, 236, .97) 55%); }
+
+/* 表も一緒に縮める（セルの余白・文字）。段階が深いときは「セルタップでメモ」の注記を隠して1行分を回収 */
+.crq-card[data-fit] table { font-size: var(--mf-fs); }
+.crq-card[data-fit] table th, .crq-card[data-fit] table td { padding: var(--mf-cp); line-height: var(--mf-lh); }
+.crq-card[data-fit="1"] { --mf-cp: 5px 7px; }
+.crq-card[data-fit="2"] { --mf-cp: 3px 6px; }
+.crq-card[data-fit="3"] { --mf-cp: 2px 5px; }
+.crq-card[data-fit="4"] { --mf-cp: 1px 4px; }
+.crq-card[data-fit="5"] { --mf-cp: 1px 3px; }
+.crq-card[data-fit="3"] .crq-block .space-y-1\.5 > div:first-child > span:last-child,
+.crq-card[data-fit="4"] .crq-block .space-y-1\.5 > div:first-child > span:last-child,
+.crq-card[data-fit="5"] .crq-block .space-y-1\.5 > div:first-child > span:last-child { display: none; }
+.crq-card[data-fit] .crq-block .space-y-1\.5 { gap: 2px; }

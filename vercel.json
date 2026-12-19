@@ -1,12 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm ci --prefix eiken-app",
-  "buildCommand": "npm --prefix eiken-app run build:vercel",
-  "outputDirectory": "eiken-app/dist",
+  "installCommand": "npm ci --prefix chem-app",
+  "buildCommand": "npm --prefix chem-app run build:vercel",
+  "outputDirectory": "chem-app/dist",
   "routes": [
     { "handle": "filesystem" },
-    { "src": "/(assets|brand|mascots|icons|sfx|eiken_audio|audio|bgm|cinematics|data|fonts|read_along)/.*", "status": 404 },
+    { "src": "/(assets|brand|mascots|icons|sfx|audio|bgm|cinematics|data|fonts|read_along)/.*", "status": 404 },
     { "src": "/(sw\\.js|manifest\\.json|tanjou\\.mp3)", "status": 404 },
     { "src": "/.*", "dest": "/index.html" }
   ]
