@@ -74,7 +74,6 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
   const [phase, setPhase] = useState<Phase>('intro');
   const [gate, setGate] = useState<Gate>('emblem');
   const [emblemPhase, setEmblemPhase] = useState<'in' | 'hold' | 'out'>('in');
-  const [emblemSkipped, setEmblemSkipped] = useState(false);
   const [opFadingOut, setOpFadingOut] = useState(false);
 
   const {
@@ -94,7 +93,6 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
   };
 
   const sfxTimers = useRef<number[]>([]);
-  const skipRequested = useRef(false);
   const opDoneRef = useRef(false);
   const opVideoRef = useRef<HTMLVideoElement>(null);
 
@@ -117,7 +115,7 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
     let alive = true;
     const visualTimers: number[] = [];
     void preloadLaunchSfx().then(() => {
-      if (!alive || skipRequested.current) return;
+      if (!alive) return;
       resumeSharedAudio();
       const t0 = performance.now();
       visualTimers.push(
@@ -201,26 +199,16 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
     stopTitleBgm();
   }, []);
 
-  const skipEmblem = () => {
-    if (emblemPhase === 'out') return;
-    skipRequested.current = true;
-    setEmblemSkipped(true);
-    setEmblemPhase('out');
-    clearSfxTimers();
-    resumeSharedAudio();
-    void preloadLaunchSfx().then(() => {
-      resumeSharedAudio();
-      window.setTimeout(advancePastEmblem, 420);
-    });
-  };
-
   const played = useRef(false);
   const [landedReady, setLandedReady] = useState(false);
+  const [clipPlayed, setClipPlayed] = useState<boolean | null>(null);
   const poseSrc = progress ? equippedPoseSrc(progress) : BASIC_POSE;
   const hasAccessories = Boolean(
     progress && (['hat', 'glasses', 'cheek', 'aura'] as const).some(slot => equippedAccessory(progress, slot)),
   );
-  const useCinematicIdle = poseSrc === BASIC_POSE && !hasAccessories && landedReady;
+  const defaultPose = poseSrc === BASIC_POSE && !hasAccessories;
+  const videoStays = defaultPose && clipPlayed !== false;
+  const useCinematicIdle = defaultPose && clipPlayed === false && landedReady;
 
   useEffect(() => {
     if (phase !== 'crossfade') return;
@@ -272,7 +260,7 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
     <>
       <audio ref={titleBgmRef} src={TITLE_SCREEN_BGM_SRC} loop={!finishingBgm} preload="auto" playsInline data-title-screen-bgm="" onEnded={finishingBgm ? onBgmFinished : undefined} onError={finishingBgm ? onBgmFinished : undefined} />
       {finishingBgm ? null : gate === 'emblem' ? (
-        <main className="launch-emblem" data-phase={emblemPhase} data-skip={emblemSkipped || undefined} aria-label={`マナトビ 起動エンブレム（タップで進む）。${CHEM_DISCLAIMER}`} role="button" tabIndex={0} onClick={skipEmblem} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skipEmblem(); } }}><div className="launch-emblem-inner"><img className="launch-emblem-applogo" src="/brand/app-icon-logo.webp" alt="マナトビ" width={640} height={640}/><h1>実験も、計算も、<br/>競って、<em>これ1本</em>で。</h1></div><p className="launch-emblem-disclaimer">{CHEM_DISCLAIMER}</p></main>
+        <main className="launch-emblem" data-phase={emblemPhase} aria-label={`マナトビ 起動エンブレム。${CHEM_DISCLAIMER}`}><div className="launch-emblem-inner"><img className="launch-emblem-applogo" src="/brand/app-icon-logo.webp" alt="マナトビ" width={640} height={640}/><h1>実験も、計算も、<br/>競って、<em>これ1本</em>で。</h1></div><p className="launch-emblem-disclaimer">{CHEM_DISCLAIMER}</p></main>
       ) : gate === 'op' ? (
         <main
           className={`launch-op-stage ${opFadingOut ? 'is-fading-out' : ''}`}
@@ -325,7 +313,7 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
                 <div className="launch-scene" aria-hidden="true">
                   <img className="launch-plate" src="/cinematics/title-plate.webp" alt="" width={720} height={720} draggable={false} />
                   <div className="launch-sparkles"><i /><i /><i /><i /><i /><i /></div>
-                  {!useCinematicIdle && phase !== 'intro' && (
+                  {!videoStays && !useCinematicIdle && (
                     <div className="launch-arrival is-idle">
                       <div className="launch-gait">
                         <img className="launch-equipped-pose" src={poseSrc} alt="" draggable={false} />
@@ -334,7 +322,7 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
                     </div>
                   )}
                 </div>
-                {poseSrc === BASIC_POSE && !hasAccessories && (
+                {defaultPose && clipPlayed === false && (
                   <div className="launch-tobira-framing launch-cinematic-idle" data-visible={phase === 'done' && useCinematicIdle} aria-hidden="true">
                     <div className="launch-idle-actor">
                       <img src={TITLE_TOBIRA_CLIP.endPlate} alt="" draggable={false} onLoad={() => setLandedReady(true)} onError={() => setLandedReady(false)} />
@@ -342,8 +330,8 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
                     </div>
                   </div>
                 )}
-                {phase !== 'done' && (
-                  <div className="launch-tobira-cutout-wrap">
+                {(phase !== 'done' || videoStays) && (
+                  <div className="launch-tobira-cutout-wrap" inert={phase === 'crossfade'}>
                     <AlphaCinematicClip
                       clip={TITLE_TOBIRA_CLIP}
                       className="launch-tobira-framing launch-tobira-cutout"
@@ -353,7 +341,7 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
                       fadeInMs={280}
                       label="とびら君の登場動画"
                       onActiveChange={active => { if (active) played.current = true; }}
-                      onComplete={finishIntro}
+                      onComplete={didPlay => { setClipPlayed(didPlay); finishIntro(); }}
                     />
                   </div>
                 )}
