@@ -598,7 +598,7 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
     (isDesktop || !keyboardVisible) &&
     Boolean(currentQuestion?.isChemistryProblem) &&
     currentQuestion !== undefined &&
-    chemPresentationMode(currentQuestion) === 'reading';
+    chemPresentationMode(currentQuestion, { desktop: isDesktop }) === 'reading';
 
   // ────────────────────────────────────────────────────────────────
   // リスニング：回のはじまりに「問題の説明ページ」を出す

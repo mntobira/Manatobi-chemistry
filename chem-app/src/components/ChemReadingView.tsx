@@ -153,9 +153,10 @@ export function ChemReadingView({
 
   /* ［問題・資料］ページも同様に、本文が長い・図が大きいときは文字と図の高さを縮めて1画面に収める（スマホのみ） */
   const cardRef = useRef<HTMLDivElement>(null);
+  const desktopCardRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
-    const el = cardRef.current;
-    if (!el || page !== 0 || isDesktop) return undefined;
+    const el = isDesktop ? desktopCardRef.current : (page === 0 ? cardRef.current : null);
+    if (!el) return undefined;
     const fit = () => {
       el.removeAttribute('data-fit');
       for (let lv = 0; lv <= MAT_FIT_MAX; lv++) {
@@ -170,9 +171,14 @@ export function ChemReadingView({
       off = watchMore(el);
     };
     run();
+    // 図の読み込みや数式の組版後に高さが変わるため、遅延して再測定する。
+    const t1 = window.setTimeout(run, 250);
+    const t2 = window.setTimeout(run, 900);
     window.addEventListener('resize', run);
     return () => {
       off();
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
       window.removeEventListener('resize', run);
     };
   }, [page, isDesktop, currentQuestion.id]);
@@ -203,7 +209,7 @@ export function ChemReadingView({
     <section className="crq" data-chem-reading data-desktop={isDesktop ? '' : undefined} aria-label="化学 読解型の問題画面">
       {isDesktop && (
         <aside className="crq-mat" aria-label="問題・資料">
-          <div className="crq-card crq-card-static">
+          <div className="crq-card crq-card-static" ref={desktopCardRef}>
             <p className="crq-head"><i>{currentQuestion.category || '問題・資料'}</i><span>本文と図表</span></p>
             <LeadText parts={parts} />
             <Visuals parts={parts} />

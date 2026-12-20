@@ -197,7 +197,8 @@ export function chemProblemToCurriculum(
     id: spec.id,
     title: spec.title,
     category: FORMAT_LABELS[spec.format],
-    text: `【${spec.title}】\n${spec.stem}`,
+    // 問題の見出し（【完答】など）は問題文に混ぜず、管理用の title に分離する。
+    text: spec.stem,
     isChemistryProblem: true,
     ...(spec.imageUrl ? { imageUrl: spec.imageUrl, imageCaption: spec.imageCaption } : {}),
     ...(chemFigures ? { chemFigures } : {}),
