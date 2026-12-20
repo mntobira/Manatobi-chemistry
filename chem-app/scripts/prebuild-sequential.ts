@@ -9,8 +9,12 @@
  */
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
-import { buildSync } from 'esbuild';
+
+const requireFromHere = createRequire(import.meta.url);
+const requireFromVite = createRequire(requireFromHere.resolve('vite/package.json'));
+const { buildSync } = requireFromVite('esbuild') as typeof import('esbuild');
 
 const ROOT = process.cwd();
 const CACHE_DIR = resolve(ROOT, '.vite-seq-cache');
