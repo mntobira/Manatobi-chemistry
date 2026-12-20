@@ -1,12 +1,22 @@
 import type { BattleAnswerFormat, BattleQuestion } from '../core/types';
 import { CHEM_COURSES } from '../../chemistry/config';
-import { getSubjectStats } from '../../data/chapterIndex.generated';
 
-// Keep the full Chemistry question bank out of the initial bundle while exposing exact per-course counts.
+// Keep the full Chemistry question bank out of the initial bundle while exposing
+// the exact counts of published four-choice questions in each course. These are
+// intentionally separate from chapterIndex.generated.ts `marks`, which also
+// includes non-four-choice subquestions and therefore cannot describe this pool.
+const CHEMISTRY_CHOICE4_POOL_COUNTS: Readonly<Record<string, number>> = {
+  chem_basic_matter: 109,
+  chem_basic_change: 119,
+  chem_theory: 132,
+  chem_inorganic: 115,
+  chem_organic: 107,
+  chem_polymer: 91,
+};
 export const POOL_COUNTS: Readonly<Record<string, number>> = Object.fromEntries(
   CHEM_COURSES.filter(course => course.available).map(course => [
     course.id,
-    getSubjectStats(course.id).marks ?? 8,
+    CHEMISTRY_CHOICE4_POOL_COUNTS[course.id] ?? 0,
   ]),
 );
 export const POOL_FORMAT_COUNTS: Readonly<Record<string, Readonly<Partial<Record<BattleAnswerFormat, number>>>>> =
