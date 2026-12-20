@@ -55,7 +55,6 @@
   .launch-start { min-height: 52px; }
 }
 @media (max-height: 600px) {
-  .launch-chips { display: none; }
   .launch-brand { width: min(200px, 56%); }
 }
 
@@ -105,8 +104,6 @@
  * の2カラムにする。スマホ向けの「細い縦長カラムを真ん中に置いただけ」を解消する。
  * スマホでだけ要らない要素（説明文・残り日数・Enter の案内）は PC でだけ出す。 */
 .launch-lead, .launch-countdown-mini, .launch-kbd { display: none; }
-.launch-chips li > span { display: contents; }
-.launch-chips li small { display: none; }
 
 @media (min-width: 1024px) and (min-height: 560px) {
   .launch-screen { background:
@@ -115,13 +112,12 @@
   .launch-content {
     display: grid; width: min(1240px, 100%); height: 100dvh; min-height: 560px;
     grid-template-columns: minmax(0, 1.05fr) minmax(420px, 1fr);
-    grid-template-rows: 1fr auto auto auto auto auto 1fr;
+    grid-template-rows: 1fr auto auto auto auto 1fr;
     grid-template-areas:
       "stage  ."
       "stage  brand"
       "stage  copy"
       "stage  lead"
-      "stage  chips"
       "stage  actions"
       "stage  .";
     column-gap: clamp(32px, 5vw, 80px); row-gap: 18px; align-items: start;
@@ -132,12 +128,6 @@
   .launch-copy { grid-area: copy; text-align: left; font-size: clamp(34px, 3.2vw, 46px); line-height: 1.25; }
   .launch-copy-break { display: inline; }
   .launch-lead { grid-area: lead; display: block; margin: 0; font-size: 16px; line-height: 1.8; color: var(--mt-ink-2); }
-  .launch-chips { grid-area: chips; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; justify-content: stretch; }
-  .launch-chips li { display: grid; grid-template-columns: auto 1fr; align-items: start; column-gap: 10px; min-height: 0; padding: 14px 14px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px var(--mt-line), 0 2px 0 #eadfca; }
-  .launch-chips li svg { width: 22px; height: 22px; margin-top: 1px; }
-  .launch-chips li > span { display: grid; gap: 6px; }
-  .launch-chips li b { font: 800 16px/1.2 var(--mt-font-display); color: var(--mt-ink); }
-  .launch-chips li small { display: block; font: 600 12.5px/1.5 var(--mt-font-body); color: var(--mt-ink-3); }
   .launch-actions { grid-area: actions; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "start guest" "count count" "phil kbd"; align-items: center; justify-items: start; column-gap: 18px; row-gap: 12px; padding-top: 4px; }
   .launch-start { grid-area: start; width: 300px; min-height: 64px; }
   .launch-start:hover { filter: brightness(1.04); }
@@ -389,3 +379,100 @@ html[data-perf=lite] .launch-start::after { animation: none; }
 @media (max-width: 380px) {
   .launch-op-sound-start { min-height: 48px; padding: 0 16px; font-size: 13px; }
 }
+
+/* Manatobi Listening title presentation, with Chemistry-specific feature cards. */
+.launch-screen {
+  background:
+    radial-gradient(120% 55% at 50% -6%, #dcebfa 0%, rgba(220, 235, 250, 0) 70%),
+    radial-gradient(90% 42% at 50% 38%, #fffdf4 0%, rgba(255, 253, 244, 0) 72%),
+    radial-gradient(70% 30% at 50% 108%, #f8e6c4 0%, rgba(248, 230, 196, 0) 70%),
+    var(--mt-paper);
+  overflow: hidden;
+}
+.launch-content { position: relative; z-index: 1; }
+.launch-bgm-toggle { z-index: 8; }
+.launch-atmos { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.launch-atmos > i { position: absolute; bottom: -24px; font: 700 18px/1 var(--mt-font-display); font-style: normal; opacity: 0; color: #7fa6d6; }
+.launch-atmos > i::before { content: '✦'; }
+.launch-atmos > i:nth-child(3n+2)::before { content: '＋'; color: #f2b45a; }
+.launch-atmos > i:nth-child(3n)::before { content: '●'; font-size: 9px; color: #b7cfe9; }
+.launch-atmos > i:nth-child(1) { left: 8%; }
+.launch-atmos > i:nth-child(2) { left: 22%; }
+.launch-atmos > i:nth-child(3) { left: 36%; }
+.launch-atmos > i:nth-child(4) { left: 52%; }
+.launch-atmos > i:nth-child(5) { left: 66%; }
+.launch-atmos > i:nth-child(6) { left: 78%; }
+.launch-atmos > i:nth-child(7) { left: 90%; }
+.launch-atmos > i:nth-child(8) { left: 44%; }
+
+/* 最終フレームと待機ポーズの足元を揃える。 */
+.launch-stage { display: grid; place-items: center; container-type: size; flex: 1 1 0; }
+.launch-box { width: min(100%, 100cqh); aspect-ratio: 1; }
+.launch-stage[data-phase=intro] .launch-scene { opacity: 1; }
+.launch-stage[data-phase=intro] .launch-arrival { opacity: 0; }
+.launch-ground { position: absolute; left: 28%; top: 73%; width: 44%; height: 8%; border-radius: 50%; background: radial-gradient(ellipse, #4b372948, #4b37291c 48%, transparent 72%); }
+.launch-plate { mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); }
+.launch-arrival { left: 22%; top: 17%; width: 56%; height: 59%; transition: opacity .38s ease; }
+.launch-box .cinematic-clip video { background: transparent; }
+.launch-eyebrow { flex-shrink: 0; display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 800 12px/1 var(--mt-font-body); letter-spacing: .14em; color: var(--mt-brand); }
+.launch-eyebrow::before, .launch-eyebrow::after { content: ''; width: 22px; height: 2px; border-radius: 2px; background: currentColor; opacity: .35; }
+
+/* Listening版と同じ四隅のフローティングカード。カードは最初から同時に表示する。 */
+.launch-floaters { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.launch-floaters li {
+  position: absolute; display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px 7px 7px; border-radius: 16px; background: rgba(255, 255, 255, .94);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px var(--mt-line), 0 3px 0 #eadfca, 0 10px 18px rgba(80, 60, 30, .10);
+  color: var(--mt-ink); white-space: nowrap;
+}
+.launch-fl-ico { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--mt-brand-soft); color: var(--mt-brand); }
+.launch-fl-txt { display: grid; gap: 2px; text-align: left; }
+.launch-fl-txt b { font: 800 14px/1.1 var(--mt-font-display); }
+.launch-fl-txt small { display: none; font: 600 12px/1.3 var(--mt-font-body); color: var(--mt-ink-3); }
+.launch-floaters li[data-float=courses] .launch-fl-ico { background: var(--mt-accent-soft); color: var(--mt-accent-ink); }
+.launch-floaters li[data-float=review] .launch-fl-ico { background: var(--mt-done-soft); color: var(--mt-done); }
+.launch-floaters li[data-float=battle] .launch-fl-ico { background: #e1f1fb; color: #1c6a9c; }
+.launch-floaters li[data-float=practice] { left: 0; top: 4%; }
+.launch-floaters li[data-float=courses] { right: 0; top: 11%; }
+.launch-floaters li[data-float=review] { left: 0; top: 63%; }
+.launch-floaters li[data-float=battle] { right: 0; top: 70%; }
+.launch-note { color: var(--mt-ink-3); }
+
+@media (min-width: 1024px) and (min-height: 560px) {
+  .launch-screen { background:
+    radial-gradient(70% 60% at 24% 8%, #dcebfa 0%, rgba(220, 235, 250, 0) 70%),
+    radial-gradient(50% 70% at 26% 52%, #fffdf4 0%, rgba(255, 253, 244, 0) 72%),
+    radial-gradient(60% 40% at 80% 108%, #f8e6c4 0%, rgba(248, 230, 196, 0) 70%),
+    var(--mt-paper); }
+  .launch-stage { flex: initial; }
+  .launch-eyebrow { display: none; }
+  .launch-actions { grid-template-areas: "start guest" "count count" "phil kbd"; }
+  .launch-floaters li { gap: 10px; padding: 9px 16px 9px 9px; border-radius: 18px; }
+  .launch-fl-ico { width: 38px; height: 38px; }
+  .launch-fl-txt b { font-size: 16px; }
+  .launch-fl-txt small { display: block; }
+  .launch-floaters li[data-float=practice] { left: -4%; top: 8%; }
+  .launch-floaters li[data-float=courses] { right: -6%; top: 16%; }
+  .launch-floaters li[data-float=review] { left: -6%; top: 62%; }
+  .launch-floaters li[data-float=battle] { right: -4%; top: 70%; }
+}
+@media (max-height: 700px), (min-width: 1024px) and (min-height: 560px) { .launch-eyebrow { display: none; } }
+@media (max-width: 380px) { .launch-floaters li { gap: 5px; padding-right: 8px; } .launch-fl-ico { width: 26px; height: 26px; } .launch-fl-txt b { font-size: 12px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .launch-atmos > i { animation: launch-atmos-rise 14s linear infinite; }
+  .launch-atmos > i:nth-child(2) { animation-duration: 17s; animation-delay: -4s; }
+  .launch-atmos > i:nth-child(3) { animation-duration: 12s; animation-delay: -9s; }
+  .launch-atmos > i:nth-child(4) { animation-duration: 19s; animation-delay: -2s; }
+  .launch-atmos > i:nth-child(5) { animation-duration: 15s; animation-delay: -11s; }
+  .launch-atmos > i:nth-child(6) { animation-duration: 13s; animation-delay: -6s; }
+  .launch-atmos > i:nth-child(7) { animation-duration: 18s; animation-delay: -13s; }
+  .launch-atmos > i:nth-child(8) { animation-duration: 16s; animation-delay: -8s; }
+  @keyframes launch-atmos-rise {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+    12% { opacity: .55; }
+    50% { transform: translate3d(14px, -48dvh, 0) rotate(8deg); }
+    88% { opacity: .4; }
+    100% { opacity: 0; transform: translate3d(-10px, -102dvh, 0) rotate(-6deg); }
+  }
+}
+html[data-perf=lite] .launch-atmos { display: none; }

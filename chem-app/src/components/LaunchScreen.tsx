@@ -305,6 +305,7 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
         <PhilosophyPage onBack={() => setGate('title')} />
       ) : (
         <main className="launch-screen" aria-label="マナトビ タイトル画面" data-launch-screen data-orientation={isLandscape ? 'landscape' : 'portrait'}>
+          <div className="launch-atmos" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /></div>
           <TitleBgmMuteButton muted={!bgmEnabled} onToggle={toggleBgm} />
           <div className="launch-content">
             <h1 className="launch-brand"><img src="/brand/manatobi-logo.webp" width={1008} height={321} alt="マナトビ" fetchPriority="high" /></h1>
@@ -312,6 +313,7 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
               <div className="launch-box">
                 <div className="launch-scene" aria-hidden="true">
                   <img className="launch-plate" src="/cinematics/title-plate.webp" alt="" width={720} height={720} draggable={false} />
+                  <div className="launch-ground" />
                   <div className="launch-sparkles"><i /><i /><i /><i /><i /><i /></div>
                   {!videoStays && !useCinematicIdle && (
                     <div className="launch-arrival is-idle">
@@ -346,14 +348,16 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
                   </div>
                 )}
               </div>
+              <ul className="launch-floaters" aria-label="できること">
+                <li data-float="practice"><span className="launch-fl-ico"><PenLine size={18} aria-hidden="true" /></span><span className="launch-fl-txt"><b>共通テスト演習</b><small>図表・計算・実験問題を本番形式で</small></span></li>
+                <li data-float="courses"><span className="launch-fl-ico"><FlaskConical size={18} aria-hidden="true" /></span><span className="launch-fl-txt"><b>化学基礎・化学</b><small>正誤・モル計算・構造決定まで</small></span></li>
+                <li data-float="review"><span className="launch-fl-ico"><Repeat2 size={18} aria-hidden="true" /></span><span className="launch-fl-txt"><b>弱点復習</b><small>誤答の根拠と反応式を定着</small></span></li>
+                <li data-float="battle"><span className="launch-fl-ico"><Swords size={18} aria-hidden="true" /></span><span className="launch-fl-txt"><b>オンライン対戦</b><small>友だち・全国・AI と4択勝負</small></span></li>
+              </ul>
             </div>
+            <p className="launch-eyebrow">共通テスト 化学基礎・化学</p>
             <p className="launch-copy">実験も、計算も、<br className="launch-copy-break" />競って、<em>これ1本</em>で。</p>
             <p className="launch-lead">共通テスト『化学基礎』『化学』の正誤・モル計算・実験グラフ・構造決定を徹底演習。<br />通し模試・反応式暗記帳・復習ノートも、ひとつのアプリで。</p>
-            <ul className="launch-chips" aria-label="できること">
-              <li><PenLine size={16} aria-hidden="true" /><span><b>共通テスト演習</b><small>図表・グラフ・探究問題で実戦練習</small></span></li>
-              <li><Repeat2 size={16} aria-hidden="true" /><span><b>弱点復習</b><small>誤答選択肢の根拠と反応式を定着</small></span></li>
-              <li><Swords size={16} aria-hidden="true" /><span><b>オンライン対戦</b><small>友だち・全国・AI と4択勝負</small></span></li>
-            </ul>
             <div className="launch-actions">
               <p className="launch-countdown-mini"><FlaskConical size={16} aria-hidden="true" />共通テスト対応 <strong>化学基礎・化学</strong></p>
               <button type="button" className="launch-start mt-btn mt-btn-accent" onClick={() => { fadeOutLaunchSfx(); enter(); }}><FlaskConical size={20} aria-hidden="true" />はじめる<ArrowRight size={20} aria-hidden="true" /></button>
