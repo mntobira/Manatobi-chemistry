@@ -1,0 +1,18 @@
+{
+  "name": "manatobi-chemistry-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "chem-app"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=manatobi-chemistry",
+    "build": "npm run build --workspace=manatobi-chemistry",
+    "lint": "npm run typecheck --workspace=manatobi-chemistry",
+    "typecheck": "npm run typecheck --workspace=manatobi-chemistry",
+    "test": "npm run test --workspace=manatobi-chemistry"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

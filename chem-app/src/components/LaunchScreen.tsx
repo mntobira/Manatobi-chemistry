@@ -339,7 +339,6 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
                       className="launch-tobira-framing launch-tobira-cutout"
                       keepLastFrame
                       eager
-                      skippable
                       fadeInMs={280}
                       label="とびら君の登場動画"
                       onActiveChange={active => { if (active) played.current = true; }}

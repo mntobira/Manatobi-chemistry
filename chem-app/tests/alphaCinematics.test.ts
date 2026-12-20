@@ -54,7 +54,7 @@ describe('2026-11-15 モンスト風OPムービー（②横/③縦）＋ ①高�
     }
   });
 
-  it('タイトル画面はOPととびら君登場演出をスキップでき、登場動画の最終フレームを保持する', () => {
+  it('タイトル画面はOPをスキップでき、とびら君登場演出はスキップボタンなしで最終フレームを保持する', () => {
     const launch = readFileSync('src/components/LaunchScreen.tsx', 'utf8');
     expect(launch).toContain('(orientation: landscape) and (min-width: 768px)');
     expect(launch).toContain('FULLFRAME_CINEMATIC_MOVIES.titleOpLandscape');
@@ -63,7 +63,7 @@ describe('2026-11-15 モンスト風OPムービー（②横/③縦）＋ ①高�
     expect(launch).toContain('data-launch-op');
     expect(launch).toContain('タップしてスキップ');
     expect(launch).toContain('keepLastFrame');
-    expect(launch).toContain('skippable');
+    expect(launch).not.toContain('skippable');
     expect(launch).toContain('TitleBgmMuteButton');
     for (const filename of ['title_tobira.webm', 'title_tobira-sbs.mp4', 'title_tobira-poster.webp', 'title_tobira-landed.webp', 'title_tobira-blink.webp']) {
       expect(launch).toContain(`/cinematics/${filename}`);

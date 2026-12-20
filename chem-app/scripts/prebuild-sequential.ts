@@ -67,7 +67,7 @@ const aliasMap: Record<string, string> = {
 // Prebundle exact used Firebase symbols into ONE shared browser ESM (eliminates ~280 @firebase/* Rollup modules + 1.14MB common.esm.js!)
 const firebaseSharedEntry = resolve(CACHE_DIR, '_firebase-shared-entry.js');
 const firebaseSharedOut = resolve(CACHE_DIR, 'firebase-shared.mjs');
-const fbAppSymbols = ['initializeApp', 'getApps'] as const;
+const fbAppSymbols = ['initializeApp', 'getApps', 'getApp'] as const;
 const fbAuthSymbols = [
   'EmailAuthProvider',
   'FacebookAuthProvider',
@@ -75,6 +75,7 @@ const fbAuthSymbols = [
   'GoogleAuthProvider',
   'OAuthCredential',
   'OAuthProvider',
+  'PhoneAuthProvider',
   'RecaptchaVerifier',
   'TwitterAuthProvider',
   'applyActionCode',
