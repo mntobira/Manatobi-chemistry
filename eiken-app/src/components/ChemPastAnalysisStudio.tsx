@@ -26,17 +26,18 @@ import {
 } from '../chemistry/pastExamAnalysis';
 import { CHEM_PDF_CATALOG, type ChemPdfEntry } from '../chemistry/chemistryPdfCatalog.generated';
 import { CHEM_COURSES, type ChemCourseId } from '../eiken/config';
+import ChemYosoPanel from './ChemYosoPanel';
 import { openPdf, type PdfVariantOption } from '../utils/pdfViewer';
 import { savePdf } from '../utils/pdfShare';
 
 export interface ChemPastAnalysisStudioProps {
   onBack: () => void;
   backLabel?: string;
-  /** ひっかけ18選から該当単元のまとめ＆演習へ1タップ直行 */
+  /** ひっかけ全件から該当単元のまとめ＆演習へ1タップ直行 */
   onStartUnit?: (course: ChemCourseId, chapterId: string) => void;
   /** 実戦通し模試モードを開く */
   onOpenMock?: () => void;
-  initialTab?: 'pdfs' | 'traps' | 'timeline' | 'tactics';
+  initialTab?: 'pdfs' | 'traps' | 'timeline' | 'tactics' | 'yoso';
 }
 
 const COURSE_LABEL_MAP: Record<string, string> = Object.fromEntries(
@@ -85,7 +86,7 @@ export function ChemPastAnalysisStudio({
   onOpenMock,
   initialTab = 'pdfs',
 }: ChemPastAnalysisStudioProps) {
-  const [tab, setTab] = useState<'pdfs' | 'traps' | 'timeline' | 'tactics'>(initialTab);
+  const [tab, setTab] = useState<'pdfs' | 'traps' | 'timeline' | 'tactics' | 'yoso'>(initialTab);
   const [eraFilter, setEraFilter] = useState<'all' | PastExamTrapEntry['eraTag']>('all');
   const [courseFilter, setCourseFilter] = useState<'all' | ChemCourseId>('all');
   const [redSheet, setRedSheet] = useState(false);
@@ -122,7 +123,7 @@ export function ChemPastAnalysisStudio({
     >
       {/* 上部ヒーローヘッダー */}
       <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-[#0F172A] text-white shadow-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:flex-wrap sm:px-6 sm:py-2.5">
           <div className="flex min-w-0 items-center gap-2.5">
             <button
               type="button"
@@ -141,8 +142,8 @@ export function ChemPastAnalysisStudio({
                   センター31年＋共通テスト6年・全39冊PDF収録
                 </span>
               </div>
-              <h1 className="truncate text-sm font-black tracking-tight sm:text-base">
-                共通テスト満点バイブル ＆ 本番形式PDF冊子スタジオ
+              <h1 className="truncate text-[15px] font-black tracking-tight sm:text-base">
+                共通テスト満点バイブル<span className="hidden sm:inline"> ＆ 本番形式PDF冊子スタジオ</span>
               </h1>
             </div>
           </div>
@@ -152,7 +153,7 @@ export function ChemPastAnalysisStudio({
               <button
                 type="button"
                 onClick={() => openChemPdfEntry(biblePdf)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:brightness-110 cursor-pointer"
+                className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:brightness-110 cursor-pointer sm:inline-flex"
                 data-open-bible-pdf
               >
                 <Printer size={14} aria-hidden="true" />
@@ -173,12 +174,13 @@ export function ChemPastAnalysisStudio({
         </div>
 
         {/* 4タブナビゲーション */}
-        <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 pb-2 sm:px-6">
+        <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 pb-2 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden">
           {[
-            { id: 'pdfs' as const, label: '印刷PDF冊子・マークシート (全39冊)', icon: FileText },
-            { id: 'traps' as const, label: `歴代ひっかけ誤文＆秒殺${CENTER_KYOTSU_TRAPS.length}選`, icon: AlertTriangle },
-            { id: 'timeline' as const, label: 'センター〜共テ37年 出題・平均点分析', icon: History },
-            { id: 'tactics' as const, label: '共通テスト100点満点 3大戦術', icon: Target },
+            { id: 'pdfs' as const, label: '印刷PDF冊子・マークシート (全39冊)', short: 'PDF冊子 39冊', icon: FileText },
+            { id: 'traps' as const, label: `歴代ひっかけ誤文＆秒殺${CENTER_KYOTSU_TRAPS.length}選`, short: `ひっかけ${CENTER_KYOTSU_TRAPS.length}選`, icon: AlertTriangle },
+            { id: 'timeline' as const, label: 'センター〜共テ37年 出題・平均点分析', short: '37年の傾向', icon: History },
+            { id: 'tactics' as const, label: '共通テスト100点満点 3大戦術', short: '3大戦術', icon: Target },
+            { id: 'yoso' as const, label: '共通テスト2027予想（出題優先度）', short: '2027予想', icon: Sparkles },
           ].map(item => {
             const Icon = item.icon;
             const active = tab === item.id;
@@ -195,7 +197,8 @@ export function ChemPastAnalysisStudio({
                 }`}
               >
                 <Icon size={14} aria-hidden="true" />
-                <span>{item.label}</span>
+                <span className="sm:hidden">{item.short}</span>
+                <span className="hidden sm:inline">{item.label}</span>
               </button>
             );
           })}
@@ -211,11 +214,11 @@ export function ChemPastAnalysisStudio({
             {/* 特集：37年過去問分析＆満点バイブルPDF */}
             {biblePdf && (
               <section className="overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-br from-[#0F172A] via-[#172554] to-[#1E3A8A] p-4 text-white shadow-md sm:p-6">
-                <div className="flex flex-col gap-4 md:flex-row md:items-center">
+                <div className="flex flex-row items-start gap-3 sm:gap-4 md:items-center">
                   <img
                     src={biblePdf.thumb}
                     alt={biblePdf.title}
-                    className="h-44 w-32 shrink-0 self-center rounded-lg border border-white/25 bg-white object-cover shadow-lg md:h-48 md:w-36"
+                    className="h-28 w-20 shrink-0 rounded-lg border border-white/25 bg-white object-cover shadow-lg sm:h-44 sm:w-32 md:h-48 md:w-36"
                     loading="lazy"
                   />
                   <div className="flex-1 space-y-2.5">
@@ -230,7 +233,7 @@ export function ChemPastAnalysisStudio({
                     <h2 className="text-base font-black leading-snug sm:text-xl">
                       {biblePdf.title}
                     </h2>
-                    <p className="text-xs leading-relaxed text-slate-200 sm:text-sm">
+                    <p className="hidden text-xs leading-relaxed text-slate-200 sm:block sm:text-sm">
                       センター試験（1990〜2020）の伝統ひっかけから、2025年過去最低平均点（45.34点）・2026年正答率30.1%のエステル化平衡定数トラップまで、試験直前15分で総点検できる凝縮バイブルPDFです。見開き2ページ表示・高精細印刷に対応しています。
                     </p>
                     <div className="flex flex-wrap gap-2.5 pt-1">
@@ -261,11 +264,11 @@ export function ChemPastAnalysisStudio({
             <section className="space-y-3">
               <div className="flex flex-wrap items-end justify-between gap-2">
                 <div>
-                  <h2 className="flex items-center gap-2 text-base font-black text-slate-900 sm:text-lg">
-                    <FileSpreadsheet className="text-sky-700" size={20} aria-hidden="true" />
+                  <h2 className="flex items-start gap-2 text-[15px] font-black leading-snug text-slate-900 sm:items-center sm:text-lg">
+                    <FileSpreadsheet className="mt-0.5 shrink-0 text-sky-700 sm:mt-0" size={20} aria-hidden="true" />
                     <span>共通テスト実戦模試 本番形式PDFパック（全8回・3分冊対応）</span>
                   </h2>
-                  <p className="text-xs text-slate-600">
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
                     表紙（注意事項・原子量表）＋SVG実験図表つき問題冊子・実寸A4横マークシート・ステップ詳解を個別または合本で印刷できます。
                   </p>
                 </div>
@@ -372,11 +375,11 @@ export function ChemPastAnalysisStudio({
             {/* セクションB：全6分野・全114単元「1単元1ページA4まとめプリント集」 */}
             <section className="space-y-3">
               <div>
-                <h2 className="flex items-center gap-2 text-base font-black text-slate-900 sm:text-lg">
-                  <BookOpen className="text-teal-700" size={20} aria-hidden="true" />
+                <h2 className="flex items-start gap-2 text-[15px] font-black leading-snug text-slate-900 sm:items-center sm:text-lg">
+                  <BookOpen className="mt-0.5 shrink-0 text-teal-700 sm:mt-0" size={20} aria-hidden="true" />
                   <span>分野別「全114単元 A4まとめプリント集」PDF（全6冊・1単元1ページ完結）</span>
                 </h2>
-                <p className="text-xs text-slate-600">
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
                   各単元の「重要公式・反応式」「比較整理テーブル」「共通テストの急所（ひっかけ注意）」を美しい1ページA4シートに凝縮。バインダー綴じ学習に最適です。
                 </p>
               </div>
@@ -477,7 +480,7 @@ export function ChemPastAnalysisStudio({
                       : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
                   }`}
                 >
-                  {tag === 'all' ? 'すべて (18)' : tag}
+                  {tag === 'all' ? `すべて (${CENTER_KYOTSU_TRAPS.length})` : tag}
                 </button>
               ))}
               <select
@@ -752,6 +755,9 @@ export function ChemPastAnalysisStudio({
             </section>
           </div>
         )}
+
+        {/* TAB 5: 2027予想 */}
+        {tab === 'yoso' && <ChemYosoPanel onStartUnit={onStartUnit} />}
       </main>
     </div>
   );

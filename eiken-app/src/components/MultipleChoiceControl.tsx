@@ -18,6 +18,7 @@ import React from 'react';
 import type { SubQuestion } from '../types/curriculum';
 import { formatText } from '../utils/textFormatter';
 import { optionCircledMark } from '../utils/questionDisplay';
+import { CIRCLED } from '../utils/questionLabel';
 import './quiz-compact.css';
 
 export interface MultipleChoiceControlProps {
@@ -378,13 +379,15 @@ export function MultipleChoiceControl({
               ) : body ? (
                 // マークは丸バッジで固定幅にし、英文は折り返して全文を読ませる。
                 // 「読む場所」と「押す場所」を1つにするのがこの表示の目的。
-                <span className="flex w-full items-start gap-2.5">
+                <span className="flex w-full items-start gap-2">
                   <span
-                    className={`shrink-0 text-[15px] md:text-base ${listeningMaterialsMobile ? 'leading-[1.4]' : 'leading-6'} ${
-                      struck ? 'text-gray-400' : isSelected ? 'text-white' : 'text-[#2C3E50]'
+                    data-choice-mark
+                    className={`inline-block w-[1.6em] shrink-0 text-left text-[17px] md:text-[17px] font-bold ${listeningMaterialsMobile ? 'leading-[1.4]' : 'leading-6'} ${
+                      struck ? 'text-gray-400' : isSelected ? 'text-[#8A5A00]' : 'text-[#2C3E50]'
                     }`}
+                    aria-hidden="true"
                   >
-                    {opt}
+                    {/^\d+$/.test(opt) ? (CIRCLED[Number(opt) - 1] ?? opt) : opt}
                   </span>
                   {/* 資料つきリスニング（スマホ）は行間を 24px→21px にして、2行の選択肢で 6px 稼ぐ。 */}
                   <span className={`min-w-0 flex-1 text-[15px] md:text-sm font-medium ${listeningMaterialsMobile ? 'leading-[1.4]' : 'leading-6'} break-words [overflow-wrap:anywhere] font-modern`}>

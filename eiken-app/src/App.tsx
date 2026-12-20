@@ -211,7 +211,7 @@ export default function App() {
   const [mockBackTo, setMockBackTo] = useState<'study' | 'chapters'>('study');
   const [writingInitialTaskKey, setWritingInitialTaskKey] = useState<string | null>(null);
   const [writingBackTo, setWritingBackTo] = useState<'study' | 'chapters'>('study');
-  const [pastAnalysisTab, setPastAnalysisTab] = useState<'pdfs' | 'traps' | 'timeline' | 'tactics'>('pdfs');
+  const [pastAnalysisTab, setPastAnalysisTab] = useState<'pdfs' | 'traps' | 'timeline' | 'tactics' | 'yoso'>('pdfs');
   const [pastAnalysisBackTo, setPastAnalysisBackTo] = useState<'study' | 'chapters' | 'mock'>('study');
   const [growthPage, setGrowthPage] = useState<GrowthPage>('overview');
   // 対戦 → 演習 → 対戦に戻る導線とスクロール位置は hooks/useBattleReturn.ts

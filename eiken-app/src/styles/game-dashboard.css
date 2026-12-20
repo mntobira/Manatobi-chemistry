@@ -118,7 +118,7 @@
 .arena-live-shell .notebook-paper{min-height:0;padding:8px;}
 .arena-live-stage{display:flex;flex-direction:column;min-height:0;flex:1;}
 .arena-question-area{min-height:150px;overflow:auto;flex:1;overscroll-behavior:contain;}
-.arena-question-prompt{max-height:clamp(90px,22dvh,240px);overflow:auto;overscroll-behavior:contain;}
+.arena-question-prompt{max-height:clamp(90px,33dvh,320px);overflow:auto;overscroll-behavior:contain;}
 .arena-live-stage>.arena-fighters{flex-shrink:0;min-height:70px;margin-bottom:4px;}
 .arena-live-stage .arena-fighter .relative,.arena-live-stage .arena-fighter.opponent>img{width:44px!important;height:44px!important;}
 .arena-live-stage #battle-live-feed{max-height:32px;overflow:auto;flex-shrink:0;}

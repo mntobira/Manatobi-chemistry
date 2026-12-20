@@ -2606,6 +2606,16 @@
     flex-wrap: wrap;
     row-gap: 6px;
   }
+  /* スマホ: 戻る/過去問分析/マスコットを1段目、タイトルは2段目に独立させて「大…」切れを防ぐ */
+  .em-select-page .unit-head { max-height: none; }
+  .em-select-page .unit-head-back { order: 1; }
+  .em-select-page [data-mock-open-past-bible] { order: 2; margin-left: auto; }
+  .em-select-page .unit-head-mascot { order: 3; }
+  .em-select-page .unit-head-title { order: 4; flex: 1 1 100%; }
+  .em-select-page .unit-head-title h2 { font-size: 18px !important; }
+  .em-select-page .unit-head-title p { display: none; }
+  .em-select-page .em-grade-pills { flex-wrap: wrap; overflow-x: visible; }
+  .em-select-page .em-grade-pill { min-height: 34px; padding: 4px 9px; font-size: 12.5px; }
   .em-kind-switch {
     width: 100%;
     order: 4;

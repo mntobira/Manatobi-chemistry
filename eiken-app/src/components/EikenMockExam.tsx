@@ -215,7 +215,7 @@ export function EikenMockExam({
   onGrade: (grade: EikenGrade) => void;
   onBack: () => void;
   onRunningChange?: (running: boolean) => void;
-  onOpenPastAnalysis?: (tab?: 'pdfs' | 'traps' | 'timeline' | 'tactics') => void;
+  onOpenPastAnalysis?: (tab?: 'pdfs' | 'traps' | 'timeline' | 'tactics' | 'yoso') => void;
   initialExamKind?: MockExamKind;
   backLabel?: string;
 }) {
