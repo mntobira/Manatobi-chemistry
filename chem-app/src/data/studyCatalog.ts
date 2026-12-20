@@ -18,7 +18,7 @@ export type StudyAction =
   | { kind: 'reading' }
   | { kind: 'writing' }                           // 実験考察・構造決定ラボ
   | { kind: 'mock' }                              // 共通テスト実戦 通し模試モード
-  | { kind: 'pastAnalysis'; initialTab?: 'pdfs' | 'traps' | 'timeline' | 'tactics' }; // 37年過去問分析＆PDF冊子スタジオ
+  | { kind: 'pastAnalysis'; initialTab?: 'pdfs' | 'traps' | 'timeline' | 'tactics' | 'yoso' }; // 37年過去問分析＆PDF冊子スタジオ
 
 export type StudyIcon = 'headphones' | 'pen' | 'letters' | 'book' | 'flask' | 'sigma' | 'globe' | 'briefcase';
 

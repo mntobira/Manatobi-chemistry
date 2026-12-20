@@ -371,3 +371,11 @@
   :root .sc-page .sc-chem-list .sc-card:not([data-has-kicker]) { min-height: 72px; }
   .sc-chem-list .sc-card:not([data-has-kicker]) .sc-title strong { font-size: 16px; }
 }
+
+/* 2026-12-20 化学コース一覧：タイトルと「◯単元・◯設問」の重なり対策。
+ * 行間 1.2 だと端末フォント（Windows の游ゴシック等）で字の上下がはみ出して次の行に被るため、
+ * 行間と行の間隔に余裕を持たせる。 */
+.sc-chem-list .sc-title strong { line-height: 1.4; padding-bottom: 1px; }
+.sc-chem-list .sc-kicker { line-height: 1.4; }
+.sc-chem-list .sc-meta small { line-height: 1.4; margin-top: 2px; }
+:root .sc-page .sc-chem-list .sc-card { row-gap: 2px; }

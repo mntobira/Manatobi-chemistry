@@ -41,7 +41,7 @@ interface ChapterSelectionProps {
   /** 分野画面から「実験考察・構造決定ラボ」を直接開く */
   onOpenWriting?: (taskKey: string) => void;
   /** 分野画面から「37年過去問分析＆PDF冊子スタジオ」を直接開く */
-  onOpenPastAnalysis?: (tab?: 'pdfs' | 'traps' | 'timeline' | 'tactics') => void;
+  onOpenPastAnalysis?: (tab?: 'pdfs' | 'traps' | 'timeline' | 'tactics' | 'yoso') => void;
 }
 
 export function ChapterSelection({

@@ -2,6 +2,7 @@
 import { type CSSProperties } from 'react';
 import { BattleText } from './BattleText';
 import { Check, RotateCcw } from 'lucide-react';
+import { CIRCLED } from '../../utils/questionLabel';
 import './battle-question.css';
 import type { BattleQuestion } from '../core/types';
 import { KANA_LAYOUT, kanaTextOf } from '../core/kanaKeyboard';
@@ -58,6 +59,9 @@ export function ChoiceAnswer({
   // ★図つき4択で選択肢が「①」〜「④」だけのとき★ 横一列に並べる（2026-10-01）。
   // 2×2 だと 320×568 で問題が少しスクロールしたため。ボタンの高さは 44px 以上のまま。
   const row4 = !!question.imageUrl && question.options.length === 4 && longest <= 3;
+  // 冊子の選択肢のように ①②③④ を左端に置く（選択肢の文字が既に記号で始まる/記号だけのときは付けない）
+  const showMarks = !row4 && question.options.length <= CIRCLED.length
+    && question.options.every((o) => !/^\s*[①-⑩]/.test(o) && o.trim().length > 3);
 
   return (
     <div className={`grid gap-2 ${row4 ? 'grid-cols-4' : single ? 'grid-cols-1' : 'grid-cols-2'}`} data-choice-row={row4 || undefined}>
@@ -92,7 +96,7 @@ export function ChoiceAnswer({
             disabled={answered || locked}
             onClick={() => onChoose(i)}
             // 英文法・英単語の選択肢は英語そのものなので、一人で学ぶと同じ 15px 太字で読みやすく
-            className={`flex min-w-0 min-h-[58px] items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2.5 text-center text-[13px] font-bold leading-snug shadow-sm transition active:scale-[0.97] disabled:active:scale-100`}
+            className={`flex min-w-0 min-h-[58px] items-center ${showMarks ? 'justify-start text-left' : 'justify-center text-center'} gap-1.5 rounded-2xl border-2 px-3 py-2.5 ${(question.subject === 'english_grammar' || question.subject === 'english_vocab') ? 'text-[15px] font-extrabold' : 'text-[13px] font-bold'} leading-snug shadow-sm transition active:scale-[0.97] disabled:active:scale-100`}
             // ★圏外のときだけ薄くする★
             // 解答済み（answered）では自分の選択を見せ続けたいので薄くしない。
             // 押せない理由（圏外）のときは、見た目でも伝わる必要がある。
@@ -103,8 +107,9 @@ export function ChoiceAnswer({
               opacity: locked && !answered ? 0.45 : 1,
             }}
           >
+            {showMarks && <span data-choice-mark aria-hidden="true" className="w-[1.5em] shrink-0 text-left text-[17px] font-black leading-none">{CIRCLED[i]}</span>}
             {correct && <Check size={15} style={{ color: CORRECT }} className="shrink-0" />}
-            <span>
+            <span className={showMarks ? 'min-w-0 flex-1' : undefined}>
               {reveal && (correct || picked) && <span className="mb-1 block text-xs font-black">{correct ? '正しい答え' : 'あなたの回答'}</span>}
               <BattleText text={option} subject={question.subject} />
             </span>
