@@ -177,16 +177,16 @@ export function BattleSubjectSelect({
       <p className="mb-2 text-sm font-bold" style={{ color: INK }}>出題範囲を選ぶ（最大{questionCount}問）</p>
       {unitError ? <div role="alert"><p>単元を読み込めませんでした。</p><BattleButton onClick={() => setRetry(n => n + 1)}>再読み込み</BattleButton></div>
         : !units ? <p role="status">単元を読み込んでいます…</p>
-        : <div className="grid grid-cols-2 gap-2" aria-label="単元一覧">
+        : <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="単元一覧">
           {!requireSpecificUnit && <button type="button" data-battle-unit="all" onClick={() => onPick(unitSubject, questionCount)}
-            className="col-span-2 min-h-[52px] rounded-2xl border-2 px-4 py-2 text-left font-black" style={{ borderColor: theme.accent, color: INK, background: theme.surface }}>
+            className="sm:col-span-2 min-h-[52px] rounded-2xl border-2 px-4 py-2 text-left font-black" style={{ borderColor: theme.accent, color: INK, background: theme.surface }}>
             全単元から出題<span className="ml-2 text-xs">{Math.min(questionCount, units.reduce((n, u) => n + u.count, 0))}問</span>
           </button>}
           {units.map(unit => <button key={unit.id} type="button" data-battle-unit={unit.id}
             onClick={() => pickUnit(unit.id)}
             className="min-h-[52px] min-w-0 rounded-2xl border-2 bg-white px-3 py-2 text-left" style={{ borderColor: LINE, color: INK }}
             aria-label={`${unit.title}（収録 ${unit.count}問・今回 ${Math.min(questionCount, unit.count)}問）`}>
-            <span className="block truncate text-sm font-black">{unit.title}</span>
+            <span className="block text-sm font-black leading-snug line-clamp-2 break-words">{unit.title}</span>
             <span className="mt-0.5 block text-xs" style={{ color: INK_SUB }}>今回 {Math.min(questionCount, unit.count)}問<span className="opacity-70">／{unit.count}</span></span>
           </button>)}
         </div>}
