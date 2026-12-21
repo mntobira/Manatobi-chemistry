@@ -19,13 +19,13 @@ const probe = (over: Partial<Probe> & Record<string, unknown> = {}): Probe =>
   ({ text: '【短い問題】\n次の記述の正誤を答えよ。', subQuestions: [sub()], ...over }) as unknown as Probe;
 
 describe('化学の演習UIモード判定（従来デッキ / 英文解釈型）', () => {
-  it('短い文・4択の正誤問題は従来のデッキ表示', () => {
-    expect(chemPresentationMode(probe())).toBe('deck');
+  it('短い文・4択の正誤問題も読解型（1画面分割だと選択肢が収まらないため）', () => {
+    expect(chemPresentationMode(probe())).toBe('reading');
   });
 
   it('図があり本文もある問題は読解型（本文と図を同時に大きく見る）', () => {
     const p = probe({
-      text: '【状態図】\n' + '図1は純物質の圧力と温度の状態図であり、実線の融解曲線と破線の融解曲線を示している。三重点と臨界点を図から読み取り、沸点と融点の圧力依存性を考えよ。',
+      text: '【状態図】\n図1は純物質の圧力と温度の状態図であり、実線の融解曲線と破線の融解曲線を示している。三重点と臨界点を図から読み取り、沸点と融点の圧力依存性を考えよ。',
       chemFigures: [{ url: '/x.png', label: '図1', caption: '' }],
     });
     expect(chemModeMetrics(p).hasVisual).toBe(true);
@@ -49,10 +49,9 @@ describe('化学の演習UIモード判定（従来デッキ / 英文解釈型�
     expect(chemPresentationMode(probe({ subQuestions: [] }))).toBe('deck');
   });
 
-  it('PCでは小問が2つ以上なら読解型にして右ペインの縦溢れを防ぐ', () => {
+  it('選択式の複数小問は画面幅にかかわらず読解型', () => {
     const p = probe({ subQuestions: [sub({ id: 's1' }), sub({ id: 's2' })] });
-    expect(chemPresentationMode(p, { desktop: true })).toBe('reading');
-    expect(chemPresentationMode(p)).toBe('deck');
+    expect(chemPresentationMode(p)).toBe('reading');
   });
 
   it('実データ：問題文の先頭に管理用タイトルを付けない', () => {
@@ -70,15 +69,14 @@ describe('化学の演習UIモード判定（従来デッキ / 英文解釈型�
     expect(count).toBeGreaterThanOrEqual(454);
   });
 
-  it('実データ：短文はデッキ、長文・図表は読解型に振り分ける', () => {
+  it('実データ：選択式は読解型、非選択式のみ従来表示', () => {
     const counts = { deck: 0, reading: 0 };
     for (const spec of ALL_CHEM_CHAPTER_SPECS) {
       for (const prob of spec.problems) counts[chemPresentationMode(chemProblemToCurriculum(prob))]++;
     }
     const total = counts.deck + counts.reading;
     expect(total).toBeGreaterThanOrEqual(454);
-    expect(counts.deck / total).toBeGreaterThan(0.1);
-    expect(counts.reading / total).toBeGreaterThan(0.25);
+    expect(counts.reading / total).toBeGreaterThan(0.7);
     expect(counts.reading + counts.deck).toBe(total);
   });
 });

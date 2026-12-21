@@ -16,6 +16,12 @@ export interface SummaryEnv {
   /** 表のセルの中 */
   inCell: boolean;
   redSheet: boolean;
+  /** 囲み枠（Point など）の入れ子の深さ */
+  depth?: number;
+  /** 1行に縮めて収める処理（FitLine）をしない（図のラベル用） */
+  noFit?: boolean;
+  /** 下線の飾りをつけない（見出しカードなど） */
+  noUl?: boolean;
 }
 
 export const DEFAULT_ENV: SummaryEnv = {
@@ -27,6 +33,7 @@ export const DEFAULT_ENV: SummaryEnv = {
   inBox: false,
   inCell: false,
   redSheet: false,
+  depth: 0,
 };
 
 export const EnvContext = createContext<SummaryEnv>(DEFAULT_ENV);
