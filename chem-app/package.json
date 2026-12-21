@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000 --mode chem",
-    "prebuild:seq": "tsx scripts/prebuild-sequential.ts",
-    "build": "node scripts/check-target.mjs && tsx scripts/prebuild-sequential.ts && UV_THREADPOOL_SIZE=1 GOMAXPROCS=1 NODE_OPTIONS='--max-semi-space-size=8' vite build --mode chem && tsx scripts/postbuild-sequential.ts",
-    "build:demo": "tsx scripts/prebuild-sequential.ts && UV_THREADPOOL_SIZE=1 GOMAXPROCS=1 NODE_OPTIONS='--max-semi-space-size=8' vite build --mode chem && tsx scripts/postbuild-sequential.ts",
-    "build:vercel": "tsx scripts/build-chemistry-wordbook.ts && node scripts/check-target.mjs --production && tsx scripts/prebuild-sequential.ts && UV_THREADPOOL_SIZE=1 GOMAXPROCS=1 NODE_OPTIONS='--max-semi-space-size=8' vite build --mode chem.production && tsx scripts/postbuild-sequential.ts",
+    "prebuild:seq": "./node_modules/.bin/tsx scripts/prebuild-sequential.ts",
+    "build": "node scripts/check-target.mjs && ./node_modules/.bin/tsx scripts/prebuild-sequential.ts && UV_THREADPOOL_SIZE=1 GOMAXPROCS=1 NODE_OPTIONS='--max-semi-space-size=8' node --max-old-space-size=680 node_modules/vite/bin/vite.js build --mode chem && ./node_modules/.bin/tsx scripts/postbuild-sequential.ts",
+    "build:demo": "./node_modules/.bin/tsx scripts/prebuild-sequential.ts && UV_THREADPOOL_SIZE=1 GOMAXPROCS=1 NODE_OPTIONS='--max-semi-space-size=8' node --max-old-space-size=680 node_modules/vite/bin/vite.js build --mode chem && ./node_modules/.bin/tsx scripts/postbuild-sequential.ts",
+    "build:vercel": "./node_modules/.bin/tsx scripts/build-chemistry-wordbook.ts && node scripts/check-target.mjs --production && ./node_modules/.bin/tsx scripts/prebuild-sequential.ts && UV_THREADPOOL_SIZE=1 GOMAXPROCS=1 NODE_OPTIONS='--max-semi-space-size=8' node --max-old-space-size=680 node_modules/vite/bin/vite.js build --mode chem.production && ./node_modules/.bin/tsx scripts/postbuild-sequential.ts",
     "generate:materials": "tsx scripts/build-chemistry-wordbook.ts",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node --max-old-space-size=680 node_modules/typescript/bin/tsc --noEmit",
     "test": "vitest run tests/*.test.ts --maxWorkers=1",
     "test:rules": "node --test tests/firestore-rules.test.mjs",
     "test:sdk": "tsx tests/firebase-sdk.emulator.ts"

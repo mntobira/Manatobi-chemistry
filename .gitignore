@@ -57,8 +57,6 @@ check.mjs
 # Crash dumps and temporary original verification bundles
 core
 core.*
-# This is application source, not a crash dump.
-!chem-app/src/battle/core/
 .reference-preview/
 
 # Offline authoring diagnostics and third-party reference images (not app assets)

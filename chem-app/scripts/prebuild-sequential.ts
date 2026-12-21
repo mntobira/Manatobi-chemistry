@@ -9,12 +9,8 @@
  */
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
-
-const requireFromHere = createRequire(import.meta.url);
-const requireFromVite = createRequire(requireFromHere.resolve('vite/package.json'));
-const { buildSync } = requireFromVite('esbuild') as typeof import('esbuild');
+import { buildSync } from 'esbuild';
 
 const ROOT = process.cwd();
 const CACHE_DIR = resolve(ROOT, '.vite-seq-cache');
@@ -71,7 +67,7 @@ const aliasMap: Record<string, string> = {
 // Prebundle exact used Firebase symbols into ONE shared browser ESM (eliminates ~280 @firebase/* Rollup modules + 1.14MB common.esm.js!)
 const firebaseSharedEntry = resolve(CACHE_DIR, '_firebase-shared-entry.js');
 const firebaseSharedOut = resolve(CACHE_DIR, 'firebase-shared.mjs');
-const fbAppSymbols = ['initializeApp', 'getApps', 'getApp'] as const;
+const fbAppSymbols = ['initializeApp', 'getApps'] as const;
 const fbAuthSymbols = [
   'EmailAuthProvider',
   'FacebookAuthProvider',
@@ -79,7 +75,6 @@ const fbAuthSymbols = [
   'GoogleAuthProvider',
   'OAuthCredential',
   'OAuthProvider',
-  'PhoneAuthProvider',
   'RecaptchaVerifier',
   'TwitterAuthProvider',
   'applyActionCode',

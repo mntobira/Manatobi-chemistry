@@ -244,6 +244,7 @@ export function ChemReadingView({
           ) : sub ? (
             <div className="crq-q" key={sub.id} ref={qRef}>
               <p className="crq-prompt" data-crq-prompt>
+                <span className="crq-qno">{markers[page - 1] || `問${page}`}</span>
                 <span>{prompt ? formatText(prompt) : '正しいものを選べ。'}</span>
               </p>
               <div className="crq-choices" data-crq-choices>{renderMultipleChoiceControl(sub)}</div>

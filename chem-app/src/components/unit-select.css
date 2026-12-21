@@ -14,15 +14,15 @@
 @media (max-width: 360px) { .chapter-route .unit-head-back span { display: none; } .chapter-route .unit-head-back { padding: 0 12px; } }
 
 /* タブ：12px以上・高さを抑える */
-.chapter-route .chapter-index { margin-bottom: 8px; }
+.chapter-route .chapter-index { margin-bottom: 4px; }
 .chapter-route .chapter-index [role=tab] { min-height: 52px; }
 .chapter-route .chapter-index [role=tab] > span:first-child { font-size: 12px !important; }
 .chapter-route .chapter-index [role=tab] > span:nth-child(2) { font-size: 13px; }
 .chapter-route .chapter-tab-status { font-size: 12px; }
 
 /* パネル：見出しを小さく、一覧が主役 */
-.chapter-route #chapter-tab-panel { padding: 10px; }
-.chapter-route #chapter-tab-panel > div:first-child { margin-bottom: 8px; padding-bottom: 8px; }
+.chapter-route #chapter-tab-panel { padding: 8px 10px 10px; }
+.chapter-route #chapter-tab-panel > div:first-child { margin-bottom: 6px; padding-bottom: 6px; }
 .chapter-route #chapter-tab-panel > div:first-child p { font-size: 12px; }
 .chapter-route #chapter-tab-panel > div:first-child h3 { font-size: 15px; }
 .chapter-route #chapter-tab-panel > div:first-child button { min-height: 44px; font-size: 12px; }

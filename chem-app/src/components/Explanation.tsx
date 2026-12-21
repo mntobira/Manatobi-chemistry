@@ -16,6 +16,7 @@ import { renderExplanationAnswerItem } from './explanation/ExplanationAnswerItem
 import { ExplanationHeader } from './explanation/ExplanationHeader';
 import { ProblemStatement } from './explanation/ProblemStatement';
 import { ChemSummaryPrint } from './ChemSummaryPrint';
+import { chapterHasSummary } from '../chemistry/summaryPrintMap';
 import { ChemExplanationView } from './explanation/ChemExplanationView';
 
 
@@ -499,10 +500,10 @@ export function Explanation({ mode: initialMode, chapter, answers, onBack, onRet
           isLastQuestion={isLastQuestion}
           onReturnToBattle={onReturnToBattle}
           reviewNav={reviewNav}
-          onOpenSummaryPrint={chapter.summarySheet ? () => setSummaryModalOpen(true) : undefined}
+          onOpenSummaryPrint={chapterHasSummary(chapter) ? () => setSummaryModalOpen(true) : undefined}
           focusSubQuestionId={focusSubQuestionId ?? null}
         />
-        {summaryModalOpen && chapter.summarySheet && (
+        {summaryModalOpen && chapterHasSummary(chapter) && (
           <ChemSummaryPrint
             chapter={chapter}
             questionCount={allQuestions.length}
@@ -596,10 +597,10 @@ export function Explanation({ mode: initialMode, chapter, answers, onBack, onRet
         onBack={onBack}
         onNextQuestion={onNextQuestion}
         isLastQuestion={isLastQuestion}
-        onOpenSummaryPrint={chapter.summarySheet ? () => setSummaryModalOpen(true) : undefined}
+        onOpenSummaryPrint={chapterHasSummary(chapter) ? () => setSummaryModalOpen(true) : undefined}
       />
       )}
-      {summaryModalOpen && chapter.summarySheet && (
+      {summaryModalOpen && chapterHasSummary(chapter) && (
         <ChemSummaryPrint
           chapter={chapter}
           questionCount={allQuestions.length}

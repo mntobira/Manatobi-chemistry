@@ -112,7 +112,7 @@ export function ExplanationHeader({ chapter, questions, singleQuestionIndex, reo
               {/* カテゴリだけは長さが可変なので、1行に収める調整役にする。
                   min-w-0 + truncate で「余った幅ぶんだけ表示」になる。 */}
               <div className={`font-bold truncate ${
-                reorderMobile ? 'hidden' : 'text-xs md:text-sm max-w-[120px] sm:max-w-[200px]'
+                reorderMobile ? 'text-xs min-w-0 flex-1' : 'text-xs md:text-sm max-w-[120px] sm:max-w-[200px]'
               } ${
                 'text-gray-800'
               }`}>
