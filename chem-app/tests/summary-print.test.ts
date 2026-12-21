@@ -6,7 +6,7 @@ import {
   getSummaryPrintUnits,
   hasSummaryPrint,
 } from '../src/chemistry/summaryPrintMap';
-import { groupBlocks, paginate } from '../src/chemistry/summaryPaginate';
+import { groupBlocks, paginate, splitBoxes } from '../src/chemistry/summaryPaginate';
 import type { SummaryBlock, SummaryUnitData } from '../src/chemistry/summaryPrint.types';
 
 const UNIT_DIR = join(__dirname, '../src/chemistry/summaryPrint/units');
@@ -103,6 +103,18 @@ describe('まとめプリント（docx 文字起こし・ネイティブ表示�
     expect(groups.flat()).toEqual([0, 1, 2]);
     const pages = paginate(groups.map(() => 100), 150);
     expect(pages.flat()).toEqual(groups.map((_, i) => i));
+    expect(paginate([30, 400], 150)).toEqual([[0], [1]]);
+    expect(paginate([60, 60, 60], 150)).toEqual([[0, 1], [2]]);
+    expect(paginate([130, 400], 150)).toEqual([[0], [1]]);
+
+    const para = (t: string) => ({ t: 'p', r: [{ sz: 12, t }], msz: 12 });
+    const box = {
+      t: 'tbl', cols: [500], bd: 'all',
+      rows: [{ cells: [{ gi: 0, cs: 1, bl: [para('a'), para('b'), para('c')] }] }],
+    } as unknown as SummaryBlock;
+    const out = splitBoxes([para('x') as unknown as SummaryBlock, box]);
+    expect(out).toHaveLength(4);
+    expect(out.slice(1).map(b => b.t === 'tbl' ? b.seg : '')).toEqual(['first', 'mid', 'last']);
     expect(pages.length).toBeGreaterThan(1);
   });
 });

@@ -594,12 +594,12 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
     mobileAnsIdx,
   });
 
-  // 読解型UIを使うか（スマホ・化学・選択式のみ・文章/図/選択肢が多い問題）。キーボード表示中は従来どおり。
+  // 化学の選択式問題は読解型UIに統一（キーボード表示中のモバイルは従来どおり）。
   const chemReadingMobile =
     (isDesktop || !keyboardVisible) &&
     Boolean(currentQuestion?.isChemistryProblem) &&
     currentQuestion !== undefined &&
-    chemPresentationMode(currentQuestion, { desktop: isDesktop }) === 'reading';
+    chemPresentationMode(currentQuestion) === 'reading';
 
   // ────────────────────────────────────────────────────────────────
   // リスニング：回のはじまりに「問題の説明ページ」を出す

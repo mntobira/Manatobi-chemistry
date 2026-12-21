@@ -7,10 +7,10 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, BookOpenCheck, ChevronLeft, ChevronRight, Eye, EyeOff, ListOrdered, X } from 'lucide-react';
 import { loadSummaryUnit } from '../chemistry/summaryPrintMap';
-import { groupBlocks, paginate } from '../chemistry/summaryPaginate';
+import { groupBlocks, paginate, splitBoxes, splitTableRows } from '../chemistry/summaryPaginate';
 import type { SummaryPrintUnit, SummaryUnitData } from '../chemistry/summaryPrint.types';
 import type { Chapter } from '../types/curriculum';
-import { TopBlock } from './summary/SummaryBlocks';
+import { TopBlock, splitCanvases, splitCardTables } from './summary/SummaryBlocks';
 import { DEFAULT_ENV, EnvContext, type SummaryEnv } from './summary/summaryEnv';
 
 export interface ChemSummaryDocPrintProps {
@@ -96,15 +96,21 @@ export function ChemSummaryDocPrint({
   const sheetW = size ? Math.min(size.w - SIDE * 2, 760) : 0;
   const PAD = size && size.w < 520 ? 10 : 18;
   const innerW = Math.max(200, sheetW - PAD * 2);
-  const budget = size ? Math.max(200, size.h - 16 - PAD * 2) : 0;
+  // 余白: main の上下 16 + シート下の余白 10 + 影・端数の安全分 6（ここを超えるとスクロールが出るので厳しめに取る）
+  const budget = size ? Math.max(200, size.h - 32 - PAD * 2) : 0;
   const env = useMemo<SummaryEnv>(() => envFor(innerW, redSheet), [innerW, redSheet]);
   const measureEnv = useMemo<SummaryEnv>(() => envFor(innerW, false), [innerW]);
 
   const loaded = units.every(u => datas[u.id]);
-  const groupsByUnit = useMemo(
-    () => units.map(u => (datas[u.id] ? groupBlocks(datas[u.id].blocks) : [])),
+  // 大きな枠（Point など）は断片に分けて、ページをまたげるようにする（スクロールさせない）
+  const blocksByUnit = useMemo(
+    () => units.map(u => (datas[u.id] ? splitTableRows(splitCardTables(splitCanvases(splitBoxes(datas[u.id].blocks)))) : [])),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [datas, unitKey],
+  );
+  const groupsByUnit = useMemo(
+    () => blocksByUnit.map(bl => groupBlocks(bl)),
+    [blocksByUnit],
   );
 
   // 隠し領域で各かたまりの高さを測り、1画面に収まるページに区切る
@@ -137,9 +143,22 @@ export function ChemSummaryDocPrint({
     let alive = true;
     fonts?.ready.then(() => alive && compute());
     const t = window.setTimeout(compute, 400);
+    // 図の読み込みが終わると高さが変わるので、そのたびに区切り直す（ページ内スクロールを出さない）
+    const rootEl = measureRef.current;
+    let debounce = 0;
+    const later = () => {
+      window.clearTimeout(debounce);
+      debounce = window.setTimeout(() => alive && compute(), 60);
+    };
+    rootEl.addEventListener('load', later, true);
+    const ro = new ResizeObserver(later);
+    Array.from(rootEl.children).forEach(ch => ro.observe(ch));
     return () => {
       alive = false;
       window.clearTimeout(t);
+      window.clearTimeout(debounce);
+      rootEl.removeEventListener('load', later, true);
+      ro.disconnect();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded, size, innerW, budget, groupsByUnit]);
@@ -174,6 +193,7 @@ export function ChemSummaryDocPrint({
     'inline-flex h-8 shrink-0 items-center gap-0.5 rounded-full border px-2.5 text-[11px] font-extrabold transition disabled:cursor-default disabled:opacity-30';
   const cur_ = cur ?? { unit: curUnit, indexInUnit: 0, countInUnit: 1, blocks: [], unitIndex: 0 };
   const curData = datas[cur_.unit.id];
+  const curBlocks = blocksByUnit[cur_.unitIndex] ?? [];
 
   return (
     <div
@@ -355,11 +375,11 @@ export function ChemSummaryDocPrint({
               key={`${cur.unit.id}:${cur.indexInUnit}`}
               data-chem-summary-sheet
               data-chem-summary-native
-              className="mx-auto rounded-md bg-white text-[#111827] shadow-sm ring-1 ring-black/5"
-              style={{ width: sheetW, padding: PAD, fontFamily: '"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic","Meiryo",sans-serif' }}
+              className="font-modern mx-auto rounded-[20px] bg-[#FFFEFA] text-[#2E2A33] ring-1 ring-[#E6DEC8]"
+              style={{ width: sheetW, padding: PAD, boxShadow: '0 1px 0 #fff inset, 0 6px 0 -1px #E9DFC9, 0 10px 22px -8px rgba(80,60,30,.22)', marginBottom: 10 }}
             >
               {cur.blocks.map(bi => (
-                <TopBlock key={bi} b={curData.blocks[bi]} />
+                <TopBlock key={bi} b={curBlocks[bi]} />
               ))}
             </article>
           </EnvContext.Provider>
@@ -380,7 +400,7 @@ export function ChemSummaryDocPrint({
                 groupsByUnit[ui].map((g, gi) => (
                   <div key={`${u.id}:${gi}`} data-mu={ui} data-mg={gi} style={{ display: 'flow-root' }}>
                     {g.map(bi => (
-                      <TopBlock key={bi} b={datas[u.id].blocks[bi]} />
+                      <TopBlock key={bi} b={blocksByUnit[ui][bi]} />
                     ))}
                   </div>
                 )),

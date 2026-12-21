@@ -4,7 +4,9 @@
  *  - 文章・表 …… 画面幅に合わせて折り返す（文字は読みやすい大きさ）
  *  - 図（図形・吹き出し・矢印・手書き線）…… docx の座標どおりのステージに置き、幅に合わせて縮尺
  */
-import { Fragment, useContext, type CSSProperties, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { BookOpen, ZoomIn } from 'lucide-react';
+import { Fragment, useContext, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { renderLatex } from '../../utils/mathTypeset';
 import { summaryMediaUrl } from '../../chemistry/summaryPrintMap';
 import type {
@@ -22,8 +24,13 @@ import { EnvContext, useEnv, type SummaryEnv } from './summaryEnv';
 import { Mask } from './summaryMask';
 import { GorohBox, PeriodicTableSvg, VideoLink } from './summaryNative';
 import { ShapeGeometry } from './summaryShapes';
+import { NativeFigure, NoteBox, StateChangeDiagram } from './summaryFigures';
+import { hasText as hasTextPara, runsText, isFigureBlock, isStateChangeTable, nativeFigureKind, noteShapes, shapeText, splitFigureFlow } from './summaryClassify';
 
 const PAGE_PT = 523.3;
+
+import { C, JP_WRAP } from './summaryTheme';
+import { splitBoxes } from '../../chemistry/summaryPaginate';
 const HL: Record<string, string> = {
   yellow: '#FFF200',
   cyan: '#00FFFF',
@@ -46,11 +53,9 @@ export function hasShapes(b: SummaryBlock | readonly SummaryBlock[]): boolean {
   return false;
 }
 
+/** 作図（座標が意味を持つ図）を含むブロックだけを「ステージ」で表示する。それ以外は通常の折り返し表示。 */
 function isStageBlock(b: SummaryBlock): boolean {
-  if (b.t === 'cv') return true;
-  if (b.t === 'p') return (b.sh ?? []).length > 0 && (b.sh ?? []).some(a => a.k !== 'img');
-  if (b.t === 'tbl') return b.rows.some(r => r.cells.some(c => c.bl.some(isStageBlock) || c.bl.some(x => x.t === 'p' && (x.sh ?? []).length > 0)));
-  return false;
+  return isFigureBlock(b);
 }
 
 /* ---------- 文字 ---------- */
@@ -61,7 +66,9 @@ function fontPx(sz: number, env: SummaryEnv): number {
 
 function RunView({ run, env }: { run: SummaryRun; env: SummaryEnv }) {
   if ('m' in run) {
-    const html = renderLatex(run.m, { displayMode: Boolean(run.disp) });
+    // 全角の括弧に \left / \right が付いていると KaTeX が読めないので、半角の括弧に直して組む
+    const tex = run.m.replace(/\\left\s*（/g, '\\left(').replace(/\\right\s*）/g, '\\right)');
+    const html = renderLatex(tex, { displayMode: Boolean(run.disp) });
     const fs = fontPx(run.sz, env);
     return (
       <span
@@ -86,19 +93,46 @@ function RunView({ run, env }: { run: SummaryRun; env: SummaryEnv }) {
   const deco: string[] = [];
   if (t.u) {
     deco.push('underline');
-    if (t.u === 'w') style.textDecorationStyle = 'wavy';
-    else if (t.u === 'd') style.textDecorationStyle = 'double';
-    else style.textDecorationStyle = 'solid';
-    if (t.u === 't') style.textDecorationThickness = Math.max(2, base * 0.14);
-    style.textUnderlineOffset = t.u === 'w' ? '0.18em' : '0.15em';
+    style.textDecorationStyle = 'solid';
+    style.textDecorationColor = t.h ? '#1F1B24' : undefined;
+    style.textDecorationThickness = t.u === 't' ? Math.max(2, base * 0.12) : Math.max(1.5, base * 0.1);
+    style.textUnderlineOffset = '0.2em';
+    style.textDecorationSkipInk = 'none';
   }
   if (t.st) deco.push('line-through');
   if (deco.length) style.textDecorationLine = deco.join(' ');
   if (t.sh) style.background = '#E7E6E6';
   if (t.hl) style.background = HL[t.hl] ?? t.hl;
   if (t.bd) {
-    style.border = '1px solid #222';
-    style.padding = '0 0.2em';
+    style.border = '1px solid #3B3640';
+    style.padding = '0 0.28em';
+    style.borderRadius = 3;
+    style.background = style.background ?? '#fff';
+  }
+  if ((t as SummaryTextRun & { gl?: 1 }).gl && !env.stage) {
+    // 「＝…」の補足は本文より少し小さく・淡く。1行に収まらないときは、まとまりのまま次の行へ
+    style.whiteSpace = 'nowrap';
+    style.fontSize = base * 0.88;
+    style.color = style.color ?? C.muted;
+    style.display = 'inline-block';
+    style.fontWeight = 500;
+    style.marginLeft = '0.45em';
+    style.fontFeatureSettings = '"palt" 0';
+  }
+  // 用語・ラベルは途中で折り返さない（「ケルビ／ン」のような割れ方を防ぐ）
+  if ((t.h || t.bd) && !env.stage && t.t.length <= (env.inCell ? 4 : 10)) {
+    style.whiteSpace = 'nowrap';
+    if (t.bd) style.display = 'inline-block';
+  }
+  if (t.sh && t.t.trim() === 'Point' && !env.stage) {
+    return (
+      <span
+        style={{ display: 'inline-flex', alignItems: 'center', gap: 4, border: '1.5px solid #2B2B2B', borderRadius: 5, padding: '0 8px 0 6px', fontWeight: 800, background: '#fff', marginRight: 4, fontSize: base * 0.95 }}
+      >
+        <BookOpen size={Math.round(base * 0.9)} color="#2BB0ED" aria-hidden="true" />
+        Point
+      </span>
+    );
   }
   let inner: ReactNode = t.t;
   if (t.rb) inner = <ruby>{t.t}<rt style={{ fontSize: base * 0.5 }}>{t.rb}</rt></ruby>;
@@ -107,26 +141,91 @@ function RunView({ run, env }: { run: SummaryRun; env: SummaryEnv }) {
 }
 
 function lineHeightOf(p: SummaryPara, env: SummaryEnv): string | number {
-  if (!env.stage) return env.inCell ? 1.5 : 1.62;
+  if (!env.stage) return env.inCell ? 1.5 : 1.58;
   if (env.inBox) return 1.32;
   const sz = p.msz;
   return `${sz > 14 ? Math.ceil((sz * 1.15) / 18) * 18 : 18}px`;
 }
 
+/** 見出しの大きさ（pt 相当。fontPx で画面の倍率がかかる） */
+const HEAD_SZ = { part: 15.6, sec: 13.6, sub: 12.5 } as const;
+
 function prepRuns(p: SummaryPara, env: SummaryEnv): SummaryRun[] {
   if (env.stage) return p.r;
   const runs = p.r.map(r => ({ ...r })) as SummaryRun[];
-  // 位置合わせ用の長い空白を詰める
-  for (const r of runs) {
-    if ('t' in r && !r.h) r.t = r.t.replace(/[\u3000 ]{3,}/g, '\u3000\u3000');
+  // 見出しは Word の飾り（囲み罫・二重線）をやめ、アプリの見出しの大きさ・太さにそろえる
+  if (p.h && !env.inCell) {
+    for (const r of runs) {
+      if (!('t' in r)) continue;
+      delete r.bd;
+      delete r.u;
+      r.b = 1;
+      if (!r.v) r.sz = HEAD_SZ[p.h];
+    }
   }
+  // 「❶　用語」の全角空白は、アプリの表示では狭い空きに
+  for (const r of runs) {
+    if ('t' in r && !r.h) r.t = r.t.replace(/^([❶-❿①-⑳➀-➉])[\u3000 ]+$/, '$1\u2009');
+  }
+  // 同じ書式で続いている文字は1つにまとめる（Word の編集履歴で細切れになっているため）
+  for (let i = runs.length - 2; i >= 0; i--) {
+    const a = runs[i], b = runs[i + 1];
+    if ('t' in a && 't' in b && !a.h && !b.h && !a.rb && !b.rb) {
+      const { t: _ta, ...ka } = a;
+      const { t: _tb, ...kb } = b;
+      if (JSON.stringify(ka) === JSON.stringify(kb)) {
+        a.t += b.t;
+        runs.splice(i + 1, 1);
+      }
+    }
+  }
+  // 「＝…」「⇒…」など行末の補足は、手前の空白を詰め、折り返すときも「＝」の直前でまとめて次の行へ送る
+  for (const r of runs) {
+    if ('t' in r && !r.h) r.t = r.t.replace(/[\u3000 ]+(?=[＝⇒])/g, ' ');
+  }
+  {
+    for (let i = 0; i < runs.length; i++) {
+      const r = runs[i];
+      if (!('t' in r) || r.h || r.v || i !== runs.length - 1) continue;
+      const m = r.t.match(/^(.*?[^＝⇒\s]) ?([＝⇒][^＝⇒]{1,18})$/);
+      if (m && !m[1].includes('\n')) {
+        const tail = { ...r, t: m[2], gl: 1 } as SummaryTextRun & { gl?: 1 };
+        r.t = m[1];
+        runs.splice(i + 1, 0, tail);
+        i++;
+      }
+    }
+  }
+  // Word の位置合わせ用の空白は、アプリの表示では不要（字下げ・桁揃えをやめる）
+  for (const r of runs) {
+    if ('t' in r && !r.h) r.t = r.t.replace(/[\u3000 ]{3,}/g, '\u3000');
+  }
+  // 「用語…説明　用語…説明」と1行に並んでいる定義は、定義ごとに行を分ける
+  if (!env.inCell) {
+    for (let i = 0; i + 2 < runs.length; i++) {
+      const a = runs[i], b = runs[i + 1], c = runs[i + 2];
+      if ('t' in a && !a.h && /[^\u3000 ][\u3000 ]+$/.test(a.t) && 't' in b && b.h && 't' in c && /^…/.test(c.t)) {
+        a.t = a.t.replace(/[\u3000 ]+$/, '\n');
+      }
+    }
+  }
+  const first = runs[0];
+  if (first && 't' in first && !first.h && !p.al) first.t = first.t.replace(/^[\u3000 ]+/, '');
   if (env.inCell) {
-    const first = runs[0];
-    if (first && 't' in first) first.t = first.t.replace(/^[\u3000 ]{2,}/, '');
     const last = runs[runs.length - 1];
     if (last && 't' in last) last.t = last.t.replace(/[\u3000 ]+$/, '');
   }
   return runs;
+}
+
+/** 「①」「・」「※」「例)」などで始まる行は、折り返し時だけ頭をそろえる（ぶら下げ） */
+const MARKER_RE = /^(?:[①-⑳❶-❿➀-➉・※●○■□▶▷◆◇]|\(\d+\)|（\d+）|例[)）]|\d+[.．、])/;
+function hangOf(p: SummaryPara): number {
+  const r0 = p.r[0];
+  if (!r0 || !('t' in r0)) return 0;
+  const m = r0.t.replace(/^[\u3000 ]+/, '').match(MARKER_RE);
+  if (!m) return 0;
+  return m[0].length >= 2 ? 1.45 : 1.0;
 }
 
 /** 図形の「四角形に回り込む」指定：左右に寄った図形は片側だけ避け、図の途中にあるものは本文を図の下へ送る */
@@ -137,7 +236,7 @@ function wrapSpacers(sh: readonly SummaryAnchor[], env: SummaryEnv): ReactNode {
   const middle = wraps.some((a, i) => lefts[i] > 40 && lefts[i] + a.w < env.availPt - 40);
   if (middle) {
     const bottom = Math.max(...sh.filter(a => a.k !== 'ink').map(a => a.y + a.h)) + 2;
-    return <span key="wrap-all" aria-hidden="true" style={{ float: 'left', width: env.availPt, height: bottom, pointerEvents: 'none' }} />;
+    return <span key="wrap-all" aria-hidden="true" data-chem-spacer style={{ float: 'left', width: env.availPt, height: bottom, pointerEvents: 'none' }} />;
   }
   return wraps.map((a, i) => {
     const left = lefts[i];
@@ -147,10 +246,83 @@ function wrapSpacers(sh: readonly SummaryAnchor[], env: SummaryEnv): ReactNode {
       <span
         key={`wrap${i}`}
         aria-hidden="true"
+        data-chem-spacer
         style={{ float: right ? 'right' : 'left', width, height: Math.max(0, a.y + a.h + 2), pointerEvents: 'none' }}
       />
     );
   });
+}
+
+/**
+ * 1行で読ませたい短い行は、画面幅に合わせて文字をわずかに縮めて1行に収める。
+ * 縮めすぎて読みにくくなる場合（minScale 未満）だけ、通常どおり折り返す。
+ */
+function FitLine({ minScale, minPx = 0, deps, children }: { minScale: number; minPx?: number; deps: readonly unknown[]; children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const host = el?.parentElement;
+    if (!el || !host) return;
+    const range = document.createRange();
+    const textWidth = () => {
+      range.selectNodeContents(el);
+      return range.getBoundingClientRect().width;
+    };
+    const run = () => {
+      // 1) 折り返す状態で、置ける幅を測る
+      el.style.zoom = '';
+      el.style.whiteSpace = '';
+      const cs = getComputedStyle(host);
+      const cw = host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (cw <= 0) return;
+      // 2) 折り返さない状態で、1行にしたときの幅を測る
+      el.style.whiteSpace = 'nowrap';
+      let w = textWidth();
+      if (w <= cw + 0.5) {
+        el.style.whiteSpace = '';
+        return;
+      }
+      // 3) 縮める。縮小後の実測幅が置ける幅を超えるなら、収まるまで少しずつ追加で縮める
+      let z = 1;
+      const fontPx = parseFloat(getComputedStyle(el).fontSize) || 13;
+      let prev = Infinity;
+      for (let i = 0; i < 14 && w > cw + 0.5; i++) {
+        // 文字サイズは整数px付近に丸められて、幅が段階的にしか変わらないことがある。変わらないときは強めに縮める
+        z *= w >= prev - 0.01 ? 0.97 : (cw / w) * 0.995;
+        if (z < minScale || (minPx > 0 && z * fontPx < minPx)) break;
+        el.style.zoom = String(Math.floor(z * 1000) / 1000);
+        prev = w;
+        w = textWidth();
+      }
+      if (z < minScale || (minPx > 0 && z * fontPx < minPx) || w > cw + 0.5) {
+        el.style.zoom = '';
+        el.style.whiteSpace = '';
+      }
+    };
+    run();
+    let dead = false;
+    // Webフォントの読み込みや表示の確定で幅が変わるので、あとからも測り直す
+    const again = () => {
+      if (!dead) run();
+    };
+    void document.fonts?.ready.then(again);
+    document.fonts?.addEventListener('loadingdone', again);
+    const timers = [250, 900, 2200].map(ms => window.setTimeout(again, ms));
+    const ro = new ResizeObserver(again);
+    ro.observe(host);
+    return () => {
+      dead = true;
+      ro.disconnect();
+      document.fonts?.removeEventListener('loadingdone', again);
+      timers.forEach(t => window.clearTimeout(t));
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+  return (
+    <span ref={ref} style={{ display: 'block', contain: 'inline-size' }}>
+      {children}
+    </span>
+  );
 }
 
 function ParaView({ p }: { p: SummaryPara }) {
@@ -164,39 +336,108 @@ function ParaView({ p }: { p: SummaryPara }) {
   const startsSpaced = env.inCell && !env.stage && p.r[0] && 't' in p.r[0] && /^[\u3000 ]{2,}/.test(p.r[0].t) && p.r.reduce((n, r) => n + ('t' in r ? r.t.length : 4), 0) < 14;
   const style: CSSProperties = {
     margin: 0,
-    marginTop: p.sb ? (p.sb * k) : p.h === 'sec' ? 8 : p.h === 'sub' ? 6 : 0,
-    marginBottom: p.sa ? p.sa * k + (env.stage ? 0 : 1) : 0,
+    marginTop: p.sb ? (env.stage ? p.sb * k : Math.min(p.sb * k, 5)) : 0,
+    marginBottom: p.sa ? (env.stage ? p.sa * k : Math.min(p.sa * k, 3)) : 0,
     lineHeight: lineHeightOf(p, env),
-    whiteSpace: 'pre-wrap',
+    whiteSpace: env.noFit ? 'nowrap' : 'pre-wrap',
     overflowWrap: 'anywhere',
-    wordBreak: 'normal',
+    ...(env.stage ? { wordBreak: 'normal' as const } : JP_WRAP),
     textAlign: p.al === 'c' || startsSpaced ? 'center' : p.al === 'r' ? 'right' : p.al === 'j' ? 'justify' : 'left',
     position: sh.length ? 'relative' : undefined,
     minHeight: env.stage && !hasText ? lineHeightOf(p, env) : undefined,
   };
-  if (p.li) style.paddingLeft = p.li * k;
-  if (p.fi) style.textIndent = p.fi * k;
-  if (p.bb) {
-    style.borderBottom = '1.5px solid #222';
-    style.paddingBottom = 3;
+  if (env.stage) {
+    if (p.li) style.paddingLeft = p.li * k;
+    if (p.fi) style.textIndent = p.fi * k;
+  } else {
+    const hang = hangOf(p);
+    if (hang) {
+      style.paddingLeft = `${hang}em`;
+      style.textIndent = `${-hang}em`;
+    }
   }
-  if (p.h === 'part') {
+  if (p.bb) {
+    style.borderBottom = `1.5px solid ${C.lineStrong}`;
+    style.paddingBottom = 4;
+  }
+  if (!env.stage && !env.inCell && p.h) {
+    // アプリの読み物画面と同じ見出し（大見出し＝ローズの縦線／重要事項＝点線の下線／小見出し＝くすんだ紫）
+    style.color = C.ink;
+    style.fontWeight = 800;
+    style.lineHeight = 1.4;
+    style.whiteSpace = 'nowrap';
+    style.letterSpacing = '-0.04em';
+    if (p.h === 'part') {
+      style.borderLeft = `4px solid ${C.rose}`;
+      style.paddingLeft = 10;
+      style.margin = '4px 0 10px';
+      style.color = C.ink;
+    } else if (p.h === 'sec') {
+      style.borderBottom = `1.5px dashed ${C.dash}`;
+      style.paddingBottom = 5;
+      style.margin = '14px 0 8px';
+    } else {
+      style.margin = (env.depth ?? 0) > 0 ? '8px 0 3px' : '12px 0 5px';
+    }
+  } else if (p.h === 'part') {
     style.fontSize = fontPx(headSz, env);
     style.fontWeight = 800;
-    style.color = '#1E293B';
-    style.paddingBottom = 4;
-    style.marginTop = 4;
-    style.marginBottom = 8;
+    style.color = C.ink;
+  }
+  // 見出しは必ず1行（長ければ文字を縮める）。「第1部　物質の構成　　　　1、物質の構成」は区切りの空白を詰めて1行にする
+  let eyebrow: SummaryRun[] | null = null;
+  let bodyRuns = runs;
+  if (!env.stage && !env.inCell && p.h === 'part') {
+    bodyRuns = bodyRuns.map(r => ('t' in r ? { ...r, t: r.t.replace(/[\u3000 ]{3,}/g, '　') } : r));
+  }
+  if (!env.stage && !env.inCell && (p.h === 'sub' || p.h === 'sec')) {
+    // 「②　～単体と元素の識別～」のような区切りの空白は1つにして、見出しを必ず1行に収める
+    bodyRuns = bodyRuns.map(r => ('t' in r ? { ...r, t: r.t.replace(/[\u3000 ]{2,}/g, ' ').replace(/([①-⑳➀-➉⓵-⓿❶-❿⑴-⒇])[\u3000 ]+(?=～)/g, '$1 ') } : r));
   }
   const isFlowFloat = !env.stage && fl.length > 0;
-  const blockFloats = isFlowFloat && (!hasText || env.availPt * env.ratio < 250);
+  const blockFloats = isFlowFloat && (!hasText || !!p.h || env.availPt * env.ratio < 250);
   const floats = isFlowFloat && !blockFloats ? fl : [];
   const video = fl.some(f => f.src === 'image1.png');
   const goroh = fl.some(f => f.src === 'image6.png');
   const normalFl = fl.filter(f => f.src !== 'image1.png' && f.src !== 'image6.png');
+  const flowNotes = !env.stage ? noteShapes(sh) : [];
+  const flowImgs = !env.stage ? sh.filter((a): a is SummaryImage => a.k === 'img' && !['image1.png', 'image6.png', 'image35.png'].includes(a.src)) : [];
+  if (!env.stage && !hasText && fl.length === 0 && flowNotes.length === 0 && flowImgs.length === 0 && !p.bb) return null;
+  const plain = bodyRuns.map(r => ('t' in r ? r.t : 'XX')).join('');
+  const hasGloss = bodyRuns.some(r => (r as { gl?: 1 }).gl);
+  const lineEnv: SummaryEnv = hasGloss ? { ...env, kf: env.kf * 0.93 } : env;
+  // 行ごとに文字の大きさがばらつかないよう、縮めるのはごくわずか（それで入らなければ普通に折り返す）
+  const fitMin = p.h ? 0.6 : plain.includes('～') ? 0.8 : hasGloss ? 0.86 : 0.93;
+  const fitCand =
+    !env.stage && !env.noFit && hasText && (p.h ? !eyebrow : fl.length === 0) && plain.length <= (p.h ? 60 : 44) && !plain.includes('\n') && !bodyRuns.some(r => 'img' in r || 'm' in r);
+  // 1行に収めると読めないほど長い見出し（約27文字超）は、区切りの「～」の手前で2つの1行に分ける（文言はそのまま）
+  let splitHead: SummaryRun[][] | null = null;
+  if (fitCand && p.h && plain.length > 27 && env.availPt * env.ratio < 560) {
+    let acc = 0;
+    for (let i = 0; i < bodyRuns.length && !splitHead; i++) {
+      const r = bodyRuns[i];
+      if (!('t' in r)) {
+        acc += 2;
+        continue;
+      }
+      const at = r.t.indexOf('～', Math.max(0, 8 - acc));
+      if (at > 0 && acc + at >= 8) {
+        splitHead = [
+          [...bodyRuns.slice(0, i), { ...r, t: r.t.slice(0, at) }],
+          [{ ...r, t: r.t.slice(at) }, ...bodyRuns.slice(i + 1)],
+        ];
+      }
+      acc += r.t.length;
+    }
+  }
   const textNode = (
     <>
       {env.stage && wrapSpacers(sh, env)}
+      {eyebrow && (
+        <span style={{ display: 'block', fontSize: 12, fontWeight: 800, letterSpacing: '.04em', color: C.ink, marginBottom: 2 }}>
+          {eyebrow.map((r, i) => ('t' in r ? <Fragment key={i}>{r.t}</Fragment> : null))}
+        </span>
+      )}
       {!env.stage &&
         !blockFloats &&
         normalFl.map((f, i) => {
@@ -210,17 +451,31 @@ function ParaView({ p }: { p: SummaryPara }) {
             </span>
           );
         })}
-      {runs.map((r, i) => (
-        <RunView key={i} run={r} env={env} />
-      ))}
+      {fitCand && splitHead ? (
+        splitHead.map((part, pi) => (
+          <FitLine key={pi} minScale={fitMin} minPx={9.5} deps={[env.kf, env.availPt, env.redSheet, env.inCell]}>
+            {part.map((r, i) => (
+              <RunView key={i} run={r} env={lineEnv} />
+            ))}
+          </FitLine>
+        ))
+      ) : fitCand ? (
+        <FitLine minScale={fitMin} minPx={p.h ? 9.5 : 0} deps={[env.kf, env.availPt, env.redSheet, env.inCell]}>
+          {bodyRuns.map((r, i) => (
+            <RunView key={i} run={r} env={lineEnv} />
+          ))}
+        </FitLine>
+      ) : (
+        bodyRuns.map((r, i) => <RunView key={i} run={r} env={lineEnv} />)
+      )}
       {!hasText && env.stage ? '\u200b' : null}
     </>
   );
   void floats;
   return (
     <>
-      <div style={style} data-chem-para={p.h}>
-        {sh.length > 0 ? <div style={{ position: 'relative', zIndex: 1 }}>{textNode}</div> : textNode}
+      <div style={style} data-chem-para={p.h} data-split={splitHead ? 1 : undefined} hidden={!env.stage && !hasText && fl.length === 0 && !p.bb ? true : undefined}>
+        {sh.length > 0 && env.stage ? <div style={{ position: 'relative', zIndex: 1 }}>{textNode}</div> : textNode}
         {sh.map((a, i) => (
           <AnchorView key={i} a={a} env={env} />
         ))}
@@ -232,9 +487,84 @@ function ParaView({ p }: { p: SummaryPara }) {
           ))}
         </div>
       )}
+      {!env.stage && hasText && (flowNotes.length > 0 || flowImgs.length > 0) && null}
+      {!env.stage && <FlowNotes notes={flowNotes} imgs={flowImgs} env={env} />}
       {video && <VideoLink />}
       {goroh && <GorohBox />}
       {!env.stage && normalFl.length > 0 && !blockFloats && <div style={{ clear: 'both' }} />}
+    </>
+  );
+}
+
+/** 吹き出し・枠などの注記と、段落に添えられた画像を、本文の直後に積む（位置の再現はしない） */
+function FlowNotes({ notes, imgs, env }: { notes: SummaryShape[]; imgs: SummaryImage[]; env: SummaryEnv }) {
+  if (notes.length === 0 && imgs.length === 0) return null;
+  const isTag = (s: SummaryShape) => shapeText(s).length <= 12 && (s.bl ?? []).length <= 1;
+  const tags = notes.filter(isTag);
+  const boxes = notes.filter(s => !isTag(s));
+  return (
+    <div style={{ display: 'block', clear: 'both', textIndent: 0 }}>
+      {imgs.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8, margin: '4px 0' }}>
+          {imgs.map((im, i) => (
+            <ZoomImg key={i} im={im} env={env} />
+          ))}
+        </div>
+      )}
+      {tags.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 6px', margin: '2px 0' }}>
+          {tags.map((s, i) => (
+            <NoteBox key={i} s={s} tag />
+          ))}
+        </div>
+      )}
+      {boxes.map((s, i) => (
+        <NoteBox key={i} s={s} />
+      ))}
+    </div>
+  );
+}
+
+/** 小さく表示された図は、タップすると画面いっぱいに拡大して見られる */
+function ZoomImg({ im, env }: { im: SummaryImage; env: SummaryEnv }) {
+  const [open, setOpen] = useState(false);
+  const src = summaryMediaUrl(im.src);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="図を拡大"
+        style={{ position: 'relative', display: 'block', maxWidth: '100%', padding: 0, border: 0, background: 'none', cursor: 'zoom-in', lineHeight: 0 }}
+      >
+        <img
+          src={src}
+          alt=""
+          draggable={false}
+          loading="lazy"
+          decoding="async"
+          style={{ width: Math.min(im.w * env.ratio, env.availPt * env.ratio), maxWidth: '100%', height: 'auto', display: 'block' }}
+        />
+        <span
+          aria-hidden="true"
+          style={{ position: 'absolute', right: 0, bottom: 0, width: 22, height: 22, borderRadius: 999, background: 'rgba(15,23,42,.72)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        >
+          <ZoomIn size={13} />
+        </span>
+      </button>
+      {open && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setOpen(false)}
+          style={{
+            position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(15,23,42,.78)', display: 'flex',
+            alignItems: 'center', justifyContent: 'center', padding: 12, cursor: 'zoom-out',
+          }}
+        >
+          <img src={src} alt="" style={{ width: '100%', maxHeight: '90vh', objectFit: 'contain', background: '#fff', borderRadius: 12, padding: 8 }} />
+        </div>
+      )}
     </>
   );
 }
@@ -252,6 +582,8 @@ function ImageView({ img, env, inline }: { img: SummaryImage; env: SummaryEnv; i
     );
   }
   if (img.src === 'image1.png' || img.src === 'image6.png') return null;
+  // 流し込み表示では、ある程度の大きさの図はタップで拡大できるようにする（細かいラベルが読めるように）
+  if (!env.stage && !inline && img.w >= 50 && img.h >= 40) return <ZoomImg im={img} env={env} />;
   return (
     <img
       src={summaryMediaUrl(img.src)}
@@ -270,7 +602,9 @@ function ImageView({ img, env, inline }: { img: SummaryImage; env: SummaryEnv; i
 function AnchorView({ a, env }: { a: SummaryAnchor; env: SummaryEnv }) {
   if (!env.stage) return null;
   const left = a.rx ? a.x - env.originX : a.x;
-  const z = a.z === -1 ? 0 : 2;
+  // 文字のない大きな塗りつぶし図形（図の外枠・背景）は、ほかの図形や文字を隠さないよう最背面に置く
+  const backdrop = a.k === 'shape' && !a.rot && !(a.bl && a.bl.length) && Boolean(a.fill) && a.w > 150 && a.h > 100;
+  const z = a.z === -1 || backdrop ? 0 : 2;
   if (a.k === 'img') {
     if (a.src === 'image35.png') {
       return (
@@ -361,15 +695,16 @@ function ShapeView({ s: s0, env, left, z }: { s: SummaryShape; env: SummaryEnv; 
 
 /* ---------- 表 ---------- */
 const BD = '1px solid #1f2937';
+const BD_APP = `1px solid ${C.lineStrong}`;
 
-function cellBorder(tbl: SummaryTable, c: SummaryCell): CSSProperties {
+function cellBorder(tbl: SummaryTable, c: SummaryCell, line: string): CSSProperties {
   const st: CSSProperties = {};
   const all = tbl.bd === 'all';
   const b = c.bd ?? {};
   const side = (name: 'Top' | 'Bottom' | 'Left' | 'Right', ...keys: string[]) => {
     const v = keys.map(k => b[k]).find(x => x !== undefined);
     const on = v === undefined ? all : v === 1;
-    (st as Record<string, unknown>)[`border${name}`] = on ? BD : 'none';
+    (st as Record<string, unknown>)[`border${name}`] = on ? line : 'none';
   };
   side('Top', 'top');
   side('Bottom', 'bottom');
@@ -378,15 +713,295 @@ function cellBorder(tbl: SummaryTable, c: SummaryCell): CSSProperties {
   return st;
 }
 
+/* ---------- アプリ向けの表（行ごとのカード） ---------- */
+const plainOf = (bl: readonly SummaryBlock[]): string =>
+  bl.map(b => (b.t === 'p' ? runsText(b).replace(/[\u3000 ]+/g, ' ').trim() : b.t === 'sp' ? '' : '■■■■■■■■■■■■■■■■')).join('').trim();
+
+interface CardModel {
+  group: SummaryBlock[] | null;
+  head: SummaryTable['rows'][number] | null;
+  body: SummaryCell[][];
+}
+
+/** 縦結合の「グループ名」列つき（同素体のスコップ など）を、グループ名＋行ごとの [項目, 説明] に直す */
+function cardModel(t: SummaryTable): CardModel | null {
+  const n = t.cols.length;
+  if (n < 2 || n > 4 || t.rows.length < 2) return null;
+  const c0 = t.rows[0].cells[0];
+  if (n === 3 && (c0.rs ?? 1) === t.rows.length && t.rows.length >= 2) {
+    const body = t.rows.map((r, i) => (i === 0 ? r.cells.slice(1) : r.cells));
+    if (body.some(r => r.length !== 2 || r.some(c => c.cs > 1 || (c.rs ?? 1) > 1))) return null;
+    return { group: c0.bl, head: null, body };
+  }
+  for (const r of t.rows) {
+    if (r.cells.length !== n) return null;
+    if (r.cells.some(c => c.cs > 1 || (c.rs ?? 1) > 1)) return null;
+  }
+  const head = headerRow(t);
+  const rows = (head ? t.rows.slice(1) : t.rows).map(r => r.cells);
+  if (rows.length === 0) return null;
+  return { group: null, head, body: rows };
+}
+
+/** 列が細くて文が詰まる「項目＋説明」型の表か（Word の列幅は使わず、カードに組み直す） */
+export function isCardTable(t: SummaryTable): boolean {
+  if (t.card) return true;
+  const m = cardModel(t);
+  if (!m) return false;
+  const first = m.body.map(r => plainOf(r[0].bl).length);
+  const rest = m.body.flatMap(r => r.slice(1).map(c => plainOf(c.bl).length));
+  const avg = (a: number[]) => a.reduce((x, y) => x + y, 0) / Math.max(1, a.length);
+  return Math.max(...first) <= 16 && avg(rest) >= 14;
+}
+
+/** 先頭行が「列の見出し」だけ（短い文字のみ）なら、その行を返す */
+function headerRow(t: SummaryTable) {
+  const r0 = t.rows[0];
+  if (!r0 || t.rows.length < 2) return null;
+  const ok = r0.cells.every(c => c.bl.every(b => b.t === 'p') && plainOf(c.bl).length <= 14);
+  return ok && r0.cells.some(c => plainOf(c.bl) !== '') ? r0 : null;
+}
+
+/**
+ * 作図（座標で組む図）のまとまりが1画面より高くなるとスクロールになるので、
+ * 「例N」の見出し段落ごとに別のまとまりへ分ける（組み直せる図は分けない）。
+ */
+export function splitCanvases(blocks: readonly SummaryBlock[]): SummaryBlock[] {
+  const out: SummaryBlock[] = [];
+  const isExample = (b: SummaryBlock) => {
+    if (b.t !== 'p') return false;
+    const r0 = b.r[0];
+    return Boolean(r0 && 't' in r0 && r0.bd && /^例\d/.test(r0.t));
+  };
+  for (const b of blocks) {
+    if (b.t !== 'cv' || nativeFigureKind(b) || b.flow.length < 6) {
+      out.push(b);
+      continue;
+    }
+    const chunks: SummaryBlock[][] = [[]];
+    for (const x of b.flow) {
+      const cur = chunks[chunks.length - 1];
+      if (isExample(x) && cur.some(y => y.t === 'p' && (y.sh?.length ?? 0) > 0)) chunks.push([x]);
+      else cur.push(x);
+    }
+    for (const flow of chunks) if (flow.length) out.push({ ...b, flow });
+  }
+  return out;
+}
+
+/**
+ * 「項目＋説明」型の表は、カード（行）ごと、さらに「見出し＋最初の列」「次の列…」の断片に分ける。
+ * 1枚のカードが1画面より高くなっても、ページをまたいで表示できる（スクロールさせないため）。
+ */
+export function splitCardTables(blocks: readonly SummaryBlock[]): SummaryBlock[] {
+  const out: SummaryBlock[] = [];
+  for (const b of blocks) {
+    const m = b.t === 'tbl' && !b.card ? cardModel(b) : null;
+    if (!m || b.t !== 'tbl' || !isCardTable(b)) {
+      out.push(b);
+      continue;
+    }
+    const emit = (rows: SummaryTable['rows'], row0: SummaryTable['rows'][number], head: SummaryTable['rows'][number] | null) => {
+      void rows;
+      let row = row0;
+      const parts: { k: number; b: number }[] = [{ k: 0, b: -1 }];
+      // セルの中の入れ子の枠（原油の分留 など）も断片に分け、ページをまたげるようにする
+      row = { ...row, cells: row.cells.map((c, k) => (k > 0 ? { ...c, bl: splitBoxes(c.bl) } : c)) };
+      row.cells.forEach((c, k) => {
+        if (k > 0) c.bl.forEach((_, bi) => parts.push({ k, b: bi }));
+      });
+      parts.forEach((pt, i) => out.push({ ...b, card: 1, cpart: { i, n: parts.length, ...pt }, rows: head ? [head, row] : [row] }));
+    };
+    if (m.group) {
+      // グループ名（同素体のスコップ など）は見出しとして単独の断片にする
+      out.push({ ...b, card: 1, cpart: { i: 0, n: 1, k: -2, b: -1 }, rows: [{ cells: [{ gi: 0, cs: 1, bl: m.group }] }] });
+      m.body.forEach(cells => emit([], { cells }, null));
+    } else {
+      const head = m.head ? b.rows[0] : null;
+      (head ? b.rows.slice(1) : b.rows).forEach(row => emit([], row, head));
+    }
+  }
+  return out;
+}
+
+/** カード1枚を分けた断片（見出し／各列）。断片をつなげると1枚のカードに見える */
+function CardPiece({ t }: { t: SummaryTable }) {
+  const env = useEnv();
+  const { i: pi, n, k, b: bi } = t.cpart as NonNullable<SummaryTable['cpart']>;
+  const hasHead = t.rows.length === 2;
+  const row = t.rows[t.rows.length - 1];
+  const head = hasHead ? t.rows[0] : null;
+  const inner: SummaryEnv = { ...env, inCell: false, depth: (env.depth ?? 0) + 1, availPt: Math.max(120, env.availPt - 24), originX: 0 };
+  const fs = Math.max(11, 9 * env.kf);
+  const first = pi === 0;
+  const last = pi === n - 1;
+  const edge = `1px solid ${C.line}`;
+  const box: CSSProperties = {
+    borderLeft: edge,
+    borderRight: edge,
+    borderTop: first ? edge : undefined,
+    borderBottom: last ? edge : undefined,
+    borderRadius: `${first ? 12 : 0}px ${first ? 12 : 0}px ${last ? 12 : 0}px ${last ? 12 : 0}px`,
+    background: '#fff',
+    margin: `${first ? 6 : 0}px 0 ${last ? 8 : 0}px`,
+    overflow: 'hidden',
+    boxShadow: last ? '0 1px 2px rgba(60,50,30,.06)' : undefined,
+  };
+  if (k === -2) {
+    return (
+      <p data-chem-cardgroup style={{ margin: '4px 0 0', fontWeight: 800, fontSize: fs * 1.15, color: C.muted }}>
+        <span style={{ display: 'inline-block', width: 4, height: '1em', background: C.rose, borderRadius: 2, marginRight: 6, verticalAlign: '-2px' }} />
+        {plainOf(row.cells[0].bl)}
+      </p>
+    );
+  }
+  if (first) {
+    const title = row.cells[0];
+    return (
+      <section data-chem-cardpiece style={box}>
+        <header style={{ padding: '5px 12px', background: title.bg ? `#${title.bg}` : C.tint, borderBottom: last ? undefined : `1px solid ${C.line}`, fontWeight: 800, color: C.ink }}>
+          <EnvContext.Provider value={{ ...inner, kf: env.kf * 1.04 }}>
+            <Blocks blocks={title.bl} />
+          </EnvContext.Provider>
+        </header>
+      </section>
+    );
+  }
+  const c = row.cells[k];
+  const label = head && bi === 0 ? plainOf(head.cells[k].bl) : '';
+  return (
+    <section data-chem-cardpiece style={box}>
+      <div style={{ padding: `${pi === 1 || bi === 0 ? 5 : 1}px 12px ${last ? 8 : 1}px` }}>
+        {label && (
+          <span style={{ display: 'inline-block', fontSize: fs, fontWeight: 700, color: C.ink, background: C.tint, borderRadius: 6, padding: '0 6px', marginBottom: 1 }}>
+            {label}
+          </span>
+        )}
+        <EnvContext.Provider value={inner}>
+          <Blocks blocks={[c.bl[bi]]} />
+        </EnvContext.Provider>
+      </div>
+    </section>
+  );
+}
+
+function CardTable({ t }: { t: SummaryTable }) {
+  const env = useEnv();
+  if (t.cpart) return <CardPiece t={t} />;
+  const model = cardModel(t) as CardModel;
+  const { head, group } = model;
+  const body = model.body.map(cells => ({ cells }));
+  const inner: SummaryEnv = { ...env, inCell: false, availPt: Math.max(120, env.availPt - 24), originX: 0 };
+  const fs = Math.max(11, 9 * env.kf);
+  return (
+    <div data-chem-cards style={{ display: 'grid', gap: 8, margin: '6px 0 10px' }}>
+      {group && (
+        <p style={{ margin: '2px 0 0', fontWeight: 800, fontSize: fs * 1.15, color: C.muted }}>
+          <span style={{ display: 'inline-block', width: 4, height: '1em', background: C.rose, borderRadius: 2, marginRight: 6, verticalAlign: '-2px' }} />
+          {plainOf(group)}
+        </p>
+      )}
+      {body.map((r, ri) => {
+        const [title, ...cols] = r.cells;
+        const labelOf = (ci: number) => (head ? plainOf(head.cells[ci + 1].bl) : '');
+        const short = cols.map(c => c.bl.every(b => b.t === 'p') && plainOf(c.bl).length <= 12 && plainOf(c.bl).length > 0);
+        return (
+          <section
+            key={ri}
+            style={{ border: `1px solid ${C.line}`, borderRadius: 12, background: '#fff', overflow: 'hidden', boxShadow: '0 1px 2px rgba(60,50,30,.06)' }}
+          >
+            <header style={{ padding: '6px 12px', background: title.bg ? `#${title.bg}` : C.tint, borderBottom: `1px solid ${C.line}`, fontWeight: 800, color: C.ink }}>
+              <EnvContext.Provider value={{ ...inner, kf: env.kf * 1.04 }}>
+                <Blocks blocks={title.bl} />
+              </EnvContext.Provider>
+            </header>
+            <div style={{ padding: '8px 12px 10px', display: 'grid', gap: 8 }}>
+              {short.some(Boolean) && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 14px' }}>
+                  {cols.map((c, ci) =>
+                    short[ci] ? (
+                      <div key={ci} style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
+                        {labelOf(ci) && <span style={{ fontSize: fs, fontWeight: 700, color: C.ink, background: C.tint, borderRadius: 6, padding: '0 6px' }}>{labelOf(ci)}</span>}
+                        <EnvContext.Provider value={inner}>
+                          <span style={{ fontWeight: 600 }}><Blocks blocks={c.bl} /></span>
+                        </EnvContext.Provider>
+                      </div>
+                    ) : null,
+                  )}
+                </div>
+              )}
+              {cols.map((c, ci) =>
+                short[ci] ? null : (
+                  <div key={ci}>
+                    {labelOf(ci) && (
+                      <span style={{ display: 'inline-block', fontSize: fs, fontWeight: 700, color: C.ink, background: C.tint, borderRadius: 6, padding: '0 6px', marginBottom: 2 }}>
+                        {labelOf(ci)}
+                      </span>
+                    )}
+                    <EnvContext.Provider value={inner}>
+                      <Blocks blocks={c.bl} />
+                    </EnvContext.Provider>
+                  </div>
+                ),
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
 function TableView({ t }: { t: SummaryTable }) {
   const env = useEnv();
-  const total = t.cols.reduce((a, b) => a + b, 0) || 1;
-  const k = env.stage ? 1 : env.ratio;
+  if (!env.stage && isCardTable(t)) return <CardTable t={t} />;
+  const app = !env.stage;
+  // アプリ表示では細すぎる列（縦に1文字ずつ折り返す原因）に下限を設ける
+  const rawTotal = t.cols.reduce((a, b) => a + b, 0) || 1;
+  const cols = app && t.cols.length >= 2 ? t.cols.map(w => Math.max(w, rawTotal * (t.cols.length <= 4 ? 0.2 : 0.1))) : t.cols;
+  const total = cols.reduce((a, b) => a + b, 0) || 1;
   const single = t.cols.length === 1;
-  const cellKf = !env.stage && t.cols.length >= 3 ? env.kf * 0.93 : env.kf;
+  // 1列だけの罫線つき表（Point 枠・まとめ枠）は、アプリの囲みカードにする
+  const box = app && single && t.bd === 'all' && t.rows.length >= 1;
+  const cellKf = app && t.cols.length >= 3 ? env.kf * 0.93 : env.kf;
   const offs: number[] = [];
-  t.cols.reduce((acc, w, i) => ((offs[i] = acc), acc + w), 0);
+  cols.reduce((acc, w, i) => ((offs[i] = acc), acc + w), 0);
   const scale = env.stage ? 1 : Math.min(1, env.availPt / total);
+  const depth = env.depth ?? 0;
+  if (box) {
+    const inner: SummaryEnv = { ...env, inCell: false, depth: depth + 1, availPt: Math.max(60, env.availPt - 14), originX: env.originX + 7 };
+    const seg = t.seg ?? 'only';
+    const top = seg === 'only' || seg === 'first';
+    const bottom = seg === 'only' || seg === 'last';
+    const R = depth === 0 ? 14 : 10;
+    const edge = `1px solid ${C.line}`;
+    return (
+      <div
+        data-chem-box
+        data-seg={seg}
+        style={{
+          display: 'flow-root',
+          margin: `${top ? (depth === 0 ? 8 : 5) : 0}px 0 ${bottom ? (depth === 0 ? 10 : 5) : 0}px`,
+          padding: `${top ? (depth === 0 ? 8 : 5) : 0}px ${depth === 0 ? 7 : 6}px ${bottom ? (depth === 0 ? 7 : 4) : 0}px ${depth === 0 ? 9 : 7}px`,
+          borderRadius: `${top ? R : 0}px ${top ? R : 0}px ${bottom ? R : 0}px ${bottom ? R : 0}px`,
+          background: '#fff',
+          borderTop: top ? edge : undefined,
+          borderBottom: bottom ? edge : undefined,
+          borderRight: edge,
+          borderLeft: `3px solid ${depth === 0 ? C.ink : C.rose}`,
+          boxShadow: depth === 0 && bottom ? '0 1px 2px rgba(60,50,30,.07)' : undefined,
+        }}
+      >
+        {t.rows.map((r, ri) =>
+          r.cells.map((c, ci) => (
+            <EnvContext.Provider key={`${ri}-${ci}`} value={inner}>
+              <Blocks blocks={c.bl} />
+            </EnvContext.Provider>
+          )),
+        )}
+      </div>
+    );
+  }
   return (
     <table
       data-chem-table
@@ -395,12 +1010,12 @@ function TableView({ t }: { t: SummaryTable }) {
         tableLayout: 'fixed',
         borderCollapse: 'collapse',
         borderSpacing: 0,
-        margin: single ? '2px 0 4px' : '2px 0 6px',
+        margin: single ? '2px 0 4px' : app ? `${!t.seg || t.seg === 'first' ? 8 : 0}px 0 ${!t.seg || t.seg === 'last' ? 10 : 0}px` : '2px 0 6px',
         background: 'transparent',
       }}
     >
       <colgroup>
-        {t.cols.map((w, i) => (
+        {cols.map((w, i) => (
           <col key={i} style={{ width: env.stage ? w : `${(w / total) * 100}%` }} />
         ))}
       </colgroup>
@@ -408,7 +1023,7 @@ function TableView({ t }: { t: SummaryTable }) {
         {t.rows.map((r, ri) => (
           <tr key={ri} style={env.stage && r.h ? { height: r.h } : undefined}>
             {r.cells.map((c, ci) => {
-              const cellW = t.cols.slice(c.gi, c.gi + c.cs).reduce((a, b) => a + b, 0) * scale;
+              const cellW = cols.slice(c.gi, c.gi + c.cs).reduce((a, b) => a + b, 0) * scale;
               const inner: SummaryEnv = {
                 ...env,
                 kf: cellKf,
@@ -422,10 +1037,11 @@ function TableView({ t }: { t: SummaryTable }) {
                   colSpan={c.cs > 1 ? c.cs : undefined}
                   rowSpan={c.rs && c.rs > 1 ? c.rs : undefined}
                   style={{
-                    ...cellBorder(t, c),
-                    background: c.bg ? `#${c.bg}` : undefined,
+                    ...cellBorder(t, c, env.stage ? BD : BD_APP),
+                    ...(app && (t.seg === 'mid' || t.seg === 'last') ? { borderTop: 'none' } : null),
+                    background: c.bg ? (env.stage ? `#${c.bg}` : c.bg === 'D1D1D1' ? C.tint : `#${c.bg}`) : undefined,
                     verticalAlign: c.va === 'center' ? 'middle' : c.va === 'bottom' ? 'bottom' : 'top',
-                    padding: env.stage ? '0 5.4px' : `${3 * k + 1}px ${Math.max(4, 5.4 * k)}px`,
+                    padding: env.stage ? '0 5.4px' : '6px 8px',
                     position: 'relative',
                     overflow: env.stage ? 'visible' : undefined,
                   }}
@@ -444,16 +1060,49 @@ function TableView({ t }: { t: SummaryTable }) {
 }
 
 /* ---------- ブロック列 ---------- */
+/** 文字のない段落に図形だけが載っている連続部分（表のセルの中の矢印図・電子式など）を探す */
+function drawingRunEnd(blocks: readonly SummaryBlock[], i: number): number {
+  let j = i;
+  let n = 0;
+  while (j < blocks.length) {
+    const b = blocks[j];
+    if (b.t !== 'p' || hasTextPara(b)) break;
+    const an = (b.sh ?? []).filter(a => a.k !== 'img' || (b.sh ?? []).some(o => o.k !== 'img'));
+    if (an.length === 0) break;
+    n += an.length;
+    j++;
+  }
+  return n >= 4 ? j : i;
+}
+
 export function Blocks({ blocks }: { blocks: readonly SummaryBlock[] }) {
-  return (
-    <>
-      {blocks.map((b, i) => (
-        <Fragment key={i}>
-          <BlockView b={b} />
-        </Fragment>
-      ))}
-    </>
-  );
+  const env = useEnv();
+  const out: ReactNode[] = [];
+  for (let i = 0; i < blocks.length; ) {
+    const end = env.stage ? i : drawingRunEnd(blocks, i);
+    if (end > i) {
+      const run = blocks.slice(i, end);
+      // 枠の中などで「cv」に包まれていない作図でも、組み直せる図（結合の流れ など）はHTMLの図にする
+      const pseudo: SummaryBlock = { t: 'cv', fw: PAGE_PT, flow: [...run] };
+      const nk = nativeFigureKind(pseudo);
+      if (nk) {
+        out.push(<NativeFigure key={i} kind={nk} b={pseudo} />);
+        i = end;
+        continue;
+      }
+      const right = Math.max(...run.flatMap(b => (b.t === 'p' ? b.sh ?? [] : []).map(a => a.x + a.w)));
+      out.push(<StageView key={i} blocks={run} fw={Math.min(PAGE_PT, Math.max(220, Math.ceil(right) + 8))} />);
+      i = end;
+      continue;
+    }
+    out.push(
+      <Fragment key={i}>
+        <BlockView b={blocks[i]} />
+      </Fragment>,
+    );
+    i++;
+  }
+  return <>{out}</>;
 }
 
 function BlockView({ b }: { b: SummaryBlock }) {
@@ -461,30 +1110,134 @@ function BlockView({ b }: { b: SummaryBlock }) {
   if (b.t === 'sp') return env.stage ? <div style={{ height: b.h }} aria-hidden="true" /> : null;
   if (b.t === 'p') return <ParaView p={b} />;
   if (b.t === 'tbl') return <TableView t={b} />;
-  // cv: 図のまとまり（ステージ）
-  return <StageView blocks={b.flow} fw={b.fw} />;
+  // cv: 図のまとまり
+  return <CanvasView b={b} />;
+}
+
+/** 図のまとまり：組み直せる図はHTMLで、座標が必要な作図だけステージで、それ以外は通常の文章＋注記で表示 */
+function CanvasView({ b }: { b: Extract<SummaryBlock, { t: 'cv' }> }) {
+  const env = useEnv();
+  if (env.stage) return <StageView blocks={b.flow} fw={b.fw} />;
+  const kind = nativeFigureKind(b);
+  if (kind) {
+    const { lead, trail } = splitFigureFlow(b.flow);
+    return (
+      <>
+        <Blocks blocks={lead.filter(x => x.t === 'p')} />
+        <NativeFigure kind={kind} b={b} />
+        <Blocks blocks={trail} />
+      </>
+    );
+  }
+  if (isFigureBlock(b)) return <StageView blocks={b.flow} fw={b.fw} />;
+  return <Blocks blocks={b.flow} />;
 }
 
 /** 図のあるまとまり：docx と同じ座標（幅 523.3pt）に並べ、ページ幅に合わせて縮尺する */
 export function StageView({ blocks, fw = PAGE_PT }: { blocks: readonly SummaryBlock[]; fw?: number }) {
   const env = useContext(EnvContext);
+  const [open, setOpen] = useState(false);
   const outer = env.availPt * env.ratio;
   const zoom = Math.min(1.6, outer / fw);
-  const inner: SummaryEnv = { ...env, stage: true, kf: 1, ratio: 1, inBox: false, inCell: false, availPt: fw, originX: env.originX };
+  const mk = (z: number): SummaryEnv => ({ ...env, stage: true, kf: 1, ratio: 1, inBox: false, inCell: false, availPt: fw, originX: env.originX });
+  const inner = mk(zoom);
+  const canZoom = zoom < 0.98;
+  const clipRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [fitH, setFitH] = useState<number | null>(null);
+  // 回り込み用の見えない詰め物で縦に伸びた分を削り、実際に描かれた範囲に高さを合わせる
+  useLayoutEffect(() => {
+    const clip = clipRef.current;
+    const root = innerRef.current;
+    if (!clip || !root) return;
+    const top = clip.getBoundingClientRect().top;
+    let bottom = 0;
+    root.querySelectorAll('*').forEach(el => {
+      if (el.closest('[data-chem-spacer]')) return;
+      const r = (el as HTMLElement).getBoundingClientRect();
+      if (r.height > 0 || r.width > 0) bottom = Math.max(bottom, r.bottom - top);
+    });
+    const full = Math.max(clip.scrollHeight, clip.getBoundingClientRect().height);
+    setFitH(bottom > 0 && bottom < full - 8 ? Math.ceil(bottom) + 4 : null);
+  }, [blocks, zoom, fw, env.redSheet]);
   return (
     <div data-chem-stage style={{ width: outer, maxWidth: '100%', margin: '2px 0 6px', position: 'relative', isolation: 'isolate' }}>
-      <div style={{ width: fw, zoom, position: 'relative' }}>
+      <div ref={clipRef} style={{ height: fitH ?? undefined, overflow: fitH ? 'hidden' : undefined }}>
+      <div ref={innerRef} style={{ width: fw, zoom, position: 'relative' }}>
         <EnvContext.Provider value={inner}>
           <Blocks blocks={blocks} />
         </EnvContext.Provider>
       </div>
+      </div>
+      {canZoom && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="図を拡大"
+          style={{
+            display: 'flex', alignItems: 'center', gap: 4, margin: '4px 0 0 auto',
+            padding: '4px 10px', borderRadius: 999, border: '1px solid #cbd5e1', background: 'rgba(255,255,255,.94)',
+            color: '#334155', fontSize: 12, fontWeight: 700, boxShadow: '0 1px 3px rgba(0,0,0,.12)',
+          }}
+        >
+          <ZoomIn size={14} />
+          拡大
+        </button>
+      )}
+      {open &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(15,23,42,.8)', display: 'flex', flexDirection: 'column' }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', color: '#fff', fontSize: 13 }}>
+              <span>ドラッグでスクロールできます</span>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="閉じる"
+                style={{ padding: '6px 14px', borderRadius: 999, background: '#fff', color: '#0f172a', fontWeight: 700, fontSize: 13, border: 0 }}
+              >
+                閉じる
+              </button>
+            </div>
+            <div style={{ flex: 1, overflow: 'auto', margin: '0 8px 12px', background: '#fff', borderRadius: 12, padding: 8 }}>
+              <div style={{ width: fw, zoom: Math.max(1.15, zoom * 1.8), position: 'relative', isolation: 'isolate' }}>
+                <EnvContext.Provider value={mk(1)}>
+                  <Blocks blocks={blocks} />
+                </EnvContext.Provider>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
 
 /** 最上位ブロック 1 個。図のあるものはステージ、それ以外は折り返し表示 */
+/** 三態の絵（画像）＋状態変化の図＋比較表を、縦に並べて表示 */
+function StateChangeTable({ t }: { t: SummaryTable }) {
+  const env = useEnv();
+  const img = t.rows.flatMap(r => r.cells.flatMap(c => c.bl.flatMap(p => (p.t === 'p' ? (p.sh ?? []) : [])))).find((a): a is SummaryImage => a.k === 'img');
+  const rest: SummaryTable = { ...t, rows: t.rows.slice(1) };
+  return (
+    <>
+      <p style={{ margin: '6px 0 2px', fontWeight: 700, fontSize: fontPx(11, env) }}>粒子の関係と図</p>
+      {img && (
+        <img src={summaryMediaUrl(img.src)} alt="固体・液体・気体の粒子のようす" draggable={false} decoding="async" style={{ display: 'block', width: '100%', height: 'auto', margin: '0 0 4px' }} />
+      )}
+      <StateChangeDiagram />
+      <TableView t={rest} />
+    </>
+  );
+}
+
 export function TopBlock({ b }: { b: SummaryBlock }) {
-  if (b.t === 'cv') return <StageView blocks={b.flow} fw={b.fw} />;
+  if (b.t === 'cv') return <CanvasView b={b} />;
+  if (b.t === 'tbl' && isStateChangeTable(b)) return <StateChangeTable t={b} />;
+  // 表・段落は原則アプリの通常レイアウト。座標が意味を持つ作図（電子式・グラフなど）を含むものだけステージ。
   if (isStageBlock(b)) return <StageView blocks={[b]} fw={b.t === 'tbl' ? Math.max(PAGE_PT, b.cols.reduce((a, c) => a + c, 0)) : PAGE_PT} />;
   return <BlockView b={b} />;
 }
