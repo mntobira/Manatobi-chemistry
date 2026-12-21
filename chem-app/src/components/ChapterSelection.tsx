@@ -41,7 +41,7 @@ interface ChapterSelectionProps {
   /** 分野画面から「実験考察・構造決定ラボ」を直接開く */
   onOpenWriting?: (taskKey: string) => void;
   /** 分野画面から「37年過去問分析＆PDF冊子スタジオ」を直接開く */
-  onOpenPastAnalysis?: (tab?: 'pdfs' | 'traps' | 'timeline' | 'tactics' | 'yoso') => void;
+  onOpenPastAnalysis?: (tab?: 'pdfs' | 'traps' | 'timeline' | 'tactics') => void;
 }
 
 export function ChapterSelection({
@@ -209,13 +209,13 @@ export function ChapterSelection({
       <div className="chapter-workspace flex min-h-0 flex-1 flex-col font-handwriting lg:!flex-col lg:!gap-2.5">
         {groups.length > 0 && (
           <div
-            className="chapter-index mb-3 shrink-0 border-b border-slate-200/80 lg:!w-full lg:!pr-0 lg:!mb-1 lg:!border-r-0"
+            className="chapter-index mb-1 shrink-0 lg:!w-full lg:!pr-0 lg:!mb-1 lg:!border-r-0"
             data-few-tabs={groups.length <= 3 || undefined}
           >
             <div
               role="tablist"
               aria-label="章を選択"
-              className={`flex touch-pan-x snap-x snap-mandatory gap-1.5 overflow-x-auto overscroll-x-contain px-0.5 pb-2 [scrollbar-width:thin] sm:grid sm:overflow-x-visible sm:overscroll-auto ${
+              className={`flex touch-pan-x snap-x snap-mandatory gap-1.5 overflow-x-auto overscroll-x-contain px-0.5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:overflow-x-visible sm:overscroll-auto ${
                 groups.length >= 6
                   ? 'sm:grid-cols-3 lg:!grid lg:!grid-cols-6'
                   : groups.length === 5
@@ -276,39 +276,13 @@ export function ChapterSelection({
             role="tabpanel"
             aria-labelledby={`chapter-tab-${groups.indexOf(activeGroup)}`}
             tabIndex={0}
-            className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain rounded-2xl border border-slate-200/80 bg-white/35 p-3 pb-6 sm:p-4 sm:pb-6 [-webkit-overflow-scrolling:touch] [scrollbar-gutter:stable]"
+            className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain rounded-2xl border border-slate-200/80 bg-white/35 p-2.5 pb-6 sm:p-4 sm:pb-6 [-webkit-overflow-scrolling:touch] [scrollbar-gutter:stable]"
           >
-            <div className="mb-3 flex flex-col gap-2 border-b border-slate-200/70 pb-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span
-                    className="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-extrabold text-white"
-                    style={{ backgroundColor: theme.accent }}
-                  >
-                    {splitTabTitle(activeGroup.title, groups.indexOf(activeGroup)).kicker}
-                  </span>
-                  <p className="text-sm font-extrabold text-slate-800 truncate">
-                    {splitTabTitle(activeGroup.title, groups.indexOf(activeGroup)).label}
-                  </p>
-                </div>
-                <span className="text-xs font-bold text-slate-500">
-                  全{courseTierStats.total}単元網羅（表示中 {orderedChapters.length}単元・計
-                  {orderedChapters.reduce(
-                    (acc, c) =>
-                      acc +
-                      (mode === 'mini_test' ? c.miniTest || [] : c.practiceProblems || []).reduce(
-                        (s, q) => s + (q.subQuestions?.length || 1),
-                        0,
-                      ),
-                    0,
-                  )}
-                  問）
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="難易度レベル絞り込み">
+            {/* 章名は上のタブと重複するので出さない。絞り込みと件数は1行にまとめて上へ詰める */}
+            <div className="mb-2 flex items-center gap-2 border-b border-slate-200/70 pb-2" data-chapter-filter-row>
+              <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="難易度レベル絞り込み">
                 {([
-                  ['all', `すべて（分野全${courseTierStats.total}単元）`],
+                  ['all', `すべて（${courseTierStats.total}）`],
                   ['foundation', `★基礎固め（${courseTierStats.foundation}）`],
                   ['kyotsu_standard', `★★共テ本番85%（${courseTierStats.kyotsu_standard}）`],
                   ['kyotsu_2ji', `★★★共テ満点・2次余裕（${courseTierStats.kyotsu_2ji}）`],
@@ -321,7 +295,7 @@ export function ChapterSelection({
                       setLevelFilter(key);
                       setExpandedChapterId(null);
                     }}
-                    className={`rounded-full border px-2.5 py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                    className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-extrabold transition cursor-pointer ${
                       levelFilter === key
                         ? 'border-slate-800 bg-slate-800 text-white'
                         : 'border-slate-200 bg-white/90 text-slate-600 hover:bg-white'
@@ -331,6 +305,20 @@ export function ChapterSelection({
                   </button>
                 ))}
               </div>
+              <span className="shrink-0 text-xs font-bold leading-tight text-slate-500" aria-label="表示中の単元数と問題数">
+                {orderedChapters.length}単元
+                <br />
+                {orderedChapters.reduce(
+                  (acc, c) =>
+                    acc +
+                    (mode === 'mini_test' ? c.miniTest || [] : c.practiceProblems || []).reduce(
+                      (sum, q) => sum + (q.subQuestions?.length || 1),
+                      0,
+                    ),
+                  0,
+                )}
+                問
+              </span>
             </div>
 
             <div className="chapter-route-list unit-card-list xl:!grid-cols-2">

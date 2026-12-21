@@ -1,0 +1,143 @@
+/**
+ * 「化学基礎 定期テスト対策・共通テスト対策」プリント（docx）の単元と、アプリの演習単元の対応表。
+ * 値の順に連結して、まとめプリントの「ページ」として左右ボタンで行き来できる。
+ * 本文は docx を文字起こしした JSON（src/chemistry/summaryPrint/units/*.json）を単元ごとに遅延読み込みする。
+ */
+import type { SummaryPrintUnit, SummaryUnitData } from './summaryPrint.types';
+
+const UNIT_LIST: readonly SummaryPrintUnit[] = [
+  { id: 'm1-1', part: '物質の構成', title: '純物質と混合物' },
+  { id: 'm1-2a', part: '物質の構成', title: '物質の分離・精製法・区別（方法・操作・用途）' },
+  { id: 'm1-2b', part: '物質の構成', title: '同素体・炎色反応・成分元素の検出' },
+  { id: 'm1-3', part: '物質の構成', title: '粒子の熱運動と物質の三態' },
+  { id: 'm2-1a', part: '物質の構成粒子', title: '原子の構造・質量数と放射性同位体' },
+  { id: 'm2-1b', part: '物質の構成粒子', title: '周期表と周期律・電子配置' },
+  { id: 'm2-2', part: '物質の構成粒子', title: 'イオン' },
+  { id: 'm2-3', part: '物質の構成粒子', title: 'イオン生成とエネルギー' },
+  { id: 'm2-4', part: '物質の構成粒子', title: '原子の大きさとイオンの大きさ' },
+  { id: 'm3-1', part: '化学結合', title: '結合の種類' },
+  { id: 'm3-2', part: '化学結合', title: '結晶の種類と性質' },
+  { id: 'm3-3', part: '化学結合', title: '分子の相互作用と性質' },
+  { id: 'c1-1', part: '物質量と化学反応式', title: '物質量' },
+  { id: 'c1-2', part: '物質量と化学反応式', title: '化学反応式とイオン反応式の作り方' },
+  { id: 'c1-3', part: '物質量と化学反応式', title: '濃度' },
+  { id: 'c2-1', part: '酸と塩基', title: '酸と塩基の定義' },
+  { id: 'c2-2', part: '酸と塩基', title: '酸と塩基の強さ' },
+  { id: 'c2-3', part: '酸と塩基', title: 'pHについて' },
+  { id: 'c2-4', part: '酸と塩基', title: '中和とは何か' },
+  { id: 'c2-5', part: '酸と塩基', title: '塩の分類' },
+  { id: 'c2-6', part: '酸と塩基', title: '中和と中和滴定の計算方法' },
+  { id: 'c2-7', part: '酸と塩基', title: '中和滴定の道具と方法' },
+  { id: 'c2-8', part: '酸と塩基', title: '滴定曲線と二段階滴定' },
+  { id: 'c3-1', part: '酸化還元反応', title: '酸化還元反応とは何か' },
+  { id: 'c3-2', part: '酸化還元反応', title: '半反応式と酸化還元反応の反応式の作り方' },
+  { id: 'c3-3', part: '酸化還元反応', title: '酸化剤と還元剤の量的関係' },
+  { id: 'c3-4', part: '酸化還元反応', title: '酸化力と還元力としての強さ' },
+  { id: 'c3-5', part: '酸化還元反応', title: '電池' },
+  { id: 'c3-6', part: '酸化還元反応', title: '金属との反応' },
+];
+
+export const SUMMARY_PRINT_UNITS: readonly SummaryPrintUnit[] = UNIT_LIST;
+
+const MATTER = 'chem_basic_matter_ch';
+const CHANGE = 'chem_basic_change_ch';
+
+const RAW: Record<string, readonly string[]> = {
+  // ── 化学基礎① 物質の構成 ──
+  [`${MATTER}01`]: ['m1-1'],
+  [`${MATTER}02`]: ['m1-2a'],
+  [`${MATTER}03`]: ['m1-2b'],
+  [`${MATTER}04`]: ['m1-3'],
+  [`${MATTER}05`]: ['m2-1a', 'm2-2'],
+  [`${MATTER}06`]: ['m2-1b'],
+  [`${MATTER}07`]: ['m2-3', 'm2-4'],
+  [`${MATTER}08`]: ['m3-2'],
+  [`${MATTER}09`]: ['m3-1'],
+  [`${MATTER}10`]: ['m3-3'],
+  [`${MATTER}11`]: ['m3-2'],
+  [`${MATTER}12`]: ['m3-2', 'm1-3'],
+  [`${MATTER}13`]: ['m1-2a'],
+  [`${MATTER}14`]: ['m2-1a'],
+  [`${MATTER}15`]: ['m1-2b'],
+  [`${MATTER}16`]: ['m1-2a'],
+  [`${MATTER}17`]: ['m3-2', 'm3-3'],
+  [`${MATTER}18`]: ['m3-2', 'm3-3'],
+  [`${MATTER}19`]: ['m2-1a', 'm2-2'],
+  [`${MATTER}20`]: ['m1-2a'],
+  [`${MATTER}21`]: ['m1-2b'],
+  [`${MATTER}22`]: ['m3-2'],
+  [`${MATTER}23`]: ['m1-2a'],
+  [`${MATTER}24`]: ['m1-2b', 'm2-4'],
+  [`${MATTER}25`]: ['m3-1', 'm3-2'],
+  // ── 化学基礎② 物質の変化 ──
+  [`${CHANGE}01`]: ['c1-1'],
+  [`${CHANGE}02`]: ['c1-1'],
+  [`${CHANGE}03`]: ['c1-2'],
+  [`${CHANGE}04`]: ['c1-3'],
+  [`${CHANGE}05`]: ['c2-1', 'c2-2'],
+  [`${CHANGE}06`]: ['c2-3'],
+  [`${CHANGE}07`]: ['c2-4', 'c2-5'],
+  [`${CHANGE}08`]: ['c2-7'],
+  [`${CHANGE}09`]: ['c2-6'],
+  [`${CHANGE}10`]: ['c2-8'],
+  [`${CHANGE}11`]: ['c3-1'],
+  [`${CHANGE}12`]: ['c3-2', 'c3-3'],
+  [`${CHANGE}13`]: ['c3-4', 'c3-6'],
+  [`${CHANGE}14`]: ['c3-5'],
+  [`${CHANGE}15`]: ['c3-3'],
+  [`${CHANGE}16`]: ['c1-2'],
+  [`${CHANGE}17`]: ['c1-2'],
+  [`${CHANGE}18`]: ['c2-7'],
+  [`${CHANGE}19`]: ['c2-8'],
+  [`${CHANGE}20`]: ['c3-5', 'c3-6'],
+  [`${CHANGE}21`]: ['c2-6'],
+  [`${CHANGE}22`]: ['c2-3'],
+  [`${CHANGE}23`]: ['c3-3'],
+  [`${CHANGE}24`]: ['c2-6'],
+  [`${CHANGE}25`]: ['c2-8'],
+  [`${CHANGE}26`]: ['c1-3'],
+  [`${CHANGE}27`]: ['c3-5'],
+  [`${CHANGE}28`]: ['c3-3'],
+};
+
+const BY_ID = new Map<string, SummaryPrintUnit>(UNIT_LIST.map(u => [u.id, u]));
+
+/** 演習単元 id に対応する docx 単元（なければ空配列） */
+export function getSummaryPrintUnits(chapterId: string): readonly SummaryPrintUnit[] {
+  const ids = RAW[chapterId];
+  if (!ids) return [];
+  return ids.map(id => BY_ID.get(id)).filter((u): u is SummaryPrintUnit => Boolean(u));
+}
+
+export function hasSummaryPrint(chapterId: string): boolean {
+  return getSummaryPrintUnits(chapterId).length > 0;
+}
+
+/** 文字起こしデータ（単元ごとに別ファイル・必要になった時に読み込む） */
+const UNIT_LOADERS = import.meta.glob<{ default: SummaryUnitData }>('./summaryPrint/units/*.json');
+
+export async function loadSummaryUnit(id: string): Promise<SummaryUnitData> {
+  const loader = UNIT_LOADERS[`./summaryPrint/units/${id}.json`];
+  if (!loader) throw new Error(`まとめプリントの単元データがありません: ${id}`);
+  return (await loader()).default;
+}
+
+export function hasSummaryUnitData(id: string): boolean {
+  return `./summaryPrint/units/${id}.json` in UNIT_LOADERS;
+}
+
+/** docx に埋め込まれていた図（実際に使うものだけ） */
+const MEDIA_URLS = import.meta.glob<string>('./summaryPrint/media/*', { eager: true, query: '?url', import: 'default' });
+
+export function summaryMediaUrl(src: string): string {
+  return MEDIA_URLS[`./summaryPrint/media/${src}`] ?? '';
+}
+
+export function summaryMediaNames(): string[] {
+  return Object.keys(MEDIA_URLS).map(k => k.split('/').pop() as string);
+}
+
+/** まとめプリントを出せる単元か（docx プリント対応 or 従来の1画面プリント） */
+export function chapterHasSummary(chapter: { id: string; summarySheet?: unknown }): boolean {
+  return Boolean(chapter.summarySheet) || hasSummaryPrint(chapter.id);
+}

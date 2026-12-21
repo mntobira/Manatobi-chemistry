@@ -5,12 +5,8 @@
  * 3) `public/` 配下の静的ファイルを `dist/` へ順番にコピーする
  */
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
-
-const requireFromHere = createRequire(import.meta.url);
-const requireFromVite = createRequire(requireFromHere.resolve('vite/package.json'));
-const { transformSync } = requireFromVite('esbuild') as typeof import('esbuild');
+import { transformSync } from 'esbuild';
 
 const ROOT = process.cwd();
 const CACHE_DIR = resolve(ROOT, '.vite-seq-cache');

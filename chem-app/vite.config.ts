@@ -21,7 +21,6 @@ export default defineConfig(({ mode, command }) => {
       this.emitFile({ type: 'asset', fileName: 'build-modules.json', source: JSON.stringify(modules.filter(id => id.includes('/src/')).map(id => id.split('/src/')[1]), null, 2) });
     },
     transformIndexHtml(html) {
-      if (command !== 'build') return html;
       const cloud = env.VITE_CHEM_ENABLE_CLOUD === 'true';
       const project = env.VITE_CHEM_FIREBASE_PROJECT_ID || '';
       const connect = cloud ? `'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://asia-northeast1-${project}.cloudfunctions.net` : "'self'";
@@ -73,8 +72,6 @@ export default defineConfig(({ mode, command }) => {
     },
     define: { __KIT_BUILD__: JSON.stringify('化学基礎・化学版 2026-11-22') },
     server: {
-      host: '0.0.0.0',
-      port: 3000,
       allowedHosts: true,
     },
     preview: {

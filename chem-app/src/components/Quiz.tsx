@@ -34,6 +34,7 @@ import { ExplanationScreen } from './ExplanationScreen';
 // components/ChemBriefing.tsx へ
 import { ChemBriefing } from './ChemBriefing';
 import { ChemSummaryPrint } from './ChemSummaryPrint';
+import { chapterHasSummary } from '../chemistry/summaryPrintMap';
 import { readReviewFocus } from '../utils/reviewFocus';
 import { QuizEmptyState } from './QuizEmptyState';
 // 「解答と解説を見る」を押した瞬間の採点処理（137行）は utils/quizScoring.ts へ
@@ -616,7 +617,7 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
     }
     // 化学の単元：最初に1画面の「まとめプリント」を表示してから複数問の演習に入る
     // （間違えた問題だけ解き直すモード・または既に途中回答からの再開時はスキップ）
-    if (chapter.summarySheet && !showingExplanation) {
+    if (chapterHasSummary(chapter) && !showingExplanation) {
       const focus = readReviewFocus();
       const isRetryWrong = !!focus && focus.chapterId === chapter.id;
       const hasProgress = currentQuestionIndex > 0 || Object.keys(answers).length > 0;
@@ -777,7 +778,7 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
   // ここに 64 行の JSX が並んでいた。フックを1つも含まない
   // ただの JSX だったので（実測：フック呼び出し0件）、
   // 切り出してもフックの呼び出し順には影響しない。
-  if (showingBriefing && chapter.summarySheet) {
+  if (showingBriefing && chapterHasSummary(chapter)) {
     const totalSubQuestions = questions.reduce(
       (sum, q) => sum + (Array.isArray(q?.subQuestions) ? q.subQuestions.length : 0),
       0,
@@ -825,9 +826,9 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
         progressPositionEnd={progressPill.positionEnd}
         progressTotal={progressPill.total}
         topics={Array.isArray(chapter.topics) ? chapter.topics : []}
-        onOpenSummaryPrint={chapter.summarySheet ? () => setSummaryModalOpen(true) : undefined}
+        onOpenSummaryPrint={chapterHasSummary(chapter) ? () => setSummaryModalOpen(true) : undefined}
       />
-      {summaryModalOpen && chapter.summarySheet && (
+      {summaryModalOpen && chapterHasSummary(chapter) && (
         <ChemSummaryPrint
           chapter={chapter}
           questionCount={questions.length}

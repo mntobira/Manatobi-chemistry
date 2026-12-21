@@ -219,21 +219,3 @@
 .border-correct { border-color: color-mix(in srgb, var(--color-correct) 40%, transparent); }
 .border-wrong   { border-color: color-mix(in srgb, var(--color-wrong) 40%, transparent); }
 .border-hint    { border-color: color-mix(in srgb, var(--color-hint) 40%, transparent); }
-
-/* 2026-12-20 数式の下に灰色のバー（横スクロール用スクロールバー）が出て、Σ や P(N₂) に重なる問題の対策。
- * 横スクロールの機能は残したまま、スクロールバーの見た目だけを消す。 */
-.mtb-math,
-.mtb-math > .katex,
-.mtb-math-block {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.mtb-math::-webkit-scrollbar,
-.mtb-math > .katex::-webkit-scrollbar,
-.mtb-math-block::-webkit-scrollbar {
-  display: none;
-}
-
-/* 赤シート（伏せ字）：KaTeX の分数線・根号・下線なども隠す */
-.chem-mask, .chem-mask * { color: transparent !important; border-color: transparent !important; text-decoration-color: transparent !important; }
-.chem-mask svg, .chem-mask svg * { fill: transparent !important; stroke: transparent !important; }

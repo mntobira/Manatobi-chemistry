@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AlphaCinematicClip, ALPHA_CINEMATIC_CLIPS, FULLFRAME_CINEMATIC_MOVIES, type AlphaClipSpec } from './AlphaCinematicClip';
 import { TitleBgmMuteButton, TITLE_SCREEN_BGM_SRC, useLaunchTitleBgm } from './TitleBgmControl';
 import { ArrowRight, BookHeart, FlaskConical, PenLine, Repeat2, Swords } from 'lucide-react';
@@ -74,25 +74,21 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
   const [phase, setPhase] = useState<Phase>('intro');
   const [gate, setGate] = useState<Gate>('emblem');
   const [emblemPhase, setEmblemPhase] = useState<'in' | 'hold' | 'out'>('in');
+  const [emblemSkipped, setEmblemSkipped] = useState(false);
   const [opFadingOut, setOpFadingOut] = useState(false);
 
   const {
     audioRef: titleBgmRef,
-    needsSoundGesture,
-    startBgmFromBeginning,
     toggleMute: toggleTitleBgm,
     stopTitleBgm,
   } = useLaunchTitleBgm(gate === 'op' || gate === 'title', gate === 'op', !bgmEnabled);
   const toggleBgm = () => {
     toggleTitleBgm(bgmEnabled);
     onBgmToggle(!bgmEnabled);
-    if (!bgmEnabled && needsSoundGesture && opVideoRef.current?.paused) {
-      try { opVideoRef.current.currentTime = 0; } catch { /* ignore */ }
-      void opVideoRef.current.play().catch(() => finishOpToTitle());
-    }
   };
 
   const sfxTimers = useRef<number[]>([]);
+  const skipRequested = useRef(false);
   const opDoneRef = useRef(false);
   const opVideoRef = useRef<HTMLVideoElement>(null);
 
@@ -115,7 +111,7 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
     let alive = true;
     const visualTimers: number[] = [];
     void preloadLaunchSfx().then(() => {
-      if (!alive) return;
+      if (!alive || skipRequested.current) return;
       resumeSharedAudio();
       const t0 = performance.now();
       visualTimers.push(
@@ -133,7 +129,7 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
     return () => { alive = false; visualTimers.forEach(t => window.clearTimeout(t)); clearSfxTimers(); };
   }, [gate]);
 
-  const finishOpToTitle = useCallback(() => {
+  const finishOpToTitle = () => {
     if (opDoneRef.current) return;
     opDoneRef.current = true;
     opVideoRef.current?.pause();
@@ -141,52 +137,37 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
     window.setTimeout(() => {
       setGate(g => (g === 'op' ? 'title' : g));
     }, 320);
-  }, []);
-
-  const startSyncedOpFromGesture = useCallback(() => {
-    resumeSharedAudio();
-    const video = opVideoRef.current;
-    if (video) { try { video.currentTime = 0; } catch { /* ignore */ } }
-    void startBgmFromBeginning();
-    if (video) video.play().catch(() => finishOpToTitle());
-  }, [finishOpToTitle, startBgmFromBeginning]);
+  };
 
   useEffect(() => {
     if (gate !== 'op' || opDoneRef.current) return;
     setOpFadingOut(false);
     const el = opVideoRef.current;
-    if (!el) { finishOpToTitle(); return; }
+    if (!el) {
+      finishOpToTitle();
+      return;
+    }
     let disposed = false;
     let started = false;
-    let loadWatchdog = 0;
-    let maxWatchdog = 0;
-    const clearWatchdogs = () => {
-      if (loadWatchdog) window.clearTimeout(loadWatchdog);
-      if (maxWatchdog) window.clearTimeout(maxWatchdog);
-      loadWatchdog = 0; maxWatchdog = 0;
-    };
-    const onPlay = () => {
-      started = true;
-      if (loadWatchdog) { window.clearTimeout(loadWatchdog); loadWatchdog = 0; }
-      if (!maxWatchdog) maxWatchdog = window.setTimeout(() => { if (!disposed) finishOpToTitle(); }, Math.ceil(opMovie.durationSec * 1000) + 2500);
-    };
+    const onPlay = () => { started = true; };
     el.addEventListener('playing', onPlay);
-    try { el.currentTime = 0; } catch { /* ignore */ }
-    void startBgmFromBeginning().then(status => {
-      if (disposed) return;
-      const headless = typeof navigator !== 'undefined' && navigator.webdriver === true;
-      if (status === 'blocked' && !headless) {
-        el.pause();
-        try { el.currentTime = 0; } catch { /* ignore */ }
-        return;
-      }
-      try { el.currentTime = 0; } catch { /* ignore */ }
-      loadWatchdog = window.setTimeout(() => { if (!disposed && !started) finishOpToTitle(); }, 4500);
-      maxWatchdog = window.setTimeout(() => { if (!disposed) finishOpToTitle(); }, Math.ceil(opMovie.durationSec * 1000) + 2500);
-      el.play().catch(() => { if (!disposed) finishOpToTitle(); });
+    const loadWatchdog = window.setTimeout(() => {
+      if (!disposed && !started) finishOpToTitle();
+    }, 4500);
+    const maxWatchdog = window.setTimeout(() => {
+      if (!disposed) finishOpToTitle();
+    }, Math.ceil(opMovie.durationSec * 1000) + 2500);
+    el.play().catch(() => {
+      if (!disposed) finishOpToTitle();
     });
-    return () => { disposed = true; el.removeEventListener('playing', onPlay); clearWatchdogs(); el.pause(); };
-  }, [finishOpToTitle, gate, opMovie.mp4, opMovie.durationSec, startBgmFromBeginning]);
+    return () => {
+      disposed = true;
+      el.removeEventListener('playing', onPlay);
+      window.clearTimeout(loadWatchdog);
+      window.clearTimeout(maxWatchdog);
+      el.pause();
+    };
+  }, [gate, opMovie.mp4, opMovie.durationSec]);
 
   useEffect(() => {
     if (gate === 'philosophy') {
@@ -199,16 +180,26 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
     stopTitleBgm();
   }, []);
 
+  const skipEmblem = () => {
+    if (emblemPhase === 'out') return;
+    skipRequested.current = true;
+    setEmblemSkipped(true);
+    setEmblemPhase('out');
+    clearSfxTimers();
+    resumeSharedAudio();
+    void preloadLaunchSfx().then(() => {
+      resumeSharedAudio();
+      window.setTimeout(advancePastEmblem, 420);
+    });
+  };
+
   const played = useRef(false);
   const [landedReady, setLandedReady] = useState(false);
-  const [clipPlayed, setClipPlayed] = useState<boolean | null>(null);
   const poseSrc = progress ? equippedPoseSrc(progress) : BASIC_POSE;
   const hasAccessories = Boolean(
     progress && (['hat', 'glasses', 'cheek', 'aura'] as const).some(slot => equippedAccessory(progress, slot)),
   );
-  const defaultPose = poseSrc === BASIC_POSE && !hasAccessories;
-  const videoStays = defaultPose && clipPlayed !== false;
-  const useCinematicIdle = defaultPose && clipPlayed === false && landedReady;
+  const useCinematicIdle = poseSrc === BASIC_POSE && !hasAccessories && landedReady;
 
   useEffect(() => {
     if (phase !== 'crossfade') return;
@@ -260,14 +251,14 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
     <>
       <audio ref={titleBgmRef} src={TITLE_SCREEN_BGM_SRC} loop={!finishingBgm} preload="auto" playsInline data-title-screen-bgm="" onEnded={finishingBgm ? onBgmFinished : undefined} onError={finishingBgm ? onBgmFinished : undefined} />
       {finishingBgm ? null : gate === 'emblem' ? (
-        <main className="launch-emblem" data-phase={emblemPhase} aria-label={`マナトビ 起動エンブレム。${CHEM_DISCLAIMER}`}><div className="launch-emblem-inner"><img className="launch-emblem-applogo" src="/brand/app-icon-logo.webp" alt="マナトビ" width={640} height={640}/><h1>実験も、計算も、<br/>競って、<em>これ1本</em>で。</h1></div><p className="launch-emblem-disclaimer">{CHEM_DISCLAIMER}</p></main>
+        <main className="launch-emblem" data-phase={emblemPhase} data-skip={emblemSkipped || undefined} aria-label={`マナトビ 起動エンブレム（タップで進む）。${CHEM_DISCLAIMER}`} role="button" tabIndex={0} onClick={skipEmblem} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skipEmblem(); } }}><div className="launch-emblem-inner"><img className="launch-emblem-applogo" src="/brand/app-icon-logo.webp" alt="マナトビ" width={640} height={640}/><h1>実験も、計算も、<br/>競って、<em>これ1本</em>で。</h1></div><p className="launch-emblem-disclaimer">{CHEM_DISCLAIMER}</p></main>
       ) : gate === 'op' ? (
         <main
           className={`launch-op-stage ${opFadingOut ? 'is-fading-out' : ''}`}
           data-launch-op
           data-orientation={isLandscape ? 'landscape' : 'portrait'}
-          aria-label={needsSoundGesture ? "マナトビ オープニングムービー（タップして最初から再生）" : "マナトビ オープニングムービー（タップでスキップ）"}
-          onClick={needsSoundGesture ? startSyncedOpFromGesture : finishOpToTitle}
+          aria-label="マナトビ オープニングムービー（タップでスキップ）"
+          onClick={finishOpToTitle}
         >
           <video
             key={opMovie.mp4}
@@ -285,11 +276,6 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
           <div className="launch-op-hud" onClick={e => e.stopPropagation()}>
             <TitleBgmMuteButton muted={!bgmEnabled} onToggle={toggleBgm} />
           </div>
-          {needsSoundGesture && (
-            <button type="button" className="launch-op-sound-start" onClick={e => { e.stopPropagation(); startSyncedOpFromGesture(); }}>
-              <span aria-hidden="true">▶</span><span>タップして音ありで再生</span>
-            </button>
-          )}
           <div className="launch-op-bottom">
             <img className="launch-op-brand" src="/brand/manatobi-logo.webp" width={1008} height={321} alt="マナトビ" draggable={false} />
             <button
@@ -305,7 +291,6 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
         <PhilosophyPage onBack={() => setGate('title')} />
       ) : (
         <main className="launch-screen" aria-label="マナトビ タイトル画面" data-launch-screen data-orientation={isLandscape ? 'landscape' : 'portrait'}>
-          <div className="launch-atmos" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /></div>
           <TitleBgmMuteButton muted={!bgmEnabled} onToggle={toggleBgm} />
           <div className="launch-content">
             <h1 className="launch-brand"><img src="/brand/manatobi-logo.webp" width={1008} height={321} alt="マナトビ" fetchPriority="high" /></h1>
@@ -313,9 +298,8 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
               <div className="launch-box">
                 <div className="launch-scene" aria-hidden="true">
                   <img className="launch-plate" src="/cinematics/title-plate.webp" alt="" width={720} height={720} draggable={false} />
-                  <div className="launch-ground" />
                   <div className="launch-sparkles"><i /><i /><i /><i /><i /><i /></div>
-                  {!videoStays && !useCinematicIdle && (
+                  {!useCinematicIdle && phase !== 'intro' && (
                     <div className="launch-arrival is-idle">
                       <div className="launch-gait">
                         <img className="launch-equipped-pose" src={poseSrc} alt="" draggable={false} />
@@ -324,7 +308,7 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
                     </div>
                   )}
                 </div>
-                {defaultPose && clipPlayed === false && (
+                {poseSrc === BASIC_POSE && !hasAccessories && (
                   <div className="launch-tobira-framing launch-cinematic-idle" data-visible={phase === 'done' && useCinematicIdle} aria-hidden="true">
                     <div className="launch-idle-actor">
                       <img src={TITLE_TOBIRA_CLIP.endPlate} alt="" draggable={false} onLoad={() => setLandedReady(true)} onError={() => setLandedReady(false)} />
@@ -332,31 +316,29 @@ export function LaunchScreen({ onStart, bgmEnabled, onBgmToggle, finishingBgm, o
                     </div>
                   </div>
                 )}
-                {(phase !== 'done' || videoStays) && (
-                  <div className="launch-tobira-cutout-wrap" inert={phase === 'crossfade'}>
+                {phase !== 'done' && (
+                  <div className="launch-tobira-cutout-wrap">
                     <AlphaCinematicClip
                       clip={TITLE_TOBIRA_CLIP}
                       className="launch-tobira-framing launch-tobira-cutout"
-                      keepLastFrame
+                      hold
                       eager
                       fadeInMs={280}
                       label="とびら君の登場動画"
                       onActiveChange={active => { if (active) played.current = true; }}
-                      onComplete={didPlay => { setClipPlayed(didPlay); finishIntro(); }}
+                      onComplete={finishIntro}
                     />
                   </div>
                 )}
               </div>
-              <ul className="launch-floaters" aria-label="できること">
-                <li data-float="practice"><span className="launch-fl-ico"><PenLine size={18} aria-hidden="true" /></span><span className="launch-fl-txt"><b>共通テスト演習</b><small>図表・計算・実験問題を本番形式で</small></span></li>
-                <li data-float="courses"><span className="launch-fl-ico"><FlaskConical size={18} aria-hidden="true" /></span><span className="launch-fl-txt"><b>化学基礎・化学</b><small>正誤・モル計算・構造決定まで</small></span></li>
-                <li data-float="review"><span className="launch-fl-ico"><Repeat2 size={18} aria-hidden="true" /></span><span className="launch-fl-txt"><b>弱点復習</b><small>誤答の根拠と反応式を定着</small></span></li>
-                <li data-float="battle"><span className="launch-fl-ico"><Swords size={18} aria-hidden="true" /></span><span className="launch-fl-txt"><b>オンライン対戦</b><small>友だち・全国・AI と4択勝負</small></span></li>
-              </ul>
             </div>
-            <p className="launch-eyebrow">共通テスト 化学基礎・化学</p>
             <p className="launch-copy">実験も、計算も、<br className="launch-copy-break" />競って、<em>これ1本</em>で。</p>
             <p className="launch-lead">共通テスト『化学基礎』『化学』の正誤・モル計算・実験グラフ・構造決定を徹底演習。<br />通し模試・反応式暗記帳・復習ノートも、ひとつのアプリで。</p>
+            <ul className="launch-chips" aria-label="できること">
+              <li><PenLine size={16} aria-hidden="true" /><span><b>共通テスト演習</b><small>図表・グラフ・探究問題で実戦練習</small></span></li>
+              <li><Repeat2 size={16} aria-hidden="true" /><span><b>弱点復習</b><small>誤答選択肢の根拠と反応式を定着</small></span></li>
+              <li><Swords size={16} aria-hidden="true" /><span><b>オンライン対戦</b><small>友だち・全国・AI と4択勝負</small></span></li>
+            </ul>
             <div className="launch-actions">
               <p className="launch-countdown-mini"><FlaskConical size={16} aria-hidden="true" />共通テスト対応 <strong>化学基礎・化学</strong></p>
               <button type="button" className="launch-start mt-btn mt-btn-accent" onClick={() => { fadeOutLaunchSfx(); enter(); }}><FlaskConical size={20} aria-hidden="true" />はじめる<ArrowRight size={20} aria-hidden="true" /></button>

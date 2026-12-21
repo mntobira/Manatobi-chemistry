@@ -82,11 +82,10 @@ export function FloatingScoreAnimation({
   return (
     <AnimatePresence>
       {isVisible && (
-        <div data-floating-score className="fixed right-2 top-[64px] md:right-4 md:top-[84px] z-[9999] pointer-events-none flex flex-col items-end gap-1">
+        <div className="fixed inset-0 z-[9999] pointer-events-none flex flex-col items-end justify-center pr-6 gap-1.5">
           {items.map((item) => (
             <motion.div
               key={item.id}
-              className={item.id === 'total' ? '' : 'hidden md:block'}
               initial={{ opacity: 0, x: 60, rotate: 3 }}
               animate={{ opacity: 1, x: 0, rotate: item.id === 'total' ? -1 : Math.random() > 0.5 ? 1.5 : -1.5 }}
               exit={{ opacity: 0, x: 40 }}
@@ -100,9 +99,9 @@ export function FloatingScoreAnimation({
                 className={`
                   ${item.color} text-white
                   font-handwriting font-bold
-                  px-3 py-0.5 md:px-3.5 md:py-1 rounded-full shadow-md
-                  whitespace-nowrap leading-snug
-                  ${item.id === 'total' ? 'text-base md:text-lg' : 'text-xs md:text-sm'}
+                  px-4 py-1.5 rounded-full shadow-lg
+                  whitespace-nowrap
+                  ${item.id === 'total' ? 'text-lg md:text-xl' : 'text-sm md:text-base'}
                 `}
                 style={{ letterSpacing: '0.04em' }}
               >
