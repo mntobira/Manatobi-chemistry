@@ -14,6 +14,7 @@ import {
   Flame,
   FlaskConical,
   History,
+  Map as MapIcon,
   Printer,
   Sparkles,
   Target,
@@ -24,6 +25,12 @@ import {
   FULL_SCORE_TACTICS,
   type PastExamTrapEntry,
 } from '../chemistry/pastExamAnalysis';
+import {
+  COVERAGE_KIND_LABEL,
+  coverageSummary,
+  groupCoverageByChapter,
+} from '../chemistry/centerCoverage';
+import KyotsuCoverageSection from './KyotsuCoverageSection';
 import { CHEM_PDF_CATALOG, type ChemPdfEntry } from '../chemistry/chemistryPdfCatalog.generated';
 import { CHEM_COURSES, type ChemCourseId } from '../chemistry/config';
 import { openPdf, type PdfVariantOption } from '../utils/pdfViewer';
@@ -36,7 +43,7 @@ export interface ChemPastAnalysisStudioProps {
   onStartUnit?: (course: ChemCourseId, chapterId: string) => void;
   /** 実戦通し模試モードを開く */
   onOpenMock?: () => void;
-  initialTab?: 'pdfs' | 'traps' | 'timeline' | 'tactics';
+  initialTab?: 'pdfs' | 'traps' | 'timeline' | 'tactics' | 'coverage';
 }
 
 const COURSE_LABEL_MAP: Record<string, string> = Object.fromEntries(
@@ -85,12 +92,16 @@ export function ChemPastAnalysisStudio({
   onOpenMock,
   initialTab = 'pdfs',
 }: ChemPastAnalysisStudioProps) {
-  const [tab, setTab] = useState<'pdfs' | 'traps' | 'timeline' | 'tactics'>(initialTab);
+  const [tab, setTab] = useState<'pdfs' | 'traps' | 'timeline' | 'tactics' | 'coverage'>(initialTab);
   const [eraFilter, setEraFilter] = useState<'all' | PastExamTrapEntry['eraTag']>('all');
   const [courseFilter, setCourseFilter] = useState<'all' | ChemCourseId>('all');
   const [redSheet, setRedSheet] = useState(false);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [savingId, setSavingId] = useState<string | null>(null);
+
+  const coverageGroups = useMemo(() => groupCoverageByChapter(), []);
+  const coverageStats = useMemo(() => coverageSummary(), []);
+  const [openCoverageChapter, setOpenCoverageChapter] = useState<string | null>(null);
 
   const biblePdf = useMemo(() => CHEM_PDF_CATALOG.find(e => e.kind === 'bible'), []);
   const mockPdfs = useMemo(() => CHEM_PDF_CATALOG.filter(e => e.kind === 'mock'), []);
@@ -179,6 +190,7 @@ export function ChemPastAnalysisStudio({
             { id: 'traps' as const, label: `歴代ひっかけ誤文＆秒殺${CENTER_KYOTSU_TRAPS.length}選`, icon: AlertTriangle },
             { id: 'timeline' as const, label: 'センター〜共テ37年 出題・平均点分析', icon: History },
             { id: 'tactics' as const, label: '共通テスト100点満点 3大戦術', icon: Target },
+            { id: 'coverage' as const, label: '過去問 網羅マップ', icon: MapIcon },
           ].map(item => {
             const Icon = item.icon;
             const active = tab === item.id;
@@ -750,6 +762,108 @@ export function ChemPastAnalysisStudio({
                 ))}
               </div>
             </section>
+          </div>
+        )}
+
+        {/* ============================================================
+            TAB 5: 無機 過去問99問の論点 × アプリ内単元・演習の網羅マップ
+           ============================================================ */}
+        {tab === 'coverage' && (
+          <div className="space-y-4" data-coverage-panel>
+            <KyotsuCoverageSection onStartUnit={onStartUnit} />
+
+            <section className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 sm:p-5">
+              <h2 className="text-sm font-black text-indigo-950 sm:text-base">
+                無機化学 過去問 {coverageStats.total} 問（{coverageStats.years[0]}〜{coverageStats.years[1]} 年・本試／追試）の論点 × アプリ内演習 網羅マップ
+              </h2>
+              <p className="mt-1.5 text-xs font-semibold leading-relaxed text-indigo-900/85">
+                過去問が問うた論点を 1 つずつ洗い出し、同じ論点を練習できる単元と演習問題に紐づけました。
+                すべての論点を「単元 → 演習」へ 1 タップで移動できます。満点を取るには、下の各論点を「見た瞬間に答えの根拠が言える」状態にしてください。
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {[
+                  { label: '論点総数', value: `${coverageStats.total}` },
+                  { label: '知識・判断', value: `${coverageStats.byKind.knowledge}` },
+                  { label: '計算', value: `${coverageStats.byKind.calc}` },
+                  { label: '図・グラフ・装置図', value: `${coverageStats.byKind.figure}` },
+                ].map(c => (
+                  <div key={c.label} className="rounded-xl border border-indigo-100 bg-white px-3 py-2 text-center">
+                    <div className="text-[11px] font-extrabold text-slate-500">{c.label}</div>
+                    <div className="text-lg font-black text-indigo-700">{c.value}</div>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2.5 text-[11px] font-semibold leading-relaxed text-slate-600">
+                ※ 「図」バッジの論点には、同じ読み取り方を練習する自作図の問題を用意しています（過去問の図の転載ではありません）。
+                配置や数値は本番と異なるので、公式の過去問でも仕上げてください。論点名は自作の見出しであり、過去問の問題文の転載ではありません。
+              </p>
+            </section>
+
+            <div className="space-y-2.5">
+              {coverageGroups.map(group => {
+                const open = openCoverageChapter === group.chapterId;
+                return (
+                  <article
+                    key={group.chapterId}
+                    className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs"
+                    data-coverage-chapter={group.chapterId}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenCoverageChapter(open ? null : group.chapterId)}
+                      aria-expanded={open}
+                      className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer hover:bg-slate-50"
+                    >
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm font-black text-slate-900">{group.chapterTitle}</span>
+                        <span className="block text-[11px] font-semibold text-slate-500">
+                          過去問の論点 {group.entries.length} 件／関連演習 {group.linkedProblemCount} 題（この単元の全演習 {group.problemCount} 題）
+                        </span>
+                      </span>
+                      <span className="shrink-0 rounded-full bg-indigo-600 px-2.5 py-1 text-[11px] font-black text-white">
+                        {open ? '閉じる' : '論点を見る'}
+                      </span>
+                    </button>
+                    {open && (
+                      <div className="space-y-1.5 border-t border-slate-100 bg-slate-50/60 px-3 py-3">
+                        {group.entries.map(entry => (
+                          <div
+                            key={entry.no}
+                            className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2"
+                          >
+                            <span className="rounded-md bg-slate-800 px-1.5 py-0.5 text-[10.5px] font-black text-white">
+                              {entry.year}{entry.exam}
+                            </span>
+                            <span className="min-w-0 flex-1 text-xs font-bold leading-snug text-slate-800">{entry.topic}</span>
+                            {entry.kind !== 'knowledge' && (
+                              <span
+                                className={`rounded-full px-2 py-0.5 text-[10.5px] font-extrabold ${
+                                  entry.kind === 'figure' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'
+                                }`}
+                                title={entry.figureNote ?? COVERAGE_KIND_LABEL[entry.kind]}
+                              >
+                                {entry.kind === 'figure' ? `図：${entry.figureNote ?? ''}` : COVERAGE_KIND_LABEL[entry.kind]}
+                              </span>
+                            )}
+                          </div>
+                        ))}
+                        {onStartUnit && (
+                          <button
+                            type="button"
+                            onClick={() => onStartUnit('chem_inorganic', group.chapterId)}
+                            data-coverage-start={group.chapterId}
+                            className="mt-1 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-black text-white transition hover:bg-indigo-700 cursor-pointer"
+                          >
+                            <span>この単元のまとめ＆演習へ</span>
+                            <ArrowRight size={14} aria-hidden="true" />
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
           </div>
         )}
       </main>

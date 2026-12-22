@@ -355,7 +355,7 @@ export const CENTER_KYOTSU_TRAPS: readonly PastExamTrapEntry[] = [
     no: 14,
     eraTag: '正答率30%台の壁',
     course: 'chem_inorganic',
-    chapterId: 'chem_inorganic_ch06',
+    chapterId: 'chem_inorganic_ch04',
     title: 'ケイ素単体 Si vs 二酸化ケイ素 SiO₂・水ガラス→シリカゲル工程（2025・2026連続出題！）',
     wrongStatementExample: '× 光ファイバーの主材料には高純度の単体ケイ素 Si が用いられる（2026本試 第5問：正答率37.8%）。／ × 水ガラスをそのまま加熱乾燥するとシリカゲルが得られる（2025本試）。',
     instantKillRule: '太陽電池・半導体集積回路＝「高純度単体 Si」、光ファイバー＝「高純度石英ガラス（SiO₂）」！シリカゲルは水ガラス（Na₂SiO₃aq）に必ず「塩酸などの酸を加えてケイ酸 H₂SiO₃ を遊離させてから」脱水乾燥する！',

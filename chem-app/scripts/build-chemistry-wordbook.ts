@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { CHEM_COURSES } from '../src/chemistry/config';
-import { partsForCourse } from '../src/chemistry/curriculumAdapter';
+import { FLAT_CHEM_QUESTIONS, partsForCourse } from '../src/chemistry/curriculumAdapter';
 import type { ChemWord, VocabularyData } from '../src/data/chemSupport';
 
 // 6分野×3段階レベル（最頻出A・重要B・化学式・反応式・法則）に編成した化学基礎・化学マスター暗記帳原本。
@@ -164,7 +164,8 @@ const stats = Object.fromEntries(
         chapters: list.length,
         units: list.length,
         questions: problems.length,
-        marks: problems.reduce((count, problem) => count + problem.subQuestions.length, 0),
+        // 対戦プール（4択・単一解答の小問）と同じ基準で数える。battlePool.POOL_COUNTS はこの値を参照する。
+        marks: FLAT_CHEM_QUESTIONS.filter(question => question.course === course.id && question.published).length,
       },
     ];
   }),
