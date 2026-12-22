@@ -215,7 +215,7 @@ export function ChemMockExam({
   onGrade: (grade: ChemCourseId) => void;
   onBack: () => void;
   onRunningChange?: (running: boolean) => void;
-  onOpenPastAnalysis?: (tab?: 'pdfs' | 'traps' | 'timeline' | 'tactics') => void;
+  onOpenPastAnalysis?: (tab?: 'pdfs' | 'traps' | 'timeline' | 'tactics' | 'coverage') => void;
   initialExamKind?: MockExamKind;
   backLabel?: string;
 }) {

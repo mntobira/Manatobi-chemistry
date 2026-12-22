@@ -42,6 +42,7 @@ export async function loadPool(subject: string): Promise<readonly BattleQuestion
           answerIndex: question.correctAnswer,
           panelOrder: [],
           timeLimit: 25,
+          ...(question.imageUrl ? { imageUrl: question.imageUrl } : {}),
         }))
         .sort((a, b) => a.id.localeCompare(b.id, 'en'));
       cache.set(subject, list);

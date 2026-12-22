@@ -274,6 +274,7 @@ export interface FlatBattleItem {
   reasons: readonly [string, string, string, string];
   skill: string;
   published: boolean;
+  imageUrl?: string;
 }
 
 export type FlatChemQuestion = FlatBattleItem;
@@ -283,8 +284,11 @@ export const FLAT_CHEM_QUESTIONS: readonly FlatBattleItem[] = ALL_CHEM_CHAPTER_S
   ch.problems.flatMap(prob =>
     prob.subItems.filter(sub => !isMultiSelectItem(sub) && (sub.baseChoiceCount ?? sub.choices.length) === 4).map((sub, idx): FlatBattleItem => {
       const compactStem = prob.stem.split('\n')[0] ?? '';
+      const fullStem = prob.stem.replace(/\n+/g, '　');
+      // 図や前提条件がないと解けない問題（図読解・追補）は、問題の前提文も一緒に出す
+      const needsStem = /_[fgh]\d+$/.test(prob.id);
       const instruction = sub.prompt
-        ? `${sub.prompt.replace(/①〜⑥/g, '①〜④')}`
+        ? `${needsStem ? `${fullStem}\n` : ''}${sub.prompt.replace(/①〜⑥/g, '①〜④')}`
         : `${compactStem}\n${sub.label}`;
       return {
         id: sub.id,
@@ -294,6 +298,7 @@ export const FLAT_CHEM_QUESTIONS: readonly FlatBattleItem[] = ALL_CHEM_CHAPTER_S
         questionNumber: idx + 1,
         title: prob.title,
         instruction,
+        ...(prob.imageUrl ? { imageUrl: prob.imageUrl } : {}),
         choices: sub.choices.slice(0, 4) as unknown as FlatBattleItem['choices'],
         correctAnswer: sub.answer as FlatBattleItem['correctAnswer'],
         explanation: sub.explanation,
