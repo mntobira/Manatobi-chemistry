@@ -10,7 +10,7 @@ const para = (t: string, h?: 'sec'): SummaryBlock => ({ t: 'p', r: [{ t, sz: 12 
 
 describe('まとめプリントの図の差し替え', () => {
   it('差し替え先の図はすべて登録されている', () => {
-    const src = ['atoms', 'charts', 'ions', 'lab', 'misc']
+    const src = ['atoms', 'charts', 'ions', 'lab', 'misc', 'maps', 'plant']
       .map(f => readFileSync(new URL(`../src/components/summary/figures/${f}.tsx`, import.meta.url), 'utf8'))
       .join('\n');
     const names = new Set([...src.matchAll(/export (?:function|const) (\w+)/g)].map(m => m[1]).concat('DownArrow'));
@@ -19,6 +19,13 @@ describe('まとめプリントの図の差し替え', () => {
     ].map(m => m[1]));
     expect(used.length).toBeGreaterThan(0);
     expect(used.filter(n => !names.has(n))).toEqual([]);
+  });
+
+  it('無機の貼り付け画像は、すべてアプリの図に置き換わる', () => {
+    const left = readdirSync(dir)
+      .filter(f => f.startsWith('n'))
+      .flatMap(f => [...JSON.stringify(applyFigures(f.replace('.json', ''), load(f.replace('.json', '')))).matchAll(/in_image\d+/g)].map(m => `${f}:${m[0]}`));
+    expect(left).toEqual([]);
   });
 
   it('金属との反応の表は図に置き換わる', () => {

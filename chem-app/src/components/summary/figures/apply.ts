@@ -60,7 +60,36 @@ const fuelCells: Rule = b => {
   ]);
 };
 
+/** 図と説明の2列は、狭い画面では図が潰れるので、図 → 説明の順に全幅で並べる */
+const unsideIonMembrane: Rule = b => {
+  if (b.t !== 'tbl') return [b];
+  const text = b.rows[0].cells[1];
+  return [fig('ApparatusIonMembrane'), { ...b, cols: [523.3], rows: [{ cells: [{ ...text, gi: 0, cs: 1 }] }] }];
+};
+
 const RULES: Record<string, Record<number, Rule>> = {
+  // 無機：貼り付け画像（スマホでは読めない大きさ）を、アプリで描いた図に差し替える
+  'n1-3': { 2: then('MapSulfur') },
+  'n2-1': { 3: then('MapNitrogen', 'MapNitrogen2') },
+  'n2-2': { 5: then('MapSilicon') },
+  'n3-1': { 8: cell(0, 0, { 1: swap('MapSodium', 'MapSodium2', 'MapSodium3') }) },
+  'n3-2': { 7: swap('MetalReactions'), 22: cell(0, 0, { 1: swap('MapCalcium', 'MapCalcium2', 'MapCalcium3') }) },
+  'n3-3': { 2: then('MapAluminium', 'MapAluminium2'), 5: then('MapZinc', 'MapZinc2', 'MapLead') },
+  'n4-1': { 4: then('MapIron', 'MapIron2', 'MapIron3') },
+  'n4-2': { 2: then('MapCopper', 'MapCopper2'), 6: then('MapSilver', 'MapSilver2') },
+  'n4-3': { 2: then('MapChromium'), 6: then('MapManganese') },
+  'n5-1': { 3: then('ApparatusChlorine'), 9: then('ApparatusAmmonia'), 12: then('ApparatusForkedTube'), 16: then('ApparatusKipp') },
+  'n5-4': { 1: then('CationAnalysis', 'CationAnalysis2') },
+  'n5-6': {
+    2: unsideIonMembrane,
+    4: then('ProcessSolvay'),
+    12: then('ProcessBayerHall'),
+    22: then('ProcessIron'),
+    29: then('ProcessCopper'),
+    32: then('ProcessHaber'),
+    38: then('ProcessOstwald'),
+    44: then('ProcessContact'),
+  },
   'm1-2a': {
     4: each(
       cell(1, 1, { 0: then('Filtration') }),
@@ -74,7 +103,7 @@ const RULES: Record<string, Record<number, Rule>> = {
     4: inBox({ 6: clean }),
     5: canvas(f => [...clean(f[0]), fig('IsotopeNotation'), ...f.slice(1).flatMap(clean)]),
   },
-  'm2-1b': { 14: inBox({ 5: then('ElectronTable1', 'ElectronTable2') }) },
+  'm2-1b': { 6: inBox({ 0: then('PeriodicGroups') }), 14: inBox({ 5: then('ElectronTable1', 'ElectronTable2') }) },
   'm2-2': { 7: swap('IonFormation') },
   'm2-3': {
     3: inBox({

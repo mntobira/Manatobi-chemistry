@@ -474,8 +474,10 @@ function ParaText({ p }: { p: SummaryPara }) {
     whiteSpace: env.noFit ? 'nowrap' : 'pre-wrap',
     overflowWrap: 'anywhere',
     ...(env.stage ? { wordBreak: 'normal' as const } : JP_WRAP),
-    textAlign: p.al === 'c' || startsSpaced ? 'center' : p.al === 'r' ? 'right' : p.al === 'j' ? 'justify' : 'left',
+    textAlign: p.al === 'c' || startsSpaced ? 'center' : p.al === 'r' ? 'right' : p.al === 'j' && env.stage ? 'justify' : 'left',
     position: sh.length ? 'relative' : undefined,
+    // 行末に残る下線つきの空白が、紙の外まで伸びないようにする
+    overflowX: !env.stage && !sh.length && p.r.some(r => 't' in r && r.u) && !p.r.some(r => 'm' in r) ? 'clip' : undefined,
     minHeight: env.stage && !hasText ? lineHeightOf(p, env) : undefined,
   };
   if (env.stage) {
@@ -965,6 +967,8 @@ export function isCardTable(t: SummaryTable): boolean {
   const first = m.body.map(r => plainOf(r[0].bl).length);
   const rest = m.body.flatMap(r => r.slice(1).map(c => plainOf(c.bl).length));
   const avg = (a: number[]) => a.reduce((x, y) => x + y, 0) / Math.max(1, a.length);
+  // 2列で説明がとても長い表は、見出し列が少し長くても、見出し→全幅の本文にする（1文字ずつの折り返しを防ぐ）
+  if (t.cols.length === 2 && m.head && Math.max(...first) <= 40 && avg(rest) >= 60) return true;
   return Math.max(...first) <= 16 && avg(rest) >= 14;
 }
 
@@ -972,7 +976,9 @@ export function isCardTable(t: SummaryTable): boolean {
 function headerRow(t: SummaryTable) {
   const r0 = t.rows[0];
   if (!r0 || t.rows.length < 2) return null;
-  const ok = r0.cells.every(c => c.bl.every(b => b.t === 'p') && plainOf(c.bl).length <= 14);
+  // 2列の表で色の付いた行は、少し長くても見出し行
+  const max = r0.cells.length === 2 && r0.cells.every(c => c.bg) ? 40 : 14;
+  const ok = r0.cells.every(c => c.bl.every(b => b.t === 'p') && plainOf(c.bl).length <= max);
   return ok && r0.cells.some(c => plainOf(c.bl) !== '') ? r0 : null;
 }
 
@@ -1256,8 +1262,37 @@ function CardTable({ t }: { t: SummaryTable }) {
   );
 }
 
+/** 「化学式／（色）」の組を横に並べた罫線なしの表。空のセルは数えない */
+function colorItems(t: SummaryTable) {
+  if (t.bd === 'all' || t.cols.length < 3) return null;
+  const cells = t.rows.flatMap(r => r.cells).filter(c => plainOf(c.bl).trim() !== '');
+  const ok =
+    cells.length >= 3 &&
+    cells.every(c => c.bl.length === 2 && c.bl.every(b => b.t === 'p') && /^\s*（[^（）]{1,8}）\s*$/.test(plainOf([c.bl[1]])));
+  return ok ? cells : null;
+}
+
+/** 列幅に押し込まず、画面の幅に合わせて折り返す（「（白色）」が途中で折れない） */
+function ColorList({ cells }: { cells: NonNullable<ReturnType<typeof colorItems>> }) {
+  const env = useEnv();
+  const inner: SummaryEnv = { ...env, inCell: true, availPt: 120, originX: 0 };
+  return (
+    <div data-chem-colors style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(88px, 1fr))', gap: 5, margin: '3px 0 9px' }}>
+      {cells.map((c, i) => (
+        <div key={i} style={{ minWidth: 0, border: `1px solid ${C.line}`, borderRadius: 10, background: '#fff', padding: '3px 4px', whiteSpace: 'nowrap' }}>
+          <EnvContext.Provider value={inner}>
+            <Blocks blocks={c.bl} />
+          </EnvContext.Provider>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function TableView({ t }: { t: SummaryTable }) {
   const env = useEnv();
+  const colors = env.stage ? null : colorItems(t);
+  if (colors) return <ColorList cells={colors} />;
   if (!env.stage && isCardTable(t)) return <CardTable t={t} />;
   const app = !env.stage;
   // アプリ表示では細すぎる列（縦に1文字ずつ折り返す原因）に下限を設ける
@@ -1335,9 +1370,12 @@ function TableView({ t }: { t: SummaryTable }) {
                 availPt: Math.max(20, cellW - 10.8),
                 originX: env.originX + (offs[c.gi] ?? 0) + 5.4,
               };
+              // 表の中の短い数値（0.44 など）は、途中で折り返さない
+              const num = app && /^[-−+±]?[0-9０-９][0-9０-９.．,，\s]{0,7}$/.test(plainOf(c.bl).trim());
               return (
                 <td
                   key={ci}
+                  data-num={num ? '' : undefined}
                   colSpan={c.cs > 1 ? c.cs : undefined}
                   rowSpan={c.rs && c.rs > 1 ? c.rs : undefined}
                   style={{
@@ -1345,7 +1383,7 @@ function TableView({ t }: { t: SummaryTable }) {
                     ...(app && (t.seg === 'mid' || t.seg === 'last') ? { borderTop: 'none' } : null),
                     background: c.bg ? (env.stage ? `#${c.bg}` : c.bg === 'D1D1D1' ? C.tint : `#${c.bg}`) : undefined,
                     verticalAlign: c.va === 'center' ? 'middle' : c.va === 'bottom' ? 'bottom' : 'top',
-                    padding: env.stage ? '0 5.4px' : '6px 8px',
+                    padding: env.stage ? '0 5.4px' : num ? '6px 1px' : t.cols.length >= 5 ? '5px 4px' : '6px 8px',
                     position: 'relative',
                     overflow: env.stage ? 'visible' : undefined,
                   }}

@@ -189,16 +189,16 @@ function Titration({ label, f, xl, pp, mo, eqText, eqPh }: {
             {pp !== 'none' && (
               <>
                 <rect x={px(0)} y={py(9.8)} width={300} height={py(8) - py(9.8)} fill="#F9A8D4" opacity={0.35} />
-                <T x={px(20)} y={py(9.8) - 3} a="end" s={10} color="#BE185D" strike={pp === 'ng'}>フェノールフタレイン</T>
               </>
             )}
             {mo !== 'none' && (
               <>
                 <rect x={px(0)} y={py(4.4)} width={300} height={py(3.1) - py(4.4)} fill="#FDBA74" opacity={0.45} />
-                <T x={px(20)} y={py(3.1) + 11} a="end" s={10} color="#C2410C" strike={mo === 'ng'}>メチルオレンジ</T>
               </>
             )}
             <path d={curve(f, 20, px, py)} fill="none" stroke={BLUE} strokeWidth={2.2} />
+            {pp !== 'none' && <T halo x={px(20)} y={py(8) - 3} a="end" s={10} color="#BE185D" strike={pp === 'ng'}>フェノールフタレイン</T>}
+            {mo !== 'none' && <T halo x={px(20)} y={py(3.1) + 11} a="end" s={10} color="#C2410C" strike={mo === 'ng'}>メチルオレンジ</T>}
             <circle cx={px(0.15)} cy={py(f(0.15))} r={3} fill={C.ink} />
             <T x={px(0.7)} y={py(f(0.15)) + (f(0) > 7 ? 14 : -7)} a="start" s={9} b>START</T>
             <T x={px(19.6)} y={py(f(19.6)) + (f(20) > 7 ? -7 : 13)} a="end" s={9} b>GOAL</T>
@@ -302,6 +302,44 @@ export function TrendArrow() {
         <T x={180} y={180} s={12} b>イオン化エネルギー／電子親和力</T>
       </Svg>
       <Note center lines={['元素の{周期律}に従って変化', '文章ではなく', '{図で}{把握}すればよい']} />
+    </Card>
+  );
+}
+
+const NONMETAL = new Set([1, 2, 5, 6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 33, 34, 35, 36, 52, 53, 54, 85, 86]);
+const KIND = {
+  alkali: ['#FBCFE8', '{アルカリ金属}', '1族（Hを除く）'],
+  earth: ['#FED7AA', '{アルカリ土類金属}', '2族'],
+  transition: ['#FEF08A', '{遷移元素}', '3〜12族'],
+  metal: ['#E2E8F0', 'その他の金属', ''],
+  halogen: ['#BBF7D0', '{ハロゲン}', '17族'],
+  noble: ['#BFDBFE', '{貴ガス}', '18族'],
+  nonmetal: ['#FFFFFF', 'その他の非金属', ''],
+} as const;
+function kindOf(group: number, z: number): keyof typeof KIND {
+  if (group === 18) return 'noble';
+  if (group === 17) return 'halogen';
+  if (NONMETAL.has(z)) return 'nonmetal';
+  if (group === 1) return 'alkali';
+  if (group === 2) return 'earth';
+  return group <= 12 ? 'transition' : 'metal';
+}
+
+export function PeriodicGroups() {
+  return (
+    <Card zoom label="周期表の分類">
+      <div style={{ position: 'relative', width: '100%', aspectRatio: '600 / 259' }}>
+        <PeriodicTableSvg width="100%" height="100%" fill={(g, z) => KIND[kindOf(g, z)][0]} />
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 8px' }}>
+        {Object.entries(KIND).map(([key, [color, name, range]]) => (
+          <div key={key} style={{ display: 'flex', alignItems: 'center', gap: 5, minWidth: 0 }}>
+            <span style={{ width: 14, height: 14, flex: 'none', borderRadius: 3, background: color, border: `1px solid ${C.ink}` }} />
+            <Note tone="bare" lines={[range ? `${name}　${range}` : name]} />
+          </div>
+        ))}
+      </div>
+      <Note center lines={['桃・橙・黄・灰＝{金属元素}', '白・緑・青＝{非金属元素}']} />
     </Card>
   );
 }
