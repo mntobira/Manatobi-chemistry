@@ -81,7 +81,7 @@ export function Card({ children, label, zoom, plain }: { children: ReactNode; la
             <button
               type="button"
               onClick={() => setOpen(true)}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 11, fontWeight: 700, color: C.navy, background: C.tint, borderRadius: 999, padding: '3px 9px' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 11, fontWeight: 700, color: C.navy, background: C.tint, borderRadius: 999, padding: '3px 9px', flexShrink: 0, whiteSpace: 'nowrap' }}
             >
               <ZoomIn size={13} /> 拡大
             </button>
@@ -110,20 +110,25 @@ export function Card({ children, label, zoom, plain }: { children: ReactNode; la
   );
 }
 
-export function Svg({ w = 340, h, maxW, children, title }: { w?: number; h: number; maxW?: number; children: ReactNode; title?: string }) {
+export function Svg({ w = 340, h, maxW, maxH, children, title }: { w?: number; h: number; maxW?: number; maxH?: string; children: ReactNode; title?: string }) {
   return (
     <svg
       viewBox={`0 0 ${w} ${h}`}
       role="img"
       aria-label={title}
-      style={{ display: 'block', width: '100%', maxWidth: maxW ?? w * 1.35, maxHeight: '56dvh', margin: '0 auto', fontFamily: 'inherit', overflow: 'visible' }}
+      style={{ display: 'block', width: '100%', maxWidth: maxW ?? w * 1.35, maxHeight: maxH ?? '56dvh', margin: '0 auto', fontFamily: 'inherit', overflow: 'visible' }}
     >
       {children}
     </svg>
   );
 }
 
-const charW = (ch: string) => (ch.charCodeAt(0) > 0x2000 ? 1 : /[A-Z]/.test(ch) ? 0.68 : /[il1.,:()・ ]/.test(ch) ? 0.35 : 0.58);
+const charW = (ch: string) => {
+  if (ch === '′') return 0.3;
+  if (ch === '″') return 0.45;
+  if (ch === '−') return 0.6;
+  return ch.charCodeAt(0) > 0x2000 ? 1 : /[A-Z]/.test(ch) ? 0.68 : /[il1.,:()・ ]/.test(ch) ? 0.35 : 0.58;
+};
 
 function SvgHide({ x, y, w, h, children }: { x: number; y: number; w: number; h: number; children: ReactNode }) {
   const { redSheet, revealAll = false } = useEnv();

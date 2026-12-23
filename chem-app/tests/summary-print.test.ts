@@ -33,13 +33,17 @@ function walk(blocks: readonly SummaryBlock[], visit: (b: SummaryBlock) => void)
 }
 
 describe('まとめプリント（docx 文字起こし・ネイティブ表示）', () => {
-  it('化学基礎 29 単元と無機化学 18 単元すべてにデータがある', () => {
-    expect(SUMMARY_PRINT_UNITS).toHaveLength(47);
-    for (const u of SUMMARY_PRINT_UNITS) {
-      expect(existsSync(join(UNIT_DIR, `${u.id}.json`)), u.id).toBe(true);
-      expect(load(u.id).blocks.length, u.id).toBeGreaterThan(0);
+  it('目次の単元と JSON ファイルが 1 対 1 で対応する', () => {
+    const ids = SUMMARY_PRINT_UNITS.map(u => u.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.filter(id => id.startsWith('m') || id.startsWith('c'))).toHaveLength(29);
+    expect(ids.filter(id => id.startsWith('n'))).toHaveLength(18);
+    for (const id of ids) {
+      expect(existsSync(join(UNIT_DIR, `${id}.json`)), id).toBe(true);
+      expect(load(id).blocks.length, id).toBeGreaterThan(0);
     }
-    expect(readdirSync(UNIT_DIR).filter(f => f.endsWith('.json'))).toHaveLength(47);
+    const files = readdirSync(UNIT_DIR).filter(f => f.endsWith('.json')).map(f => f.replace('.json', ''));
+    expect(files.sort()).toEqual([...ids].sort());
   });
 
   it('本文は実テキストで、赤シートで隠す語（太字＋下線）が存在する', () => {
@@ -195,5 +199,24 @@ describe('無機化学のまとめプリント', () => {
   it('「▲」で始まる図の説明は、図と同じかたまりにする', () => {
     const p = (t: string): SummaryBlock => ({ t: 'p', msz: 10, r: [{ t, sz: 10 }] });
     expect(groupBlocks([p('図'), p('▲ 図の説明'), p('次の本文')])).toEqual([[0, 1], [2]]);
+  });
+});
+
+describe('有機化学・高分子化合物のまとめプリント', () => {
+  it.each([
+    ['chem_organic_ch', 26, /^o/],
+    ['chem_polymer_ch', 22, /^p/],
+  ])('%s の全単元に割り当てがあり、作った単元はどこかから開ける', (prefix, count, head) => {
+    const used = new Set<string>();
+    for (let i = 1; i <= count; i++) {
+      const id = `${prefix}${String(i).padStart(2, '0')}`;
+      const units = getSummaryPrintUnits(id);
+      expect(units.length, id).toBeGreaterThan(0);
+      for (const u of units) {
+        expect(u.id, id).toMatch(head);
+        used.add(u.id);
+      }
+    }
+    expect(used.size).toBe(SUMMARY_PRINT_UNITS.filter(u => head.test(u.id)).length);
   });
 });

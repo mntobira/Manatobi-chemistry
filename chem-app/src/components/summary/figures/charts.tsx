@@ -45,11 +45,12 @@ export const GraphAffinity = () => (
   <ByNumber title="電子親和力〔kJ/mol〕" data={[73, 6, 60, 4, 27, 122, 6, 141, 328, 5, 53, 4, 43, 134, 72, 200, 349, 5, 48, 3]} max={370} ticks={[100, 200, 300]} mark={['He', 'F', 'Ne', 'Cl', 'Ar']} />
 );
 
-/** 点が近い物質はラベルを左右に逃がす [dx, dy, 寄せ] */
+/** 点が近い物質は、線と重ならない側へラベルを逃がす [dx, dy, 寄せ] */
 const BP_LABEL: Record<string, [number, number, 'start' | 'middle' | 'end']> = {
-  'HCl': [6, -1, 'start'], 'PH_(3)': [-6, 10, 'end'], 'SiH_(4)': [0, 14, 'middle'],
-  'AsH_(3)': [-6, 1, 'end'], 'HBr': [6, 6, 'start'], 'GeH_(4)': [0, 14, 'middle'],
-  'H_(2)Te': [7, 1, 'start'], 'SbH_(3)': [7, 3, 'start'], 'HI': [7, 4, 'start'], 'SnH_(4)': [7, 5, 'start'],
+  'H_(2)S': [5, -10, 'start'], 'HCl': [5, -9, 'start'], 'PH_(3)': [-6, 12, 'end'], 'SiH_(4)': [6, 12, 'start'],
+  'H_(2)Se': [-2, -9, 'end'], 'AsH_(3)': [-6, -5, 'end'], 'HBr': [6, 9, 'start'], 'GeH_(4)': [2, 16, 'middle'],
+  'H_(2)Te': [7, 3, 'start'], 'SbH_(3)': [7, 3, 'start'], 'HI': [7, 4, 'start'], 'SnH_(4)': [7, 4, 'start'],
+  'CH_(4)': [-3, -8, 'end'],
 };
 
 export function GraphBoiling() {
@@ -59,23 +60,30 @@ export function GraphBoiling() {
     ['15族', '#2563EB', [['NH_(3)', -33], ['PH_(3)', -88], ['AsH_(3)', -62], ['SbH_(3)', -17]]],
     ['14族', '#6B7280', [['CH_(4)', -161], ['SiH_(4)', -112], ['GeH_(4)', -88], ['SnH_(4)', -52]]],
   ];
-  const px = (i: number) => 62 + i * 78;
-  const py = (v: number) => 22 + ((120 - v) / 300) * 210;
+  const px = (i: number) => 70 + i * 76;
+  const py = (v: number) => 24 + (120 - v) * 1.1;
   return (
     <Card label="水素化合物の沸点〔℃〕" zoom>
-      <Svg h={262} title="水素化合物の沸点">
+      <Svg h={372} title="水素化合物の沸点">
         {[100, 50, 0, -50, -100, -150].map(v => (
           <g key={v}>
-            <line x1={36} x2={340} y1={py(v)} y2={py(v)} stroke={v === 0 ? '#9CA3AF' : GRID} />
-            <T x={32} y={py(v) + 3} a="end" s={9}>{String(v)}</T>
+            <line x1={38} x2={340} y1={py(v)} y2={py(v)} stroke={v === 0 ? '#9CA3AF' : GRID} />
+            <T x={34} y={py(v) + 3} a="end" s={9}>{String(v)}</T>
           </g>
         ))}
-        <path d="M36 14V236H340" fill="none" stroke={C.ink} />
+        <path d={`M38 16V${py(-175)}H340`} fill="none" stroke={C.ink} />
         {series.map(([name, color, pts], k) => (
           <g key={name}>
             <polyline points={pts.map(([, v], i) => `${px(i)},${py(v)}`).join(' ')} fill="none" stroke={color} strokeWidth={1.8} />
+            <line x1={70 + k * 68} x2={86 + k * 68} y1={8} y2={8} stroke={color} strokeWidth={2.4} />
+            <T x={90 + k * 68} y={12} a="start" s={10} color={color} b>{name}</T>
+          </g>
+        ))}
+        {/* 名前は、すべての線を引いたあとに重ねる */}
+        {series.map(([name, color, pts]) => (
+          <g key={name}>
             {pts.map(([s, v], i) => {
-              const [dx, dy, a] = BP_LABEL[s] ?? [0, -6, 'middle'];
+              const [dx, dy, a] = BP_LABEL[s] ?? [0, -8, 'middle'];
               return (
                 <g key={s}>
                   <circle cx={px(i)} cy={py(v)} r={3} fill={color} />
@@ -83,11 +91,10 @@ export function GraphBoiling() {
                 </g>
               );
             })}
-            <line x1={70 + k * 68} x2={86 + k * 68} y1={8} y2={8} stroke={color} strokeWidth={2.4} />
-            <T x={90 + k * 68} y={12} a="start" s={10} color={color} b>{name}</T>
           </g>
         ))}
-        {['第2周期', '第3周期', '第4周期', '第5周期'].map((s, i) => <T key={s} x={px(i)} y={250} s={10}>{s}</T>)}
+        <T x={84} y={py(100) + 3} a="start" s={11} color={PINK} b>水素結合で異常に高い</T>
+        {['第2周期', '第3周期', '第4周期', '第5周期'].map((s, i) => <T key={s} x={px(i)} y={364} s={10}>{s}</T>)}
       </Svg>
     </Card>
   );
@@ -156,11 +163,11 @@ export function GraphCO2() {
 /* ── 中和滴定曲線 ── */
 const KW = 1e-14;
 const KA = 1.75e-5;
-/** 0.1 mol/L・10 mL を 0.1 mol/L で滴定したときの pH（電荷のつり合いを二分法で解く） */
-function phAt(v: number, weakAcid: boolean, weakBase: boolean, baseIntoAcid = true) {
+/** 0.1 mol/L・10 mL を 0.1 mol/L で滴定したときの pH（電荷のつり合いを二分法で解く）。中和点は v = 10 */
+export function phAt(v: number, weakAcid: boolean, weakBase: boolean, baseIntoAcid = true) {
   const total = 10 + v;
-  const acid = (baseIntoAcid ? 1 : v) / total;
-  const base = (baseIntoAcid ? v : 1) / total;
+  const acid = (0.1 * (baseIntoAcid ? 10 : v)) / total;
+  const base = (0.1 * (baseIntoAcid ? v : 10)) / total;
   let lo = 0, hi = 14;
   for (let i = 0; i < 40; i++) {
     const mid = (lo + hi) / 2;
@@ -180,6 +187,8 @@ const curve = (f: (v: number) => number, max: number, px: (v: number) => number,
 function Titration({ label, f, xl, pp, mo, eqText, eqPh }: {
   label: string; f: (v: number) => number; xl: string; pp: 'ok' | 'ng' | 'none'; mo: 'ok' | 'ng' | 'none'; eqText: string; eqPh: number;
 }) {
+  const start = f(0);
+  const rising = start < 7;
   return (
     <div style={{ minWidth: 0 }}>
       <Note tone="bare" center lines={[label]} />
@@ -197,11 +206,11 @@ function Titration({ label, f, xl, pp, mo, eqText, eqPh }: {
               </>
             )}
             <path d={curve(f, 20, px, py)} fill="none" stroke={BLUE} strokeWidth={2.2} />
-            {pp !== 'none' && <T halo x={px(20)} y={py(8) - 3} a="end" s={10} color="#BE185D" strike={pp === 'ng'}>フェノールフタレイン</T>}
+            {pp !== 'none' && <T halo x={px(rising ? 0.4 : 20)} y={py(8) - 3} a={rising ? 'start' : 'end'} s={10} color="#BE185D" strike={pp === 'ng'}>フェノールフタレイン</T>}
             {mo !== 'none' && <T halo x={px(20)} y={py(3.1) + 11} a="end" s={10} color="#C2410C" strike={mo === 'ng'}>メチルオレンジ</T>}
             <circle cx={px(0.15)} cy={py(f(0.15))} r={3} fill={C.ink} />
-            <T x={px(0.7)} y={py(f(0.15)) + (f(0) > 7 ? 14 : -7)} a="start" s={9} b>START</T>
-            <T x={px(19.6)} y={py(f(19.6)) + (f(20) > 7 ? -7 : 13)} a="end" s={9} b>GOAL</T>
+            <T x={px(0.7)} y={py(f(0.15)) + (start > 2 && rising ? 14 : -8)} a="start" s={9} b>START</T>
+            <T x={px(19.6)} y={py(f(19.6)) + (f(20) < 2.5 ? 13 : -7)} a="end" s={9} b>GOAL</T>
             <T x={px(10)} y={py(eqPh) + 5} s={16} color="#DC2626" b>★</T>
             <T x={px(10.8)} y={py(eqPh) + 4} a="start" s={12} b halo>{eqText}</T>
           </>
@@ -218,7 +227,7 @@ export const Titration1 = () => (
 );
 export const Titration2 = () => (
   <Card zoom>
-    <Titration label="❷　弱酸＋弱塩基" f={v => phAt(v, true, true)} xl="CH_(3)COOHの滴下量〔mL〕" pp="ng" mo="ng" eqPh={7} eqText="pH≒{7}" />
+    <Titration label="❷　弱酸＋弱塩基（CH_(3)COOHをNH_(3)に滴下）" f={v => phAt(v, true, true, false)} xl="CH_(3)COOHの滴下量〔mL〕" pp="ng" mo="ng" eqPh={7} eqText="pH≒{7}" />
   </Card>
 );
 export const Titration3 = () => (
@@ -232,23 +241,28 @@ export const Titration4 = () => (
   </Card>
 );
 
-export function TwoStage() {
+/**
+ * NaOH と Na2CO3（各 1.0×10⁻³ mol）を 10 mL に溶かし、0.1 mol/L 塩酸で滴定したときの pH。
+ * 第1中和点は v = 20、第2中和点は v = 30。
+ */
+export function phTwoStage(v: number) {
   const K1 = 4.4e-7, K2 = 4.7e-11;
-  // 水酸化ナトリウム x mol と炭酸ナトリウム y mol（各 0.001）を 10 mL に溶かし 0.1 mol/L 塩酸で滴定
-  const f = (v: number) => {
-    const total = 10 + v;
-    const na = 3 / total, cl = v / total, c = 1 / total;
-    let lo = 0, hi = 14;
-    for (let i = 0; i < 40; i++) {
-      const mid = (lo + hi) / 2;
-      const h = 10 ** -mid;
-      const d = h * h + K1 * h + K1 * K2;
-      const anion = c * ((K1 * h + 2 * K1 * K2) / d);
-      if (h + na - cl - anion - KW / h > 0) lo = mid;
-      else hi = mid;
-    }
-    return lo;
-  };
+  const total = 10 + v;
+  const na = 3 / total, cl = (0.1 * v) / total, c = 1 / total;
+  let lo = 0, hi = 14;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    const h = 10 ** -mid;
+    const d = h * h + K1 * h + K1 * K2;
+    const anion = c * ((K1 * h + 2 * K1 * K2) / d);
+    if (h + na - cl - anion - KW / h > 0) lo = mid;
+    else hi = mid;
+  }
+  return lo;
+}
+
+export function TwoStage() {
+  const f = phTwoStage;
   return (
     <Card zoom>
       <Svg h={266} title="水酸化ナトリウムと炭酸ナトリウムの二段階滴定">
@@ -263,12 +277,17 @@ export function TwoStage() {
           );
           return (
             <>
+              <rect x={px(0)} y={py(9.8)} width={320} height={py(8) - py(9.8)} fill="#F9A8D4" opacity={0.35} />
+              <rect x={px(0)} y={py(4.4)} width={320} height={py(3.1) - py(4.4)} fill="#FDBA74" opacity={0.45} />
               <path d={`M30 8V190H352`} fill="none" stroke={C.ink} />
               {[2, 4, 6, 8, 10, 12, 14].map(v => <T key={v} x={26} y={py(v) + 3} a="end" s={9}>{String(v)}</T>)}
               <T x={6} y={10} a="start" s={11}>pH</T>
+              <T x={350} y={186} a="end" s={10}>塩酸の滴下量→</T>
               <path d={curve(f, 40, px, py)} fill="none" stroke={BLUE} strokeWidth={2.2} />
               {[10, 20, 30].map(v => <line key={v} x1={px(v)} x2={px(v)} y1={14} y2={190} stroke={C.muted} strokeDasharray="3 3" />)}
               {[20, 30].map(v => <circle key={v} cx={px(v)} cy={py(f(v))} r={3.6} fill="#DC2626" />)}
+              <T x={px(40)} y={py(9.8) - 3} a="end" s={10} color="#BE185D" halo>フェノールフタレイン</T>
+              <T x={px(0.6)} y={py(3.1) + 11} a="start" s={10} color="#C2410C" halo>メチルオレンジ</T>
               <T x={px(20) + 4} y={py(f(20)) - 8} a="start" s={11} b halo>{'{第1中和点}'}</T>
               <T x={px(30) + 4} y={py(f(30)) - 8} a="start" s={11} b halo>{'{第2中和点}'}</T>
               {brace(0, 20, 196, 'x＋y')}

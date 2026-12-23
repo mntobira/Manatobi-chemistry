@@ -9,6 +9,11 @@ export const MapSulfur = () => (
     <Heading>酸化数 0 → +4</Heading>
     <From n={['S（黄色）']} edges={[['O2（燃焼）', ['SO2（刺激臭）', '酸化数 +4']]]} />
     <From n={['NaHSO3']} edges={[['希H2SO4（弱酸の遊離）', ['SO2（刺激臭）']]]} />
+  </Sheet>
+);
+
+export const MapSulfur2 = () => (
+  <Sheet title="S の化合物の反応（つづき）">
     <Heading>酸化数 +4 → +6</Heading>
     <From dashed n={['SO2（刺激臭）']} edges={[['O2・V2O5（接触法）', ['SO3', '酸化数 +6']]]} />
     <From dashed n={['SO3']} edges={[['濃硫酸に吸収', ['H2SO4']]]} />

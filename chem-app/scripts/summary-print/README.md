@@ -55,6 +55,19 @@ python3 scripts/summary-print/add_inorganic.py /tmp/inorg
 - 図版は `media/in_*`。章との対応は `summaryPrintMap.ts` の `RAW`（`chem_inorganic_ch01`〜`28`）。
 - `gen_data.py` は `units/` と `media/` を全部消してから書き出します。流し直したら `replace_acid_base.py` と `add_inorganic.py` も続けて実行してください。
 
+## 有機化学（o1-1〜o4-3、18単元）・高分子化合物（p1-1〜p2-5、11単元）
+
+この範囲には元の docx がありません。アプリに収録済みの内容をもとに、本文を `content/<単元ID>.txt` に書いています。
+
+```
+python3 scripts/summary-print/add_organic_polymer.py
+```
+
+- 直すときは JSON ではなく `content/*.txt` を編集して、上のスクリプトを流し直します。書き方はスクリプト冒頭の説明を参照してください（`{語}` が赤シート、`%部品名` が図）。
+- 図は `src/components/summary/figures/` の部品です。名前と部品の対応は `registry.tsx` にあります。
+- 章との対応は `summaryPrintMap.ts` の `RAW`（`chem_organic_ch01`〜`26`、`chem_polymer_ch01`〜`22`）。
+- `gen_data.py` を流し直した場合は、`replace_acid_base.py`・`add_inorganic.py`・`add_organic_polymer.py` を続けて実行してください。
+
 ## ページの区切り方
 
 - 1画面に入る Point 枠・表は分けません。少し大きいものは縮めて1ページにします。

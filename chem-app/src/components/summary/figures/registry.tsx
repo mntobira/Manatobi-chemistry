@@ -6,6 +6,7 @@ import * as lab from './lab';
 import * as maps from './maps';
 import * as misc from './misc';
 import * as plant from './plant';
+import * as tables from './tables';
 import { Arrow, Card, Svg } from './kit';
 
 const DownArrow = () => (
@@ -14,7 +15,7 @@ const DownArrow = () => (
   </Card>
 );
 
-const all = { ...atoms, ...charts, ...ions, ...lab, ...misc, ...maps, ...plant, DownArrow } as unknown as Record<string, ComponentType>;
+const all = { ...atoms, ...charts, ...ions, ...lab, ...misc, ...maps, ...plant, ...tables, DownArrow } as unknown as Record<string, ComponentType>;
 
 export function Figure({ id }: { id: string }) {
   const Body = all[id];
