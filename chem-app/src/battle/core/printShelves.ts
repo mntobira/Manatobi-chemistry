@@ -30,7 +30,7 @@ export type PrintShelfId =
 /** 並び順：英検の冊子（基礎級・上位級）→ 単語ノート → 短文スピード演習 → ライティング → 解法ガイド */
 export const PRINT_SHELVES: readonly { id: PrintShelfId; label: string }[] = [
   { id: 'chemistry', label: '化学基礎・化学' },
-  { id: 'kyotsu', label: '共通テスト予想' },
+  { id: 'kyotsu', label: '通し模試' },
   { id: 'hokkaido_tohoku', label: '2次 北海道・東北' },
   { id: 'kanto_chubu', label: '2次 関東・中部' },
   { id: 'kinki', label: '2次 近畿' },
@@ -82,7 +82,7 @@ export function printShelfOf(p: GachaPrintDef): PrintShelfId {
     if (p.id.startsWith('print_eiken_guide_') || p.category === '出題傾向') return 'eiken_guide';
     return 'english';
   }
-  if (p.id.startsWith('print_lr_kyotsu')) return 'kyotsu';
+  if (p.id.startsWith('print_lr_kyotsu') || p.id.startsWith('print_chem_mock_')) return 'kyotsu';
   const univ = univOfPrint(p.id);
   if (univ) return UNIV_REGION[univ] ?? 'other';
   if (p.category === '完全版') return 'book';

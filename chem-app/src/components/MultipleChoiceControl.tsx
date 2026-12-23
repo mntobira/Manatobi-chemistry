@@ -131,12 +131,14 @@ export function MultipleChoiceControl({
       1つあたり約 170px 幅（390px 端末）で 16 文字の英語が1行に収まり、高さが半分になる。
       長い英文（リスニングの文の選択肢）は縦1列のまま（2列にすると折り返して読みにくい）。
     */
+    // 長さは表示幅で数える（全角=2）。日本語の文が2列で細切れに折り返さないようにする
     const SHORT_OPTION_MAX = 16;
+    const widthOf = (t: string) => [...t].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e7f ? 2 : 1), 0);
     const twoCol =
       !!optionTexts &&
       !optionImages &&
-      ((sq.options.length >= (chemTrackMaterialsMobile ? 4 : 5) && optionTexts.every((t) => t.length <= 28)) ||
-        (sq.options.length === 4 && optionTexts.every((t) => t.length <= SHORT_OPTION_MAX)));
+      ((sq.options.length >= (chemTrackMaterialsMobile ? 4 : 5) && optionTexts.every((t) => widthOf(t) <= 20)) ||
+        (sq.options.length === 4 && optionTexts.every((t) => widthOf(t) <= SHORT_OPTION_MAX)));
     // 本文つきの選択肢は必ず縦1列（英文は長いので横並びにすると読めない）。
     const stacked = (isLongOptionList || !!optionTexts) && !optionImages;
 

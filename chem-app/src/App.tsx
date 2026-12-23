@@ -756,10 +756,11 @@ export default function App() {
               />
             </React.Suspense>}
             {appState === 'writing' && <React.Suspense fallback={<ScreenLoading />}><ChemLabWriting key={auth.currentUser?.uid || 'guest'} uid={auth.currentUser?.uid || 'guest'} grade={selectedSubject as import('./chemistry/config').ChemCourseId} onGrade={setSelectedSubject} initialTaskKey={writingInitialTaskKey} onBack={() => setAppState(writingBackTo)} /></React.Suspense>}
-            {appState === 'mock' && <React.Suspense fallback={<ScreenLoading />}><ChemMockExam key={auth.currentUser?.uid || 'guest'} uid={auth.currentUser?.uid || 'guest'} grade={selectedSubject as import('./chemistry/config').ChemCourseId} onGrade={setSelectedSubject} initialExamKind={mockInitialKind} backLabel={mockBackTo === 'chapters' ? '単元一覧へ' : '学習へ'} onBack={() => setAppState(mockBackTo)} onRunningChange={setMockRunning} onOpenPastAnalysis={(tab) => { setPastAnalysisTab(tab ?? 'pdfs'); setPastAnalysisBackTo('mock'); setAppState('past_analysis'); }} /></React.Suspense>}
+            {appState === 'mock' && <React.Suspense fallback={<ScreenLoading />}><ChemMockExam key={auth.currentUser?.uid || 'guest'} uid={auth.currentUser?.uid || 'guest'} grade={selectedSubject as import('./chemistry/config').ChemCourseId} onGrade={setSelectedSubject} initialExamKind={mockInitialKind} backLabel={mockBackTo === 'chapters' ? '単元一覧へ' : '学習へ'} onBack={() => setAppState(mockBackTo)} onRunningChange={setMockRunning} onOpenGacha={() => { setGrowthPage('gacha'); navigateMain('growth'); }} onOpenPastAnalysis={(tab) => { setPastAnalysisTab(tab ?? 'pdfs'); setPastAnalysisBackTo('mock'); setAppState('past_analysis'); }} /></React.Suspense>}
             {appState === 'past_analysis' && (
               <React.Suspense fallback={<ScreenLoading />}>
                 <ChemPastAnalysisStudio
+                  onOpenGacha={() => { setGrowthPage('gacha'); navigateMain('growth'); }}
                   initialTab={pastAnalysisTab}
                   backLabel={pastAnalysisBackTo === 'chapters' ? '単元一覧へ' : pastAnalysisBackTo === 'mock' ? '実戦模試へ' : '学習へ'}
                   onBack={() => setAppState(pastAnalysisBackTo)}

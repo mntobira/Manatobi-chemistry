@@ -21,7 +21,7 @@ import { readJsonArray, safeRemoveItem } from '../utils/safeLocalStorage';
 import { safeSetItem } from '../utils/storageGuard';
 import { confirmAction, notify } from '../utils/dialog';
 import { completedKey } from '../utils/userStorageKeys';
-import { quizAnswersKey, quizRunKey, quizExplKey, quizIndexKey, quizStepKey } from '../utils/quizStorageKeys';
+import { quizAnswersKey, quizDoneKey, quizRunKey, quizExplKey, quizIndexKey, quizStepKey } from '../utils/quizStorageKeys';
 import { resolveBattlePractice } from '../utils/battlePracticeBridge';
 import type { QuizRange } from './useAppPersistence';
 
@@ -75,6 +75,8 @@ export function useQuizLaunch({
       safeRemoveItem(quizRunKey(chapterId, targetMode));
       safeRemoveItem(quizExplKey(chapterId, targetMode));
       safeRemoveItem(quizStepKey(chapterId, targetMode));
+      // 問を選んで解くだけ（範囲あり）のときは、単元を最後まで解いた記録を残す
+      if (!range) safeRemoveItem(quizDoneKey(chapterId, targetMode));
       safeSetItem(quizIndexKey(chapterId, targetMode), questionIndex.toString());
     }
   };
@@ -130,7 +132,7 @@ export function useQuizLaunch({
     setQuizAnswers(answers);
     setLastQuizResult(result || null);
     setAppState('explanation');
-    
+
     // Track chapter completion if not guest
     if (!isGuest && auth.currentUser && selectedChapterId) {
       const uid = auth.currentUser.uid;

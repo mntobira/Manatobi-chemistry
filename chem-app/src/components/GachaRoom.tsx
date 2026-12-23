@@ -302,7 +302,7 @@ function GachaRoomContent({
           >
             <Gift size={20} aria-hidden="true" />
             <span>
-              10＋1連<small>{multiCost}枚・R以上1つ確定</small>
+              10＋1連<small>{multiCost}枚<br />R以上1つ確定</small>
             </span>
           </button>
           <button
@@ -315,7 +315,7 @@ function GachaRoomContent({
           >
             <PlayCircle size={20} aria-hidden="true" />
             <span>
-              動画で1回<small>無料・今日あと{videoLeft} / {VIDEO_GACHA_DAILY_LIMIT}回</small>
+              動画で1回<small>無料<br />今日あと{videoLeft} / {VIDEO_GACHA_DAILY_LIMIT}回</small>
             </span>
           </button>
         </div>

@@ -95,8 +95,15 @@ export function Visuals({ parts }: { parts: ChemParts }) {
   );
 }
 
+/** 解くのに情報を足さない前置き（分類ラベル・「〜に関する次の記述について答えよ。」だけ）は画面に出さない */
+const FILLER_LEAD = /^(?:共通テスト形式[：:][^。\n]*。?|[^。\n]{0,45}に関する次の(?:記述|問い)について答えよ。|[^。\n]{0,45}に関する次の問いに答えよ。)$/;
+export function leadProse(parts: ChemParts): string {
+  const text = tightText(parts.lead.proseText).trim();
+  return FILLER_LEAD.test(text) ? '' : text;
+}
+
 export function LeadText({ parts }: { parts: ChemParts }) {
-  const text = tightText(parts.lead.proseText);
+  const text = leadProse(parts);
   if (!text.trim()) return null;
   return <p className="crq-text" data-crq-text>{formatText(text)}</p>;
 }
@@ -108,7 +115,7 @@ export function isInlineLead(parts: ChemParts): boolean {
   return (
     parts.tables.length === 0 &&
     parts.figs.length === 0 &&
-    tightText(parts.lead.proseText).trim().length <= INLINE_LEAD_MAX
+    leadProse(parts).length <= INLINE_LEAD_MAX
   );
 }
 
@@ -257,7 +264,7 @@ export function ChemReadingView({
             </div>
           ) : sub ? (
             <div className="crq-q" key={sub.id} ref={qRef}>
-              {inlineLead && (
+              {inlineLead && leadProse(parts) && (
                 <div className="crq-lead">
                   <LeadText parts={parts} />
                 </div>
@@ -272,10 +279,13 @@ export function ChemReadingView({
         </div>
 
         <div className="crq-foot">
-          <button type="button" className="crq-back" onClick={onBack} disabled={page === minPage && !canGoPrevious} aria-label={page === minPage ? '前の問題へ' : '前のページへ'}>
-            <ChevronLeft size={18} aria-hidden="true" />
-            {page === minPage ? '前の問題' : '戻る'}
-          </button>
+          {/* 押せないボタンは置かない（次へボタンを横いっぱいにする） */}
+          {(page > minPage || canGoPrevious) && (
+            <button type="button" className="crq-back" onClick={onBack} aria-label={page === minPage ? '前の問題へ' : '前のページへ'}>
+              <ChevronLeft size={18} aria-hidden="true" />
+              {page === minPage ? '前の問題' : '戻る'}
+            </button>
+          )}
           <button type="button" className="crq-next" data-final={page > 0 && isLast ? '' : undefined} onClick={onNext} data-crq-next>
             <span>{nextLabel}</span>
             <ChevronRight size={18} aria-hidden="true" />

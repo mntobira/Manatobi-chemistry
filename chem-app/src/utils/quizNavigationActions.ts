@@ -20,6 +20,9 @@ import { clearRun, loadRun, type ChapterRunState } from './quizRunState';
 import { isShortAnswerType } from './quizBlanks';
 import { buildChemSteps, isPerSubQuestionChem } from './chemSteps';
 import { stageKey } from './stageRecords';
+import { safeRemoveItem } from './safeLocalStorage';
+import { safeSetItem } from './storageGuard';
+import { quizAnswersKey, quizDoneKey, quizExplKey, quizIndexKey, quizStepKey } from './quizStorageKeys';
 import { recordStagePlayAndSync } from './stagePlay';
 import { maybeAwardChapterTitle } from './chapterTitleAward';
 import type { ScoreBreakdown } from './scoring';
@@ -234,6 +237,13 @@ export function createQuizStepActions({
         // 新たな挑戦のためにラン状態リセット
         clearRun(chapter.id, mode);
         onFinish(answers, latest);
+        // 単元を最後まで解いたら一覧は「初めから」。問を選んで一部だけ解いたときは途中位置を残さない
+        const partial = !!questionRange && !(rangeStart === 0 && rangeEnd === questions.length - 1);
+        if (partial) {
+          [quizIndexKey, quizExplKey, quizStepKey, quizAnswersKey].forEach(key => safeRemoveItem(key(chapter.id, mode)));
+        } else {
+          safeSetItem(quizDoneKey(chapter.id, mode), '1');
+        }
         if (onExplanationChange) onExplanationChange(false);
       }
     }

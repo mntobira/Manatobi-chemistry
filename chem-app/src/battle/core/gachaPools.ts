@@ -5,6 +5,7 @@
  *
  * このファイルは ITEMS を import しない（growthItems → ここ の循環を避けるため、ID だけ持つ）。
  */
+import { ADVANCED_MOCK_PRINT_IDS } from '../../data/kyotsuMockPrints';
 import { NIJI_MOCK_PRINTS } from '../../data/nijiMockPrints';
 import { KOBE_MOCK_PRINTS } from '../../data/kobeMockPrints';
 import { OSAKA_MOCK_PRINTS } from '../../data/osakaMockPrints';
@@ -27,6 +28,8 @@ export interface GachaPoolDef {
   title: string;
   /** 切替タブの短い名前 */
   short: string;
+  /** 切替タブの1行目：どの科目のガチャか */
+  subject: string;
   /** LR の中身（提供割合・ピックアップの説明に使う） */
   lrName: string;
   lrNote: string;
@@ -40,16 +43,18 @@ export const GACHA_POOLS: readonly GachaPoolDef[] = [
     id: 'kyotsu',
     title: '化学基礎 とびらコレクション',
     short: 'とびらコレクション',
-    lrName: '化学基礎①・②の学習テーマ＆実験室着せ替え',
-    lrNote: '共通テスト『化学基礎』（物質の構成・化学結合・物質量・酸塩基・酸化還元・電池）の学習を彩る実験ゴーグル・白衣風フレーム・着せ替え装飾を収録。すべての演習問題・模試・暗記帳は学習画面から無料で利用できます。',
+    subject: '化学基礎',
+    lrName: '化学基礎の通し模試PDF（全4回）',
+    lrNote: '共通テスト『化学基礎』（物質の構成・化学結合・物質量・酸塩基・酸化還元・電池）の学習を彩る実験ゴーグル・白衣風フレーム・着せ替え装飾を収録。通し模試の問題冊子・マークシート・詳解PDF（全4回）はこのガチャの大当たりです。演習問題・模試のWeb受験・暗記帳は学習画面から無料で利用できます。',
     preferSubjects: ['chem_basic_matter', 'chem_basic_change'],
   },
   {
     id: 'niji',
     title: '化学 がんばる実験・自習室',
     short: 'がんばる実験室',
-    lrName: '理論・無機・有機・高分子の自習室＆限定装備',
-    lrNote: '共通テスト〜国公立2次を見据えた『化学』（理論・無機・有機・高分子）向けの限定装備・お供・自習室ステージ背景を収録。すべての演習問題・模試・構造決定ラボは学習画面から無料で利用できます。',
+    subject: '化学',
+    lrName: '化学の通し模試PDF（全4回）',
+    lrNote: '共通テスト〜国公立2次を見据えた『化学』（理論・無機・有機・高分子）向けの限定装備・お供・自習室ステージ背景を収録。通し模試の問題冊子・マークシート・詳解PDF（全4回）はこのガチャの大当たりです。演習問題・模試のWeb受験・構造決定ラボは学習画面から無料で利用できます。',
     preferSubjects: ['chem_theory', 'chem_inorganic', 'chem_organic', 'chem_polymer'],
   },
 ];
@@ -84,7 +89,7 @@ export const UNIV_MOCK_PRINT_IDS: readonly string[] = [
 ].map((p) => p.id);
 
 /** がんばる自習室ガチャだけで出るもの */
-export const NIJI_ONLY_IDS: ReadonlySet<string> = new Set([...NIJI_NEW_ITEM_IDS, ...UNIV_MOCK_PRINT_IDS]);
+export const NIJI_ONLY_IDS: ReadonlySet<string> = new Set([...NIJI_NEW_ITEM_IDS, ...UNIV_MOCK_PRINT_IDS, ...ADVANCED_MOCK_PRINT_IDS]);
 
 /** がんばる自習室ガチャでも出る共通の装備（ポーズ・枠・帽子・メガネ・ほっぺ・オーラ・壁紙・ステージ・お供をバランスよく収録） */
 export const NIJI_SHARED_IDS: readonly string[] = [

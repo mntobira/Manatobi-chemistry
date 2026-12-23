@@ -69,7 +69,7 @@ export function GachaCollectionModal({ oddsDialog, items, tiers, progress, pool 
           <ul className="gacha-odds-rate-list" aria-label="レア度ごとの提供割合">
             {rates.map(({ rarity, rate }) => <li key={rarity}><RarityTag rarity={rarity} /><b>{pct(rate)}%</b><small>{tiers[rarity].length}種・1種あたり{pct(rate / tiers[rarity].length)}%</small></li>)}
           </ul>
-          <p>収録のないレア度は抽選されません。装飾は獲得後に着せ替えで使えます。英検教材の利用に抽選は不要です。</p>
+          <p>収録のないレア度は抽選されません。装飾は獲得後に着せ替えで使えます。演習問題と模試のWeb受験に抽選は不要です。</p>
         </section>
         <section className="gacha-odds-section" aria-labelledby="gacha-multi-heading">
           <h3 id="gacha-multi-heading">10＋1連</h3>
@@ -187,7 +187,7 @@ export function GachaCollectionModal({ oddsDialog, items, tiers, progress, pool 
               {collectionFilter === 'owned' && n === 0 && (
                 <p>
                   {collectionKind === 'print'
-                    ? 'まだ学習プリントを持っていません。SR（学習プリント）とUR（完全版の本）で出ます。'
+                    ? 'まだ学習プリントを持っていません。LR（通し模試PDF）で出ます。'
                     : 'まだガチャ対象の装飾を持っていません。'}
                 </p>
               )}

@@ -18,6 +18,7 @@ import {
   Printer,
   Sparkles,
   Target,
+  Gift,
 } from 'lucide-react';
 import {
   CENTER_KYOTSU_TRAPS,
@@ -31,6 +32,7 @@ import {
   groupCoverageByChapter,
 } from '../chemistry/centerCoverage';
 import KyotsuCoverageSection from './KyotsuCoverageSection';
+import { goToPdfGacha, useOwnedPdfIds } from './mockPdfReward';
 import { CHEM_PDF_CATALOG, type ChemPdfEntry } from '../chemistry/chemistryPdfCatalog.generated';
 import { CHEM_COURSES, type ChemCourseId } from '../chemistry/config';
 import { openPdf, type PdfVariantOption } from '../utils/pdfViewer';
@@ -43,6 +45,8 @@ export interface ChemPastAnalysisStudioProps {
   onStartUnit?: (course: ChemCourseId, chapterId: string) => void;
   /** 実戦通し模試モードを開く */
   onOpenMock?: () => void;
+  /** 通し模試PDF（ガチャの景品）を持っていないときの行き先 */
+  onOpenGacha?: () => void;
   initialTab?: 'pdfs' | 'traps' | 'timeline' | 'tactics' | 'coverage';
 }
 
@@ -90,6 +94,7 @@ export function ChemPastAnalysisStudio({
   backLabel = '学習へ',
   onStartUnit,
   onOpenMock,
+  onOpenGacha,
   initialTab = 'pdfs',
 }: ChemPastAnalysisStudioProps) {
   const [tab, setTab] = useState<'pdfs' | 'traps' | 'timeline' | 'tactics' | 'coverage'>(initialTab);
@@ -104,6 +109,7 @@ export function ChemPastAnalysisStudio({
   const [openCoverageChapter, setOpenCoverageChapter] = useState<string | null>(null);
 
   const biblePdf = useMemo(() => CHEM_PDF_CATALOG.find(e => e.kind === 'bible'), []);
+  const ownedPdfs = useOwnedPdfIds();
   const mockPdfs = useMemo(() => CHEM_PDF_CATALOG.filter(e => e.kind === 'mock'), []);
   const summaryPdfs = useMemo(() => CHEM_PDF_CATALOG.filter(e => e.kind === 'summary'), []);
 
@@ -152,8 +158,8 @@ export function ChemPastAnalysisStudio({
                   センター31年＋共通テスト6年・全39冊PDF収録
                 </span>
               </div>
-              <h1 className="truncate text-sm font-black tracking-tight sm:text-base">
-                共通テスト満点バイブル ＆ 本番形式PDF冊子スタジオ
+              <h1 className="text-sm font-black leading-tight tracking-tight sm:text-base">
+                過去問分析・PDF冊子
               </h1>
             </div>
           </div>
@@ -167,7 +173,7 @@ export function ChemPastAnalysisStudio({
                 data-open-bible-pdf
               >
                 <Printer size={14} aria-hidden="true" />
-                <span>37年バイブルPDFを開く</span>
+                <span>分析まとめPDF</span>
               </button>
             )}
             {onOpenMock && (
@@ -184,13 +190,13 @@ export function ChemPastAnalysisStudio({
         </div>
 
         {/* 4タブナビゲーション */}
-        <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 pb-2 sm:px-6">
+        <div className="mx-auto grid max-w-6xl grid-cols-3 gap-1 px-3 pb-2 sm:flex sm:px-6">
           {[
-            { id: 'pdfs' as const, label: '印刷PDF冊子・マークシート (全39冊)', icon: FileText },
-            { id: 'traps' as const, label: `歴代ひっかけ誤文＆秒殺${CENTER_KYOTSU_TRAPS.length}選`, icon: AlertTriangle },
-            { id: 'timeline' as const, label: 'センター〜共テ37年 出題・平均点分析', icon: History },
-            { id: 'tactics' as const, label: '共通テスト100点満点 3大戦術', icon: Target },
-            { id: 'coverage' as const, label: '過去問 網羅マップ', icon: MapIcon },
+            { id: 'pdfs' as const, label: 'PDF冊子', icon: FileText },
+            { id: 'traps' as const, label: `ひっかけ${CENTER_KYOTSU_TRAPS.length}選`, icon: AlertTriangle },
+            { id: 'timeline' as const, label: '37年の傾向', icon: History },
+            { id: 'tactics' as const, label: '3大戦術', icon: Target },
+            { id: 'coverage' as const, label: '網羅マップ', icon: MapIcon },
           ].map(item => {
             const Icon = item.icon;
             const active = tab === item.id;
@@ -200,7 +206,7 @@ export function ChemPastAnalysisStudio({
                 type="button"
                 onClick={() => setTab(item.id)}
                 data-studio-tab={item.id}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
+                className={`inline-flex min-h-[40px] items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 py-2 text-[11.5px] font-extrabold transition sm:px-3.5 sm:text-xs cursor-pointer ${
                   active
                     ? 'bg-white text-slate-950 shadow-xs'
                     : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white'
@@ -278,7 +284,7 @@ export function ChemPastAnalysisStudio({
                     <span>共通テスト実戦模試 本番形式PDFパック（全8回・3分冊対応）</span>
                   </h2>
                   <p className="text-xs text-slate-600">
-                    表紙（注意事項・原子量表）＋SVG実験図表つき問題冊子・実寸A4横マークシート・ステップ詳解を個別または合本で印刷できます。
+                    模試PDFはガチャの景品です。当てた回は、問題冊子・A4横マークシート・詳解を印刷できます。
                   </p>
                 </div>
               </div>
@@ -296,9 +302,9 @@ export function ChemPastAnalysisStudio({
                       <div className="flex gap-3.5">
                         <button
                           type="button"
-                          onClick={() => openChemPdfEntry(entry, 'questions')}
+                          onClick={() => ownedPdfs.has(entry.id) ? openChemPdfEntry(entry, 'questions') : goToPdfGacha(entry.examCategory, onOpenGacha)}
                           className="group relative shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 cursor-pointer"
-                          title="問題冊子を開く"
+                          title={ownedPdfs.has(entry.id) ? '問題冊子を開く' : 'ガチャ画面へ'}
                         >
                           <img
                             src={entry.thumb}
@@ -334,6 +340,17 @@ export function ChemPastAnalysisStudio({
                       </div>
 
                       <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5">
+                        {!ownedPdfs.has(entry.id) ? (
+                          <button
+                            type="button"
+                            onClick={() => goToPdfGacha(entry.examCategory, onOpenGacha)}
+                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-2 text-[12px] font-extrabold text-amber-900 hover:bg-amber-100 cursor-pointer"
+                            data-mock-pdf-gacha={entry.examId}
+                          >
+                            <Gift size={14} aria-hidden="true" />
+                            <span>{entry.examCategory === 'basic' ? '化学基礎' : '化学'}ガチャの景品です</span>
+                          </button>
+                        ) : (<>
                         {qVar && (
                           <button
                             type="button"
@@ -374,6 +391,7 @@ export function ChemPastAnalysisStudio({
                           <Download size={12} aria-hidden="true" />
                           <span>合本保存</span>
                         </button>
+                        </>)}
                       </div>
                     </article>
                   );

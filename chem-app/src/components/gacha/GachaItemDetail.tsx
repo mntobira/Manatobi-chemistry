@@ -20,6 +20,9 @@ function rotate<T>(list: readonly T[], seed: number): T[] {
 
 /** 今週の目玉：偶数週は LR（共通テスト予想問題）、奇数週は UR（完全版の本）。いつも UR にならない（2026-10-28 見直し） */
 export function weeklyHero(items: readonly ItemDef[], week: number, urHero: ItemDef | null): ItemDef | null {
+  // 通し模試PDF（このガチャの大当たり）があれば、いつも目玉にする
+  const pdf = rotate(items.filter((i) => i.kind === 'print' && gachaRarityOf(i) === 'LR'), week);
+  if (pdf[0]) return pdf[0];
   if (week % 2 === 0) {
     const lr = rotate(Object.keys(GACHA_PREVIEWS).map((id) => items.find((i) => i.id === id)).filter((i): i is ItemDef => !!i && gachaRarityOf(i) === 'LR'), week / 2);
     if (lr[0]) return lr[0];

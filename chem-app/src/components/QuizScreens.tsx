@@ -203,6 +203,7 @@ export function QuizScreens({
           isGuest={isGuest}
           isMobileView={isMobileView}
           onExplanationChange={onExplanationChange}
+          onHome={onHome}
           questionRange={questionRange}
         />
       </ErrorBoundary>

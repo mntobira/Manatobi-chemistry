@@ -78,6 +78,8 @@ interface QuizProps {
   chapter: Chapter;
   onFinish: (answers: Record<string, string>, result?: ChapterRunState) => void;
   onBack: () => void;
+  /** 解答と解説の左上「← ホーム」 */
+  onHome?: () => void;
   onReturnToBattle?: () => void;
   isGuest: boolean;
   isMobileView?: boolean;
@@ -137,7 +139,7 @@ export function Quiz(props: QuizProps) {
   return <QuizBody {...props} />;
 }
 
-function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, isMobileView, onExplanationChange, onScored, questionRange }: QuizProps) {
+function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, isMobileView, onExplanationChange, onScored, questionRange, onHome }: QuizProps) {
   // ===== タイマー & スコア用 state =====
   const [run, setRun] = useState<ChapterRunState>(() => loadRun(chapter.id, mode));
   const timeUsedRef = useRef(0); // タイマーから250msごとに通知される最新値
@@ -734,6 +736,7 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
   if (showingExplanation) {
     return (
       <ExplanationScreen
+        onHome={onHome}
         onReturnToBattle={onReturnToBattle}
         mode={mode}
         chapter={chapter}

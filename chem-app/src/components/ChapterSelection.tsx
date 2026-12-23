@@ -5,10 +5,11 @@ import { CHEM_PDF_CATALOG } from '../chemistry/chemistryPdfCatalog.generated';
 import { openPdf } from '../utils/pdfViewer';
 import { DoorMascot } from './DoorMascot';
 import { subjectTheme } from '../data/subjectTheme';
-import type { Chapter } from '../types/curriculum';
+import type { Chapter, Problem } from '../types/curriculum';
 import { problemKey, readSolvedMap } from '../utils/progress';
 import {
   quizAnswersKey,
+  quizDoneKey,
   quizExplKey,
   quizIndexKey,
   quizRunKey,
@@ -21,6 +22,13 @@ import { accuracyOf, readUnitStats } from '../utils/unitStats';
 import { isStageCleared, readStageRecords, stageKey } from '../utils/stageRecords';
 import { safeGetItem, safeParseJson } from '../utils/safeLocalStorage';
 import { getChapterGroups, splitTabTitle } from '../utils/chapterGroups';
+
+/** 問ごとの一覧に出す「何を問う問題か」の1行 */
+function problemHint(q: Problem): string {
+  const sq = q.subQuestions?.[0];
+  const raw = sq?.blankHint || sq?.label || q.text || '';
+  return raw.replace(/^[\s［\[【（(]*問\s*\d+[］\]】）)]?\s*/, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+}
 
 interface ChapterSelectionProps {
   mode: 'mini_test' | 'practice';
@@ -149,62 +157,47 @@ export function ChapterSelection({
               : '共通テスト対策（正誤・計算・実験グラフ・探究考察・構造決定）'}
           </p>
         </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-          {courseSummaryPdf && (
-            <button
-              type="button"
-              onClick={() =>
-                openPdf(courseSummaryPdf.file, courseSummaryPdf.title, {
-                  fileName: courseSummaryPdf.file.split('/').pop(),
-                  subtitle: courseSummaryPdf.subtitle,
-                  badge: courseSummaryPdf.badge,
-                })
-              }
-              className="inline-flex items-center gap-1 rounded-full border border-sky-400/55 bg-[#fffdf8] px-2.5 sm:px-3 py-1.5 text-xs font-extrabold text-sky-900 shadow-[0_2px_0_#d6eaf8] transition hover:bg-sky-50 cursor-pointer"
-              title="この分野の全単元A4まとめプリント集PDFを開く"
-              data-chapter-open-summary-pdf
-            >
-              <Printer size={13} aria-hidden="true" />
-              <span>全単元まとめPDF</span>
-            </button>
-          )}
-          {onOpenPastAnalysis && (
-            <button
-              type="button"
-              onClick={() => onOpenPastAnalysis('traps')}
-              className="inline-flex items-center gap-1 rounded-full border border-indigo-400/50 bg-[#fffdf8] px-2.5 sm:px-3 py-1.5 text-xs font-extrabold text-indigo-900 shadow-[0_2px_0_#dde2f8] transition hover:bg-indigo-50 cursor-pointer"
-              data-chapter-open-past-analysis
-            >
-              <History size={13} aria-hidden="true" />
-              <span className="hidden sm:inline">37年過去問分析</span>
-              <span className="sm:hidden">過去問分析</span>
-            </button>
-          )}
-          {onOpenMock && (
-            <button
-              type="button"
-              onClick={() => onOpenMock('written')}
-              className="inline-flex items-center gap-1 rounded-full border border-[#3e9c93]/55 bg-[#fffdf8] px-2.5 sm:px-3 py-1.5 text-xs font-extrabold text-[#1f5c53] shadow-[0_2px_0_#d8ebe6] transition hover:bg-[#edf9f6] cursor-pointer"
-              data-chapter-open-mock
-            >
-              <FlaskConical size={13} aria-hidden="true" />
-              <span>通し模試</span>
-            </button>
-          )}
-          {onOpenWriting && (
-            <button
-              type="button"
-              onClick={() => onOpenWriting('')}
-              className="inline-flex items-center gap-1 rounded-full border border-[#c9883a]/45 bg-[#fffdf8] px-2.5 sm:px-3 py-1.5 text-xs font-extrabold text-[#7d4912] shadow-[0_2px_0_#f0dfc2] transition hover:bg-[#fdf6ea] cursor-pointer"
-              data-chapter-open-lab
-            >
-              <PenLine size={13} aria-hidden="true" />
-              <span>考察ラボ</span>
-            </button>
-          )}
-        </div>
         <DoorMascot subject={subject} showSpeech={false} size="mini" className="unit-head-mascot w-auto" />
       </header>
+
+      <nav className="unit-tools" aria-label="まとめ・分析・模試">
+        {courseSummaryPdf && (
+          <button
+            type="button"
+            data-tool="pdf"
+            onClick={() =>
+              openPdf(courseSummaryPdf.file, courseSummaryPdf.title, {
+                fileName: courseSummaryPdf.file.split('/').pop(),
+                subtitle: courseSummaryPdf.subtitle,
+                badge: courseSummaryPdf.badge,
+              })
+            }
+            title="この分野の全単元A4まとめプリント集PDFを開く"
+            data-chapter-open-summary-pdf
+          >
+            <Printer size={18} aria-hidden="true" />
+            <span>まとめPDF</span>
+          </button>
+        )}
+        {onOpenPastAnalysis && (
+          <button type="button" data-tool="past" onClick={() => onOpenPastAnalysis('traps')} data-chapter-open-past-analysis>
+            <History size={18} aria-hidden="true" />
+            <span>過去問分析</span>
+          </button>
+        )}
+        {onOpenMock && (
+          <button type="button" data-tool="mock" onClick={() => onOpenMock('written')} data-chapter-open-mock>
+            <FlaskConical size={18} aria-hidden="true" />
+            <span>通し模試</span>
+          </button>
+        )}
+        {onOpenWriting && (
+          <button type="button" data-tool="lab" onClick={() => onOpenWriting('')} data-chapter-open-lab>
+            <PenLine size={18} aria-hidden="true" />
+            <span>考察ラボ</span>
+          </button>
+        )}
+      </nav>
 
       <div className="chapter-workspace flex min-h-0 flex-1 flex-col font-handwriting lg:!flex-col lg:!gap-2.5">
         {groups.length > 0 && (
@@ -215,17 +208,8 @@ export function ChapterSelection({
             <div
               role="tablist"
               aria-label="章を選択"
-              className={`flex touch-pan-x snap-x snap-mandatory gap-1.5 overflow-x-auto overscroll-x-contain px-0.5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:overflow-x-visible sm:overscroll-auto ${
-                groups.length >= 6
-                  ? 'sm:grid-cols-3 lg:!grid lg:!grid-cols-6'
-                  : groups.length === 5
-                  ? 'sm:grid-cols-3 lg:!grid lg:!grid-cols-5'
-                  : groups.length === 4
-                  ? 'sm:grid-cols-2 lg:!grid lg:!grid-cols-4'
-                  : groups.length === 3
-                  ? 'sm:grid-cols-3 lg:!grid lg:!grid-cols-3'
-                  : 'sm:grid-cols-2 lg:!grid lg:!grid-cols-2'
-              }`}
+              className="unit-chapter-tabs"
+              data-cols={groups.length === 2 || groups.length === 4 ? 2 : 3}
             >
               {groups.map((group, index) => {
                 const isActive = group.title === activeGroup?.title;
@@ -248,21 +232,12 @@ export function ChapterSelection({
                       setExpandedChapterId(null);
                       document.getElementById('chapter-tab-panel')?.scrollTo({ top: 0 });
                     }}
-                    className={`flex h-full min-h-[3rem] w-[42vw] min-w-[8.5rem] max-w-[12rem] shrink-0 snap-center flex-col justify-center rounded-xl border px-2.5 py-2 text-left transition-all cursor-pointer sm:w-auto sm:min-w-0 sm:max-w-none sm:shrink ${
-                      isActive
-                        ? 'border-[#A9CCE3] bg-[#2C3E50] text-white shadow-sm'
-                        : 'border-slate-200 bg-white/75 text-slate-600 hover:border-[#A9CCE3] hover:bg-white'
-                    }`}
+                    className="unit-chapter-tab"
                   >
-                    <span
-                      className="block text-xs font-bold leading-none"
-                      style={{ color: isActive ? theme.accentSoft : theme.accent }}
-                    >
+                    <small style={{ color: isActive ? theme.accentSoft : theme.accent }}>
                       {chapterNumber}・{group.chapters.length}単元
-                    </span>
-                    <span className="mt-1 block text-xs sm:text-sm font-bold leading-snug break-words [overflow-wrap:anywhere]">
-                      {shortTitle}
-                    </span>
+                    </small>
+                    <span>{shortTitle}</span>
                   </button>
                 );
               })}
@@ -279,46 +254,27 @@ export function ChapterSelection({
             className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain rounded-2xl border border-slate-200/80 bg-white/35 p-2.5 pb-6 sm:p-4 sm:pb-6 [-webkit-overflow-scrolling:touch] [scrollbar-gutter:stable]"
           >
             {/* 章名は上のタブと重複するので出さない。絞り込みと件数は1行にまとめて上へ詰める */}
-            <div className="mb-2 flex items-center gap-2 border-b border-slate-200/70 pb-2" data-chapter-filter-row>
-              <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="難易度レベル絞り込み">
-                {([
-                  ['all', `すべて（${courseTierStats.total}）`],
-                  ['foundation', `★基礎固め（${courseTierStats.foundation}）`],
-                  ['kyotsu_standard', `★★共テ本番85%（${courseTierStats.kyotsu_standard}）`],
-                  ['kyotsu_2ji', `★★★共テ満点・2次余裕（${courseTierStats.kyotsu_2ji}）`],
-                ] as const).map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={levelFilter === key}
-                    onClick={() => {
-                      setLevelFilter(key);
-                      setExpandedChapterId(null);
-                    }}
-                    className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-extrabold transition cursor-pointer ${
-                      levelFilter === key
-                        ? 'border-slate-800 bg-slate-800 text-white'
-                        : 'border-slate-200 bg-white/90 text-slate-600 hover:bg-white'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-              <span className="shrink-0 text-xs font-bold leading-tight text-slate-500" aria-label="表示中の単元数と問題数">
-                {orderedChapters.length}単元
-                <br />
-                {orderedChapters.reduce(
-                  (acc, c) =>
-                    acc +
-                    (mode === 'mini_test' ? c.miniTest || [] : c.practiceProblems || []).reduce(
-                      (sum, q) => sum + (q.subQuestions?.length || 1),
-                      0,
-                    ),
-                  0,
-                )}
-                問
-              </span>
+            <div className="unit-levels" data-chapter-filter-row role="group" aria-label="難易度レベル絞り込み">
+              {([
+                ['all', 'すべて', courseTierStats.total],
+                ['foundation', '★基礎', courseTierStats.foundation],
+                ['kyotsu_standard', '★★本番', courseTierStats.kyotsu_standard],
+                ['kyotsu_2ji', '★★★満点', courseTierStats.kyotsu_2ji],
+              ] as const).map(([key, label, count]) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={levelFilter === key}
+                  disabled={count === 0}
+                  onClick={() => {
+                    setLevelFilter(key);
+                    setExpandedChapterId(null);
+                  }}
+                >
+                  <b>{label}</b>
+                  <small>{count}単元</small>
+                </button>
+              ))}
             </div>
 
             <div className="chapter-route-list unit-card-list xl:!grid-cols-2">
@@ -332,11 +288,18 @@ export function ChapterSelection({
                     parseInt(safeGetItem(quizIndexKey(chapter.id, mode)) || '0', 10) || 0,
                   ),
                 );
+                const explOpen = safeGetItem(quizExplKey(chapter.id, mode)) === 'true';
+                const hasRun = !!safeGetItem(quizRunKey(chapter.id, mode));
+                // 最後まで解いた（結果まで見た／最後の問題の解説まで開いた）ら「続きから」は出さない
+                const finished =
+                  hasQuestions &&
+                  (safeGetItem(quizDoneKey(chapter.id, mode)) === '1' || (explOpen && savedIndex === questions.length - 1));
                 const hasSavedProgress =
                   hasQuestions &&
+                  !finished &&
                   (savedIndex > 0 ||
-                    safeGetItem(quizExplKey(chapter.id, mode)) === 'true' ||
-                    !!safeGetItem(quizRunKey(chapter.id, mode)) ||
+                    explOpen ||
+                    hasRun ||
                     Object.keys(safeParseJson<object>(safeGetItem(quizAnswersKey(chapter.id, mode)), {}) ?? {})
                       .length > 0);
                 const solvedCount = questions.filter(q => solvedMap[problemKey(chapter.id, q.id)]).length;
@@ -344,7 +307,7 @@ export function ChapterSelection({
                 const stage = stageRecords[stageKey(chapter.id)];
                 const status = isStageCleared(stage)
                   ? 'done'
-                  : solvedCount > 0 || hasSavedProgress || !!stat || !!stage
+                  : solvedCount > 0 || hasSavedProgress || finished || !!stat || !!stage
                   ? 'doing'
                   : 'todo';
 
@@ -379,10 +342,21 @@ export function ChapterSelection({
                         index={chapterNumberById.get(chapter.id) ?? routeIndex}
                         title={chapter.abstractTitle}
                         topics={chapter.topics}
+                        finished={finished}
+                        problems={expanded ? questions.map((q, i) => ({
+                          id: String(q.id),
+                          title: q.category || `大問${i + 1}`,
+                          hint: problemHint(q),
+                          count: q.subQuestions?.length || 1,
+                          state: (stageRecords[stageKey(chapter.id, q.id)]?.p ?? 0) > 0
+                            ? 'perfect' as const
+                            : solvedMap[problemKey(chapter.id, q.id)] ? 'solved' as const : 'new' as const,
+                        })) : undefined}
+                        onPick={i => onSelectChapter(chapter.id, i, false, { startIndex: i, endIndex: i })}
+                        onShowResult={finished && hasRun ? () => onSelectChapter(chapter.id, savedIndex, true) : undefined}
                         questionCount={questions.length}
                         levelBadge={levelBadge}
                         subCountLabel={`全${totalSubQuestions}問`}
-                        countLabel={`1画面まとめプリント ＋ 大問${questions.length}題（設問${totalSubQuestions}問）`}
                         status={status}
                         accuracy={accuracyOf(stat)}
                         perfects={stage?.p ?? 0}

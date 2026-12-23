@@ -95,3 +95,10 @@ export function quizRunKey(chapterId: string, mode: string): string {
 export function quizStepKey(chapterId: string, mode: string): string {
   return chapterModeKey(QUIZ_STEP_KEY_PREFIX, chapterId, mode);
 }
+
+/** 最後まで解き終えた印の接頭辞（単元一覧のボタンを「続きから」ではなく「初めから」にする） */
+export const QUIZ_DONE_KEY_PREFIX = 'quiz_done_';
+
+export function quizDoneKey(chapterId: string, mode: string): string {
+  return chapterModeKey(QUIZ_DONE_KEY_PREFIX, chapterId, mode);
+}

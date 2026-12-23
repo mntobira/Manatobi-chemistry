@@ -11,6 +11,7 @@ import {
   FileText,
   FlaskConical,
   Gauge,
+  Gift,
   History,
   KeyRound,
   LayoutGrid,
@@ -45,6 +46,7 @@ import { CHEM_COURSES, type ChemCourseId } from '../chemistry/config';
 import { CHEM_MOCK_EXAMS } from '../chemistry/materials/mockExams';
 import { CHEM_PDF_CATALOG } from '../chemistry/chemistryPdfCatalog.generated';
 import { openChemPdfEntry } from './ChemPastAnalysisStudio';
+import { goToPdfGacha, useOwnedPdfIds } from './mockPdfReward';
 import type { ChemDifficultyLevel, ChemMockExamSpec, ChemMockItem, ChemMockSection } from '../chemistry/types';
 import {
   emptyMockState,
@@ -208,6 +210,7 @@ export function ChemMockExam({
   onBack,
   onRunningChange,
   onOpenPastAnalysis,
+  onOpenGacha,
   backLabel = '学習へ',
 }: {
   uid: string;
@@ -217,12 +220,14 @@ export function ChemMockExam({
   onRunningChange?: (running: boolean) => void;
   onOpenPastAnalysis?: (tab?: 'pdfs' | 'traps' | 'timeline' | 'tactics' | 'coverage') => void;
   initialExamKind?: MockExamKind;
+  onOpenGacha?: () => void;
   backLabel?: string;
 }) {
   const initialCategory: 'all' | 'basic' | 'advanced' =
     initialGrade.startsWith('chem_basic') ? 'basic' : 'all';
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'basic' | 'advanced'>(initialCategory);
   const [timedMode, setTimedMode] = useState<boolean>(true);
+  const ownedPdfs = useOwnedPdfIds();
   const [mockState, setMockState] = useState<MockProgressState>(() => readMock(uid));
   const [phase, setPhase] = useState<'select' | 'running' | 'result'>('select');
   const [activeExamId, setActiveExamId] = useState<string | null>(null);
@@ -451,8 +456,8 @@ export function ChemMockExam({
             <span>{backLabel}</span>
           </button>
           <div className="unit-head-title">
-            <h2 style={{ color: theme.accent }}>大学入学共通テスト 実戦通し模試</h2>
-            <p>本番準拠「問題冊子＋マーク解答用紙」2ペイン設計・印刷用3分冊PDF・満点ペースメーカー・2次診断つき</p>
+            <h2 style={{ color: theme.accent }}>実戦通し模試</h2>
+            <p>共通テスト形式・マーク解答</p>
           </div>
           {onOpenPastAnalysis && (
             <button
@@ -462,7 +467,7 @@ export function ChemMockExam({
               data-mock-open-past-bible
             >
               <History size={13} aria-hidden="true" />
-              <span>37年過去問分析・PDF一覧</span>
+              <span>過去問分析</span>
             </button>
           )}
           <DoorMascot subject={initialGrade} showSpeech={false} size="mini" className="unit-head-mascot w-auto" />
@@ -470,15 +475,11 @@ export function ChemMockExam({
 
         <div className="chapter-workspace flex min-h-0 flex-1 flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="em-grade-pills !grid-cols-3 sm:!w-auto" role="tablist" aria-label="科目区分">
+            <div className="em-grade-pills em-grade-three" role="tablist" aria-label="科目区分">
               {([
-                [
-                  'all',
-                  `全${CHEM_MOCK_EXAMS.length}回（基礎${CHEM_MOCK_EXAMS.filter(e => e.examCategory === 'basic').length}＋化学${CHEM_MOCK_EXAMS.filter(e => e.examCategory === 'advanced').length}）`,
-                  CHEM_MOCK_EXAMS.length,
-                ],
-                ['basic', '化学基礎（30分・50点）', CHEM_MOCK_EXAMS.filter(e => e.examCategory === 'basic').length],
-                ['advanced', '化学（60分・100点）', CHEM_MOCK_EXAMS.filter(e => e.examCategory === 'advanced').length],
+                ['all', 'すべて', CHEM_MOCK_EXAMS.length],
+                ['basic', '化学基礎30分', CHEM_MOCK_EXAMS.filter(e => e.examCategory === 'basic').length],
+                ['advanced', '化学60分', CHEM_MOCK_EXAMS.filter(e => e.examCategory === 'advanced').length],
               ] as const).map(([key, label, cnt]) => (
                 <button
                   key={key}
@@ -503,7 +504,7 @@ export function ChemMockExam({
                 onClick={() => setTimedMode(true)}
               >
                 <Clock size={13} aria-hidden="true" />
-                <span>本番タイマー（推奨配分つき）</span>
+                <span>本番タイマー</span>
               </button>
               <button
                 type="button"
@@ -596,7 +597,18 @@ export function ChemMockExam({
                       </div>
 
                       <div className="flex flex-wrap items-center gap-1.5">
-                        {pdfEntry && (
+                        {pdfEntry && !ownedPdfs.has(pdfEntry.id) && (
+                          <button
+                            type="button"
+                            onClick={() => goToPdfGacha(exam.examCategory, onOpenGacha)}
+                            className="inline-flex items-center gap-1 rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 text-xs font-extrabold text-amber-900 hover:bg-amber-100 cursor-pointer"
+                            data-mock-pdf-gacha={exam.id}
+                          >
+                            <Gift size={13} aria-hidden="true" />
+                            <span>PDFはガチャ景品</span>
+                          </button>
+                        )}
+                        {pdfEntry && ownedPdfs.has(pdfEntry.id) && (
                           <>
                             <button
                               type="button"
@@ -736,7 +748,7 @@ export function ChemMockExam({
                 </span>
               )}
 
-              {activePdfEntry && (
+              {activePdfEntry && ownedPdfs.has(activePdfEntry.id) && (
                 <button
                   type="button"
                   onClick={() => openChemPdfEntry(activePdfEntry, 'questions')}
@@ -1569,7 +1581,18 @@ export function ChemMockExam({
           <h1 className="mt-0.5 text-lg font-extrabold text-[#1c2a39]">{activeExam.title}</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          {activePdfEntry && (
+          {activePdfEntry && !ownedPdfs.has(activePdfEntry.id) && (
+            <button
+              type="button"
+              onClick={() => goToPdfGacha(activeExam.examCategory, onOpenGacha)}
+              className="inline-flex items-center gap-1 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-extrabold text-amber-900 hover:bg-amber-100 cursor-pointer"
+              data-mock-pdf-gacha={activeExam.id}
+            >
+              <Gift size={14} aria-hidden="true" />
+              <span>PDFはガチャ景品</span>
+            </button>
+          )}
+          {activePdfEntry && ownedPdfs.has(activePdfEntry.id) && (
             <>
               <button
                 type="button"

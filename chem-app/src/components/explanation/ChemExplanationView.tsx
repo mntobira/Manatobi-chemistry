@@ -7,7 +7,7 @@ import { formatText } from '../../utils/textFormatter';
 import { answerCardMarker, optionCircledMark, splitQuestionLabel } from '../../utils/questionDisplay';
 import { isAnswerCorrect } from '../../utils/answerJudge';
 import { ExplanationBody } from '../ExplanationBody';
-import { LeadText, Visuals, isInlineLead, useChemParts } from '../ChemReadingView';
+import { LeadText, Visuals, isInlineLead, leadProse, useChemParts } from '../ChemReadingView';
 import { buildExplanationSlices } from './explanationSlices';
 import { isAttempted } from './helpers';
 import { ReasonBox } from './ReasonBox';
@@ -41,6 +41,7 @@ export interface ChemExplanationViewProps {
   savingNote: boolean;
   onSaveNote: () => void;
   onBack: () => void;
+  onHome?: () => void;
   onNextQuestion?: () => void;
   isLastQuestion?: boolean;
   onReturnToBattle?: () => void;
@@ -73,6 +74,9 @@ function CexReviewBar({ reviewNav }: { reviewNav: ReviewNav }) {
 const FIT_MAX = 6;
 const SEP = /[・、,，\s]+/;
 const toSet = (s: unknown) => new Set(String(s ?? '').split(SEP).map((t) => t.trim()).filter(Boolean));
+/** 理由の末尾に付く「（要点：…）」は選択肢ごとに繰り返さず、一覧の下に1回だけ出す */
+const POINT_SUFFIX = /（要点：(?:プリントの要点：)?(.*)）\s*$/s;
+const stripPoint = (why: string) => why.replace(POINT_SUFFIX, '');
 const stripCorrectLead = (why: string) => why.replace(/^\s*正しい[。、，,]\s*/, '');
 
 type Verdict = 'ok' | 'ng' | 'none';
@@ -95,7 +99,7 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
 export function ChemExplanationView(props: ChemExplanationViewProps) {
   const {
     question, chapter, answers, qNumber, isMobile, isGuest, scorePercentage, savingNote, onSaveNote, onBack,
-    onNextQuestion, isLastQuestion, onReturnToBattle, reviewNav, onOpenSummaryPrint, focusSubQuestionId,
+    onHome, onNextQuestion, isLastQuestion, onReturnToBattle, reviewNav, onOpenSummaryPrint, focusSubQuestionId,
   } = props;
   const subs: SubQuestion[] = question.subQuestions ?? [];
   const isDesktop = !isMobile;
@@ -109,7 +113,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   const parts = useChemParts(question);
   // 図表の無い短い前置きは「問題・資料」の欄を作らず、設問の上に表示する
   const inlineLead = isInlineLead(parts);
-  const hasMaterial = !inlineLead && Boolean(parts.lead.proseText.trim() || parts.tables.length || parts.figs.length);
+  const hasMaterial = !inlineLead && Boolean(leadProse(parts) || parts.tables.length || parts.figs.length);
 
   const sq = subs[Math.min(tab, subs.length - 1)];
   const sqIndex = Math.max(0, subs.indexOf(sq));
@@ -119,6 +123,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   const mineSet = toSet(answers[sq?.id ?? '']);
   const options = sq?.options ?? [];
   const texts = sq?.optionTexts ?? [];
+  const sharedPoint = sq?.distractors?.map((d) => d.why.match(POINT_SUFFIX)?.[1]).find(Boolean);
   const prompt = sq ? (sq.blankHint || splitQuestionLabel(sq.label || '', marker).body || '').trim() : '';
   const mineMarks = options.filter((o) => mineSet.has(o.trim())).map((o) => optionCircledMark(o, options.indexOf(o)) || o).join('・');
   const rightMarks = options.filter((o) => rightSet.has(o.trim())).map((o) => optionCircledMark(o, options.indexOf(o)) || o).join('・');
@@ -213,6 +218,11 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
       {onReturnToBattle && (
         <button type="button" onClick={onReturnToBattle} className="cex-battle">バトル結果・解説に戻る</button>
       )}
+      {onHome && (
+        <div className="cex-homebar">
+          <button type="button" className="cex-home" data-explanation-home onClick={onHome} aria-label="ホームに戻る"><ArrowLeft size={14} aria-hidden="true" />ホーム</button>
+        </div>
+      )}
       {reviewNav ? (
         <ReviewTopNav reviewNav={reviewNav} />
       ) : (
@@ -266,7 +276,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
                 {verdict === 'ok' && <span>正解 {rightMarks}</span>}
                 {verdict === 'none' && <span>正解は {rightMarks}</span>}
               </p>
-              {inlineLead && (
+              {inlineLead && leadProse(parts) && (
                 <div className="crq-lead">
                   <LeadText parts={parts} />
                 </div>
@@ -292,7 +302,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
                         {why && (
                           <p className="cex-why">
                             <i aria-hidden="true">{isRight ? '○' : '×'}</i>
-                            <span>{formatText(isRight ? stripCorrectLead(why) : why)}</span>
+                            <span>{formatText(isRight ? stripCorrectLead(stripPoint(why)) : stripPoint(why))}</span>
                           </p>
                         )}
                       </div>
@@ -300,6 +310,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
                   );
                 })}
               </ol>
+              {sharedPoint && <p className="cex-point"><b>要点</b><span>{formatText(sharedPoint)}</span></p>}
               {isDesktop && hasSolve && solveContent}
             </div>
           )}
@@ -315,7 +326,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
             const nextBtn = !reviewNav && onNextQuestion ? (
               <button type="button" className="cex-next" data-cex-next data-final={!hasNextSub ? '' : undefined} onClick={onNext}>
                 <span>{nextLabel}</span>
-                <ArrowLeft size={17} className="rotate-180" aria-hidden="true" />
+                <ChevronRight size={17} aria-hidden="true" />
               </button>
             ) : null;
             if (!solveBtn && !nextBtn) return null;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, Headphones, RotateCcw, Play } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Headphones, RotateCcw, Play, Star, Trophy } from 'lucide-react';
 import { UNIT_STATUS_LABEL, stripCircledNumber, type UnitStatus } from '../utils/unitStats';
 import { STAGE_CLEAR_PERFECTS } from '../utils/stageRecords';
 import { formatText } from '../utils/textFormatter';
@@ -43,6 +43,13 @@ export interface UnitCardProps {
   roundsMode?: boolean;
   /** D1：「演習 N 大問」の代わりに出す文字 */
   countLabel?: string;
+  /** 最後まで解き終えた（主ボタンは「初めから」） */
+  finished?: boolean;
+  /** 開いたときに出す「問ごと」の一覧 */
+  problems?: { id: string; title: string; hint: string; count: number; state: 'new' | 'solved' | 'perfect' }[];
+  onPick?: (index: number) => void;
+  /** 解き終えたが結果画面をまだ見ていないときの入口 */
+  onShowResult?: () => void;
   /** 閉じたカード行のメタ情報に小さく添える設問数バッジ（例：「全4問」） */
   subCountLabel?: string;
   /** 共通テスト対策レベル帯バッジ（基礎固め／共テ本番／共テ満点・2次余裕） */
@@ -52,7 +59,7 @@ export interface UnitCardProps {
   };
 }
 
-export function UnitCard({ index, title, topics, questionCount, status, accuracy, hasSavedProgress, expanded, onToggle, onStart, onResume, onAudio, audioOpen, children, accent, perfects, progressLabel, primaryLabel, roundsMode, countLabel, subCountLabel, levelBadge }: UnitCardProps) {
+export function UnitCard({ index, title, topics, questionCount, status, accuracy, hasSavedProgress, expanded, onToggle, onStart, onResume, onAudio, audioOpen, children, accent, perfects, progressLabel, primaryLabel, roundsMode, countLabel, subCountLabel, levelBadge, finished, problems, onPick, onShowResult }: UnitCardProps) {
   const ready = questionCount > 0;
   const number = String(index + 1).padStart(2, '0');
   const name = stripCircledNumber(title);
@@ -73,24 +80,50 @@ export function UnitCard({ index, title, topics, questionCount, status, accuracy
             {subCountLabel && <span className="unit-card-qcount">{subCountLabel}</span>}
             <span className="mt-meter unit-card-meter" data-status={status} aria-hidden="true"><i style={{ width: `${accuracy ?? 0}%` }} /></span>
             <span className="unit-card-acc">{accuracy === null ? '正答率 —' : `正答率 ${accuracy}%`}</span>
-            <ChevronDown size={16} className="unit-card-chev" aria-hidden="true" />
+            <span className="unit-card-pickhint">{expanded ? '閉じる' : '問を選ぶ'}<ChevronDown size={14} className="unit-card-chev" aria-hidden="true" /></span>
           </span>
         </button>
         {ready && (
           <button type="button" className="unit-card-primary" onClick={hasSavedProgress && onResume ? onResume : onStart}>
-            <Play size={15} aria-hidden="true" />{primaryLabel ?? (hasSavedProgress && onResume ? '続きから' : '学習開始')}
+            {finished ? <RotateCcw size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}{primaryLabel ?? (hasSavedProgress && onResume ? '続きから' : finished ? '初めから' : '学習開始')}
           </button>
         )}
       </div>
       {expanded && (
         <div className="unit-card-panel" id={panelId}>
-          {!roundsMode && topics && topics.length > 0 && <ul className="unit-card-topics">{topics.map(t => <li key={t}>{formatText(t)}</li>)}</ul>}
-          {!roundsMode && <p className="unit-card-count">{ready ? countLabel ?? `演習 ${questionCount} 大問` : '問題を準備中です'}</p>}
-          {ready && (onAudio || (!roundsMode && hasSavedProgress && onResume)) && (
+          {!roundsMode && ready && problems && (
+            <>
+              <p className="unit-card-count">問ごとに解く（押すとその大問だけ）</p>
+              <ol className="unit-problems" data-unit-problems>
+                {problems.map((p, i) => (
+                  <li key={p.id}>
+                    <button type="button" data-unit-problem={i} data-state={p.state} onClick={() => onPick?.(i)}>
+                      <span className="unit-problem-no">{p.state === 'perfect' ? <Trophy size={15} aria-label="満点" /> : p.state === 'solved' ? <Check size={16} aria-label="解いた" /> : i + 1}</span>
+                      <span className="unit-problem-body">
+                        <b>大問{i + 1}<em>{p.title}</em><small>{p.count}問</small></b>
+                        <span>{formatText(p.hint)}</span>
+                      </span>
+                      <ChevronRight size={16} aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+          {!roundsMode && !ready && <p className="unit-card-count">問題を準備中です</p>}
+          {!roundsMode && ready && countLabel && <p className="unit-card-count">{countLabel}</p>}
+          {ready && (onAudio || onShowResult || (!roundsMode && hasSavedProgress && onResume)) && (
             <div className="unit-card-secondary">
-              {!roundsMode && hasSavedProgress && onResume && <button type="button" onClick={onStart}><RotateCcw size={15} aria-hidden="true" />最初から</button>}
+              {!roundsMode && hasSavedProgress && onResume && <button type="button" onClick={onStart}><RotateCcw size={15} aria-hidden="true" />初めから</button>}
+              {onShowResult && <button type="button" data-unit-result onClick={onShowResult}><Star size={15} aria-hidden="true" />最後の解説と結果を見る</button>}
               {onAudio && <button type="button" onClick={onAudio} aria-pressed={!!audioOpen} title="復習用の音源を聞く（問題を解かずに音声だけ再生）"><Headphones size={15} aria-hidden="true" />音源</button>}
             </div>
+          )}
+          {!roundsMode && topics && topics.length > 0 && (
+            <details className="unit-card-scope">
+              <summary>この単元で出る内容</summary>
+              <ul className="unit-card-topics">{topics.map(t => <li key={t}>{formatText(t)}</li>)}</ul>
+            </details>
           )}
           {children}
         </div>

@@ -38,6 +38,7 @@ export interface ExplanationScreenProps {
   /** 解説画面を閉じる（Quiz.tsx 側で setShowingExplanation(false) と
    *  onExplanationChange(false) の両方を行う） */
   onBackFromExplanation: () => void;
+  onHome?: () => void;
   scoreAnimationData: { breakdown: ScoreBreakdown; totalScore: number } | null;
   showScoreAnimation: boolean;
 }
@@ -57,6 +58,7 @@ export function ExplanationScreen({
   handleNext,
   onReturnToBattle,
   onBackFromExplanation,
+  onHome,
   scoreAnimationData,
   showScoreAnimation,
 }: ExplanationScreenProps) {
@@ -66,6 +68,7 @@ export function ExplanationScreen({
   return (
     <>
       <Explanation
+        onHome={onHome}
         onReturnToBattle={onReturnToBattle} 
         mode={mode} 
         chapter={chapter} 

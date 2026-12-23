@@ -6,9 +6,25 @@
  * PDF は scripts/gacha-prints/kyotsu_mock/build.py で作る。pages / kb は .tmpwork/kyotsu-mock.json の値を写す
  * （tests/kyotsuMockPrints.test.ts が実物と照合する）。
  */
+import { CHEM_PDF_CATALOG } from '../chemistry/chemistryPdfCatalog.generated';
 import type { GachaPrintDef } from './gachaPrints.generated';
 
-export const KYOTSU_MOCK_PRINTS: readonly GachaPrintDef[] = [];
+/** 化学の通し模試PDF（問題冊子・マークシート・詳解）。2026-12-23 ご要望でガチャの景品にした。Web受験はこれまでどおり無料 */
+export const KYOTSU_MOCK_PRINTS: readonly GachaPrintDef[] = CHEM_PDF_CATALOG.filter(e => e.kind === 'mock').map(e => ({
+  id: e.id,
+  label: `通し模試PDF ${e.examCategory === 'basic' ? '化学基礎' : '化学'} 第${e.round}回`,
+  subject: e.examCategory === 'basic' ? 'chem_basic_matter' : 'chem_theory',
+  category: '演習プリント',
+  file: e.file,
+  thumb: e.thumb,
+  pages: e.pages,
+  kb: e.kb,
+  description: '問題冊子・A4横マークシート・ステップ詳解のセットです。',
+  variants: e.variants?.map(v => ({ label: v.label, file: v.file, pages: v.pages, start: 1, end: v.pages })),
+}));
+
+/** 化学（5大問）の回は「化学ガチャ」から出る（化学基礎の回は化学基礎ガチャ） */
+export const ADVANCED_MOCK_PRINT_IDS: readonly string[] = KYOTSU_MOCK_PRINTS.filter(p => p.subject === 'chem_theory').map(p => p.id);
 
 /**
  * F5（2026-11-04）：第1回（リーディング・リスニング）は、ガチャで当てなくても全文を見られる。

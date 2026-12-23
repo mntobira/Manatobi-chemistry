@@ -1,7 +1,8 @@
+import './explanation/chem-explanation.css';
 import './step-explanation.css';
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { CheckCircle2, BookOpen, AlertCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, BookOpen, AlertCircle, ChevronDown, ChevronUp } from 'lucide-react';
 import { auth } from '../firebase';
 
 import type { ReviewNav } from './explanation/types';
@@ -496,6 +497,7 @@ export function Explanation({ mode: initialMode, chapter, answers, onBack, onRet
           savingNote={!!savingNote[chemQuestion.id]}
           onSaveNote={() => handleSaveNote(chemQuestion, singleQuestionIndex as number)}
           onBack={onBack}
+          onHome={onHome ?? reviewNav?.onHome}
           onNextQuestion={onNextQuestion}
           isLastQuestion={isLastQuestion}
           onReturnToBattle={onReturnToBattle}
@@ -584,6 +586,11 @@ export function Explanation({ mode: initialMode, chapter, answers, onBack, onRet
       {/* Header（結果画面ではスクロールしても常に「単元選択に戻る」やスコアが見えるよう上部に固定）
           ★詳しい結果（reviewNav）では出さない：上の切り替えバーが見出しの代わり。
             「答え合わせ / Q1 / 正答率」や上の「単元選択に戻る」は不要（2026-10-04 ご指摘）。 */}
+      {isResultView && resultStep === 'summary' && onHome && (
+        <div className="cex-homebar">
+          <button type="button" className="cex-home" data-explanation-home onClick={onHome} aria-label="ホームに戻る"><ArrowLeft size={14} aria-hidden="true" />ホーム</button>
+        </div>
+      )}
       {!reviewNav && (
       <ExplanationHeader
         chapter={chapter}

@@ -7,7 +7,7 @@
  *     目玉・ピックアップはそのガチャの中身（gachaItems(pool)）から毎週自動で選ぶ。アイテム名は書かない。
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Info, Sparkles, Target } from 'lucide-react';
+import { Check, Info, Target } from 'lucide-react';
 import { gachaItems, gachaItemRate } from '../../battle/core/arenaEconomy';
 import { gachaFeatured } from '../../battle/core/gachaFeatured';
 import { GACHA_POOLS, type GachaPoolId } from '../../battle/core/gachaPools';
@@ -99,12 +99,13 @@ export function GachaPoolCarousel({ pool, onPool, progress, onDetail, onPickup, 
               onKeyDown={onTabKey}
               data-gacha-pool-tab={p.id}
             >
-              {p.id === pool && <Sparkles size={14} aria-hidden="true" />}
-              {p.short}
+              <span className="gacha-pool-subject">{p.subject}ガチャ</span>
+              <span className="gacha-pool-name">{p.short}</span>
+              <span className="gacha-pool-state">{p.id === pool ? <><Check size={11} aria-hidden="true" />表示中</> : '切りかえ'}</span>
             </button>
           ))}
         </div>
-        <small>{weekEndLabel(week)}</small>
+        <small>今週の中身は {weekEndLabel(week)}</small>
       </header>
       <div className="gacha-carousel" ref={track} onScroll={onScroll} data-gacha-carousel>
         {GACHA_POOLS.map((p) => (
@@ -187,7 +188,7 @@ function PoolSlide({ poolId, active, progress, onDetail, onPickup, onOdds, coins
         <span className="gacha-banner-swap" key={shown.id}>
           <span className="gacha-banner-art"><ItemArt item={shown} progress={progress} size={76} /></span>
           <span className="gacha-banner-body">
-            <span className="gacha-banner-top"><RarityTag rarity={gachaRarityOf(shown)} /><em>{heroAt === 0 ? `${def.title}の目玉` : 'ピックアップ'}</em></span>
+            <span className="gacha-banner-top"><RarityTag rarity={gachaRarityOf(shown)} /><em>{heroAt === 0 ? '今週の目玉' : 'ピックアップ'}</em></span>
             <strong>{shown.label}</strong>
             <small>1種あたり {pct(gachaItemRate(shown, 'N', poolId))}%{progress?.owned.includes(shown.id) ? ' · 所持済み' : ''}</small>
             <span className="gacha-banner-tap"><Info size={13} aria-hidden="true" />タップで詳細</span>
