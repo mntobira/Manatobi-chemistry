@@ -30,3 +30,33 @@ PDF やページ画像は使わず、docx の XML から文字・表・図形・
 
 - 単元の分け方（`summaryPrintMap.ts` の `RAW`）は提案。変更は `RAW` を編集するだけで反映される。
 - `tests/summary-print.test.ts` が、全単元のデータ・図版の存在・赤シート対象語を検査する。
+
+## 酸と塩基（c2-1〜c2-8）の差し替え
+
+酸と塩基の8単元は「２学期_化学基礎_期末テスト対策_完全対策プリント_完成版.docx」が元データです。
+
+```
+mkdir -p /tmp/new && cd /tmp/new && unzip -o "<docx のパス>"
+python3 scripts/summary-print/replace_acid_base.py /tmp/new
+```
+
+上の `gen_data.py` を流し直すと c2 も旧プリントに戻るので、続けてこのスクリプトを実行してください。
+
+## 無機化学（n1-1〜n5-6、18単元）
+
+元データは「２学期_期末考査_対策プリント_完成版 .docx」（2年生・無機化学）です。
+
+```
+mkdir -p /tmp/inorg && cd /tmp/inorg && unzip -o "<docx のパス>"
+python3 scripts/summary-print/add_inorganic.py /tmp/inorg
+```
+
+- 表紙と使い方のページ（QR コードを含む）は単元に入れていません。
+- 図版は `media/in_*`。章との対応は `summaryPrintMap.ts` の `RAW`（`chem_inorganic_ch01`〜`28`）。
+- `gen_data.py` は `units/` と `media/` を全部消してから書き出します。流し直したら `replace_acid_base.py` と `add_inorganic.py` も続けて実行してください。
+
+## ページの区切り方
+
+- 1画面に入る Point 枠・表は分けません。少し大きいものは縮めて1ページにします。
+- それより長いものだけ、ページの上のほうから始めて、小見出しや表の行の切れ目で分けます。
+- 表のセルに入った表は、行ごとのカードにして画面の幅いっぱいで表示します。

@@ -16,6 +16,8 @@ export interface SummaryEnv {
   /** 表のセルの中 */
   inCell: boolean;
   redSheet: boolean;
+  /** 赤シート中に「すべて表示」している */
+  revealAll?: boolean;
   /** 囲み枠（Point など）の入れ子の深さ */
   depth?: number;
   /** 1行に縮めて収める処理（FitLine）をしない（図のラベル用） */

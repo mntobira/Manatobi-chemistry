@@ -1,5 +1,5 @@
 /**
- * 「化学基礎 定期テスト対策・共通テスト対策」プリント（docx）の単元と、アプリの演習単元の対応表。
+ * まとめプリント（docx。化学基礎の定期テスト対策と、化学の無機化学）の単元と、アプリの演習単元の対応表。
  * 値の順に連結して、まとめプリントの「ページ」として左右ボタンで行き来できる。
  * 本文は docx を文字起こしした JSON（src/chemistry/summaryPrint/units/*.json）を単元ごとに遅延読み込みする。
  */
@@ -35,12 +35,32 @@ const UNIT_LIST: readonly SummaryPrintUnit[] = [
   { id: 'c3-4', part: '酸化還元反応', title: '酸化力と還元力としての強さ' },
   { id: 'c3-5', part: '酸化還元反応', title: '電池' },
   { id: 'c3-6', part: '酸化還元反応', title: '金属との反応' },
+  // 無機化学（２年生 ２学期 期末テストの完全対策プリント）
+  { id: 'n1-1', part: '無機・非金属元素', title: '水素と貴ガス' },
+  { id: 'n1-2', part: '無機・非金属元素', title: 'ハロゲン' },
+  { id: 'n1-3', part: '無機・非金属元素', title: '酸素と硫黄（16族）' },
+  { id: 'n2-1', part: '無機・非金属元素', title: '窒素とリン（15族）' },
+  { id: 'n2-2', part: '無機・非金属元素', title: '炭素とケイ素（14族）' },
+  { id: 'n3-1', part: '無機・典型金属元素', title: 'アルカリ金属（1族）' },
+  { id: 'n3-2', part: '無機・典型金属元素', title: '2族元素' },
+  { id: 'n3-3', part: '無機・典型金属元素', title: '両性元素と製錬・めっき' },
+  { id: 'n4-1', part: '無機・遷移元素', title: '鉄' },
+  { id: 'n4-2', part: '無機・遷移元素', title: '銅・銀（11族）' },
+  { id: 'n4-3', part: '無機・遷移元素', title: 'クロム・マンガンと合金' },
+  { id: 'n4-4', part: '無機・総まとめ', title: '化学反応式の15パターン' },
+  { id: 'n5-1', part: '無機・総まとめ', title: '気体の実験室製法と発生装置' },
+  { id: 'n5-2', part: '無機・総まとめ', title: '沈殿生成の組み合わせ' },
+  { id: 'n5-3', part: '無機・総まとめ', title: '錯イオン' },
+  { id: 'n5-4', part: '無機・総まとめ', title: '陽イオンの系統分析と陰イオンの検出' },
+  { id: 'n5-5', part: '無機・総まとめ', title: '色のまとめ' },
+  { id: 'n5-6', part: '無機・総まとめ', title: '8大工業的製法' },
 ];
 
 export const SUMMARY_PRINT_UNITS: readonly SummaryPrintUnit[] = UNIT_LIST;
 
 const MATTER = 'chem_basic_matter_ch';
 const CHANGE = 'chem_basic_change_ch';
+const INORGANIC = 'chem_inorganic_ch';
 
 const RAW: Record<string, readonly string[]> = {
   // ── 化学基礎① 物質の構成 ──
@@ -98,6 +118,35 @@ const RAW: Record<string, readonly string[]> = {
   [`${CHANGE}26`]: ['c1-3'],
   [`${CHANGE}27`]: ['c3-5'],
   [`${CHANGE}28`]: ['c3-3'],
+  // ── 化学 無機化学 ──
+  [`${INORGANIC}01`]: ['n1-1', 'n1-2'],
+  [`${INORGANIC}02`]: ['n1-3'],
+  [`${INORGANIC}03`]: ['n2-1'],
+  [`${INORGANIC}04`]: ['n2-2'],
+  [`${INORGANIC}05`]: ['n5-1'],
+  [`${INORGANIC}06`]: ['n3-1'],
+  [`${INORGANIC}07`]: ['n3-2'],
+  [`${INORGANIC}08`]: ['n3-3'],
+  [`${INORGANIC}09`]: ['n4-1'],
+  [`${INORGANIC}10`]: ['n4-2', 'n5-3'],
+  [`${INORGANIC}11`]: ['n4-3'],
+  [`${INORGANIC}12`]: ['n5-4'],
+  [`${INORGANIC}13`]: ['n4-4'],
+  [`${INORGANIC}14`]: ['n5-5', 'n5-3'],
+  [`${INORGANIC}15`]: ['n5-4'],
+  [`${INORGANIC}16`]: ['n2-2'],
+  [`${INORGANIC}17`]: ['n1-2', 'n2-1'],
+  [`${INORGANIC}18`]: ['n5-3', 'n4-1'],
+  [`${INORGANIC}19`]: ['n4-3', 'n3-3', 'n5-6'],
+  [`${INORGANIC}20`]: ['n5-2'],
+  [`${INORGANIC}21`]: ['n1-2'],
+  [`${INORGANIC}22`]: ['n5-2', 'n5-5'],
+  [`${INORGANIC}23`]: ['n5-3', 'n5-5', 'n4-1'],
+  [`${INORGANIC}24`]: ['n5-6'],
+  [`${INORGANIC}25`]: ['n5-4', 'n5-2'],
+  [`${INORGANIC}26`]: ['n4-3'],
+  [`${INORGANIC}27`]: ['n5-1'],
+  [`${INORGANIC}28`]: ['n5-6'],
 };
 
 const BY_ID = new Map<string, SummaryPrintUnit>(UNIT_LIST.map(u => [u.id, u]));

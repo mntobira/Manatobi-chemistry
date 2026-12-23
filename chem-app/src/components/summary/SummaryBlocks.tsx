@@ -22,6 +22,8 @@ import type {
 } from '../../chemistry/summaryPrint.types';
 import { EnvContext, useEnv, type SummaryEnv } from './summaryEnv';
 import { Mask } from './summaryMask';
+import { Figure } from './figures/registry';
+import { Particles } from './figures/lab';
 import { GorohBox, PeriodicTableSvg, VideoLink } from './summaryNative';
 import { ShapeGeometry } from './summaryShapes';
 import { NativeFigure, NoteBox, StateChangeDiagram } from './summaryFigures';
@@ -30,6 +32,7 @@ import { hasText as hasTextPara, runsText, isFigureBlock, isStateChangeTable, na
 const PAGE_PT = 523.3;
 
 import { C, JP_WRAP } from './summaryTheme';
+import { headingText, labelKind, parseHeading, parseLead, type HeadingParts, type LabelKind, type LeadLabel } from '../../chemistry/summaryHeadings';
 import { splitBoxes } from '../../chemistry/summaryPaginate';
 const HL: Record<string, string> = {
   yellow: '#FFF200',
@@ -64,23 +67,70 @@ function fontPx(sz: number, env: SummaryEnv): number {
   return Math.max(11, Math.min(sz, 18) * env.kf);
 }
 
+/** 式を、括弧の外にある「=」「⇔」の直前で分ける（短い式はそのまま） */
+function splitTex(tex: string): string[] {
+  if (tex.length < 48) return [tex];
+  const out: string[] = [];
+  let depth = 0;
+  let from = 0;
+  for (const m of tex.matchAll(/\\left|\\right|\\[{}]|[{}]|=|⇔/g)) {
+    const t = m[0];
+    if (t === '{' || t === '\\left') depth += 1;
+    else if (t === '}' || t === '\\right') depth -= 1;
+    else if ((t === '=' || t === '⇔') && depth === 0 && tex.slice(from, m.index).trim()) {
+      out.push(tex.slice(from, m.index));
+      from = m.index;
+    }
+  }
+  out.push(tex.slice(from));
+  return out;
+}
+
+/** 例題・解答・例・覚え方・Point のラベルは、どのページでも同じ形にする */
+function labelOf(r: SummaryRun | undefined): { kind: LabelKind; text: string } | null {
+  if (!r || !('t' in r) || !(r.bd || r.sh)) return null;
+  const kind = labelKind(r.t);
+  return kind ? { kind, text: r.t.replace(/^[\u3000 ]+|[\u3000 ]+$/g, '') } : null;
+}
+
 function RunView({ run, env }: { run: SummaryRun; env: SummaryEnv }) {
+  // 文章だけが数式として入っている部分は、本文と同じ文字で出す（そこだけ大きくならないように）
+  const textOnly = 'm' in run && !run.disp && !env.stage ? run.m.match(/^\\text\{([^{}\\]*)\}$/) : null;
+  if (textOnly) return <span style={{ fontSize: fontPx(run.sz ?? 10.5, env) }}>{textOnly[1]}</span>;
   if ('m' in run) {
     // 全角の括弧に \left / \right が付いていると KaTeX が読めないので、半角の括弧に直して組む
     const tex = run.m.replace(/\\left\s*（/g, '\\left(').replace(/\\right\s*）/g, '\\right)');
-    const html = renderLatex(tex, { displayMode: Boolean(run.disp) });
     const fs = fontPx(run.sz, env);
+    // 長い式は「＝」「⇔」の前で区切って組み、狭い画面では式の切れ目で折り返せるようにする（横スクロールさせない）
+    const parts = !env.stage ? splitTex(tex) : [tex];
     return (
-      <span
-        style={{ fontSize: fs, display: run.disp ? 'block' : 'inline-block', textAlign: run.disp ? 'center' : undefined }}
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+      <>
+        {parts.map((part, i) => {
+          const math = (
+            <span
+              // ぶら下げインデント（text-indent）が式の中まで効くと文字が重なるので打ち消す
+              style={{ fontSize: fs, textIndent: 0, display: run.disp ? 'block' : 'inline-block', textAlign: run.disp ? 'center' : undefined }}
+              // 分けた別行立ての式は、行間が空きすぎないように行内の組版（大きさは別行立て）にする
+              dangerouslySetInnerHTML={{ __html: run.disp && parts.length > 1 ? renderLatex(`\\displaystyle ${part}`, { displayMode: false }) : renderLatex(part, { displayMode: Boolean(run.disp) }) }}
+            />
+          );
+          return (
+            <Fragment key={i}>
+              {i > 0 && !run.disp && <wbr />}
+              {/* 幅の広い別行立ての式は、右端が切れないように画面幅まで縮める */}
+              {run.disp && !env.stage ? <FitLine minScale={0.55} deps={[part, fs]}>{math}</FitLine> : math}
+            </Fragment>
+          );
+        })}
+      </>
     );
   }
   if ('img' in run) {
     return <ImageView img={run.img} env={env} inline />;
   }
   const t = run as SummaryTextRun;
+  const label = env.stage ? null : labelOf(t);
+  if (label) return <LeadChip kind={label.kind} label={label.text} />;
   const base = fontPx(t.sz, env);
   const style: CSSProperties = { fontSize: t.v ? base * 0.68 : base };
   if (t.b) style.fontWeight = 700;
@@ -124,20 +174,45 @@ function RunView({ run, env }: { run: SummaryRun; env: SummaryEnv }) {
     style.whiteSpace = 'nowrap';
     if (t.bd) style.display = 'inline-block';
   }
-  if (t.sh && t.t.trim() === 'Point' && !env.stage) {
-    return (
-      <span
-        style={{ display: 'inline-flex', alignItems: 'center', gap: 4, border: '1.5px solid #2B2B2B', borderRadius: 5, padding: '0 8px 0 6px', fontWeight: 800, background: '#fff', marginRight: 4, fontSize: base * 0.95 }}
-      >
-        <BookOpen size={Math.round(base * 0.9)} color="#2BB0ED" aria-hidden="true" />
-        Point
-      </span>
-    );
-  }
-  let inner: ReactNode = t.t;
+  // ぶら下げインデントが囲み文字などの中まで効くと、枠と文字がずれる
+  if (style.display === 'inline-block') style.textIndent = 0;
+  // 下付き・上付きだけが次の行に落ちないよう、直前の文字とつなぐ
+  let inner: ReactNode = t.v && !env.stage ? `\u2060${t.t}` : t.t;
   if (t.rb) inner = <ruby>{t.t}<rt style={{ fontSize: base * 0.5 }}>{t.rb}</rt></ruby>;
+  // 下線つきの上付き・下付きは、下線を本文の位置に引く（符号に線が重なると「＝」に見える）
+  if (t.v && t.u) {
+    inner = <span style={{ fontSize: base * 0.68, verticalAlign: style.verticalAlign, lineHeight: 0 }}>{inner}</span>;
+    style.fontSize = base;
+    delete style.verticalAlign;
+    delete style.lineHeight;
+  }
   if (t.h) return <Mask style={style}>{inner}</Mask>;
   return <span style={style}>{inner}</span>;
+}
+
+/** 続けて囲み文字になっている部分は、1つの枠にまとめる（下付き・上付きごとに枠が割れないように） */
+function renderRuns(runs: readonly SummaryRun[], env: SummaryEnv): ReactNode[] {
+  const boxed = (r: SummaryRun | undefined): r is SummaryTextRun => !!r && 't' in r && Boolean(r.bd) && !labelOf(r);
+  const out: ReactNode[] = [];
+  for (let i = 0; i < runs.length; i++) {
+    const group: SummaryTextRun[] = [];
+    for (let j = i; !env.stage && boxed(runs[j]); j++) group.push(runs[j] as SummaryTextRun);
+    if (group.length < 2) {
+      out.push(<RunView key={i} run={runs[i]} env={env} />);
+      continue;
+    }
+    const short = group.reduce((n, r) => n + r.t.length, 0) <= 14;
+    out.push(
+      <span
+        key={i}
+        style={{ border: '1px solid #3B3640', borderRadius: 3, padding: '0 0.28em', textIndent: 0, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone', ...(short ? { display: 'inline-block', whiteSpace: 'nowrap' } : {}) }}
+      >
+        {group.map((r, k) => <RunView key={k} run={{ ...r, bd: undefined }} env={env} />)}
+      </span>,
+    );
+    i += group.length - 1;
+  }
+  return out;
 }
 
 function lineHeightOf(p: SummaryPara, env: SummaryEnv): string | number {
@@ -266,7 +341,9 @@ function FitLine({ minScale, minPx = 0, deps, children }: { minScale: number; mi
     const range = document.createRange();
     const textWidth = () => {
       range.selectNodeContents(el);
-      return range.getBoundingClientRect().width;
+      // ページ全体を縮小しているときは、画面上の幅を CSS の幅に戻してから比べる
+      const scale = host.offsetWidth ? host.getBoundingClientRect().width / host.offsetWidth : 1;
+      return range.getBoundingClientRect().width / (scale || 1);
     };
     const run = () => {
       // 1) 折り返す状態で、置ける幅を測る
@@ -325,7 +402,62 @@ function FitLine({ minScale, minPx = 0, deps, children }: { minScale: number; mi
   );
 }
 
+/** 「重要事項①」「聞かれること②」は、番号ラベル＋テーマ名の2段に組む */
+function HeadingCard({ h, level }: { h: HeadingParts; level: 'sec' | 'sub' | 'part' }) {
+  const imp = h.kind === 'imp';
+  return (
+    <div
+      data-chem-para={level}
+      data-chem-heading={h.kind}
+      style={{
+        display: 'flow-root',
+        clear: 'both',
+        margin: '12px 0 7px',
+        padding: '6px 10px 7px',
+        borderRadius: 10,
+        background: imp ? C.navy : C.tint,
+        color: imp ? '#fff' : C.ink,
+        textIndent: 0,
+      }}
+    >
+      <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, lineHeight: 1.4, color: imp ? '#E8D9C4' : '#8A4B4B' }}>
+        {h.no !== null && (
+          <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: 18, height: 18, borderRadius: 999, background: imp ? '#fff' : '#8A4B4B', color: imp ? C.navy : '#fff', fontWeight: 800 }}>
+            {h.no}
+          </span>
+        )}
+        {h.label}
+      </span>
+      <span style={{ display: 'block', marginTop: 2, fontSize: 15, fontWeight: 800, lineHeight: 1.4, ...JP_WRAP }}>{h.title}</span>
+    </div>
+  );
+}
+
+const LEAD_STYLE: Record<LabelKind, CSSProperties> = {
+  question: { background: C.navy, color: '#fff' },
+  answer: { background: '#FCE7E7', color: '#8A2E2E' },
+  sample: { background: C.tint, color: C.ink, border: `1px solid ${C.lineStrong}` },
+  memo: { background: '#FFF4D6', color: '#7A4E00', border: '1px solid #E6C673' },
+  point: { background: C.navy, color: '#fff' },
+};
+
+function LeadChip({ kind, label }: { kind: LabelKind; label: string }) {
+  return (
+    <span
+      data-chem-lead={kind}
+      style={{ display: 'inline-block', marginRight: 6, padding: '0 7px', borderRadius: 6, fontSize: 12, fontWeight: 800, lineHeight: '19px', textIndent: 0, verticalAlign: '1px', whiteSpace: 'nowrap', ...LEAD_STYLE[kind] }}
+    >
+      {label === 'Point' && <BookOpen size={11} color="#F6D9A8" aria-hidden="true" style={{ display: 'inline', verticalAlign: '-1px', marginRight: 4 }} />}
+      {label}
+    </span>
+  );
+}
+
 function ParaView({ p }: { p: SummaryPara }) {
+  return p.fig ? <Figure id={p.fig} /> : <ParaText p={p} />;
+}
+
+function ParaText({ p }: { p: SummaryPara }) {
   const env = useEnv();
   const sh = p.sh ?? [];
   const fl = p.fl ?? [];
@@ -368,6 +500,10 @@ function ParaView({ p }: { p: SummaryPara }) {
     style.whiteSpace = 'nowrap';
     style.letterSpacing = '-0.04em';
     if (p.h === 'part') {
+      style.background = '#FBF0EE';
+      style.borderRadius = '0 10px 10px 0';
+      style.paddingTop = 6;
+      style.paddingBottom = 6;
       style.borderLeft = `4px solid ${C.rose}`;
       style.paddingLeft = 10;
       style.margin = '4px 0 10px';
@@ -393,6 +529,36 @@ function ParaView({ p }: { p: SummaryPara }) {
   if (!env.stage && !env.inCell && (p.h === 'sub' || p.h === 'sec')) {
     // 「②　～単体と元素の識別～」のような区切りの空白は1つにして、見出しを必ず1行に収める
     bodyRuns = bodyRuns.map(r => ('t' in r ? { ...r, t: r.t.replace(/[\u3000 ]{2,}/g, ' ').replace(/([①-⑳➀-➉⓵-⓿❶-❿⑴-⒇])[\u3000 ]+(?=～)/g, '$1 ') } : r));
+  }
+  // 「例題1」「〈解答〉」などの行頭は、チップにして本文と区別する
+  let lead: LeadLabel | null = null;
+  let leadKind: LabelKind | null = null;
+  const head0 = bodyRuns[0];
+  if (!env.stage && !p.h && head0 && 't' in head0) {
+    const boxedLabel = labelOf(head0);
+    if (boxedLabel) {
+      // 囲みのラベルは RunView がチップにする。直後の位置合わせ用の空白だけ詰める
+      leadKind = boxedLabel.kind;
+      while (bodyRuns.length > 1 && 't' in bodyRuns[1] && !bodyRuns[1].h && /^[\u3000 ]*$/.test(bodyRuns[1].t)) bodyRuns = [bodyRuns[0], ...bodyRuns.slice(2)];
+      bodyRuns = bodyRuns.map((r, i) => (i === 1 && 't' in r && !r.h ? { ...r, t: r.t.replace(/^[\u3000 ]+/, '') } : r));
+    } else if (!head0.h) {
+      lead = parseLead(head0.t);
+      if (lead) {
+        leadKind = lead.kind;
+        bodyRuns = [{ ...head0, t: head0.t.slice(lead.cut) }, ...bodyRuns.slice(1)].filter(r => !('t' in r) || r.t !== '');
+      }
+    }
+    if (leadKind) {
+      style.paddingLeft = undefined;
+      style.textIndent = undefined;
+      if (leadKind === 'answer') {
+        style.borderTop = `1.5px dashed ${C.dash}`;
+        style.paddingTop = 6;
+        style.marginTop = 8;
+      } else if (leadKind === 'question') {
+        style.marginTop = 8;
+      }
+    }
   }
   const isFlowFloat = !env.stage && fl.length > 0;
   const blockFloats = isFlowFloat && (!hasText || !!p.h || env.availPt * env.ratio < 250);
@@ -430,6 +596,7 @@ function ParaView({ p }: { p: SummaryPara }) {
       acc += r.t.length;
     }
   }
+  const leadChip = lead && <LeadChip kind={lead.kind} label={lead.label} />;
   const textNode = (
     <>
       {env.stage && wrapSpacers(sh, env)}
@@ -438,6 +605,7 @@ function ParaView({ p }: { p: SummaryPara }) {
           {eyebrow.map((r, i) => ('t' in r ? <Fragment key={i}>{r.t}</Fragment> : null))}
         </span>
       )}
+      {!fitCand && leadChip}
       {!env.stage &&
         !blockFloats &&
         normalFl.map((f, i) => {
@@ -454,24 +622,26 @@ function ParaView({ p }: { p: SummaryPara }) {
       {fitCand && splitHead ? (
         splitHead.map((part, pi) => (
           <FitLine key={pi} minScale={fitMin} minPx={9.5} deps={[env.kf, env.availPt, env.redSheet, env.inCell]}>
-            {part.map((r, i) => (
-              <RunView key={i} run={r} env={lineEnv} />
-            ))}
+            {pi === 0 && leadChip}
+            {renderRuns(part, lineEnv)}
           </FitLine>
         ))
       ) : fitCand ? (
         <FitLine minScale={fitMin} minPx={p.h ? 9.5 : 0} deps={[env.kf, env.availPt, env.redSheet, env.inCell]}>
-          {bodyRuns.map((r, i) => (
-            <RunView key={i} run={r} env={lineEnv} />
-          ))}
+          {leadChip}
+          {renderRuns(bodyRuns, lineEnv)}
         </FitLine>
       ) : (
-        bodyRuns.map((r, i) => <RunView key={i} run={r} env={lineEnv} />)
+        renderRuns(bodyRuns, lineEnv)
       )}
       {!hasText && env.stage ? '\u200b' : null}
     </>
   );
   void floats;
+  // 「定期テスト・入試に出やすいこと」は、見出しの指定がない囲み行も含めて同じカードにする
+  const headText = !env.stage && !env.inCell && p.h !== 'part' && !sh.length && !fl.length ? headingText(runs) : null;
+  const heading = headText ? parseHeading(headText) : null;
+  if (heading) return <HeadingCard h={heading} level={p.h && p.h !== 'part' ? p.h : 'sub'} />;
   return (
     <>
       <div style={style} data-chem-para={p.h} data-split={splitHead ? 1 : undefined} hidden={!env.stage && !hasText && fl.length === 0 && !p.bb ? true : undefined}>
@@ -529,6 +699,8 @@ function FlowNotes({ notes, imgs, env }: { notes: SummaryShape[]; imgs: SummaryI
 function ZoomImg({ im, env }: { im: SummaryImage; env: SummaryEnv }) {
   const [open, setOpen] = useState(false);
   const src = summaryMediaUrl(im.src);
+  // 横長の大きな図は、画面の幅に合わせると字が読めないので、大きく出して指で動かせるようにする
+  const pan = im.w >= 300 && im.w / im.h >= 1.7;
   return (
     <>
       <button
@@ -540,6 +712,8 @@ function ZoomImg({ im, env }: { im: SummaryImage; env: SummaryEnv }) {
         <img
           src={src}
           alt=""
+          width={Math.round(im.w)}
+          height={Math.round(im.h)}
           draggable={false}
           loading="lazy"
           decoding="async"
@@ -552,19 +726,31 @@ function ZoomImg({ im, env }: { im: SummaryImage; env: SummaryEnv }) {
           <ZoomIn size={13} />
         </span>
       </button>
-      {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setOpen(false)}
-          style={{
-            position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(15,23,42,.78)', display: 'flex',
-            alignItems: 'center', justifyContent: 'center', padding: 12, cursor: 'zoom-out',
-          }}
-        >
-          <img src={src} alt="" style={{ width: '100%', maxHeight: '90vh', objectFit: 'contain', background: '#fff', borderRadius: 12, padding: 8 }} />
-        </div>
-      )}
+      {open &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            onClick={() => setOpen(false)}
+            // 図を指で動かすときに、下のページがめくれないようにする
+            onTouchStart={e => e.stopPropagation()}
+            onTouchEnd={e => e.stopPropagation()}
+            style={{
+              position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(15,23,42,.78)', display: 'flex', flexDirection: 'column',
+              alignItems: 'center', justifyContent: 'center', gap: 8, padding: 12, cursor: 'zoom-out',
+            }}
+          >
+            <div data-chem-zoom style={{ maxWidth: '100%', maxHeight: '86vh', overflow: 'auto', background: '#fff', borderRadius: 12, padding: 8 }}>
+              <img
+                src={src}
+                alt=""
+                style={pan ? { display: 'block', width: Math.round(im.w * 1.8), maxWidth: 'none', height: 'auto' } : { display: 'block', width: '100%', maxHeight: '82vh', objectFit: 'contain' }}
+              />
+            </div>
+            <span style={{ color: '#fff', fontSize: 12, fontWeight: 700 }}>{pan ? '横にスライドして見られます・タップで閉じる' : 'タップで閉じる'}</span>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
@@ -583,7 +769,8 @@ function ImageView({ img, env, inline }: { img: SummaryImage; env: SummaryEnv; i
   }
   if (img.src === 'image1.png' || img.src === 'image6.png') return null;
   // 流し込み表示では、ある程度の大きさの図はタップで拡大できるようにする（細かいラベルが読めるように）
-  if (!env.stage && !inline && img.w >= 50 && img.h >= 40) return <ZoomImg im={img} env={env} />;
+  // 文中の画像でも、横いっぱいの図（フローチャートなど）は拡大できるようにする
+  if (!env.stage && img.w >= (inline ? 200 : 50) && img.h >= 40) return <ZoomImg im={img} env={env} />;
   return (
     <img
       src={summaryMediaUrl(img.src)}
@@ -726,7 +913,7 @@ interface CardModel {
 /** 縦結合の「グループ名」列つき（同素体のスコップ など）を、グループ名＋行ごとの [項目, 説明] に直す */
 function cardModel(t: SummaryTable): CardModel | null {
   const n = t.cols.length;
-  if (n < 2 || n > 4 || t.rows.length < 2) return null;
+  if (n < 2 || (n > 4 && !t.wide) || t.rows.length < 2) return null;
   const c0 = t.rows[0].cells[0];
   if (n === 3 && (c0.rs ?? 1) === t.rows.length && t.rows.length >= 2) {
     const body = t.rows.map((r, i) => (i === 0 ? r.cells.slice(1) : r.cells));
@@ -743,11 +930,38 @@ function cardModel(t: SummaryTable): CardModel | null {
   return { group: null, head, body: rows };
 }
 
+/** セルの中に、複数列の表が入っているか（細い列の中に表が入ると1文字ずつ折れる） */
+const hasGrid = (bl: readonly SummaryBlock[]) => bl.some(b => b.t === 'tbl' && b.cols.length >= 2);
+
+/** Word の中央寄せは項目ごとにばらつくので、カードでは左寄せにそろえる。行頭の空白による中央寄せも外す（文字は変えない） */
+const alignLeft = (bl: SummaryBlock[]): SummaryBlock[] =>
+  bl.map(x =>
+    x.t === 'p'
+      ? { ...x, al: undefined, r: x.r.map((run, i) => (i === 0 && 't' in run ? { ...run, t: run.t.replace(/^[\u3000 ]+/, '') } : run)) }
+      : x,
+  );
+
+/** 見出し行と1行ずつの「1項目1枚のカード」に分ける */
+const toWideCards = (t: SummaryTable, rows: SummaryTable['rows']): SummaryBlock[] => {
+  const [head, ...body] = rows.map(r => ({ cells: r.cells.map((c, gi) => ({ ...c, gi, bl: alignLeft(c.bl) })) }));
+  return body.map(row => ({ t: 'tbl', wide: 1, bd: t.bd, cols: head.cells.map(() => 1), rows: [head, row] }));
+};
+
+/** カードの中の表は、行ごとのカードに分ける（表1つが1画面より高くなっても、ページをまたげるように） */
+function splitInnerTables(blocks: readonly SummaryBlock[]): SummaryBlock[] {
+  return blocks.flatMap((b): SummaryBlock[] => {
+    if (b.t !== 'tbl' || b.card || b.wide || b.box !== undefined || !isCardTable(b)) return [b];
+    const m = cardModel(b);
+    return m?.head ? toWideCards(b, b.rows) : [b];
+  });
+}
+
 /** 列が細くて文が詰まる「項目＋説明」型の表か（Word の列幅は使わず、カードに組み直す） */
 export function isCardTable(t: SummaryTable): boolean {
-  if (t.card) return true;
+  if (t.card || t.wide) return true;
   const m = cardModel(t);
   if (!m) return false;
+  if (m.body.some(r => r.slice(1).some(c => hasGrid(c.bl)))) return true;
   const first = m.body.map(r => plainOf(r[0].bl).length);
   const rest = m.body.flatMap(r => r.slice(1).map(c => plainOf(c.bl).length));
   const avg = (a: number[]) => a.reduce((x, y) => x + y, 0) / Math.max(1, a.length);
@@ -790,38 +1004,94 @@ export function splitCanvases(blocks: readonly SummaryBlock[]): SummaryBlock[] {
 }
 
 /**
+ * スマホでは1文字ずつ折れてしまう5列の表（物質の種類・正塩の種類）は、1項目1枚のカードに組み替える。
+ * 「物質の種類」の表は項目が横に並んでいるので、縦横を入れ替える。文言はそのまま。
+ */
+export function splitWideTables(blocks: readonly SummaryBlock[]): SummaryBlock[] {
+  return blocks.flatMap((b): SummaryBlock[] => {
+    if (b.t === 'cv') return [{ ...b, flow: splitWideTables(b.flow) }];
+    if (b.t !== 'tbl') return [b];
+    const title = b.rows[0] ? plainOf(b.rows[0].cells[0].bl) : '';
+    const n = b.cols.length;
+    const plainGrid = b.rows.every(r => r.cells.length === n && r.cells.every(c => c.cs === 1 && (c.rs ?? 1) === 1));
+    const target = (n === 5 && /^((物質|正塩)の)?種類$/.test(title)) || (n === 3 && title === '価数');
+    if (!plainGrid || !target) {
+      return [{ ...b, rows: b.rows.map(r => ({ ...r, cells: r.cells.map(c => ({ ...c, bl: splitWideTables(c.bl) })) })) }];
+    }
+    const grid = b.rows.map(r => r.cells);
+    const rows = title === '物質の種類' ? grid[0].map((_, k) => grid.map(r => r[k])) : grid;
+    return toWideCards(b, rows.map(cells => ({ cells })));
+  });
+}
+
+/**
  * 「項目＋説明」型の表は、カード（行）ごと、さらに「見出し＋最初の列」「次の列…」の断片に分ける。
  * 1枚のカードが1画面より高くなっても、ページをまたいで表示できる（スクロールさせないため）。
  */
 export function splitCardTables(blocks: readonly SummaryBlock[]): SummaryBlock[] {
   const out: SummaryBlock[] = [];
+  /** 1行ぶんのカードを断片にする。hd は表の見出しにあたる行（次のカードと同じページに置く） */
+  const emit = (t: SummaryTable, row0: SummaryTable['rows'][number], head: SummaryTable['rows'][number] | null, hd = false) => {
+    // セルの中の入れ子の枠（原油の分留 など）や表も断片に分け、ページをまたげるようにする
+    const row = { ...row0, cells: row0.cells.map((c, k) => (k > 0 ? { ...c, bl: splitInnerTables(splitBoxes(c.bl)) } : c)) };
+    const parts: { k: number; b: number }[] = [{ k: 0, b: -1 }];
+    row.cells.forEach((c, k) => {
+      if (k > 0) c.bl.forEach((_, bi) => parts.push({ k, b: bi }));
+    });
+    parts.forEach((pt, i) =>
+      out.push({ ...t, card: 1, cpart: { i, n: parts.length, ...pt, ...(hd ? { hd: 1 as const } : {}) }, rows: head ? [head, row] : [row] }),
+    );
+  };
   for (const b of blocks) {
-    const m = b.t === 'tbl' && !b.card ? cardModel(b) : null;
-    if (!m || b.t !== 'tbl' || !isCardTable(b)) {
+    if (b.t !== 'tbl' || b.card || b.wide) {
       out.push(b);
       continue;
     }
-    const emit = (rows: SummaryTable['rows'], row0: SummaryTable['rows'][number], head: SummaryTable['rows'][number] | null) => {
-      void rows;
-      let row = row0;
-      const parts: { k: number; b: number }[] = [{ k: 0, b: -1 }];
-      // セルの中の入れ子の枠（原油の分留 など）も断片に分け、ページをまたげるようにする
-      row = { ...row, cells: row.cells.map((c, k) => (k > 0 ? { ...c, bl: splitBoxes(c.bl) } : c)) };
-      row.cells.forEach((c, k) => {
-        if (k > 0) c.bl.forEach((_, bi) => parts.push({ k, b: bi }));
-      });
-      parts.forEach((pt, i) => out.push({ ...b, card: 1, cpart: { i, n: parts.length, ...pt }, rows: head ? [head, row] : [row] }));
-    };
+    const m = cardModel(b);
+    if (!m) {
+      liftGridRows(b, out, row => emit(b, row, null));
+      continue;
+    }
+    if (!isCardTable(b)) {
+      out.push(b);
+      continue;
+    }
     if (m.group) {
       // グループ名（同素体のスコップ など）は見出しとして単独の断片にする
       out.push({ ...b, card: 1, cpart: { i: 0, n: 1, k: -2, b: -1 }, rows: [{ cells: [{ gi: 0, cs: 1, bl: m.group }] }] });
-      m.body.forEach(cells => emit([], { cells }, null));
+      m.body.forEach(cells => emit(b, { cells }, null));
     } else {
       const head = m.head ? b.rows[0] : null;
-      (head ? b.rows.slice(1) : b.rows).forEach(row => emit([], row, head));
+      const rows = head ? b.rows.slice(1) : b.rows;
+      // 「○○周りの化合物｜性質・特徴…」のような短い1行目は、表の見出し
+      const titleRow = !head && rows.length > 1 && rows[0].cells.every(c => c.bl.every(x => x.t === 'p') && plainOf(c.bl).length <= 40);
+      rows.forEach((row, i) => emit(b, row, head, titleRow && i === 0));
     }
   }
   return out;
+}
+
+/**
+ * 結合セルがあってカードにできない表は、表の入った行だけをカードに抜き出す（lift）。
+ * 抜き出す行の前後は、表のまま out に残す。
+ */
+function liftGridRows(t: SummaryTable, out: SummaryBlock[], lift: (row: SummaryTable['rows'][number]) => void) {
+  const liftable = (r: SummaryTable['rows'][number]) =>
+    t.cols.length === 2 && r.cells.length === 2 && r.cells.every(c => c.cs === 1 && (c.rs ?? 1) === 1) && hasGrid(r.cells[1].bl);
+  let rest: SummaryTable['rows'] = [];
+  let until = 0;
+  let lifted = false;
+  t.rows.forEach((row, i) => {
+    if (i >= until && liftable(row)) {
+      if (rest.length) out.push({ ...t, rows: rest });
+      rest = [];
+      lift(row);
+      lifted = true;
+    } else rest.push(row);
+    for (const c of row.cells) until = Math.max(until, i + (c.rs ?? 1));
+  });
+  if (!lifted) out.push(t);
+  else if (rest.length) out.push({ ...t, rows: rest });
 }
 
 /** カード1枚を分けた断片（見出し／各列）。断片をつなげると1枚のカードに見える */
@@ -885,9 +1155,43 @@ function CardPiece({ t }: { t: SummaryTable }) {
   );
 }
 
+/** 列の多い表の1項目：見出しの下に「項目名｜内容」を横に並べる */
+function WideCard({ t }: { t: SummaryTable }) {
+  const env = useEnv();
+  const [head, row] = t.rows;
+  const [title, ...cols] = row.cells;
+  const inner: SummaryEnv = { ...env, inCell: true, availPt: Math.max(120, env.availPt - 110), originX: 0 };
+  const fs = Math.max(11, 9 * env.kf);
+  return (
+    <section data-chem-cards style={{ border: `1px solid ${C.line}`, borderRadius: 12, background: '#fff', overflow: 'hidden', margin: '6px 0 8px', textAlign: 'left' }}>
+      <header style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '5px 10px', background: C.tint, borderBottom: `1px solid ${C.line}`, fontWeight: 800, color: C.ink }}>
+        <span style={{ flexShrink: 0, fontSize: fs * 0.9, color: C.muted }}>{plainOf(head.cells[0].bl)}</span>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <EnvContext.Provider value={inner}>
+            <Blocks blocks={title.bl} />
+          </EnvContext.Provider>
+        </div>
+      </header>
+      <dl style={{ display: 'grid', gridTemplateColumns: 'max-content minmax(0, 1fr)', gap: '4px 10px', margin: 0, padding: '6px 10px 8px', alignItems: 'baseline' }}>
+        {cols.map((c, i) => (
+          <Fragment key={i}>
+            <dt style={{ fontSize: fs, fontWeight: 700, color: C.ink, background: C.tint, borderRadius: 6, padding: '0 6px', justifySelf: 'start' }}>{plainOf(head.cells[i + 1].bl)}</dt>
+            <dd style={{ margin: 0, minWidth: 0 }}>
+              <EnvContext.Provider value={inner}>
+                <Blocks blocks={c.bl} />
+              </EnvContext.Provider>
+            </dd>
+          </Fragment>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 function CardTable({ t }: { t: SummaryTable }) {
   const env = useEnv();
   if (t.cpart) return <CardPiece t={t} />;
+  if (t.wide) return <WideCard t={t} />;
   const model = cardModel(t) as CardModel;
   const { head, group } = model;
   const body = model.body.map(cells => ({ cells }));
@@ -984,11 +1288,11 @@ function TableView({ t }: { t: SummaryTable }) {
           margin: `${top ? (depth === 0 ? 8 : 5) : 0}px 0 ${bottom ? (depth === 0 ? 10 : 5) : 0}px`,
           padding: `${top ? (depth === 0 ? 8 : 5) : 0}px ${depth === 0 ? 7 : 6}px ${bottom ? (depth === 0 ? 7 : 4) : 0}px ${depth === 0 ? 9 : 7}px`,
           borderRadius: `${top ? R : 0}px ${top ? R : 0}px ${bottom ? R : 0}px ${bottom ? R : 0}px`,
-          background: '#fff',
+          background: depth === 0 ? '#FFFCF4' : '#fff',
           borderTop: top ? edge : undefined,
           borderBottom: bottom ? edge : undefined,
           borderRight: edge,
-          borderLeft: `3px solid ${depth === 0 ? C.ink : C.rose}`,
+          borderLeft: `3px solid ${depth === 0 ? C.navy : C.rose}`,
           boxShadow: depth === 0 && bottom ? '0 1px 2px rgba(60,50,30,.07)' : undefined,
         }}
       >
@@ -1225,16 +1529,56 @@ function StateChangeTable({ t }: { t: SummaryTable }) {
   return (
     <>
       <p style={{ margin: '6px 0 2px', fontWeight: 700, fontSize: fontPx(11, env) }}>粒子の関係と図</p>
-      {img && (
-        <img src={summaryMediaUrl(img.src)} alt="固体・液体・気体の粒子のようす" draggable={false} decoding="async" style={{ display: 'block', width: '100%', height: 'auto', margin: '0 0 4px' }} />
-      )}
+      {img && <Particles />}
       <StateChangeDiagram />
       <TableView t={rest} />
     </>
   );
 }
 
+/** 表や図がシートの幅を超えるときだけ、そのブロックを縮めて収める（横にはみ出さない） */
+function FitWidth({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let dead = false;
+    const run = () => {
+      if (dead) return;
+      el.style.zoom = '';
+      // 数式などは縮めると置ける幅も変わるので、収まるまで繰り返す（下限 0.75）
+      let z = 1;
+      for (let i = 0; i < 5 && el.scrollWidth - el.clientWidth > 1 && z > 0.75; i++) {
+        z = Math.max(0.75, Math.floor(z * (el.clientWidth / el.scrollWidth) * 995) / 1000);
+        el.style.zoom = String(z);
+      }
+    };
+    run();
+    void document.fonts?.ready.then(run);
+    const timers = [300, 1000, 2300].map(ms => window.setTimeout(run, ms));
+    el.addEventListener('load', run, true);
+    return () => {
+      dead = true;
+      timers.forEach(t => window.clearTimeout(t));
+      el.removeEventListener('load', run, true);
+    };
+  });
+  return (
+    <div ref={ref} data-chem-fit style={{ display: 'flow-root' }}>
+      {children}
+    </div>
+  );
+}
+
 export function TopBlock({ b }: { b: SummaryBlock }) {
+  return (
+    <FitWidth>
+      <TopBlockBody b={b} />
+    </FitWidth>
+  );
+}
+
+function TopBlockBody({ b }: { b: SummaryBlock }) {
   if (b.t === 'cv') return <CanvasView b={b} />;
   if (b.t === 'tbl' && isStateChangeTable(b)) return <StateChangeTable t={b} />;
   // 表・段落は原則アプリの通常レイアウト。座標が意味を持つ作図（電子式・グラフなど）を含むものだけステージ。

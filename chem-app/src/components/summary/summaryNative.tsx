@@ -63,7 +63,7 @@ function buildCells(): Cell[] {
 const CELLS = buildCells();
 
 /** 600×259 の図と同じ寸法・位置で描く（吹き出しの位置がそのまま合う） */
-export function PeriodicTableSvg({ width, height }: { width: number; height: number }) {
+export function PeriodicTableSvg({ width, height }: { width: number | string; height: number | string }) {
   const X0 = 30;
   const CW = (600 - X0 - 2) / 18;
   const HH = 20;

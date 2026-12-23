@@ -102,6 +102,8 @@ export interface SummaryPara {
   bb?: 1;
   bd?: 1;
   ud?: 1;
+  /** アプリで描いた図に差し替えた場所（components/summary/figures） */
+  fig?: string;
   /** 見出し: part=部・章 sec=重要事項 sub=定期テストや受験で聞かれること */
   h?: 'part' | 'sec' | 'sub';
   msz: number;
@@ -123,8 +125,10 @@ export interface SummaryTable {
   t: 'tbl';
   /** 大きな囲み枠を、ページに収まる大きさに分けたときの目印（同じ枠の断片は同じ box 番号） */
   card?: 1;
-  /** カード表の1行を、見出し(b=-1)・各列(k)の段落(b)ごとに分けた断片の通し番号 i と断片の数 n */
-  cpart?: { i: number; n: number; k: number; b: number };
+  /** 列の多い表を1項目1枚のカードに組み替えたもの */
+  wide?: 1;
+  /** カード表の1行を、見出し(b=-1)・各列(k)の段落(b)ごとに分けた断片の通し番号 i と断片の数 n。hd は表の見出しにあたる行 */
+  cpart?: { i: number; n: number; k: number; b: number; hd?: 1 };
   box?: number;
   seg?: 'first' | 'mid' | 'last' | 'only';
   cols: number[];

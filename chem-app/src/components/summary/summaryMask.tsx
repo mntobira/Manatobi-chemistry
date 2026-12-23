@@ -3,9 +3,9 @@ import { useEnv } from './summaryEnv';
 
 /** 赤シートで隠す語。赤シート ON のときだけ赤く塗り、タップで 1 語ずつ開閉する。 */
 export function Mask({ children, style }: { children: ReactNode; style?: CSSProperties }) {
-  const { redSheet } = useEnv();
-  const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [redSheet]);
+  const { redSheet, revealAll = false } = useEnv();
+  const [open, setOpen] = useState(revealAll);
+  useEffect(() => setOpen(revealAll), [redSheet, revealAll]);
   if (!redSheet) return <span style={style}>{children}</span>;
   const toggle = () => setOpen(v => !v);
   return (

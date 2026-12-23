@@ -243,7 +243,7 @@ export function NoteBox({ s, tag = false }: { s: SummaryShape; tag?: boolean }) 
   };
   return (
     <div style={tag ? { ...base, display: 'inline-block', margin: '2px 6px 4px 0' } : base} data-chem-note>
-      <ShapeText s={s} align="left" />
+      <ShapeText s={s} align="left" nowrap={tag} />
     </div>
   );
 }
