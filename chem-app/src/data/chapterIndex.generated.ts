@@ -96,7 +96,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第3章 化学結合と結晶｜共有結合（電子式・構造式・多重結合）・配位結合と分子の形",
         "abstractTitle": "共有結合（電子式・構造式・多重結合）・配位結合と分子の形",
         "realTitle": "第3章 化学結合と結晶",
-        "problemCount": 5
+        "problemCount": 7
       },
       {
         "id": "chem_basic_matter_ch10",
@@ -193,28 +193,28 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第1章 物質量と溶液の濃度｜相対質量・原子量（同位体存在比）・分子量・式量",
         "abstractTitle": "相対質量・原子量（同位体存在比）・分子量・式量",
         "realTitle": "第1章 物質量と溶液の濃度",
-        "problemCount": 3
+        "problemCount": 4
       },
       {
         "id": "chem_basic_change_ch02",
         "title": "第1章 物質量と溶液の濃度｜物質量（mol）・アボガドロの法則・平均分子量と粒子数",
         "abstractTitle": "物質量（mol）・アボガドロの法則・平均分子量と粒子数",
         "realTitle": "第1章 物質量と溶液の濃度",
-        "problemCount": 3
+        "problemCount": 6
       },
       {
         "id": "chem_basic_change_ch03",
         "title": "第1章 物質量と溶液の濃度｜化学反応式・未定係数法と過不足計算・混合物連立計算",
         "abstractTitle": "化学反応式・未定係数法と過不足計算・混合物連立計算",
         "realTitle": "第1章 物質量と溶液の濃度",
-        "problemCount": 7
+        "problemCount": 13
       },
       {
         "id": "chem_basic_change_ch04",
         "title": "第1章 物質量と溶液の濃度｜溶液の濃度（質量%・モル濃度換算）とメスフラスコ溶液調製",
         "abstractTitle": "溶液の濃度（質量%・モル濃度換算）とメスフラスコ溶液調製",
         "realTitle": "第1章 物質量と溶液の濃度",
-        "problemCount": 4
+        "problemCount": 5
       },
       {
         "id": "chem_basic_change_ch16",
@@ -242,7 +242,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第2章 酸・塩基とpH・塩｜水のイオン積 Kw・pH 計算・強酸と強塩基の希釈",
         "abstractTitle": "水のイオン積 Kw・pH 計算・強酸と強塩基の希釈",
         "realTitle": "第2章 酸・塩基とpH・塩",
-        "problemCount": 5
+        "problemCount": 8
       },
       {
         "id": "chem_basic_change_ch07",
@@ -256,7 +256,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第3章 中和滴定と二段階滴定｜中和滴定の実験器具・共洗いと誤差考察",
         "abstractTitle": "中和滴定の実験器具・共洗いと誤差考察",
         "realTitle": "第3章 中和滴定と二段階滴定",
-        "problemCount": 4
+        "problemCount": 5
       },
       {
         "id": "chem_basic_change_ch09",
@@ -291,21 +291,21 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第4章 酸化還元と金属・電池｜酸化還元の定義・酸化数の決定ルール（例外含む）・酸化剤と還元剤",
         "abstractTitle": "酸化還元の定義・酸化数の決定ルール（例外含む）・酸化剤と還元剤",
         "realTitle": "第4章 酸化還元と金属・電池",
-        "problemCount": 3
+        "problemCount": 6
       },
       {
         "id": "chem_basic_change_ch12",
         "title": "第4章 酸化還元と金属・電池｜半反応式の作り方と酸化還元滴定（過マンガン酸滴定・ヨウ素滴定・COD）",
         "abstractTitle": "半反応式の作り方と酸化還元滴定（過マンガン酸滴定・ヨウ素滴定・COD）",
         "realTitle": "第4章 酸化還元と金属・電池",
-        "problemCount": 3
+        "problemCount": 4
       },
       {
         "id": "chem_basic_change_ch13",
         "title": "第4章 酸化還元と金属・電池｜ハロゲン単体の酸化力と金属のイオン化傾向（不動態・王水・金属樹）",
         "abstractTitle": "ハロゲン単体の酸化力と金属のイオン化傾向（不動態・王水・金属樹）",
         "realTitle": "第4章 酸化還元と金属・電池",
-        "problemCount": 4
+        "problemCount": 5
       },
       {
         "id": "chem_basic_change_ch14",
@@ -319,7 +319,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第4章 酸化還元と金属・電池｜COD（化学的酸素要求量）の逆滴定と日常の酸化還元定量（漂白剤・ビタミンC）",
         "abstractTitle": "COD（化学的酸素要求量）の逆滴定と日常の酸化還元定量（漂白剤・ビタミンC）",
         "realTitle": "第4章 酸化還元と金属・電池",
-        "problemCount": 2
+        "problemCount": 3
       },
       {
         "id": "chem_basic_change_ch20",
@@ -368,7 +368,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第5章 共通テスト実戦・探究総合演習｜強酸・弱酸の希釈pH変化と「塩の水溶液・炭酸水素塩」の総合識別実験",
         "abstractTitle": "強酸・弱酸の希釈pH変化と「塩の水溶液・炭酸水素塩」の総合識別実験",
         "realTitle": "第5章 共通テスト実戦・探究総合演習",
-        "problemCount": 3
+        "problemCount": 9
       },
       {
         "id": "chem_basic_change_ch23",
@@ -402,7 +402,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第1章 気体の性質と状態図｜ドルトンの分圧の法則・モル分率・水上置換と気体燃焼",
         "abstractTitle": "ドルトンの分圧の法則・モル分率・水上置換と気体燃焼",
         "realTitle": "第1章 気体の性質と状態図",
-        "problemCount": 4
+        "problemCount": 5
       },
       {
         "id": "chem_theory_ch03",
@@ -430,28 +430,28 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第2章 固体の結晶格子｜イオン結晶格子（CsCl型・NaCl型・ZnS型の限界半径比）とダイヤモンド格子",
         "abstractTitle": "イオン結晶格子（CsCl型・NaCl型・ZnS型の限界半径比）とダイヤモンド格子",
         "realTitle": "第2章 固体の結晶格子",
-        "problemCount": 3
+        "problemCount": 4
       },
       {
         "id": "chem_theory_ch07",
         "title": "第3章 溶液の性質とコロイド｜固体の溶解度（水和物の析出計算）と気体の溶解度（ヘンリーの法則）",
         "abstractTitle": "固体の溶解度（水和物の析出計算）と気体の溶解度（ヘンリーの法則）",
         "realTitle": "第3章 溶液の性質とコロイド",
-        "problemCount": 6
+        "problemCount": 7
       },
       {
         "id": "chem_theory_ch08",
         "title": "第3章 溶液の性質とコロイド｜希薄溶液の束一的性質（沸点上昇・凝固点降下・冷却曲線・浸透圧）",
         "abstractTitle": "希薄溶液の束一的性質（沸点上昇・凝固点降下・冷却曲線・浸透圧）",
         "realTitle": "第3章 溶液の性質とコロイド",
-        "problemCount": 3
+        "problemCount": 4
       },
       {
         "id": "chem_theory_ch09",
         "title": "第3章 溶液の性質とコロイド｜コロイド溶液の分類と性質（透析・チンダル・電気泳動・凝析と塩析）",
         "abstractTitle": "コロイド溶液の分類と性質（透析・チンダル・電気泳動・凝析と塩析）",
         "realTitle": "第3章 溶液の性質とコロイド",
-        "problemCount": 4
+        "problemCount": 5
       },
       {
         "id": "chem_theory_ch17",
@@ -465,21 +465,21 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第3章 溶液の性質とコロイド｜逆浸透法による海水淡水化（ΔP ＝ π ＝ 2cRT）・減圧蒸留の蒸気圧曲線・炭酸水開栓のヘンリー逆算",
         "abstractTitle": "逆浸透法による海水淡水化（ΔP ＝ π ＝ 2cRT）・減圧蒸留の蒸気圧曲線・炭酸水開栓のヘンリー逆算",
         "realTitle": "第3章 溶液の性質とコロイド",
-        "problemCount": 2
+        "problemCount": 3
       },
       {
         "id": "chem_theory_ch10",
         "title": "第4章 熱化学と反応速度｜反応エンタルピー ΔH・ヘスの法則・結合エネルギーとエネルギー図",
         "abstractTitle": "反応エンタルピー ΔH・ヘスの法則・結合エネルギーとエネルギー図",
         "realTitle": "第4章 熱化学と反応速度",
-        "problemCount": 5
+        "problemCount": 6
       },
       {
         "id": "chem_theory_ch11",
         "title": "第4章 熱化学と反応速度｜化学反応の速さ（反応速度式の実験決定・活性化エネルギー・触媒）",
         "abstractTitle": "化学反応の速さ（反応速度式の実験決定・活性化エネルギー・触媒）",
         "realTitle": "第4章 熱化学と反応速度",
-        "problemCount": 3
+        "problemCount": 4
       },
       {
         "id": "chem_theory_ch18",
@@ -500,21 +500,21 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第5章 化学平衡と電解質平衡｜化学平衡の法則（Kc・Kp・不均一系・解離度）とルシャトリエの原理",
         "abstractTitle": "化学平衡の法則（Kc・Kp・不均一系・解離度）とルシャトリエの原理",
         "realTitle": "第5章 化学平衡と電解質平衡",
-        "problemCount": 4
+        "problemCount": 5
       },
       {
         "id": "chem_theory_ch13",
         "title": "第5章 化学平衡と電解質平衡｜電離平衡（弱酸・弱塩基の電離定数 Ka, Kb・加水分解・緩衝液のpH）",
         "abstractTitle": "電離平衡（弱酸・弱塩基の電離定数 Ka, Kb・加水分解・緩衝液のpH）",
         "realTitle": "第5章 化学平衡と電解質平衡",
-        "problemCount": 6
+        "problemCount": 7
       },
       {
         "id": "chem_theory_ch14",
         "title": "第5章 化学平衡と電解質平衡｜難溶性塩の溶解平衡と溶解度積 Ksp（共通イオン効果・モール法・硫化物分離）",
         "abstractTitle": "難溶性塩の溶解平衡と溶解度積 Ksp（共通イオン効果・モール法・硫化物分離）",
         "realTitle": "第5章 化学平衡と電解質平衡",
-        "problemCount": 3
+        "problemCount": 4
       },
       {
         "id": "chem_theory_ch19",
@@ -556,14 +556,14 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第6章 電気化学（実用電池と電気分解）｜電気分解とファラデーの法則（極反応判定・イオン交換膜法・銅の電解精錬）",
         "abstractTitle": "電気分解とファラデーの法則（極反応判定・イオン交換膜法・銅の電解精錬）",
         "realTitle": "第6章 電気化学（実用電池と電気分解）",
-        "problemCount": 5
+        "problemCount": 6
       },
       {
         "id": "chem_theory_ch23",
         "title": "第6章 電気化学（実用電池と電気分解）｜直列・並列電解槽のファラデー計算と混合電解液（Ag⁺・Cu²⁺・H⁺）の析出順序・過電圧",
         "abstractTitle": "直列・並列電解槽のファラデー計算と混合電解液（Ag⁺・Cu²⁺・H⁺）の析出順序・過電圧",
         "realTitle": "第6章 電気化学（実用電池と電気分解）",
-        "problemCount": 3
+        "problemCount": 4
       },
       {
         "id": "chem_theory_ch29",
@@ -605,7 +605,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第7章 共通テスト実戦・探究総合演習｜二次電池の電解液質量変化（鉛蓄電池 vs ニッケル・カドミウム電池）と化学発光・光化学",
         "abstractTitle": "二次電池の電解液質量変化（鉛蓄電池 vs ニッケル・カドミウム電池）と化学発光・光化学",
         "realTitle": "第7章 共通テスト実戦・探究総合演習",
-        "problemCount": 3
+        "problemCount": 4
       },
       {
         "id": "chem_theory_ch28",
@@ -681,7 +681,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第2章 典型金属元素｜2族元素（Mg vs アルカリ土類金属・石灰サイクル・セッコウ・硬水と軟水）",
         "abstractTitle": "2族元素（Mg vs アルカリ土類金属・石灰サイクル・セッコウ・硬水と軟水）",
         "realTitle": "第2章 典型金属元素",
-        "problemCount": 11
+        "problemCount": 12
       },
       {
         "id": "chem_inorganic_ch08",
@@ -695,14 +695,14 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第3章 遷移元素（Fe・Cu・Ag・Cr・Mn）｜鉄とその化合物（溶鉱炉と転炉の製鉄・Fe²⁺ vs Fe³⁺ の色と検出試薬完全識別）",
         "abstractTitle": "鉄とその化合物（溶鉱炉と転炉の製鉄・Fe²⁺ vs Fe³⁺ の色と検出試薬完全識別）",
         "realTitle": "第3章 遷移元素（Fe・Cu・Ag・Cr・Mn）",
-        "problemCount": 7
+        "problemCount": 8
       },
       {
         "id": "chem_inorganic_ch10",
         "title": "第3章 遷移元素（Fe・Cu・Ag・Cr・Mn）｜銅・銀・金とその化合物・錯イオンの立体構造と配位数",
         "abstractTitle": "銅・銀・金とその化合物・錯イオンの立体構造と配位数",
         "realTitle": "第3章 遷移元素（Fe・Cu・Ag・Cr・Mn）",
-        "problemCount": 11
+        "problemCount": 12
       },
       {
         "id": "chem_inorganic_ch11",
@@ -723,7 +723,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第3章 遷移元素（Fe・Cu・Ag・Cr・Mn）｜日常生活の合金（ステンレス・黄銅・青銅・ジュラルミン・白銅）と金属製錬の定量総合",
         "abstractTitle": "日常生活の合金（ステンレス・黄銅・青銅・ジュラルミン・白銅）と金属製錬の定量総合",
         "realTitle": "第3章 遷移元素（Fe・Cu・Ag・Cr・Mn）",
-        "problemCount": 5
+        "problemCount": 6
       },
       {
         "id": "chem_inorganic_ch12",
@@ -967,7 +967,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第4章 芳香族と構造決定総合｜油脂のけん化価・ヨウ素価からの構造決定とセッケン vs 合成洗剤",
         "abstractTitle": "油脂のけん化価・ヨウ素価からの構造決定とセッケン vs 合成洗剤",
         "realTitle": "第4章 芳香族と構造決定総合",
-        "problemCount": 2
+        "problemCount": 3
       },
       {
         "id": "chem_organic_ch20",
@@ -1078,7 +1078,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第2章 合成高分子化合物（繊維・樹脂・ゴム・機能性）｜合成繊維（6,6-ナイロン・6-ナイロン開環重合・アラミド・PET・ビニロンのアセタール化計算）",
         "abstractTitle": "合成繊維（6,6-ナイロン・6-ナイロン開環重合・アラミド・PET・ビニロンのアセタール化計算）",
         "realTitle": "第2章 合成高分子化合物（繊維・樹脂・ゴム・機能性）",
-        "problemCount": 5
+        "problemCount": 6
       },
       {
         "id": "chem_polymer_ch07",
@@ -1092,7 +1092,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第2章 合成高分子化合物（繊維・樹脂・ゴム・機能性）｜天然ゴム・合成ゴム（加硫・共重合比計算）と機能性高分子（高吸水性・導電性・生分解性）",
         "abstractTitle": "天然ゴム・合成ゴム（加硫・共重合比計算）と機能性高分子（高吸水性・導電性・生分解性）",
         "realTitle": "第2章 合成高分子化合物（繊維・樹脂・ゴム・機能性）",
-        "problemCount": 4
+        "problemCount": 5
       },
       {
         "id": "chem_polymer_ch10",
@@ -1106,7 +1106,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第2章 合成高分子化合物（繊維・樹脂・ゴム・機能性）｜ポリビニルアルコール（PVA）のアセタール化度計算（ビニロン・ブチラール）とポリイミド",
         "abstractTitle": "ポリビニルアルコール（PVA）のアセタール化度計算（ビニロン・ブチラール）とポリイミド",
         "realTitle": "第2章 合成高分子化合物（繊維・樹脂・ゴム・機能性）",
-        "problemCount": 3
+        "problemCount": 4
       },
       {
         "id": "chem_polymer_ch15",
@@ -1171,38 +1171,38 @@ export const SUBJECT_STATS: Readonly<Record<string, SubjectStatsEntry>> = {
   "chem_basic_matter": {
     "chapters": 25,
     "units": 25,
-    "questions": 74,
-    "marks": 115
+    "questions": 76,
+    "marks": 117
   },
   "chem_basic_change": {
     "chapters": 28,
     "units": 28,
-    "questions": 80,
-    "marks": 127
+    "questions": 107,
+    "marks": 168
   },
   "chem_theory": {
     "chapters": 32,
     "units": 32,
-    "questions": 108,
-    "marks": 150
+    "questions": 122,
+    "marks": 174
   },
   "chem_inorganic": {
     "chapters": 28,
     "units": 28,
-    "questions": 158,
-    "marks": 169
+    "questions": 162,
+    "marks": 174
   },
   "chem_organic": {
     "chapters": 26,
     "units": 26,
-    "questions": 80,
-    "marks": 120
+    "questions": 81,
+    "marks": 121
   },
   "chem_polymer": {
     "chapters": 22,
     "units": 22,
-    "questions": 64,
-    "marks": 98
+    "questions": 67,
+    "marks": 101
   }
 };
 export function getChapterIndexOfSubject(subjectId: string | null | undefined): readonly ChapterIndexEntry[] {

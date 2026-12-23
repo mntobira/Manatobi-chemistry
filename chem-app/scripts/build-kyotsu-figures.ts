@@ -192,4 +192,21 @@ save('ion-membrane', 640, 300,
   L('M90 110V210M550 110V210') + L('M90 110V30H280M550 110V30H360') + L('M280 14V46M296 22V38') + L('M344 14V46M360 22V38') + L('M296 30H344', 'stroke-dasharray="4 4"') +
   T(90, 238, '陽極') + T(550, 238, '陰極') + T(160, 170, '左室') + T(320, 170, '中央室') + T(480, 170, '右室') +
   T(230, 275, '陽イオン交換膜') + T(410, 275, '陰イオン交換膜') + T(320, 205, 'NaCl 水溶液', 14) + T(160, 205, 'NaCl 水溶液', 14) + T(480, 205, 'NaCl 水溶液', 14));
+/* ── 化学基礎の網羅分 ── */
+graph('graph-zn-h2', { xl: '加えた希硫酸の体積〔mL〕', yl: '発生した水素の体積〔mL〕', xmax: 25, ymax: 140, xt: [5, 10, 15, 20, 25], yt: [40, 80, 120],
+  series: [{ pts: [[0, 0], [10, 120], [25, 120]] }] });
+graph('graph-mix-molarmass', { xl: '混合気体中の気体 A の物質量の割合〔%〕', yl: '混合気体のモル質量〔g/mol〕', xmax: 100, ymax: 48, xt: [25, 50, 75, 100], yt: [16, 23, 30, 37, 44],
+  series: [{ pts: [[0, 44], [100, 16]] }] });
+graph('graph-oxalate-heating', { xl: '温度〔℃〕', yl: '固体の質量〔g〕', xmax: 900, ymax: 10, xt: [200, 400, 600, 800], yt: [3.36, 6, 7.68, 8.76],
+  series: [{ pts: [[0, 8.76], [120, 8.76], [220, 7.68], [400, 7.68], [500, 6], [660, 6], [800, 3.36], [900, 3.36]] }] });
+const frac = (f: (ph: number) => number, from: number, to: number): Pt[] =>
+  Array.from({ length: (to - from) * 8 + 1 }, (_, i) => [from + i / 8, f(from + i / 8)] as Pt);
+const hco3 = (ph: number) => 100 / (1 + 10 ** (6.35 - ph));
+graph('graph-co2-fraction', { xl: 'pH', yl: '存在割合〔%〕（実線 HCO₃⁻、破線 CO₂）', xmax: 9, ymax: 110, xt: [4, 5, 6, 7, 8, 9], yt: [20, 40, 60, 80, 100],
+  series: [{ pts: frac(hco3, 4, 9) }, { pts: frac(ph => 100 - hco3(ph), 4, 9), dash: '9 5' }] });
+const cl2 = (ph: number) => 100 / (1 + 10 ** (ph - 3.3));
+const clo = (ph: number) => (100 - cl2(ph)) / (1 + 10 ** (7.5 - ph));
+graph('graph-chlorine-fraction', { xl: 'pH', yl: '存在割合〔%〕', xmax: 12, ymax: 110, xt: [2, 4, 6, 8, 10, 12], yt: [20, 40, 60, 80, 100],
+  series: [{ pts: frac(ph => 100 - cl2(ph) - clo(ph), 0, 12), label: 'a', at: [5.5, 104] }, { pts: frac(clo, 0, 12), dash: '9 5', label: 'b', at: [10.5, 90] },
+    { pts: frac(cl2, 0, 12), dash: '3 4', label: 'c', at: [1, 104] }] });
 console.log('ok');
