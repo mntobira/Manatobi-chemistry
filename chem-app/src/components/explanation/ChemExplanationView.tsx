@@ -7,7 +7,7 @@ import { formatText } from '../../utils/textFormatter';
 import { answerCardMarker, optionCircledMark, splitQuestionLabel } from '../../utils/questionDisplay';
 import { isAnswerCorrect } from '../../utils/answerJudge';
 import { ExplanationBody } from '../ExplanationBody';
-import { LeadText, Visuals, useChemParts } from '../ChemReadingView';
+import { LeadText, Visuals, isInlineLead, useChemParts } from '../ChemReadingView';
 import { buildExplanationSlices } from './explanationSlices';
 import { isAttempted } from './helpers';
 import { ReasonBox } from './ReasonBox';
@@ -107,7 +107,9 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
 
   const { sliceForSq } = useMemo(() => buildExplanationSlices(question, focusSubQuestionId ?? null), [question, focusSubQuestionId]);
   const parts = useChemParts(question);
-  const hasMaterial = Boolean(parts.lead.proseText.trim() || parts.tables.length || parts.figs.length);
+  // 図表の無い短い前置きは「問題・資料」の欄を作らず、設問の上に表示する
+  const inlineLead = isInlineLead(parts);
+  const hasMaterial = !inlineLead && Boolean(parts.lead.proseText.trim() || parts.tables.length || parts.figs.length);
 
   const sq = subs[Math.min(tab, subs.length - 1)];
   const sqIndex = Math.max(0, subs.indexOf(sq));
@@ -264,6 +266,11 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
                 {verdict === 'ok' && <span>正解 {rightMarks}</span>}
                 {verdict === 'none' && <span>正解は {rightMarks}</span>}
               </p>
+              {inlineLead && (
+                <div className="crq-lead">
+                  <LeadText parts={parts} />
+                </div>
+              )}
               {prompt && <p className="cex-prompt" data-cex-prompt>{formatText(prompt)}</p>}
               <ol className="cex-choices" data-cex-choices>
                 {options.map((opt, oi) => {

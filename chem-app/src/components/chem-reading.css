@@ -24,6 +24,11 @@
 .crq-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .crq-card { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; background: var(--crq-card);
   box-shadow: inset 0 0 0 1.5px var(--crq-line), 0 3px 0 #e6d7b8; padding: 12px 14px 16px; }
+/* 図表の無い短い前置き：専用ページを作らず設問の上に置く */
+.crq-lead:empty { display: none; }
+.crq-lead { padding: 7px 11px; border-radius: 12px; background: var(--crq-card, #fffdf5); box-shadow: inset 0 0 0 1.5px var(--crq-line, #e5dccc); }
+.crq-lead .crq-text { font-size: 15.5px; color: var(--crq-ink, #2c3e50); }
+.crq[data-desktop] .crq-main:only-child { flex: 0 1 760px; max-width: 760px; margin: 0 auto; }
 .crq-head { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font: 800 13px/1.3 var(--mt-font-body, sans-serif); color: #14315f; }
 .crq-head i { font-style: normal; padding: 2px 8px; border-radius: 99px; background: var(--mt-brand-soft, #e7eef8); }
 .crq-text { margin: 0; font: 500 16.5px/1.5 var(--mt-font-body, sans-serif); color: var(--crq-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -81,6 +86,8 @@
 .crq-q[data-fit] .crq-choices .grid { gap: var(--fit-gap); }
 .crq-q[data-fit] { gap: var(--fit-gap); padding-bottom: 2px; }
 .crq-q[data-fit] .crq-prompt { font-size: var(--fit-prompt); line-height: var(--fit-lh); }
+.crq-q[data-fit] .crq-lead { padding: var(--fit-py) 9px; }
+.crq[data-chem-reading] .crq-q[data-fit] .crq-lead .crq-text { font-size: var(--fit-prompt); line-height: var(--fit-lh); }
 .crq-q[data-fit] .crq-choices button { min-height: var(--fit-minh); padding-top: var(--fit-py); padding-bottom: var(--fit-py); font-size: var(--fit-fs); }
 .crq-q[data-fit] .crq-choices [class*="text-[15px]"],
 .crq-q[data-fit] .crq-choices button span { font-size: var(--fit-fs); line-height: var(--fit-lh); }
