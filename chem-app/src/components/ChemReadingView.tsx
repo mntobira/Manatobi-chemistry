@@ -16,6 +16,7 @@ import { FigureCarousel } from './ChemMaterials';
  *  スマホ
  *   ［問題・資料］ … 本文と図・表を、大きい文字のまま同時に読む
  *   ［問1］［問2］… 設問文と選択肢だけ（図表は［問題・資料］に集約。選択肢をスクロールなしで1画面に収めるため）
+ *   ※図表の無い短い前置きは［問題・資料］を作らず、各［問N］の設問の上に表示する（PCも左欄なし）
  *   フッター       … 「問1へ ›」→「問2へ ›」→「解答と解説を見る ›」
  *  PC
  *   左＝問題・資料（本文・表・図を常時表示）／右＝問1・問2…のタブ＋設問＋選択肢＋「次へ」
@@ -100,6 +101,17 @@ export function LeadText({ parts }: { parts: ChemParts }) {
   return <p className="crq-text" data-crq-text>{formatText(text)}</p>;
 }
 
+/** この字数以内で図表の無い前置きは、専用のページ／欄を作らず設問の上に置く */
+export const INLINE_LEAD_MAX = 200;
+
+export function isInlineLead(parts: ChemParts): boolean {
+  return (
+    parts.tables.length === 0 &&
+    parts.figs.length === 0 &&
+    tightText(parts.lead.proseText).trim().length <= INLINE_LEAD_MAX
+  );
+}
+
 export function ChemReadingView({
   currentQuestion,
   answers,
@@ -110,14 +122,16 @@ export function ChemReadingView({
   isDesktop = false,
 }: ChemReadingViewProps) {
   const subs = currentQuestion.subQuestions ?? [];
-  const minPage = isDesktop ? 1 : 0;
+  const parts = useChemParts(currentQuestion);
+  // 図表の無い短い前置きは1ページ使わず、各［問N］の設問の上に表示する（2026-12-23 ご指摘）
+  const inlineLead = isInlineLead(parts);
+  const minPage = isDesktop || inlineLead ? 1 : 0;
   // 0 = 問題・資料（スマホのみ） ／ 1..n = 問1..問n
-  const [page, setPage] = useState(minPage);
+  const [storedPage, setPage] = useState(minPage);
+  const page = Math.max(minPage, storedPage);
   useEffect(() => {
     setPage(minPage);
   }, [currentQuestion.id, minPage]);
-
-  const parts = useChemParts(currentQuestion);
 
   /*
    * ［問N］ページの自動フィット（2026-12-17 ご指摘「選択肢が1画面に入らずスクロールが必要」）
@@ -207,7 +221,7 @@ export function ChemReadingView({
 
   return (
     <section className="crq" data-chem-reading data-desktop={isDesktop ? '' : undefined} aria-label="化学 読解型の問題画面">
-      {isDesktop && (
+      {isDesktop && !inlineLead && (
         <aside className="crq-mat" aria-label="問題・資料">
           <div className="crq-card crq-card-static" ref={desktopCardRef}>
             <p className="crq-head"><i>{currentQuestion.category || '問題・資料'}</i><span>本文と図表</span></p>
@@ -220,7 +234,7 @@ export function ChemReadingView({
       <div className="crq-main">
         <div className="crq-top">
           <div className="crq-tabs" role="tablist" aria-label="ページ">
-            {!isDesktop && (
+            {!isDesktop && !inlineLead && (
               <button type="button" role="tab" aria-selected={page === 0} data-crq-tab="material" onClick={() => goPage(0)}>
                 問題・資料
               </button>
@@ -243,6 +257,11 @@ export function ChemReadingView({
             </div>
           ) : sub ? (
             <div className="crq-q" key={sub.id} ref={qRef}>
+              {inlineLead && (
+                <div className="crq-lead">
+                  <LeadText parts={parts} />
+                </div>
+              )}
               <p className="crq-prompt" data-crq-prompt>
                 <span className="crq-qno">{markers[page - 1] || `問${page}`}</span>
                 <span>{prompt ? formatText(prompt) : '正しいものを選べ。'}</span>
