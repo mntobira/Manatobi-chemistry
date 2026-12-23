@@ -12,28 +12,28 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第1章 物質の構成と分離｜純物質と混合物・加熱曲線・単体と元素の識別",
         "abstractTitle": "純物質と混合物・加熱曲線・単体と元素の識別",
         "realTitle": "第1章 物質の構成と分離",
-        "problemCount": 4
+        "problemCount": 6
       },
       {
         "id": "chem_basic_matter_ch02",
         "title": "第1章 物質の構成と分離｜混合物の分離と精製（ろ過・蒸留・分留・再結晶・昇華・抽出・クロマト）",
         "abstractTitle": "混合物の分離と精製（ろ過・蒸留・分留・再結晶・昇華・抽出・クロマト）",
         "realTitle": "第1章 物質の構成と分離",
-        "problemCount": 3
+        "problemCount": 5
       },
       {
         "id": "chem_basic_matter_ch03",
         "title": "第1章 物質の構成と分離｜同素体（SCOP）・炎色反応・成分元素の検出反応",
         "abstractTitle": "同素体（SCOP）・炎色反応・成分元素の検出反応",
         "realTitle": "第1章 物質の構成と分離",
-        "problemCount": 3
+        "problemCount": 6
       },
       {
         "id": "chem_basic_matter_ch04",
         "title": "第1章 物質の構成と分離｜粒子の熱運動・拡散・絶対温度と物質の三態変化",
         "abstractTitle": "粒子の熱運動・拡散・絶対温度と物質の三態変化",
         "realTitle": "第1章 物質の構成と分離",
-        "problemCount": 3
+        "problemCount": 6
       },
       {
         "id": "chem_basic_matter_ch13",
@@ -61,21 +61,21 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第2章 原子の構造と周期律｜原子の構造・イオンの電子数・同位体と放射線（半減期）",
         "abstractTitle": "原子の構造・イオンの電子数・同位体と放射線（半減期）",
         "realTitle": "第2章 原子の構造と周期律",
-        "problemCount": 5
+        "problemCount": 9
       },
       {
         "id": "chem_basic_matter_ch06",
         "title": "第2章 原子の構造と周期律｜電子配置（K〜N殻・価電子）と元素の周期表（族・典型/遷移）",
         "abstractTitle": "電子配置（K〜N殻・価電子）と元素の周期表（族・典型/遷移）",
         "realTitle": "第2章 原子の構造と周期律",
-        "problemCount": 4
+        "problemCount": 7
       },
       {
         "id": "chem_basic_matter_ch07",
         "title": "第2章 原子の構造と周期律｜イオン化エネルギー・電子親和力・原子半径とイオン半径",
         "abstractTitle": "イオン化エネルギー・電子親和力・原子半径とイオン半径",
         "realTitle": "第2章 原子の構造と周期律",
-        "problemCount": 4
+        "problemCount": 7
       },
       {
         "id": "chem_basic_matter_ch14",
@@ -89,35 +89,35 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第3章 化学結合と結晶｜イオン結合とイオン結晶の性質・組成式の決定",
         "abstractTitle": "イオン結合とイオン結晶の性質・組成式の決定",
         "realTitle": "第3章 化学結合と結晶",
-        "problemCount": 3
+        "problemCount": 6
       },
       {
         "id": "chem_basic_matter_ch09",
         "title": "第3章 化学結合と結晶｜共有結合（電子式・構造式・多重結合）・配位結合と分子の形",
         "abstractTitle": "共有結合（電子式・構造式・多重結合）・配位結合と分子の形",
         "realTitle": "第3章 化学結合と結晶",
-        "problemCount": 7
+        "problemCount": 10
       },
       {
         "id": "chem_basic_matter_ch10",
         "title": "第3章 化学結合と結晶｜電気陰性度・分子の極性と分子間力・水素結合・氷の構造",
         "abstractTitle": "電気陰性度・分子の極性と分子間力・水素結合・氷の構造",
         "realTitle": "第3章 化学結合と結晶",
-        "problemCount": 3
+        "problemCount": 5
       },
       {
         "id": "chem_basic_matter_ch11",
         "title": "第3章 化学結合と結晶｜共有結合の結晶・金属結合と4種の結晶総合演習",
         "abstractTitle": "共有結合の結晶・金属結合と4種の結晶総合演習",
         "realTitle": "第3章 化学結合と結晶",
-        "problemCount": 3
+        "problemCount": 5
       },
       {
         "id": "chem_basic_matter_ch12",
         "title": "第3章 化学結合と結晶｜【新課程】結晶質と非晶質（アモルファス）・昇華と凝華・粒子の熱運動",
         "abstractTitle": "【新課程】結晶質と非晶質（アモルファス）・昇華と凝華・粒子の熱運動",
         "realTitle": "第3章 化学結合と結晶",
-        "problemCount": 3
+        "problemCount": 4
       },
       {
         "id": "chem_basic_matter_ch17",
@@ -193,28 +193,28 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第1章 物質量と溶液の濃度｜相対質量・原子量（同位体存在比）・分子量・式量",
         "abstractTitle": "相対質量・原子量（同位体存在比）・分子量・式量",
         "realTitle": "第1章 物質量と溶液の濃度",
-        "problemCount": 4
+        "problemCount": 5
       },
       {
         "id": "chem_basic_change_ch02",
         "title": "第1章 物質量と溶液の濃度｜物質量（mol）・アボガドロの法則・平均分子量と粒子数",
         "abstractTitle": "物質量（mol）・アボガドロの法則・平均分子量と粒子数",
         "realTitle": "第1章 物質量と溶液の濃度",
-        "problemCount": 6
+        "problemCount": 8
       },
       {
         "id": "chem_basic_change_ch03",
         "title": "第1章 物質量と溶液の濃度｜化学反応式・未定係数法と過不足計算・混合物連立計算",
         "abstractTitle": "化学反応式・未定係数法と過不足計算・混合物連立計算",
         "realTitle": "第1章 物質量と溶液の濃度",
-        "problemCount": 13
+        "problemCount": 15
       },
       {
         "id": "chem_basic_change_ch04",
         "title": "第1章 物質量と溶液の濃度｜溶液の濃度（質量%・モル濃度換算）とメスフラスコ溶液調製",
         "abstractTitle": "溶液の濃度（質量%・モル濃度換算）とメスフラスコ溶液調製",
         "realTitle": "第1章 物質量と溶液の濃度",
-        "problemCount": 5
+        "problemCount": 7
       },
       {
         "id": "chem_basic_change_ch16",
@@ -235,42 +235,42 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第2章 酸・塩基とpH・塩｜酸と塩基の定義（アレニウス／ブレンステッド）・価数・強弱と電離度",
         "abstractTitle": "酸と塩基の定義（アレニウス／ブレンステッド）・価数・強弱と電離度",
         "realTitle": "第2章 酸・塩基とpH・塩",
-        "problemCount": 3
+        "problemCount": 5
       },
       {
         "id": "chem_basic_change_ch06",
         "title": "第2章 酸・塩基とpH・塩｜水のイオン積 Kw・pH 計算・強酸と強塩基の希釈",
         "abstractTitle": "水のイオン積 Kw・pH 計算・強酸と強塩基の希釈",
         "realTitle": "第2章 酸・塩基とpH・塩",
-        "problemCount": 8
+        "problemCount": 10
       },
       {
         "id": "chem_basic_change_ch07",
         "title": "第2章 酸・塩基とpH・塩｜中和と塩の分類・塩の液性・弱酸/弱塩基遊離・酸化物とオキソ酸",
         "abstractTitle": "中和と塩の分類・塩の液性・弱酸/弱塩基遊離・酸化物とオキソ酸",
         "realTitle": "第2章 酸・塩基とpH・塩",
-        "problemCount": 3
+        "problemCount": 6
       },
       {
         "id": "chem_basic_change_ch08",
         "title": "第3章 中和滴定と二段階滴定｜中和滴定の実験器具・共洗いと誤差考察",
         "abstractTitle": "中和滴定の実験器具・共洗いと誤差考察",
         "realTitle": "第3章 中和滴定と二段階滴定",
-        "problemCount": 5
+        "problemCount": 7
       },
       {
         "id": "chem_basic_change_ch09",
         "title": "第3章 中和滴定と二段階滴定｜中和の量的計算（食酢・固体塩基・混合酸）と逆滴定（NH₃・CO₂）",
         "abstractTitle": "中和の量的計算（食酢・固体塩基・混合酸）と逆滴定（NH₃・CO₂）",
         "realTitle": "第3章 中和滴定と二段階滴定",
-        "problemCount": 5
+        "problemCount": 7
       },
       {
         "id": "chem_basic_change_ch10",
         "title": "第3章 中和滴定と二段階滴定｜滴定曲線と指示薬の選択・二段階中和滴定（Na₂CO₃ / 混合塩基）",
         "abstractTitle": "滴定曲線と指示薬の選択・二段階中和滴定（Na₂CO₃ / 混合塩基）",
         "realTitle": "第3章 中和滴定と二段階滴定",
-        "problemCount": 4
+        "problemCount": 6
       },
       {
         "id": "chem_basic_change_ch18",
@@ -291,28 +291,28 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第4章 酸化還元と金属・電池｜酸化還元の定義・酸化数の決定ルール（例外含む）・酸化剤と還元剤",
         "abstractTitle": "酸化還元の定義・酸化数の決定ルール（例外含む）・酸化剤と還元剤",
         "realTitle": "第4章 酸化還元と金属・電池",
-        "problemCount": 6
+        "problemCount": 8
       },
       {
         "id": "chem_basic_change_ch12",
         "title": "第4章 酸化還元と金属・電池｜半反応式の作り方と酸化還元滴定（過マンガン酸滴定・ヨウ素滴定・COD）",
         "abstractTitle": "半反応式の作り方と酸化還元滴定（過マンガン酸滴定・ヨウ素滴定・COD）",
         "realTitle": "第4章 酸化還元と金属・電池",
-        "problemCount": 4
+        "problemCount": 6
       },
       {
         "id": "chem_basic_change_ch13",
         "title": "第4章 酸化還元と金属・電池｜ハロゲン単体の酸化力と金属のイオン化傾向（不動態・王水・金属樹）",
         "abstractTitle": "ハロゲン単体の酸化力と金属のイオン化傾向（不動態・王水・金属樹）",
         "realTitle": "第4章 酸化還元と金属・電池",
-        "problemCount": 5
+        "problemCount": 7
       },
       {
         "id": "chem_basic_change_ch14",
         "title": "第4章 酸化還元と金属・電池｜化学電池（ボルタ・ダニエル・実用電池・水素燃料電池の酸性/塩基性型）",
         "abstractTitle": "化学電池（ボルタ・ダニエル・実用電池・水素燃料電池の酸性/塩基性型）",
         "realTitle": "第4章 酸化還元と金属・電池",
-        "problemCount": 4
+        "problemCount": 6
       },
       {
         "id": "chem_basic_change_ch15",
@@ -1171,14 +1171,14 @@ export const SUBJECT_STATS: Readonly<Record<string, SubjectStatsEntry>> = {
   "chem_basic_matter": {
     "chapters": 25,
     "units": 25,
-    "questions": 76,
-    "marks": 117
+    "questions": 107,
+    "marks": 167
   },
   "chem_basic_change": {
     "chapters": 28,
     "units": 28,
-    "questions": 107,
-    "marks": 168
+    "questions": 135,
+    "marks": 243
   },
   "chem_theory": {
     "chapters": 32,
