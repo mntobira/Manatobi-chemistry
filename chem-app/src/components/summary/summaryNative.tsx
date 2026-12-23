@@ -97,10 +97,10 @@ export function PeriodicTableSvg({ width, height, fill }: { width: number | stri
     els.push(
       <g key={`e${c.z}`}>
         <rect x={x} y={y} width={CW} height={RH} fill={fill ? fill(c.g, c.z) : '#fff'} stroke={line} strokeWidth="0.8" />
-        <text x={x + 3} y={y + 11} fontSize="8.5" fill="#777">
+        <text x={x + 2} y={y + 11} fontSize="10.5" fill="#555">
           {c.z}
         </text>
-        <text x={x + CW / 2} y={y + RH - 6} textAnchor="middle" fontSize="13.5" fontWeight="800" fill="#000">
+        <text x={x + CW / 2} y={y + RH - 5} textAnchor="middle" fontSize="16" fontWeight="800" fill="#000">
           {c.s}
         </text>
       </g>,

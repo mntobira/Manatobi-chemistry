@@ -219,7 +219,7 @@ export function paginate(
 }
 
 /** ここまで縮めれば入る囲み・表は、分けずに1画面に収める（これより小さいと字が読みにくい） */
-export const MIN_KEEP_ZOOM = 0.76;
+export const MIN_KEEP_ZOOM = 0.9;
 
 /** 枠の中で区切ってよい小見出し（重要事項・定期テストで聞かれること・例題）か */
 export function isSectionStart(b: SummaryBlock | undefined): boolean {

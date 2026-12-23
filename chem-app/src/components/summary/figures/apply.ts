@@ -17,6 +17,9 @@ const clean: Rule = b => {
   return [{ ...rest, r }];
 };
 const drop: Rule = () => [];
+/** 細い列で2段落に割れていた用語を、1語に戻す（次の段落は drop で消す） */
+const joinNext = (tail: string): Rule => b =>
+  b.t === 'p' ? [{ ...b, r: b.r.map((r, i) => ('t' in r && i === b.r.length - 1 ? { ...r, t: r.t + tail } : r)) }] : [b];
 /** 作図を外した本文 → 図 */
 const then = (...ids: string[]): Rule => b => [...clean(b), ...ids.map(fig)];
 const swap = (...ids: string[]): Rule => () => ids.map(fig);
@@ -67,9 +70,13 @@ const unsideIonMembrane: Rule = b => {
   return [fig('ApparatusIonMembrane'), { ...b, cols: [523.3], rows: [{ cells: [{ ...text, gi: 0, cs: 1 }] }] }];
 };
 
+/** 図の行は残し、4列の比較表の部分だけ組み直す */
+const stateTable: Rule = b => (b.t === 'tbl' ? [{ ...b, rows: b.rows.slice(0, 1) }, fig('StateTable')] : [b]);
+
 const RULES: Record<string, Record<number, Rule>> = {
+  'm1-3': { 11: stateTable },
   // 無機：貼り付け画像（スマホでは読めない大きさ）を、アプリで描いた図に差し替える
-  'n1-3': { 2: then('MapSulfur') },
+  'n1-3': { 2: then('MapSulfur', 'MapSulfur2') },
   'n2-1': { 3: then('MapNitrogen', 'MapNitrogen2') },
   'n2-2': { 5: then('MapSilicon') },
   'n3-1': { 8: cell(0, 0, { 1: swap('MapSodium', 'MapSodium2', 'MapSodium3') }) },
@@ -96,6 +103,7 @@ const RULES: Record<string, Record<number, Rule>> = {
       cell(2, 1, { 1: swap('Distillation') }),
       cell(6, 1, { 1: swap('SepFunnel') }),
       cell(7, 1, { 2: then('Chromatography') }),
+      cell(7, 0, { 0: joinNext('ラフィー'), 1: drop }),
     ),
   },
   'm2-1a': {
@@ -175,7 +183,7 @@ const RULES: Record<string, Record<number, Rule>> = {
     ]),
     25: then('GraphBoiling'),
   },
-  'c1-2': { 41: canvas(f => [...f.slice(0, 3).flatMap(clean), fig('GraphCO2'), ...f.slice(6).flatMap(clean)]) },
+  'c1-2': { 30: inBox({ 3: swap('CoefTable') }), 41: canvas(f => [...f.slice(0, 3).flatMap(clean), fig('GraphCO2'), ...f.slice(6).flatMap(clean)]) },
   'c2-1': {
     7: inBox({ 0: then('Arrhenius'), 1: drop, 2: drop }),
     9: inBox({ 1: swap('Bronsted'), 2: drop, 3: drop, 4: drop }),

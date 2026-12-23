@@ -1,7 +1,8 @@
 /**
- * まとめプリント（docx。化学基礎の定期テスト対策と、化学の無機化学）の単元と、アプリの演習単元の対応表。
+ * まとめプリント（化学基礎の定期テスト対策と、化学の無機化学・有機化学・高分子化合物）の単元と、アプリの演習単元の対応表。
  * 値の順に連結して、まとめプリントの「ページ」として左右ボタンで行き来できる。
- * 本文は docx を文字起こしした JSON（src/chemistry/summaryPrint/units/*.json）を単元ごとに遅延読み込みする。
+ * 本文は src/chemistry/summaryPrint/units/*.json を単元ごとに遅延読み込みする。
+ * 化学基礎・無機は docx の文字起こし、有機・高分子は scripts/summary-print/content/*.txt から生成する。
  */
 import type { SummaryPrintUnit, SummaryUnitData } from './summaryPrint.types';
 
@@ -54,6 +55,35 @@ const UNIT_LIST: readonly SummaryPrintUnit[] = [
   { id: 'n5-4', part: '無機・総まとめ', title: '陽イオンの系統分析と陰イオンの検出' },
   { id: 'n5-5', part: '無機・総まとめ', title: '色のまとめ' },
   { id: 'n5-6', part: '無機・総まとめ', title: '8大工業的製法' },
+  { id: 'o1-1', part: '有機・脂肪族炭化水素', title: '有機化合物の特徴と元素分析' },
+  { id: 'o1-2', part: '有機・脂肪族炭化水素', title: '不飽和度と異性体' },
+  { id: 'o1-3', part: '有機・脂肪族炭化水素', title: 'アルカンと置換反応' },
+  { id: 'o1-4', part: '有機・脂肪族炭化水素', title: 'アルケン・アルキン' },
+  { id: 'o1-5', part: '有機・脂肪族炭化水素', title: '石油の分留と利用' },
+  { id: 'o2-1', part: '有機・酸素を含む脂肪族', title: 'アルコールとエーテル' },
+  { id: 'o2-2', part: '有機・酸素を含む脂肪族', title: 'アルデヒドとケトン' },
+  { id: 'o2-3', part: '有機・酸素を含む脂肪族', title: 'カルボン酸' },
+  { id: 'o2-4', part: '有機・酸素を含む脂肪族', title: 'エステル' },
+  { id: 'o2-5', part: '有機・酸素を含む脂肪族', title: '油脂とセッケン' },
+  { id: 'o3-1', part: '有機・芳香族化合物', title: 'ベンゼンと芳香族炭化水素' },
+  { id: 'o3-2', part: '有機・芳香族化合物', title: 'フェノール類' },
+  { id: 'o3-3', part: '有機・芳香族化合物', title: 'サリチル酸' },
+  { id: 'o3-4', part: '有機・芳香族化合物', title: 'アニリンとアゾ化合物' },
+  { id: 'o3-5', part: '有機・芳香族化合物', title: '芳香族の異性体' },
+  { id: 'o4-1', part: '有機・分離と構造決定', title: '抽出分離' },
+  { id: 'o4-2', part: '有機・分離と構造決定', title: '医薬品と染料' },
+  { id: 'o4-3', part: '有機・分離と構造決定', title: '構造決定' },
+  { id: 'p1-1', part: '高分子・天然高分子化合物', title: '単糖類と二糖類' },
+  { id: 'p1-2', part: '高分子・天然高分子化合物', title: '多糖類と繊維' },
+  { id: 'p1-3', part: '高分子・天然高分子化合物', title: 'アミノ酸' },
+  { id: 'p1-4', part: '高分子・天然高分子化合物', title: 'ペプチドとタンパク質' },
+  { id: 'p1-5', part: '高分子・天然高分子化合物', title: '酵素と化学発光' },
+  { id: 'p1-6', part: '高分子・天然高分子化合物', title: '核酸' },
+  { id: 'p2-1', part: '高分子・合成高分子化合物', title: '合成繊維' },
+  { id: 'p2-2', part: '高分子・合成高分子化合物', title: 'ビニロンとポリイミド' },
+  { id: 'p2-3', part: '高分子・合成高分子化合物', title: '合成樹脂' },
+  { id: 'p2-4', part: '高分子・合成高分子化合物', title: 'ゴム' },
+  { id: 'p2-5', part: '高分子・合成高分子化合物', title: '機能性高分子とイオン交換樹脂' },
 ];
 
 export const SUMMARY_PRINT_UNITS: readonly SummaryPrintUnit[] = UNIT_LIST;
@@ -61,6 +91,8 @@ export const SUMMARY_PRINT_UNITS: readonly SummaryPrintUnit[] = UNIT_LIST;
 const MATTER = 'chem_basic_matter_ch';
 const CHANGE = 'chem_basic_change_ch';
 const INORGANIC = 'chem_inorganic_ch';
+const ORGANIC = 'chem_organic_ch';
+const POLYMER = 'chem_polymer_ch';
 
 const RAW: Record<string, readonly string[]> = {
   // ── 化学基礎① 物質の構成 ──
@@ -147,6 +179,54 @@ const RAW: Record<string, readonly string[]> = {
   [`${INORGANIC}26`]: ['n4-3'],
   [`${INORGANIC}27`]: ['n5-1'],
   [`${INORGANIC}28`]: ['n5-6'],
+  [`${ORGANIC}01`]: ['o1-1', 'o1-2'],
+  [`${ORGANIC}02`]: ['o1-3'],
+  [`${ORGANIC}03`]: ['o1-4'],
+  [`${ORGANIC}04`]: ['o2-1'],
+  [`${ORGANIC}05`]: ['o2-2'],
+  [`${ORGANIC}06`]: ['o2-3'],
+  [`${ORGANIC}07`]: ['o2-4', 'o2-5'],
+  [`${ORGANIC}08`]: ['o3-1'],
+  [`${ORGANIC}09`]: ['o3-2'],
+  [`${ORGANIC}10`]: ['o3-3'],
+  [`${ORGANIC}11`]: ['o3-4'],
+  [`${ORGANIC}12`]: ['o4-1'],
+  [`${ORGANIC}13`]: ['o1-4'],
+  [`${ORGANIC}14`]: ['o2-3', 'o1-1'],
+  [`${ORGANIC}15`]: ['o4-2', 'o3-4'],
+  [`${ORGANIC}16`]: ['o1-5'],
+  [`${ORGANIC}17`]: ['o4-3'],
+  [`${ORGANIC}18`]: ['o2-4'],
+  [`${ORGANIC}19`]: ['o3-5', 'o3-1'],
+  [`${ORGANIC}20`]: ['o2-4', 'o4-3'],
+  [`${ORGANIC}21`]: ['o1-5', 'o3-1'],
+  [`${ORGANIC}22`]: ['o2-5', 'o4-1', 'o1-1'],
+  [`${ORGANIC}23`]: ['o3-5', 'o4-1'],
+  [`${ORGANIC}24`]: ['o3-3', 'o4-1'],
+  [`${ORGANIC}25`]: ['o3-4', 'o4-1'],
+  [`${ORGANIC}26`]: ['o2-5'],
+  [`${POLYMER}01`]: ['p1-1'],
+  [`${POLYMER}02`]: ['p1-2'],
+  [`${POLYMER}03`]: ['p1-3'],
+  [`${POLYMER}04`]: ['p1-4', 'p1-5'],
+  [`${POLYMER}05`]: ['p1-6'],
+  [`${POLYMER}06`]: ['p2-1', 'p2-2'],
+  [`${POLYMER}07`]: ['p2-3', 'p2-5'],
+  [`${POLYMER}08`]: ['p2-4', 'p2-5'],
+  [`${POLYMER}09`]: ['p1-1'],
+  [`${POLYMER}10`]: ['p2-3'],
+  [`${POLYMER}11`]: ['p1-5', 'p2-4'],
+  [`${POLYMER}12`]: ['p2-2'],
+  [`${POLYMER}13`]: ['p1-4', 'p1-5'],
+  [`${POLYMER}14`]: ['p1-4'],
+  [`${POLYMER}15`]: ['p2-4', 'p2-5'],
+  [`${POLYMER}16`]: ['p1-4', 'p1-3'],
+  [`${POLYMER}17`]: ['p2-2', 'p2-1'],
+  [`${POLYMER}18`]: ['p1-2', 'p2-5'],
+  [`${POLYMER}19`]: ['p1-3', 'p1-4'],
+  [`${POLYMER}20`]: ['p1-5', 'p2-5'],
+  [`${POLYMER}21`]: ['p2-5', 'p1-6'],
+  [`${POLYMER}22`]: ['p2-2', 'p2-5'],
 };
 
 const BY_ID = new Map<string, SummaryPrintUnit>(UNIT_LIST.map(u => [u.id, u]));

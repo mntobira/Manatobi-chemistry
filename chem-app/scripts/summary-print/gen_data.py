@@ -52,7 +52,34 @@ def fix(b):
                 fix(v)
 
 
+# 元の docx の誤字・取り違えのうち、生徒がそのまま覚えると困るものは、ここで直す
+TYPOS = {
+    'm3-3': [('再喝', '再掲'), ('酸素についての極性', '塩素についての極性'), ('三角推型', '三角錐型'),
+             ('4つのNとHの間', '4つのCとHの間')],
+}
+
+
+def fix_typos(o, pairs):
+    if isinstance(o, list):
+        for x in o:
+            fix_typos(x, pairs)
+    elif isinstance(o, dict):
+        runs = o.get('r')
+        if isinstance(runs, list):
+            methane = '正四面体型' in ''.join(x.get('t', '') for x in runs)
+            for x in runs:
+                for a, b in pairs:
+                    if 't' in x:
+                        x['t'] = x['t'].replace(a, b)
+                # メタンの説明の行が「アンモニアは」になっている
+                if methane and 't' in x:
+                    x['t'] = x['t'].replace('⇒アンモニアは', '⇒メタンは')
+        for v in o.values():
+            fix_typos(v, pairs)
+
+
 for uid, u in d['units'].items():
     fix(u)
+    fix_typos(u, TYPOS.get(uid, []))
     json.dump(u, open(f'{ROOT}/units/{uid}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('units', len(d['units']), 'media', len(rename), 'media bytes', total)
