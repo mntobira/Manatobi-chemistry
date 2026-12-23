@@ -107,7 +107,9 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   const verdictOf = (sq: SubQuestion): Verdict => (!isAttempted(answers[sq.id]) ? 'none' : isAnswerCorrect(sq, answers[sq.id]) ? 'ok' : 'ng');
   const firstWrong = subs.findIndex((sq) => verdictOf(sq) === 'ng');
   const [tab, setTab] = useState(Math.max(0, firstWrong));
-  const [sheet, setSheet] = useState<null | 'solve' | 'material'>(null);
+  const [sheet, setSheet] = useState<null | 'solve'>(null);
+  // スマホ：資料はシートで覆わず、解説の上に並べて見る
+  const [showMat, setShowMat] = useState(false);
 
   const { sliceForSq } = useMemo(() => buildExplanationSlices(question, focusSubQuestionId ?? null), [question, focusSubQuestionId]);
   const parts = useChemParts(question);
@@ -133,6 +135,8 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   useLayoutEffect(() => {
     const el = pageRef.current;
     if (!el || isDesktop) return undefined;
+    // 資料を開いている間は文字を縮めない（下半分をスクロールして読む）
+    if (showMat) { el.removeAttribute('data-fit'); return undefined; }
     const fit = () => {
       el.removeAttribute('data-fit');
       for (let lv = 0; lv <= FIT_MAX; lv++) {
@@ -143,7 +147,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
     fit();
     window.addEventListener('resize', fit);
     return () => window.removeEventListener('resize', fit);
-  }, [tab, question.id, isDesktop, focusSubQuestionId]);
+  }, [tab, question.id, isDesktop, focusSubQuestionId, showMat]);
 
   const sqSlice = sq ? sliceForSq(sq).trim() : '';
   const dd = sq?.detailedExplanation;
@@ -214,7 +218,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   const verdictLabel = verdict === 'ok' ? '正解' : verdict === 'ng' ? '不正解' : '未解答';
 
   return (
-    <div className="cex" data-chem-explanation data-desktop={isDesktop ? '' : undefined} role="region" aria-label="解答と解説">
+    <div className="cex" data-chem-explanation data-desktop={isDesktop ? '' : undefined} data-solo={isDesktop && !hasMaterial && hasSolve ? '' : undefined} role="region" aria-label="解答と解説">
       {onReturnToBattle && (
         <button type="button" onClick={onReturnToBattle} className="cex-battle">バトル結果・解説に戻る</button>
       )}
@@ -261,14 +265,17 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
               })}
             </div>}
             {!isDesktop && hasMaterial && (
-              <button type="button" className="cex-mat-btn" data-cex-material onClick={() => setSheet('material')}>
-                <FileText size={15} aria-hidden="true" />問題・資料
+              <button type="button" className="cex-mat-btn" data-cex-material aria-pressed={showMat} onClick={() => setShowMat(v => !v)}>
+                <FileText size={15} aria-hidden="true" />{showMat ? '資料を閉じる' : '問題・資料'}
               </button>
             )}
           </div>
 
+          {!isDesktop && hasMaterial && showMat && <div className="cex-matpane" aria-label="問題・資料">{materialContent}</div>}
+
           {sq && (
             <div className="cex-page" ref={pageRef} key={sq.id} data-verdict={verdict}>
+              <div className="cex-q">
               <p className="cex-verdict" data-state={verdict}>
                 {verdict === 'ok' ? <CheckCircle2 size={17} aria-hidden="true" /> : verdict === 'ng' ? <XCircle size={17} aria-hidden="true" /> : <Circle size={16} aria-hidden="true" />}
                 <b>{verdictLabel}</b>
@@ -311,6 +318,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
                 })}
               </ol>
               {sharedPoint && <p className="cex-point"><b>要点</b><span>{formatText(sharedPoint)}</span></p>}
+              </div>
               {isDesktop && hasSolve && solveContent}
             </div>
           )}
@@ -338,7 +346,6 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
       {reviewNav && <CexReviewBar reviewNav={reviewNav} />}
 
       {sheet === 'solve' && <Sheet title={`${marker}の解き方`} onClose={() => setSheet(null)}>{solveContent}</Sheet>}
-      {sheet === 'material' && <Sheet title="問題・資料" onClose={() => setSheet(null)}>{materialContent}</Sheet>}
     </div>
   );
 }

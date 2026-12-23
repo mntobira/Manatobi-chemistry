@@ -159,3 +159,21 @@
 
 .cex-page[data-fit="5"] .cex-prompt { font-size: 12.6px; }
 .cex-page[data-fit="6"] .cex-prompt { font-size: 12px; }
+
+.cex-q { display: contents; }
+
+/* スマホ：資料を解説の上に並べる */
+.cex-matpane { flex: 0 0 40%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 6px; padding: 8px 10px; border-radius: 14px; background: #fffdf5; box-shadow: inset 0 0 0 1.5px var(--cex-line); }
+.cex-matpane .crq-head { display: none; }
+.cex-matpane .crq-text { font-size: 14px; line-height: 1.5; }
+.cex-matpane .crq-fig { height: 190px; }
+
+/* PC：一画面の問題の解説は「左＝選択肢の正誤／右＝解き方・解説」 */
+@media (min-width: 900px) {
+  .cex[data-solo] .cex-main { flex: 1 1 0; max-width: none; }
+  .cex[data-solo] .cex-page { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 20px; overflow: hidden; padding-right: 0; }
+  .cex[data-solo] .cex-q { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; padding-right: 4px; }
+  .cex[data-solo] .cex-q > * { flex-shrink: 0; }
+  .cex[data-solo] .cex-solve { min-height: 0; overflow-y: auto; margin-top: 0; padding: 20px 22px; }
+  .cex[data-solo] .cex-solve > * { flex-shrink: 0; }
+}

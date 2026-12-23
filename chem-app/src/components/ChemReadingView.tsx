@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ChevronsUpDown } from 'lucide-react';
 import './chem-reading.css';
 import type { Problem, SubQuestion } from '../types/curriculum';
 import { formatText } from '../utils/textFormatter';
@@ -36,6 +36,7 @@ export interface ChemReadingViewProps {
 /** 自動フィットの最大段階（chem-reading.css の [data-fit] と対応） */
 const FIT_MAX = 6;
 const MAT_FIT_MAX = 5;
+const SPLIT_FIT_MAX = 3;
 
 /** 最小段階でも溢れるときだけ「まだ下に続きがある」ことを示す（data-more）。末尾までスクロールすると消える */
 function watchMore(el: HTMLElement): () => void {
@@ -132,13 +133,17 @@ export function ChemReadingView({
   const parts = useChemParts(currentQuestion);
   // 図表の無い短い前置きは1ページ使わず、各［問N］の設問の上に表示する（2026-12-23 ご指摘）
   const inlineLead = isInlineLead(parts);
-  const minPage = isDesktop || inlineLead ? 1 : 0;
-  // 0 = 問題・資料（スマホのみ） ／ 1..n = 問1..問n
-  const [storedPage, setPage] = useState(minPage);
-  const page = Math.max(minPage, storedPage);
+  // 図表・長い本文のある問題：スマホは「上＝資料／下＝設問」を同じ画面に並べる（タブの行き来をなくす）
+  const split = !isDesktop && !inlineLead;
+  const [matBig, setMatBig] = useState(false);
+  // 前置きが短い図の問題は、図を先に置いて開いた瞬間に図が見えるようにする
+  const figFirst = parts.figs.length > 0 && parts.tables.length === 0 && leadProse(parts).length <= 120;
+  // 1..n = 問1..問n
+  const [page, setPage] = useState(1);
   useEffect(() => {
-    setPage(minPage);
-  }, [currentQuestion.id, minPage]);
+    setPage(1);
+    setMatBig(false);
+  }, [currentQuestion.id]);
 
   /*
    * ［問N］ページの自動フィット（2026-12-17 ご指摘「選択肢が1画面に入らずスクロールが必要」）
@@ -147,13 +152,15 @@ export function ChemReadingView({
    * 描画直後（画面に出る前）に行い、1画面に収める。最小段階でも溢れる場合だけ内部スクロール。
    */
   const qRef = useRef<HTMLDivElement>(null);
-  const fitKey = page > 0 ? subs[page - 1]?.id : '';
+  const fitKey = subs[page - 1]?.id;
   useLayoutEffect(() => {
     const el = qRef.current;
     if (!el) return undefined;
     const fit = () => {
       el.removeAttribute('data-fit');
-      for (let lv = 0; lv <= FIT_MAX; lv++) {
+      // 資料と同じ画面に置くときは、読める大きさを保つ（それでも溢れる分はスクロール）
+      const max = split ? SPLIT_FIT_MAX : FIT_MAX;
+      for (let lv = 0; lv <= max; lv++) {
         if (lv > 0) el.setAttribute('data-fit', String(lv));
         if (el.scrollHeight <= el.clientHeight + 1) return;
       }
@@ -170,13 +177,12 @@ export function ChemReadingView({
       off();
       window.removeEventListener('resize', run);
     };
-  }, [fitKey]);
+  }, [fitKey, split, matBig]);
 
-  /* ［問題・資料］ページも同様に、本文が長い・図が大きいときは文字と図の高さを縮めて1画面に収める（スマホのみ） */
-  const cardRef = useRef<HTMLDivElement>(null);
+  /* PC の左の資料欄は、本文が長い・図が大きいときは文字と図の高さを縮めて1画面に収める */
   const desktopCardRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
-    const el = isDesktop ? desktopCardRef.current : (page === 0 ? cardRef.current : null);
+    const el = desktopCardRef.current;
     if (!el) return undefined;
     const fit = () => {
       el.removeAttribute('data-fit');
@@ -202,32 +208,47 @@ export function ChemReadingView({
       window.clearTimeout(t2);
       window.removeEventListener('resize', run);
     };
-  }, [page, isDesktop, currentQuestion.id]);
+  }, [isDesktop, currentQuestion.id]);
+
+  /* スマホの資料欄は縮めず、続きがあることだけ示す */
+  const splitCardRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = splitCardRef.current;
+    if (!el) return undefined;
+    let off = watchMore(el);
+    const run = () => { off(); off = watchMore(el); };
+    const t1 = window.setTimeout(run, 250);
+    const t2 = window.setTimeout(run, 900);
+    return () => {
+      off();
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [split, matBig, fitKey, currentQuestion.id]);
 
   const markers = subs.map((sq, i) => answerCardMarker(sq, i, currentQuestion));
-  const sub = page > 0 ? subs[page - 1] : undefined;
+  const sub = subs[page - 1];
   const hasAnswer = (sq: SubQuestion) => {
     const a = answers[sq.id];
     return Array.isArray(a) ? a.length > 0 : Boolean(a);
   };
 
   const goPage = (n: number) => {
-    setPage(Math.max(minPage, Math.min(subs.length, n)));
+    setMatBig(false);
+    setPage(Math.max(1, Math.min(subs.length, n)));
   };
   const isLast = page >= subs.length;
-  const nextLabel = page === 0
-    ? `${markers[0] || '問1'}へ`
-    : isLast ? '解答と解説を見る' : `${markers[page] || `問${page + 1}`}へ`;
+  const nextLabel = isLast ? '解答と解説を見る' : `${markers[page] || `問${page + 1}`}へ`;
 
-  const onNext = () => (page > 0 && isLast ? handleNext() : goPage(page + 1));
-  const onBack = () => (page === minPage ? handlePrevious() : goPage(page - 1));
+  const onNext = () => (isLast ? handleNext() : goPage(page + 1));
+  const onBack = () => (page === 1 ? handlePrevious() : goPage(page - 1));
 
   const prompt = sub
     ? (sub.blankHint || splitQuestionLabel(sub.label || '', markers[page - 1] ?? '').body || '').trim()
     : '';
 
   return (
-    <section className="crq" data-chem-reading data-desktop={isDesktop ? '' : undefined} aria-label="化学 読解型の問題画面">
+    <section className="crq" data-chem-reading data-desktop={isDesktop ? '' : undefined} data-inline={inlineLead ? '' : undefined} aria-label="化学 読解型の問題画面">
       {isDesktop && !inlineLead && (
         <aside className="crq-mat" aria-label="問題・資料">
           <div className="crq-card crq-card-static" ref={desktopCardRef}>
@@ -241,11 +262,6 @@ export function ChemReadingView({
       <div className="crq-main">
         <div className="crq-top">
           <div className="crq-tabs" role="tablist" aria-label="ページ">
-            {!isDesktop && !inlineLead && (
-              <button type="button" role="tab" aria-selected={page === 0} data-crq-tab="material" onClick={() => goPage(0)}>
-                問題・資料
-              </button>
-            )}
             {subs.map((sq, i) => (
               <button key={sq.id} type="button" role="tab" aria-selected={page === i + 1} data-crq-tab={`q${i + 1}`} onClick={() => goPage(i + 1)}>
                 {markers[i] || `問${i + 1}`}
@@ -253,40 +269,51 @@ export function ChemReadingView({
               </button>
             ))}
           </div>
+          {split && (
+            <button type="button" className="crq-grip" data-crq-resize aria-pressed={matBig} onClick={() => setMatBig(v => !v)}>
+              <ChevronsUpDown size={14} aria-hidden="true" />
+              {matBig ? '選択肢を広く' : '資料を広く'}
+            </button>
+          )}
         </div>
 
-        <div className="crq-body" data-crq-page={page === 0 ? 'material' : 'question'}>
-          {page === 0 ? (
-            <div className="crq-card" ref={cardRef}>
-              <p className="crq-head"><i>{currentQuestion.category || '問題・資料'}</i><span>本文と図表を見ながら読もう</span></p>
-              <LeadText parts={parts} />
-              <Visuals parts={parts} />
-            </div>
-          ) : sub ? (
+        <div className="crq-body" data-split={split ? (matBig ? 'material' : 'even') : undefined}>
+          {split && (
+            <>
+              <div className="crq-card crq-pane" ref={splitCardRef} data-crq-material data-figfirst={figFirst ? '' : undefined}>
+                <p className="crq-head"><i>{currentQuestion.category || '問題・資料'}</i><span>本文と図表</span></p>
+                <LeadText parts={parts} />
+                <Visuals parts={parts} />
+              </div>
+            </>
+          )}
+          {sub && (
             <div className="crq-q" key={sub.id} ref={qRef}>
-              {inlineLead && leadProse(parts) && (
-                <div className="crq-lead">
-                  <LeadText parts={parts} />
-                </div>
-              )}
-              <p className="crq-prompt" data-crq-prompt>
-                <span className="crq-qno">{markers[page - 1] || `問${page}`}</span>
-                <span>{prompt ? formatText(prompt) : '正しいものを選べ。'}</span>
-              </p>
+              <div className="crq-stem">
+                {inlineLead && leadProse(parts) && (
+                  <div className="crq-lead">
+                    <LeadText parts={parts} />
+                  </div>
+                )}
+                <p className="crq-prompt" data-crq-prompt>
+                  <span className="crq-qno">{markers[page - 1] || `問${page}`}</span>
+                  <span>{prompt ? formatText(prompt) : '正しいものを選べ。'}</span>
+                </p>
+              </div>
               <div className="crq-choices" data-crq-choices>{renderMultipleChoiceControl(sub)}</div>
             </div>
-          ) : null}
+          )}
         </div>
 
         <div className="crq-foot">
           {/* 押せないボタンは置かない（次へボタンを横いっぱいにする） */}
-          {(page > minPage || canGoPrevious) && (
-            <button type="button" className="crq-back" onClick={onBack} aria-label={page === minPage ? '前の問題へ' : '前のページへ'}>
+          {(page > 1 || canGoPrevious) && (
+            <button type="button" className="crq-back" onClick={onBack} aria-label={page === 1 ? '前の問題へ' : '前の設問へ'}>
               <ChevronLeft size={18} aria-hidden="true" />
-              {page === minPage ? '前の問題' : '戻る'}
+              {page === 1 ? '前の問題' : '戻る'}
             </button>
           )}
-          <button type="button" className="crq-next" data-final={page > 0 && isLast ? '' : undefined} onClick={onNext} data-crq-next>
+          <button type="button" className="crq-next" data-final={isLast ? '' : undefined} onClick={onNext} data-crq-next>
             <span>{nextLabel}</span>
             <ChevronRight size={18} aria-hidden="true" />
           </button>
