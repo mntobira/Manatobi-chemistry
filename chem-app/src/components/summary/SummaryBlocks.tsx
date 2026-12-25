@@ -93,17 +93,20 @@ function labelOf(r: SummaryRun | undefined): { kind: LabelKind; text: string } |
   return kind ? { kind, text: r.t.replace(/^[\u3000 ]+|[\u3000 ]+$/g, '') } : null;
 }
 
+const FORMULA_BREAK = /([A-Za-z0-9)）\]］⁺⁻↑↓])(?=[+＋→](?:\d*[A-Z（(［[]|$))/g;
+
 function RunView({ run, env }: { run: SummaryRun; env: SummaryEnv }) {
   // 文章だけが数式として入っている部分は、本文と同じ文字で出す（そこだけ大きくならないように）
   const textOnly = 'm' in run && !run.disp && !env.stage ? run.m.match(/^\\text\{([^{}\\]*)\}$/) : null;
   if (textOnly) return <span style={{ fontSize: fontPx(run.sz ?? 10.5, env) }}>{textOnly[1]}</span>;
   if ('m' in run) {
     // 全角の括弧に \left / \right が付いていると KaTeX が読めないので、半角の括弧に直して組む
-    const tex = run.m.replace(/\\left\s*（/g, '\\left(').replace(/\\right\s*）/g, '\\right)');
+    const raw = run.m.replace(/\\left\s*（/g, '\\left(').replace(/\\right\s*）/g, '\\right)');
+    const tex = run.b ? `\\boldsymbol{${raw}}` : raw;
     const fs = fontPx(run.sz, env);
     // 長い式は「＝」「⇔」の前で区切って組み、狭い画面では式の切れ目で折り返せるようにする（横スクロールさせない）
     const parts = !env.stage ? splitTex(tex) : [tex];
-    return (
+    const body = (
       <>
         {parts.map((part, i) => {
           const math = (
@@ -124,6 +127,9 @@ function RunView({ run, env }: { run: SummaryRun; env: SummaryEnv }) {
         })}
       </>
     );
+    // 分数などの式にも、本文と同じ下線と赤シートを効かせる
+    const lined = run.u ? <span style={{ display: 'inline-block', textIndent: 0, borderBottom: '2px solid #1F1B24' }}>{body}</span> : body;
+    return run.h ? <Mask>{lined}</Mask> : lined;
   }
   if ('img' in run) {
     return <ImageView img={run.img} env={env} inline />;
@@ -131,6 +137,8 @@ function RunView({ run, env }: { run: SummaryRun; env: SummaryEnv }) {
   const t = run as SummaryTextRun;
   const label = env.stage ? null : labelOf(t);
   if (label) return <LeadChip kind={label.kind} label={label.text} />;
+  // 「────」の区切りは、文字のままだと2行に割れるので1本の線にする
+  if (!env.stage && /^[─―]{6,}$/.test(t.t.trim())) return <span aria-hidden style={{ display: 'block', borderTop: `1px solid ${C.lineStrong}`, margin: '4px 0' }} />;
   const base = fontPx(t.sz, env);
   const style: CSSProperties = { fontSize: t.v ? base * 0.68 : base };
   if (t.b) style.fontWeight = 700;
@@ -170,14 +178,15 @@ function RunView({ run, env }: { run: SummaryRun; env: SummaryEnv }) {
     style.fontFeatureSettings = '"palt" 0';
   }
   // 用語・ラベルは途中で折り返さない（「ケルビ／ン」のような割れ方を防ぐ）
-  if ((t.h || t.bd) && !env.stage && t.t.length <= (env.inCell ? 4 : 10)) {
+  if ((t.h || t.bd) && !env.stage && !/.[+＋→]/.test(t.t) && t.t.length <= (env.inCell ? 4 : 10)) {
     style.whiteSpace = 'nowrap';
     if (t.bd) style.display = 'inline-block';
   }
   // ぶら下げインデントが囲み文字などの中まで効くと、枠と文字がずれる
   if (style.display === 'inline-block') style.textIndent = 0;
   // 下付き・上付きだけが次の行に落ちないよう、直前の文字とつなぐ
-  let inner: ReactNode = t.v && !env.stage ? `\u2060${t.t}` : t.t;
+  // 長い反応式は、化学式の途中ではなく「+」「→」の前で折り返す
+  let inner: ReactNode = env.stage ? t.t : t.v ? `\u2060${t.t}` : t.t.replace(FORMULA_BREAK, '$1\u200B');
   if (t.rb) inner = <ruby>{t.t}<rt style={{ fontSize: base * 0.5 }}>{t.rb}</rt></ruby>;
   // 下線つきの上付き・下付きは、下線を本文の位置に引く（符号に線が重なると「＝」に見える）
   if (t.v && t.u) {
@@ -186,8 +195,9 @@ function RunView({ run, env }: { run: SummaryRun; env: SummaryEnv }) {
     delete style.verticalAlign;
     delete style.lineHeight;
   }
-  if (t.h) return <Mask style={style}>{inner}</Mask>;
-  return <span style={style}>{inner}</span>;
+  const node = t.h ? <Mask style={style}>{inner}</Mask> : <span style={style}>{inner}</span>;
+  // 「+」「→」で始まる部分の前は折り返せる（折り返し禁止の枠の外に切れ目を置く）
+  return !env.stage && !t.v && /^[+＋→]\d*[A-Z（(［[]/.test(t.t) ? <><wbr />{node}</> : node;
 }
 
 /** 続けて囲み文字になっている部分は、1つの枠にまとめる（下付き・上付きごとに枠が割れないように） */

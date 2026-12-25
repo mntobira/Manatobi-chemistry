@@ -87,7 +87,7 @@ export function nativeFigureKind(b: SummaryBlock): NativeFigureKind | null {
   const texts = anchorsOf(b).flatMap(a => (a.k === 'shape' ? [shapeText(a)] : []));
   const has = (s: string) => texts.some(t => t.includes(s));
   if (has('混合物') && has('純物質') && has('単体') && has('化合物')) return 'tree';
-  if (has('アボカドロ定数') && has('物質量')) return 'mol';
+  if (has('アボガドロ定数') && has('物質量')) return 'mol';
   if (has('金属元素の原子') && has('非金属元素の原子') && has('共有結合')) return 'bond';
   return null;
 }

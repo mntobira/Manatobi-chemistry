@@ -80,6 +80,6 @@ export const ElectronTable1 = () => <ElectronCards a={1} b={10} />;
 export const ElectronTable2 = () => (
   <>
     <ElectronCards a={11} b={20} />
-    <Note center tone="point" lines={['{最外殻原子}の数は族の{一桁目}に{一致}{する}', '＝{価電子}は{希ガス}を除いて、族の{一桁目}と{一致}{する}']} />
+    <Note center tone="point" lines={['{最外殻電子}の数は族の{一桁目}に{一致}{する}', '＝{価電子}は{希ガス}を除いて、族の{一桁目}と{一致}{する}']} />
   </>
 );

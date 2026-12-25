@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ChevronRight, Home, ListOrdered, ArrowLeft, BookOpen, CheckCircle2, ChevronUp, Circle, FileText, KeyRound, Lightbulb, Save, Target, X, XCircle, BookOpenCheck } from 'lucide-react';
+import { ChevronRight, Home, ListOrdered, ArrowLeft, BookOpen, CheckCircle2, ChevronUp, Circle, FileText, Lightbulb, Save, Target, X, XCircle, BookOpenCheck } from 'lucide-react';
 import '../step-explanation.css';
 import './chem-explanation.css';
 import type { Chapter, Problem, SubQuestion } from '../../types/curriculum';
@@ -10,6 +10,7 @@ import { ExplanationBody } from '../ExplanationBody';
 import { LeadText, Visuals, isInlineLead, leadProse, useChemParts } from '../ChemReadingView';
 import { buildExplanationSlices } from './explanationSlices';
 import { isAttempted } from './helpers';
+import { PrintExcerpt, excerptQuery } from './PrintExcerpt';
 import { ReasonBox } from './ReasonBox';
 import { ReviewTopNav } from './ReviewTopNav';
 import type { ReviewNav } from './types';
@@ -152,7 +153,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   const sqSlice = sq ? sliceForSq(sq).trim() : '';
   const dd = sq?.detailedExplanation;
   const steps = dd?.steps ?? [];
-  const hasSolve = Boolean(sqSlice || steps.length || dd?.printRule || dd?.theme || (question.surroundingKnowledge?.length ?? 0) > 0);
+  const hasSolve = Boolean(sqSlice || steps.length || sq || dd?.theme || (question.surroundingKnowledge?.length ?? 0) > 0);
 
   const solveContent = sq ? (
     <div className="cex-solve">
@@ -173,12 +174,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
           <div className="cex-prose"><ExplanationBody text={sqSlice} tone="light" /></div>
         </section>
       )}
-      {dd?.printRule && (
-        <section className="cex-rule">
-          <h4><KeyRound size={15} aria-hidden="true" />プリントの鉄則</h4>
-          <p>{formatText(dd.printRule)}</p>
-        </section>
-      )}
+      <PrintExcerpt chapterId={chapter.id} query={excerptQuery(sq)} onOpenFull={onOpenSummaryPrint} />
       {(question.surroundingKnowledge?.length ?? 0) > 0 && (
         <details className="cex-more">
           <summary>関連知識・類似問題</summary>

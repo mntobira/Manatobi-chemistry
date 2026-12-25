@@ -219,3 +219,11 @@
 .border-correct { border-color: color-mix(in srgb, var(--color-correct) 40%, transparent); }
 .border-wrong   { border-color: color-mix(in srgb, var(--color-wrong) 40%, transparent); }
 .border-hint    { border-color: color-mix(in srgb, var(--color-hint) 40%, transparent); }
+
+/* 行内の式は添字のわずかなはみ出しで灰色のスクロールバーが出るため、バーは表示しない（長い式の横スクロールは残す） */
+.mtb-math,
+.mtb-math > .katex,
+.mtb-math-block { scrollbar-width: none; }
+.mtb-math::-webkit-scrollbar,
+.mtb-math > .katex::-webkit-scrollbar,
+.mtb-math-block::-webkit-scrollbar { display: none; }

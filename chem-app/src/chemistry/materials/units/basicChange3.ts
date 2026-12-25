@@ -40,12 +40,12 @@ export const BASIC_CHANGE_UNITS_3: readonly ChemChapterSpec[] = [
           {
             id: 'chem_basic_change_ch11_p1_q1',
             label: '問1',
-            prompt: '次の各物質またはイオン中の下線部（[　]内）の原子の酸化数として誤りを含むものを、①〜④のうちから一つ選べ。',
+            prompt: '次の各物質またはイオン中の下線部の原子の酸化数として誤りを含むものを、①〜④のうちから一つ選べ。',
             choices: [
-              '過酸化水素 H₂[O]₂：−1　／　水素化ナトリウム Na[H]：−1',
-              '二クロム酸イオン [Cr]₂O₇²⁻：+6　／　チオ硫酸イオン [S]₂O₃²⁻（平均酸化数）：+2',
-              '硝酸アンモニウム [N]H₄[N]O₃ の左の N：−3、右の N：+5',
-              '亜塩素酸 H[Cl]O₂：+5　／　過塩素酸 H[Cl]O₄：+7',
+              '過酸化水素 H₂<u>O</u>₂：−1　／　水素化ナトリウム Na<u>H</u>：−1',
+              '二クロム酸イオン <u>Cr</u>₂O₇²⁻：+6　／　チオ硫酸イオン <u>S</u>₂O₃²⁻（平均酸化数）：+2',
+              '硝酸アンモニウム <u>N</u>H₄<u>N</u>O₃ の左の N：−3、右の N：+5',
+              '亜塩素酸 H<u>Cl</u>O₂：+5　／　過塩素酸 H<u>Cl</u>O₄：+7',
             ],
             answer: 3,
             skill: '酸化数の計算と例外ルール',
@@ -98,7 +98,7 @@ export const BASIC_CHANGE_UNITS_3: readonly ChemChapterSpec[] = [
           {
             id: 'chem_basic_change_ch11_p2_q1',
             label: '問1',
-            prompt: '次の反応(ア)〜(ウ)における下線部（[　]内）の物質のはたらきとして正しい組合せを、①〜④のうちから一つ選べ。\n・(ア) 2KI + [H₂O₂] + H₂SO₄ → I₂ + K₂SO₄ + 2H₂O\n・(イ) 2KMnO₄ + 5[H₂O₂] + 3H₂SO₄ → 2MnSO₄ + 5O₂ + K₂SO₄ + 8H₂O\n・(ウ) [SO₂] + I₂ + 2H₂O → H₂SO₄ + 2HI',
+            prompt: '次の反応(ア)〜(ウ)における下線部の物質のはたらきとして正しい組合せを、①〜④のうちから一つ選べ。\n・(ア) 2KI + <u>H₂O₂</u> + H₂SO₄ → I₂ + K₂SO₄ + 2H₂O\n・(イ) 2KMnO₄ + 5<u>H₂O₂</u> + 3H₂SO₄ → 2MnSO₄ + 5O₂ + K₂SO₄ + 8H₂O\n・(ウ) <u>SO₂</u> + I₂ + 2H₂O → H₂SO₄ + 2HI',
             choices: [
               '(ア) 酸化剤　(イ) 還元剤　(ウ) 還元剤',
               '(ア) 酸化剤　(イ) 酸化剤　(ウ) 還元剤',

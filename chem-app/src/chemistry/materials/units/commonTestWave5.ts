@@ -203,7 +203,7 @@ export const WAVE5_BASIC_MATTER_UNITS: readonly ChemChapterSpec[] = [
           },
         ],
         surroundingKnowledge: [
-          'プリントの鉄則（1行の型）とデータ表・図版の対応を押さえれば、初見の設定でも立式手順は完全に共通である。',
+          'まとめプリントの要点とデータ表・図版の対応を押さえれば、初見の設定でも立式手順は完全に共通である。',
         ],
       },
     ],
@@ -392,7 +392,7 @@ export const WAVE5_BASIC_CHANGE_UNITS: readonly ChemChapterSpec[] = [
           },
         ],
         surroundingKnowledge: [
-          'プリントの鉄則（1行の型）とデータ表・図版の対応を押さえれば、初見の設定でも立式手順は完全に共通である。',
+          'まとめプリントの要点とデータ表・図版の対応を押さえれば、初見の設定でも立式手順は完全に共通である。',
         ],
       },
     ],
@@ -577,7 +577,7 @@ export const WAVE5_THEORY_UNITS: readonly ChemChapterSpec[] = [
           },
         ],
         surroundingKnowledge: [
-          'プリントの鉄則（1行の型）とデータ表・図版の対応を押さえれば、初見の設定でも立式手順は完全に共通である。',
+          'まとめプリントの要点とデータ表・図版の対応を押さえれば、初見の設定でも立式手順は完全に共通である。',
         ],
       },
     ],
@@ -765,7 +765,7 @@ export const WAVE5_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
           },
         ],
         surroundingKnowledge: [
-          'プリントの鉄則（1行の型）とデータ表・図版の対応を押さえれば、初見の設定でも立式手順は完全に共通である。',
+          'まとめプリントの要点とデータ表・図版の対応を押さえれば、初見の設定でも立式手順は完全に共通である。',
         ],
       },
     ],
@@ -953,7 +953,7 @@ export const WAVE5_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
           },
         ],
         surroundingKnowledge: [
-          'プリントの鉄則（1行の型）とデータ表・図版の対応を押さえれば、初見の設定でも立式手順は完全に共通である。',
+          'まとめプリントの要点とデータ表・図版の対応を押さえれば、初見の設定でも立式手順は完全に共通である。',
         ],
       },
     ],
@@ -1137,7 +1137,7 @@ export const WAVE5_POLYMER_UNITS: readonly ChemChapterSpec[] = [
           },
         ],
         surroundingKnowledge: [
-          'プリントの鉄則（1行の型）とデータ表・図版の対応を押さえれば、初見の設定でも立式手順は完全に共通である。',
+          'まとめプリントの要点とデータ表・図版の対応を押さえれば、初見の設定でも立式手順は完全に共通である。',
         ],
       },
     ],

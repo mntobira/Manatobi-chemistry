@@ -190,3 +190,24 @@
 @media (min-width: 900px) {
   .crq[data-desktop][data-inline] .crq-choices button { align-items: center; }
 }
+
+/* ---------- 長い選択肢は問題欄に ①〜④ を並べ、ボタンは番号だけ（2026-12-25 ご指摘） ---------- */
+.crq-opts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.crq-opts li { display: flex; gap: 8px; align-items: baseline; font: 500 15.5px/1.5 var(--mt-font-body, sans-serif); color: var(--crq-ink); }
+.crq-opts li b { flex-shrink: 0; font-weight: 800; }
+.crq-opts li span { min-width: 0; overflow-wrap: anywhere; }
+.crq[data-desktop] .crq-opts li { font-size: 17px; line-height: 1.6; }
+.crq-mark { font-size: 24px; line-height: 1; font-weight: 800; }
+.crq-q[data-fit] .crq-opts { gap: var(--fit-gap); }
+.crq[data-chem-reading] .crq-q[data-fit] .crq-opts li { font-size: var(--fit-prompt); line-height: var(--fit-lh); }
+.crq-q[data-fit] .crq-choices button .crq-mark { font-size: 21px; }
+.crq-q[data-marks] .crq-choices { position: sticky; bottom: 0; z-index: 2; padding: 4px 0 2px; background: #f9f1ec; }
+.crq-q[data-marks] .crq-choices [data-mc-marks] button { justify-content: center; align-items: center; width: 100%; }
+@media (min-width: 900px) {
+  .crq[data-desktop][data-inline] .crq-q[data-marks] { display: flex; flex-direction: column; }
+  .crq[data-desktop][data-inline] .crq-q[data-marks] .crq-stem { flex: 1 0 auto; }
+  .crq[data-desktop][data-inline] .crq-q[data-marks] .crq-choices,
+  .crq[data-desktop][data-inline] .crq-q[data-marks] .crq-choices > *,
+  .crq[data-desktop][data-inline] .crq-q[data-marks] .crq-choices .flex.w-full.flex-col { flex: 0 0 auto; }
+  .crq[data-desktop][data-inline] .crq-q[data-marks] .crq-choices [data-mc-marks] { flex: 0 0 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; }
+}

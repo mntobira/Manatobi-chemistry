@@ -142,7 +142,7 @@ function NativeMol({ b }: { b: SummaryBlock }) {
     box: has('物質量'),
     kids: [
       { swap: true, box: has('標準状態での体積'), side: [has('22．4L')] },
-      { swap: true, box: has('アボカドロ定数'), side: [has('6．0×10')] },
+      { swap: true, box: has('アボガドロ定数'), side: [has('6．0×10')] },
       {
         swap: true,
         box: pick(L, t => t.includes('質量') && t.includes('（g）')),

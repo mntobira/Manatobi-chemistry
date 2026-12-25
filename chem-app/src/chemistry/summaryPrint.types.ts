@@ -28,6 +28,10 @@ export interface SummaryMathRun {
   m: string;
   sz: number;
   disp?: 1;
+  b?: 1;
+  u?: SummaryTextRun['u'];
+  /** 赤シートで隠す式 */
+  h?: 1;
 }
 export interface SummaryImageRun {
   img: SummaryImage;

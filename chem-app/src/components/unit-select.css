@@ -145,9 +145,10 @@
 .unit-tools button[data-tool=mock] { color: #1f5c53; } .unit-tools button[data-tool=lab] { color: #7d4912; }
 .unit-tools button:active { transform: translateY(2px); box-shadow: none; }
 
-/* 章タブ（横スクロールにしない） */
-.unit-chapter-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-.unit-chapter-tabs[data-cols='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* 章タブ：どの幅でも横1列の横スクロール（2026-12-25 ご指摘。縦に積むと下の章が選びにくい） */
+.chapter-route .chapter-index { width: auto; padding-right: 0; overflow: visible; }
+.chapter-route .chapter-index [role=tablist].unit-chapter-tabs { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 0 2px 6px; touch-action: pan-x pan-y; scrollbar-width: thin; }
+.chapter-route .chapter-index [role=tablist].unit-chapter-tabs > [role=tab] { flex: 1 0 min(44vw, 190px); width: auto; max-width: none; scroll-snap-align: start; }
 .unit-chapter-tab { min-width: 0; min-height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 5px 8px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffffc4; color: #475569; text-align: left; cursor: pointer; }
 .unit-chapter-tab[aria-selected=true] { background: #2c3e50; border-color: #a9cce3; color: #fff; }
 .unit-chapter-tab small { font: 800 10.5px/1.1 var(--mt-font-body); }

@@ -161,9 +161,9 @@ export const ApparatusIonMembrane = () => (
     <Arrow x1={140} y1={130} x2={204} y2={130} w={3} head={10} />
     <T x={170} y={158} s={11} halo>Cl^(−)・OH^(−)</T>
     <T x={170} y={173} s={11} halo>不通過 ✕</T>
-    <T x={4} y={94} s={10.5} a="start">うすいNaCl水</T>
+    <T x={4} y={82} s={10.5} a="start">うすいNaCl水</T>
     <Arrow x1={62} y1={102} x2={32} y2={102} />
-    <T x={336} y={94} s={10.5} a="end">濃いNaOH水</T>
+    <T x={336} y={82} s={10.5} a="end">濃いNaOH水</T>
     <Arrow x1={278} y1={102} x2={310} y2={102} />
     <T x={30} y={180} s={10.5}>飽和</T>
     <T x={30} y={194} s={10.5}>NaCl水</T>
