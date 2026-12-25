@@ -20,6 +20,8 @@ import { formatText } from '../utils/textFormatter';
 import { optionCircledMark } from '../utils/questionDisplay';
 import './quiz-compact.css';
 
+const CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
+
 export interface MultipleChoiceControlProps {
   sq: SubQuestion;
   answers: Record<string, string>;
@@ -59,6 +61,8 @@ export interface MultipleChoiceControlProps {
    */
   chemMobileWithFigure?: boolean;
   chemTrackMaterialsMobile?: boolean;
+  /** 選択肢の本文を問題欄に並べる問題：ボタンは①②③④だけにする。 */
+  marksOnly?: boolean;
 }
 
 export function MultipleChoiceControl({
@@ -78,6 +82,7 @@ export function MultipleChoiceControl({
   chemMobileNoFigure,
   chemMobileWithFigure = false,
   chemTrackMaterialsMobile = false,
+  marksOnly = false,
 }: MultipleChoiceControlProps) {
   // Quiz.tsx にあったときの呼び名をそのまま残す（下の JSX を書き換えないため）
   const handleOptionSelect = onSelect;
@@ -108,7 +113,7 @@ export function MultipleChoiceControl({
     */
     // Graphs are shown full-size in the shared material pane on mobile.
     const graphMarksOnly = chemTrackMaterialsMobile && Array.isArray(sq.optionImages);
-    const optionTexts: string[] | undefined = graphMarksOnly ? undefined : chemOptionTexts.get(sq.id);
+    const optionTexts: string[] | undefined = graphMarksOnly || marksOnly ? undefined : chemOptionTexts.get(sq.id);
     /*
       ★図が選択肢そのもの（英語リスニング 第6問 問37）★
       ------------------------------------------------------------------
@@ -186,7 +191,9 @@ export function MultipleChoiceControl({
             `　いま ${(answers[sq.id] || '').split(multiSep as string).filter(Boolean).length} つ選択中`}
         </p>
       )}
-      <div className={`order-1 md:order-none ${optionImages
+      <div data-mc-marks={marksOnly || undefined} className={`order-1 md:order-none ${marksOnly
+        ? `grid gap-2 w-full ${sq.options.length === 4 ? 'grid-cols-4' : 'grid-cols-3'}`
+        : optionImages
         // 図が選択肢：必ず 2×2（見比べて選ぶ問題なので縦1列にしない）
         ? 'grid grid-cols-2 gap-2 w-full'
         : stacked
@@ -229,7 +236,7 @@ export function MultipleChoiceControl({
           const strikeAnimating = struck && justStruck === `${sq.id}\u0000${opt}`;
           const body = optionTexts?.[optIdx];
           // 丸文字（①②③…）。既に丸数字を持つ選択肢には付けない（実測 321件）。
-          const optionMark = body ? '' : optionCircledMark(opt, optIdx);
+          const optionMark = body || marksOnly ? '' : optionCircledMark(opt, optIdx);
           return (
             <button
               key={opt}
@@ -239,7 +246,7 @@ export function MultipleChoiceControl({
               aria-disabled={struck}
               // 見た目（斜線・グレー）に頼らず、状態を言葉でも伝える。
               // 「今どの状態か視覚情報だけで判断させない」ためのラベル。
-              aria-label={`${opt}${body ? ` ${body}` : ''}／${
+              aria-label={`${marksOnly ? `選択肢${CIRCLED[optIdx]}` : opt}${body ? ` ${body}` : ''}／${
                 struck ? '消去済み。タップで元に戻します' : isSelected ? '選択中。タップで斜線を引きます' : '未選択'
               }`}
               title={struck ? '消去済み（タップで元に戻す／長押しでまとめて戻す）' : undefined}
@@ -362,7 +369,9 @@ export function MultipleChoiceControl({
                     : 'bg-white text-[#2C3E50] border-[#E6DCC6] hover:border-[#E5B93C]/60 hover:bg-[#FFFCF3]'
                 }`}
             >
-              {optionImages ? (
+              {marksOnly ? (
+                <span className="crq-mark">{CIRCLED[optIdx]}</span>
+              ) : optionImages ? (
                 // 図が選択肢：左上にマーク、下に図。図はセルの幅いっぱいに広げる。
                 <>
                   <span className={`self-start rounded-md px-1.5 text-[14px] font-bold leading-6 ${

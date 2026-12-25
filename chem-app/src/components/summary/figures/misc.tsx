@@ -24,7 +24,7 @@ export function Arrhenius() {
   );
   return (
     <Card>
-      <Note lines={['水に入れると電離してイオンに分かれる', '→水素イオンができる＝{酸}', '→水酸化イオンができる＝{塩基}']} />
+      <Note lines={['水に入れると電離してイオンに分かれる', '→水素イオンができる＝{酸}', '→水酸化物イオンができる＝{塩基}']} />
       {line('H－Cl', 'H^(＋)', 'Cl^(－)')}
       {line('Na－OH', 'Na^(＋)', 'OH^(－)')}
     </Card>
@@ -41,7 +41,7 @@ export function Bronsted() {
         <span style={{ textAlign: 'center', lineHeight: 1.35 }}>
           <Box><Rich s={from} /></Box>
           <br />
-          酸を与える<br />（酸）
+          <Rich s="H^(+)" />を与える<br />（酸）
         </span>
         <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', fontWeight: 700, color: '#BE123C', lineHeight: 1.1 }}>
           <Rich s="H^(+)" />
@@ -50,7 +50,7 @@ export function Bronsted() {
         <span style={{ textAlign: 'center', lineHeight: 1.35 }}>
           <Box><Rich s={to} /></Box>
           <br />
-          酸を受け取る<br />（塩基）
+          <Rich s="H^(+)" />を受け取る<br />（塩基）
         </span>
       </div>
     </div>

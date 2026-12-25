@@ -153,6 +153,24 @@ export function T({ x, y, children, s = 13, a = 'middle', b, color = C.ink, stri
   let cx = start;
   return (
     <g>
+      {/* 白フチは先にまとめて敷く（上付き文字のフチが直前の字を欠けさせないように） */}
+      {halo && segs.map((g, i) => (
+        <text
+          key={`h${i}`}
+          aria-hidden
+          x={start + segs.slice(0, i).reduce((n, p) => n + p.w, 0)}
+          y={y + (g.v === 'sub' ? s * 0.22 : g.v === 'sup' ? -s * 0.38 : 0)}
+          fontSize={g.v ? s * 0.7 : s}
+          fontWeight={b || g.h ? 700 : 400}
+          fill="#fff"
+          stroke="#fff"
+          strokeWidth={3}
+          textLength={g.w}
+          lengthAdjust="spacingAndGlyphs"
+        >
+          {g.t}
+        </text>
+      ))}
       {segs.map((g, i) => {
         const at = cx;
         cx += g.w;
@@ -165,7 +183,6 @@ export function T({ x, y, children, s = 13, a = 'middle', b, color = C.ink, stri
             fill={color}
             textLength={g.w}
             lengthAdjust="spacingAndGlyphs"
-            {...(halo ? { stroke: '#fff', strokeWidth: 3, paintOrder: 'stroke' } : {})}
           >
             {g.t}
           </text>

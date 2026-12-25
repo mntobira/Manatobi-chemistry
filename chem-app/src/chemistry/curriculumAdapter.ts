@@ -1,4 +1,5 @@
 import type { Chapter, Part, Problem, SubQuestion } from '../types/curriculum';
+import { LECTURE_STEM_IDS } from './lectureStems';
 import { SQ_BODY_MARK, SQ_MARK } from '../utils/explanationFormat';
 import { CHEM_COURSES, type ChemCourseId } from './config';
 import type { ChemChapterSpec, ChemDifficultyLevel, ChemProblemSpec, ChemSubItem } from './types';
@@ -130,9 +131,16 @@ function enrichDistractorWhy(
   choiceText: string,
   isCorrect: boolean,
   printRule: string,
+  explicitRule: boolean,
+  explanation: string,
 ): string {
   const trimmed = rawWhy.trim();
   if (trimmed.length >= 22) return trimmed;
+  // 言葉の当てはめで作った鉄則は内容がずれることがあるので、理由には解説の1文を添える
+  if (!explicitRule) {
+    const first = explanation.split(/(?<=。)|\n/)[0]!.trim();
+    return isCorrect ? `${trimmed}（${first}）` : `${trimmed}（「${choiceText}」は条件に合わない。${first}）`;
+  }
   const cleanRule = printRule.replace(/^【[^】]+】/, '').trim();
   if (isCorrect) {
     return `${trimmed}（鉄則：${cleanRule}）`;
@@ -173,7 +181,7 @@ function toSubQuestion(
     },
     distractors: sub.reasons.map((why, index) => ({
       no: index + 1,
-      why: enrichDistractorWhy(why, sub.choices[index] ?? '', isCorrectIndex(sub, index), printRule),
+      why: enrichDistractorWhy(why, sub.choices[index] ?? '', isCorrectIndex(sub, index), printRule, Boolean(sub.printRule?.trim()), sub.explanation),
     })),
   };
 }
@@ -198,7 +206,8 @@ export function chemProblemToCurriculum(
     title: spec.title,
     category: FORMAT_LABELS[spec.format],
     // 問題の見出し（【完答】など）は問題文に混ぜず、管理用の title に分離する。
-    text: spec.stem,
+    // 解くのに不要な前置きは画面に出さない（元データの stem は残す）
+    text: LECTURE_STEM_IDS.has(spec.id) ? '' : spec.stem,
     isChemistryProblem: true,
     ...(spec.imageUrl ? { imageUrl: spec.imageUrl, imageCaption: spec.imageCaption } : {}),
     ...(chemFigures ? { chemFigures } : {}),

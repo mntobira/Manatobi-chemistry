@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { PrintExcerpt } from './explanation/PrintExcerpt';
 import {
   ArrowLeft,
   Bookmark,
@@ -13,7 +14,7 @@ import {
   Gauge,
   Gift,
   History,
-  KeyRound,
+
   LayoutGrid,
   NotebookPen,
   Pause,
@@ -1893,18 +1894,7 @@ export function ChemMockExam({
                       ];
                 return (
                   <>
-                    {printRule && (
-                      <div
-                        data-print-rule
-                        className="rounded-xl border-2 border-amber-300 bg-amber-50/80 p-3 text-xs leading-relaxed shadow-2xs"
-                      >
-                        <strong className="flex items-center gap-1.5 font-black text-amber-950 mb-1">
-                          <KeyRound size={14} className="text-amber-700 shrink-0" aria-hidden="true" />
-                          <span>プリントの解法鉄則（1行の型）</span>
-                        </strong>
-                        <p className="font-bold text-slate-900">{formatText(printRule)}</p>
-                      </div>
-                    )}
+                    <PrintExcerpt query={{ theme: item.skill, key: multiCorrectText(item), body: `${item.stem ?? ''} ${item.explanation}` }} />
                     {resolvedSteps.length > 0 && (
                       <div className="rounded-xl border border-teal-200/90 bg-teal-50/40 p-3 text-xs leading-relaxed">
                         <strong className="block font-extrabold text-teal-900 mb-1.5">【正解までの道すじ（ステップ解法）】</strong>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { PrintExcerpt, chapterIdOf, excerptQuery } from './PrintExcerpt';
 import { BookOpen, CheckCircle2, ChevronDown, Circle, KeyRound, XCircle } from 'lucide-react';
 import { formatText } from '../../utils/textFormatter';
 import { isAnswerCorrect } from '../../utils/answerJudge';
@@ -150,7 +151,6 @@ export function ChemCompactAnswers({
                                       const open = openExplanationBySq[sq.id] ?? (pcChem || Boolean(autoOpenMobile));
                                       const sqIdx = (question?.subQuestions || []).indexOf(sq);
                                       const marker = answerCardMarker(sq, sqIdx < 0 ? 0 : sqIdx, question);
-                                      const printRule = sq.detailedExplanation?.printRule;
                                       const theme = sq.detailedExplanation?.theme;
                                       const steps: string[] = sq.detailedExplanation?.steps || [];
                                       return (
@@ -162,21 +162,8 @@ export function ChemCompactAnswers({
                                           </button>
                                           {open && (
                                             <div className={`lx-fold-body space-y-2.5 ${explBodyBaseClass}`}>
-                                              {printRule && (
-                                                <div
-                                                  data-print-rule
-                                                  className="rounded-xl border-2 border-amber-300 bg-amber-50/85 px-3 py-2 text-xs leading-relaxed shadow-2xs"
-                                                >
-                                                  <div className="mb-0.5 flex items-center gap-1.5 font-black text-amber-950">
-                                                    <KeyRound size={14} className="shrink-0 text-amber-700" aria-hidden="true" />
-                                                    <span>プリントの解法鉄則（1行の型）</span>
-                                                  </div>
-                                                  <p className="font-bold text-slate-900">
-                                                    {formatText(printRule, [], { prose: isEnglishChapter })}
-                                                  </p>
-                                                </div>
-                                              )}
-                                              {theme && !printRule && (
+                                              <PrintExcerpt query={excerptQuery(sq)} chapterId={chapterIdOf(question.id)} />
+                                              {theme && (
                                                 <p className="lx-core">
                                                   <KeyRound size={14} aria-hidden="true" />
                                                   {formatText(theme, [], { prose: isEnglishChapter })}
@@ -211,7 +198,7 @@ export function ChemCompactAnswers({
                                                     />
                                                   </div>
                                                 )
-                                                : !theme && !printRule && (
+                                                : !theme && (
                                                   <p className="text-xs text-gray-500">この問の解説は下の「共通ポイント」にまとめています。</p>
                                                 )}
                                             </div>

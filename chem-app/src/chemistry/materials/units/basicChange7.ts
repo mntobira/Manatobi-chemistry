@@ -361,7 +361,7 @@ export const BASIC_CHANGE_UNITS_7: readonly ChemChapterSpec[] = [
           {
             id: 'chem_basic_change_ch23_p1_q2',
             label: '問2',
-            prompt: '過酸化水素 H₂O₂ および二酸化硫黄 SO₂ が関わる次の4つの反応 ア〜エ のうち、下線部の物質が「還元剤」としてはたらいているものをすべて選んだ組合せとして正しいものを①〜④から選べ。\nア：2KI + H₂O₂（下線）+ H₂SO₄ → I₂ + K₂SO₄ + 2H₂O\nイ：2KMnO₄ + 5H₂O₂（下線）+ 3H₂SO₄ → 2MnSO₄ + 5O₂ + K₂SO₄ + 8H₂O\nウ：SO₂（下線）+ 2H₂S → 3S + 2H₂O\nエ：SO₂（下線）+ I₂ + 2H₂O → H₂SO₄ + 2HI',
+            prompt: '過酸化水素 H₂O₂ および二酸化硫黄 SO₂ が関わる次の4つの反応 ア〜エ のうち、下線部の物質が「還元剤」としてはたらいているものをすべて選んだ組合せとして正しいものを①〜④から選べ。\nア：2KI + <u>H₂O₂</u>+ H₂SO₄ → I₂ + K₂SO₄ + 2H₂O\nイ：2KMnO₄ + 5<u>H₂O₂</u>+ 3H₂SO₄ → 2MnSO₄ + 5O₂ + K₂SO₄ + 8H₂O\nウ：<u>SO₂</u>+ 2H₂S → 3S + 2H₂O\nエ：<u>SO₂</u>+ I₂ + 2H₂O → H₂SO₄ + 2HI',
             choices: [
               'ア と ウ',
               'イ と エ',

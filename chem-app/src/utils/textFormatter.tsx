@@ -8,6 +8,7 @@ import {
   isUnitToken,
   normalizeScientificScripts,
 } from './mathNotation';
+import { stackFractions } from './stackFractions';
 
 // 数学記法エンジンは mathNotation.ts へ移した。外向きの名前は変えない。
 export { convertMathNotation } from './mathNotation';
@@ -270,7 +271,7 @@ export function formatText(
     「解 答」の pill だけセリフ体（KaTeX_Main）になっていた。
     詳しい経緯は extractTags の説明を参照。
   */
-  const { text: withoutTags, tags: rawTags } = extractTags(text);
+  const { text: withoutTags, tags: rawTags } = extractTags(prose || mathContext ? text : stackFractions(text));
 
   /*
     ★**…** を <strong> にする★
@@ -429,10 +430,10 @@ export function formatText(
     if (token.match(/^<\/?[a-z][a-z0-9]*[^>]*>$/i)) {
       // Replace <u> with our styled version (marker-like UI)
       if (token.toLowerCase() === '<u>') {
-        return '<span class="bg-gradient-to-t from-[#F9E79F] to-transparent bg-[length:100%_40%] bg-bottom bg-no-repeat font-bold px-1">';
+        return '<u class="underline decoration-2 underline-offset-4">';
       }
       if (token.toLowerCase() === '</u>') {
-        return '</span>';
+        return '</u>';
       }
       if (token.toLowerCase() === '<hl>') {
         return '<mark class="bg-yellow-200 text-gray-900 rounded-sm px-1 shadow-sm font-bold mx-0.5 transition-colors">';

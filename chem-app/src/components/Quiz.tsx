@@ -463,8 +463,9 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
    * 選択肢が用意できない設問だけは、スマホでも入力のままにする。
    */
 
-  const renderMultipleChoiceControl = (sq: SubQuestion) => (
+  const renderMultipleChoiceControl = (sq: SubQuestion, opts?: { marksOnly?: boolean }) => (
     <MultipleChoiceControl
+      marksOnly={opts?.marksOnly}
       sq={sq}
       answers={answers}
       onSelect={handleOptionSelect}

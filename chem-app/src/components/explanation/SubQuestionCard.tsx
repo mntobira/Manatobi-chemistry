@@ -1,4 +1,5 @@
 import React from 'react';
+import { PrintExcerpt, chapterIdOf, excerptQuery } from './PrintExcerpt';
 import { AlertCircle, BookOpen, CheckCircle2, ChevronDown, Circle, KeyRound, Target, XCircle } from 'lucide-react';
 import { formatText } from '../../utils/textFormatter';
 import { answerCardMarker } from '../../utils/questionDisplay';
@@ -65,21 +66,8 @@ export function renderSubQuestionCard(ctx: SubQuestionCardContext, sq: SubQuesti
 
                         const thinkingBody = hasThinking ? (
                           <div className={`border-t p-4 md:p-5 space-y-4 ${'border-amber-200 bg-amber-50/40'}`}>
-                            {sq.detailedExplanation?.printRule && (
-                              <div
-                                data-print-rule
-                                className="rounded-xl border-2 border-amber-300 bg-amber-50/90 p-3 shadow-2xs"
-                              >
-                                <h5 className="font-black mb-1 flex items-center gap-1.5 text-amber-950 text-xs md:text-sm">
-                                  <KeyRound size={15} className="text-amber-700 shrink-0" />
-                                  <span>プリントの解法鉄則（1行の型）</span>
-                                </h5>
-                                <p className="font-bold leading-relaxed text-slate-900 text-xs md:text-sm">
-                                  {formatText(sq.detailedExplanation.printRule)}
-                                </p>
-                              </div>
-                            )}
-                            {sq.detailedExplanation?.theme && !sq.detailedExplanation?.printRule && (
+                            <PrintExcerpt query={excerptQuery(sq)} chapterId={chapterIdOf(question.id)} />
+                            {sq.detailedExplanation?.theme && (
                               <div>
                                 <h5 className={`font-bold mb-1.5 flex items-center gap-1.5 ${'text-amber-700'}`}>
                                   <KeyRound size={15} />
@@ -185,18 +173,6 @@ export function renderSubQuestionCard(ctx: SubQuestionCardContext, sq: SubQuesti
                             </div>
 
                             <div className={`border-t p-2.5 space-y-2 ${'bg-white border-gray-200'}`}>
-                              {!thinkingOpen && sq.detailedExplanation?.printRule && (
-                                <div
-                                  data-print-rule-compact
-                                  className="rounded-lg border border-amber-300 bg-amber-50/85 px-3 py-2 text-xs leading-relaxed text-slate-900"
-                                >
-                                  <span className="mr-1.5 inline-flex items-center gap-1 font-black text-amber-900">
-                                    <KeyRound size={13} className="inline text-amber-700" />
-                                    鉄則:
-                                  </span>
-                                  <span className="font-bold">{formatText(sq.detailedExplanation.printRule)}</span>
-                                </div>
-                              )}
                               <button
                                 type="button"
                                 onClick={() => setOpenExplanationBySq(prev => ({ ...prev, [sq.id]: !explanationOpen }))}

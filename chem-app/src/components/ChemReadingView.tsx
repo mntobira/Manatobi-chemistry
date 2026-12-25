@@ -26,7 +26,7 @@ import { FigureCarousel } from './ChemMaterials';
 export interface ChemReadingViewProps {
   currentQuestion: Problem;
   answers: Record<string, string | string[]>;
-  renderMultipleChoiceControl: (sq: SubQuestion) => React.ReactNode;
+  renderMultipleChoiceControl: (sq: SubQuestion, opts?: { marksOnly?: boolean }) => React.ReactNode;
   canGoPrevious: boolean;
   handlePrevious: () => void;
   handleNext: () => void;
@@ -118,6 +118,14 @@ export function isInlineLead(parts: ChemParts): boolean {
     parts.figs.length === 0 &&
     leadProse(parts).length <= INLINE_LEAD_MAX
   );
+}
+
+const CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
+/** 表示幅（全角=2）がこれを超える選択肢がある問題は、本文を問題欄に並べてボタンは番号だけにする */
+const LONG_CHOICE_WIDTH = 36;
+export function listsChoicesInStem(sq: SubQuestion | undefined): boolean {
+  if (!sq?.optionTexts || sq.optionImages || sq.optionTexts.length !== sq.options.length) return false;
+  return sq.optionTexts.some(t => [...t].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e7f ? 2 : 1), 0) > LONG_CHOICE_WIDTH);
 }
 
 export function ChemReadingView({
@@ -228,6 +236,7 @@ export function ChemReadingView({
 
   const markers = subs.map((sq, i) => answerCardMarker(sq, i, currentQuestion));
   const sub = subs[page - 1];
+  const inStem = listsChoicesInStem(sub);
   const hasAnswer = (sq: SubQuestion) => {
     const a = answers[sq.id];
     return Array.isArray(a) ? a.length > 0 : Boolean(a);
@@ -288,7 +297,7 @@ export function ChemReadingView({
             </>
           )}
           {sub && (
-            <div className="crq-q" key={sub.id} ref={qRef}>
+            <div className="crq-q" key={sub.id} ref={qRef} data-marks={inStem ? '' : undefined}>
               <div className="crq-stem">
                 {inlineLead && leadProse(parts) && (
                   <div className="crq-lead">
@@ -299,8 +308,15 @@ export function ChemReadingView({
                   <span className="crq-qno">{markers[page - 1] || `問${page}`}</span>
                   <span>{prompt ? formatText(prompt) : '正しいものを選べ。'}</span>
                 </p>
+                {inStem && (
+                  <ol className="crq-opts" data-crq-opts>
+                    {sub.optionTexts!.map((t, i) => (
+                      <li key={i}><b>{CIRCLED[i]}</b><span>{formatText(t)}</span></li>
+                    ))}
+                  </ol>
+                )}
               </div>
-              <div className="crq-choices" data-crq-choices>{renderMultipleChoiceControl(sub)}</div>
+              <div className="crq-choices" data-crq-choices>{renderMultipleChoiceControl(sub, { marksOnly: inStem })}</div>
             </div>
           )}
         </div>
