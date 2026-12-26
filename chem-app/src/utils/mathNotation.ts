@@ -56,6 +56,10 @@ const SUPERSCRIPT_CHAR_MAP: Record<string, string> = {
 /** Unicode / TeX風の添字を semantic HTML に統一し、フォントに依存せず上下配置する。 */
 export function normalizeScientificScripts(text: string) {
   return text
+    // P_N₂O₄ のように添字が化学式のときは、式全体を1段下げる。
+    .replace(/([A-Za-z])_([A-Z][A-Za-z]*[₀-₉][A-Za-z₀-₉]*)/g, `$1<sub class="${SUBSCRIPT_CLASS}">$2</sub>`)
+    // H_{2n+2}・I_{k+1} は波括弧の中身をまとめて下げる（下の数字だけの規則より先に処理する）。
+    .replace(/([A-Za-z0-9)\]])_\{([^{}]{1,12})\}/g, `$1<sub class="${SUBSCRIPT_CLASS}">$2</sub>`)
     .replace(/[₀₁₂₃₄₅₆₇₈₉]+/g, (value) =>
       `<sub class="${SUBSCRIPT_CLASS}">${[...value].map((char) => SUBSCRIPT_CHAR_MAP[char]).join('')}</sub>`
     )
@@ -70,6 +74,25 @@ export function normalizeScientificScripts(text: string) {
     //   Cl−・e−・NO3− → 電荷なので変換する
     //   C−H・O−H・N−H → 構造式の結合線なので変換しない（直後が英大文字なら除外）
     .replace(/([A-Za-z][A-Za-z]?[0-9]*)\u2212(?![A-Za-z0-9(])/g, '$1-');
+}
+
+/**
+ * V_c・N_A・P_理想・)_n のような「英字・日本語の添字」を下付きにする。
+ *
+ * 分数の規則（formatText）は V_A/T_A を「_」のまま見て縦書き分数にするので、
+ * これは分数を組み終えた後に呼ぶ。タグの中（class など）は書き換えない。
+ */
+export function convertNamedSubscripts(html: string) {
+  if (!html.includes('_')) return html;
+  return html
+    .split(/(<!--[\s\S]*?-->|<\/?[a-z][a-z0-9]*[^>]*>)/gi)
+    .map((token, index) => (index % 2 === 1 ? token : token.replace(
+      // 土台が英字のときは1〜2文字の記号だけ（pass_cnt のような単語は変えない）。
+      // C_nH… は n だけが添字で、H は次の元素。
+      /((?<![A-Za-z]{2})[A-Za-z]|[)\]])_([nmxy](?=[A-Z])|[A-Za-z]+|[\u4e00-\u9fff々ァ-ヺー]+)/g,
+      `$1<sub class="${SUBSCRIPT_CLASS}">$2</sub>`,
+    )))
+    .join('');
 }
 
 // ===================================================================

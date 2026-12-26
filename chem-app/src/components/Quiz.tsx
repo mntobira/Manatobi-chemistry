@@ -35,10 +35,12 @@ import { ExplanationScreen } from './ExplanationScreen';
 import { ChemBriefing } from './ChemBriefing';
 import { ChemSummaryPrint } from './ChemSummaryPrint';
 import { chapterHasSummary } from '../chemistry/summaryPrintMap';
+import { shouldSkipBriefing } from '../utils/briefingSkip';
 import { readReviewFocus } from '../utils/reviewFocus';
 import { QuizEmptyState } from './QuizEmptyState';
 // 「解答と解説を見る」を押した瞬間の採点処理（137行）は utils/quizScoring.ts へ
 import { createScoreCurrentQuestion } from '../utils/quizScoring';
+import { stepScoreKey } from '../utils/chemSteps';
 import { createQuizFocusActions, createQuizStepActions } from '../utils/quizNavigationActions';
 import { QuizTimerBar } from './QuizTimerBar';
 import { calcQuestionTimeLimit, type ScoreBreakdown } from '../utils/scoring';
@@ -624,7 +626,8 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
       const focus = readReviewFocus();
       const isRetryWrong = !!focus && focus.chapterId === chapter.id;
       const hasProgress = currentQuestionIndex > 0 || Object.keys(answers).length > 0;
-      if (!isRetryWrong && !hasProgress) {
+      // まとめプリント一覧で読んだ直後は、同じプリントを続けて出さない
+      if (!isRetryWrong && !hasProgress && !shouldSkipBriefing(chapter.id)) {
         setShowingBriefing(true);
       }
     }
@@ -670,7 +673,13 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
   });
 
   // 次へ／前へ（採点 → 解説 → 次の問 → 次の回 → 結果）と章の送信は utils/quizNavigationActions.ts（フックなし）
+  const stepSubs = activeStepSubs?.length ? activeStepSubs : activeStepSub ? [activeStepSub] : [];
+  const alreadyScored = !!currentQuestion && (perStep && activeStepSub
+    ? !!run.perStep?.[stepScoreKey(currentQuestion.id, activeStepSub.id)]
+    : !!run.perQuestion[currentQuestion.id]);
+  const submittingSubs = alreadyScored ? [] : perStep && activeStepSub ? stepSubs : currentQuestion?.subQuestions ?? [];
   const { handleNext, handlePrevious } = createQuizStepActions({
+    submittingSubs,
     chapter, mode, isGuest, questions, answers, questionRange, rangeStart, rangeEnd,
     currentQuestionIndex, perStep, isLastStep, isLastQuestion, safeStepIndex, showingExplanation,
     scoreCurrentQuestionIfNeeded, setScoreAnimationData, setShowScoreAnimation, setShowingExplanation,

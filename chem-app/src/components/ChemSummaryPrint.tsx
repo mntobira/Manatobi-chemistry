@@ -37,6 +37,10 @@ export interface ChemSummaryPrintProps {
   onStart: () => void;
   /** 問題中・解説中から開いたオーバーレイ表示か */
   isOverlay?: boolean;
+  /** 戻るボタンの読み上げ名・下の主ボタンの文言・検索した言葉（まとめプリント一覧から開くとき） */
+  exitLabel?: string;
+  startLabel?: string;
+  focusText?: string;
 }
 
 function ChemSummarySheetLegacy({
@@ -47,6 +51,8 @@ function ChemSummarySheetLegacy({
   onReturnToBattle,
   onStart,
   isOverlay = false,
+  exitLabel = '単元選択に戻る',
+  startLabel,
 }: ChemSummaryPrintProps) {
   const sheet = chapter.summarySheet;
   const cleanUnitTitle = chapter.abstractTitle.replace(/（大問\d+題・計\d+問）$/, '');
@@ -95,8 +101,8 @@ function ChemSummarySheetLegacy({
               <button
                 type="button"
                 onClick={onExit}
-                title="単元選択に戻る"
-                aria-label="単元選択に戻る"
+                title={exitLabel}
+                aria-label={exitLabel}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-amber-100/60"
               >
                 <ArrowLeft size={18} aria-hidden="true" />
@@ -104,7 +110,7 @@ function ChemSummarySheetLegacy({
             ) : null}
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#2C3E50] px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide text-white">
+                <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#2C3E50] px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide text-white">
                   <BookOpenCheck size={12} aria-hidden="true" />
                   まとめプリント
                 </span>
@@ -112,7 +118,7 @@ function ChemSummarySheetLegacy({
                   {chapter.realTitle}
                 </span>
               </div>
-              <h2 className="mt-0.5 truncate text-[15px] font-extrabold leading-tight text-[#1B2631] md:text-lg">
+              <h2 className="mt-0.5 line-clamp-2 text-[15px] font-extrabold leading-tight text-[#1B2631] md:text-lg">
                 {cleanUnitTitle}
               </h2>
             </div>
@@ -339,7 +345,7 @@ function ChemSummarySheetLegacy({
             <span>
               {isOverlay
                 ? '問題・解説にもどる'
-                : `確認問題へ進む（全${subQuestionCount}問）`}
+                : (startLabel ?? `確認問題へ進む（全${subQuestionCount}問）`)}
             </span>
             <ChevronRight size={17} className="stroke-[2.5]" aria-hidden="true" />
           </button>

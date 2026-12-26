@@ -21,6 +21,7 @@ import { readJsonArray, safeRemoveItem } from '../utils/safeLocalStorage';
 import { safeSetItem } from '../utils/storageGuard';
 import { confirmAction, notify } from '../utils/dialog';
 import { completedKey } from '../utils/userStorageKeys';
+import { setBriefingSkip } from '../utils/briefingSkip';
 import { quizAnswersKey, quizDoneKey, quizRunKey, quizExplKey, quizIndexKey, quizStepKey } from '../utils/quizStorageKeys';
 import { resolveBattlePractice } from '../utils/battlePracticeBridge';
 import type { QuizRange } from './useAppPersistence';
@@ -64,6 +65,7 @@ export function useQuizLaunch({
   ) => {
     // 通常の演習を始めるときは、復習ノートの「間違えた小問だけ」の絞り込みを外す（復習ノートからは後で付け直す）
     setReviewFocus(null);
+    setBriefingSkip(null);
     setSelectedChapterId(chapterId);
     setQuizRange(range);
     setAppState('quiz');

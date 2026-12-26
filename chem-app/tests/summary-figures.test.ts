@@ -1,25 +1,22 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { applyFigures } from '../src/components/summary/figures/apply';
+import { FIGURE_IDS } from '../src/components/summary/figures/registry';
 import { breakCost, splitTableRows } from '../src/chemistry/summaryPaginate';
 import type { SummaryBlock } from '../src/chemistry/summaryPrint.types';
 
 const dir = new URL('../src/chemistry/summaryPrint/units/', import.meta.url);
-const figuresDir = new URL('../src/components/summary/figures/', import.meta.url);
 const load = (id: string): SummaryBlock[] => JSON.parse(readFileSync(new URL(`${id}.json`, dir), 'utf8')).blocks;
 const para = (t: string, h?: 'sec'): SummaryBlock => ({ t: 'p', r: [{ t, sz: 12 }], msz: 12, h });
 
 describe('まとめプリントの図の差し替え', () => {
-  it('差し替え先の図はすべて登録されている', () => {
-    const src = readdirSync(figuresDir).filter(f => f.endsWith('.tsx'))
-      .map(f => readFileSync(new URL(f, figuresDir), 'utf8'))
-      .join('\n');
-    const names = new Set([...src.matchAll(/export (?:function|const) (\w+)/g)].map(m => m[1]).concat('DownArrow'));
+  it('使っている図は、すべて画面の図の一覧に登録されている', () => {
+    // ソースの export を数えるだけだと、registry.tsx の読み込み漏れ（図が空白になる）を見逃す
     const used = readdirSync(dir).flatMap(f => [
       ...JSON.stringify(applyFigures(f.replace('.json', ''), load(f.replace('.json', '')))).matchAll(/"fig":"(\w+)"/g),
-    ].map(m => m[1]));
+    ].map(m => `${f}:${m[1]}`));
     expect(used.length).toBeGreaterThan(0);
-    expect(used.filter(n => !names.has(n))).toEqual([]);
+    expect(used.filter(u => !FIGURE_IDS.has(u.split(':')[1]))).toEqual([]);
   });
 
   it('無機の貼り付け画像は、すべてアプリの図に置き換わる', () => {

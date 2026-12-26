@@ -7,20 +7,13 @@ import { DoorMascot } from './DoorMascot';
 import { subjectTheme } from '../data/subjectTheme';
 import type { Chapter, Problem } from '../types/curriculum';
 import { problemKey, readSolvedMap } from '../utils/progress';
-import {
-  quizAnswersKey,
-  quizDoneKey,
-  quizExplKey,
-  quizIndexKey,
-  quizRunKey,
-} from '../utils/quizStorageKeys';
+import { readQuizResume } from '../utils/quizResume';
 import { auth } from '../firebase';
 import { buildUnitSections } from '../data/unitSections';
 import { UnitCard } from './UnitCard';
 import './unit-select.css';
 import { accuracyOf, readUnitStats } from '../utils/unitStats';
 import { isStageCleared, readStageRecords, stageKey } from '../utils/stageRecords';
-import { safeGetItem, safeParseJson } from '../utils/safeLocalStorage';
 import { getChapterGroups, splitTabTitle } from '../utils/chapterGroups';
 
 /** 問ごとの一覧に出す「何を問う問題か」の1行 */
@@ -280,28 +273,8 @@ export function ChapterSelection({
             <div className="chapter-route-list unit-card-list xl:!grid-cols-2">
               {orderedChapters.map((chapter, routeIndex) => {
                 const questions = mode === 'mini_test' ? chapter.miniTest || [] : chapter.practiceProblems || [];
-                const hasQuestions = questions.length > 0;
-                const savedIndex = Math.max(
-                  0,
-                  Math.min(
-                    questions.length - 1,
-                    parseInt(safeGetItem(quizIndexKey(chapter.id, mode)) || '0', 10) || 0,
-                  ),
-                );
-                const explOpen = safeGetItem(quizExplKey(chapter.id, mode)) === 'true';
-                const hasRun = !!safeGetItem(quizRunKey(chapter.id, mode));
-                // 最後まで解いた（結果まで見た／最後の問題の解説まで開いた）ら「続きから」は出さない
-                const finished =
-                  hasQuestions &&
-                  (safeGetItem(quizDoneKey(chapter.id, mode)) === '1' || (explOpen && savedIndex === questions.length - 1));
-                const hasSavedProgress =
-                  hasQuestions &&
-                  !finished &&
-                  (savedIndex > 0 ||
-                    explOpen ||
-                    hasRun ||
-                    Object.keys(safeParseJson<object>(safeGetItem(quizAnswersKey(chapter.id, mode)), {}) ?? {})
-                      .length > 0);
+                // 途中かどうかの判定は utils/quizResume.ts（まとめプリント一覧と共通）
+                const { savedIndex, hasRun, finished, hasSavedProgress } = readQuizResume(chapter.id, mode, questions.length);
                 const solvedCount = questions.filter(q => solvedMap[problemKey(chapter.id, q.id)]).length;
                 const stat = unitStats[chapter.id];
                 const stage = stageRecords[stageKey(chapter.id)];

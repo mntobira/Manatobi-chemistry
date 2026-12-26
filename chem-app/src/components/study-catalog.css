@@ -371,3 +371,10 @@
   :root .sc-page .sc-chem-list .sc-card:not([data-has-kicker]) { min-height: 72px; }
   .sc-chem-list .sc-card:not([data-has-kicker]) .sc-title strong { font-size: 16px; }
 }
+
+/* まとめプリント一覧への入口（見出しの右）。カードの並びは動かさない */
+.sc-head > .sc-library { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px; border: 1.5px solid #e3c77f; border-radius: 999px; background: #fdf4de; color: #6d4c1f; font: 800 13px/1 var(--mt-font-body); box-shadow: 0 2px 0 #d7b865; white-space: nowrap; }
+@media (max-width: 360px) {
+  .sc-head > .sc-library { padding: 0 8px; }
+  .sc-head > .sc-library svg { display: none; }
+}

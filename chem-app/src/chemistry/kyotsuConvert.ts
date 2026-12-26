@@ -16,6 +16,8 @@ import type { ChemMockItem, ChemProblemSpec, ChemSubItem } from './types';
 
 const SEP_RE = /[\s\u3000]*／[\s\u3000]*/;
 const LABEL_RE = /^([^：／]{1,30}?)\s*：\s*(.+?)\s*$/;
+/** 1つの欄に「Ⅰ：…　Ⅱ：…」「ア：26, イ：26」と複数の項目が並ぶときの区切り */
+const INNER_SEP_RE = /(?:\u3000+|[,、]\s*)(?=[^\s\u3000,、：]{1,8}：)/;
 
 export function normalizeKyotsuPrompt(prompt: string): string {
   let p = prompt;
@@ -62,6 +64,22 @@ function* product<T>(lists: readonly (readonly T[])[], i = 0, acc: T[] = []): Ge
   }
 }
 
+/** 誤りの欄と正しい欄を項目ごとに比べ、違う項目だけを文にする */
+function describeWrongPart(wrongPart: string, rightPart: string) {
+  const split = (part: string) => part.split(INNER_SEP_RE).map(s => LABEL_RE.exec(s));
+  let wrong = split(wrongPart);
+  let right = split(rightPart);
+  const comparable = wrong.length === right.length
+    && wrong.every((m, i) => m && right[i] && m[1] === right[i]![1]);
+  if (!comparable) {
+    wrong = [LABEL_RE.exec(wrongPart)];
+    right = [LABEL_RE.exec(rightPart)];
+  }
+  return wrong.flatMap((m, i) => (m![2] === right[i]![2]
+    ? []
+    : [`「${m![1]}」は「${m![2]}」ではなく「${right[i]![2]}」が正しい`]));
+}
+
 /** 4 択の「組合せ」設問を 6 択へ。変換できない場合は null */
 export function expandCombinationTo6(sub: ChemSubItem): ChemSubItem | null {
   const prompt = sub.prompt ?? '';
@@ -103,7 +121,7 @@ export function expandCombinationTo6(sub: ChemSubItem): ChemSubItem | null {
   const newChoices = chosen.map(c => c.vals.map((v, i) => partText[i]!.get(v)!).join(sep));
   const newReasons = chosen.map(c => {
     const bad = c.diff
-      .map(i => `「${correct.labels[i]}」は「${c.vals[i]}」ではなく「${correct.vals[i]}」が正しい`)
+      .flatMap(i => describeWrongPart(partText[i]!.get(c.vals[i]!)!, correct.parts[i]!))
       .join('。');
     return `${bad}。組合せ問題は要素が1つでも誤っていれば不正解になるので、この組は成立しない。`;
   });

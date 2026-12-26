@@ -5,9 +5,11 @@ import {
   SUPERSCRIPT_CLASS,
   buildFractionHtml,
   convertMathNotation,
+  convertNamedSubscripts,
   isUnitToken,
   normalizeScientificScripts,
 } from './mathNotation';
+import { isAtomicWeightNote } from './atomicWeightNote';
 import { stackFractions } from './stackFractions';
 
 // 数学記法エンジンは mathNotation.ts へ移した。外向きの名前は変えない。
@@ -348,10 +350,15 @@ export function formatText(
     }
   );
 
+  // V_c・N_A・P_理想 などの「_」を下付きにする（分数を組んだ後でないと分数が崩れる）
+  processedText = convertNamedSubscripts(processedText);
+
   // Replace atomic weight annotations with a smaller inline-block style
   processedText = processedText.replace(
     /([（(][A-Za-z]+[\s ]*[=＝][\s ]*[0-9.]+(?:[、,，\s ]+[A-Za-z]+[\s ]*[=＝][\s ]*[0-9.]+)*[）)])/g,
-    '<span class="text-[0.82em] font-sans text-stone-500 bg-stone-50 border border-stone-200/60 px-2 py-0.5 rounded-lg inline-block my-0.5 font-normal select-none shadow-xs">$1</span>'
+    (note: string) => (isAtomicWeightNote(note)
+      ? `<span class="text-[0.82em] font-sans text-stone-500 bg-stone-50 border border-stone-200/60 px-2 py-0.5 rounded-lg inline-block my-0.5 font-normal select-none shadow-xs">${note}</span>`
+      : note)
   );
 
   // 質量数（同位体）の上付き表記。35Cl / 12C / 26Mg のような「質量数＋元素記号」を ³⁵Cl と描画する。

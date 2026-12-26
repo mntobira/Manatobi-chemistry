@@ -18,6 +18,7 @@ import { ChemCourseSelection } from './components/ChemCourseSelection';
 import { LaunchScreen } from './components/LaunchScreen';
 import { ProfileModal } from './components/ProfileModal';
 import { ModeSelection } from './components/ModeSelection';
+import { setBriefingSkip } from './utils/briefingSkip';
 /*
  * ★単元選択画面も「開いたときに読む」（遅延読み込み）★
  *
@@ -33,6 +34,7 @@ import { ModeSelection } from './components/ModeSelection';
  * それ自体が見た目の変化になるため、あえて足していない。
  */
 const StudyCatalog = React.lazy(() => import('./components/StudyCatalog').then(m => ({ default: m.StudyCatalog })));
+const SummaryLibrary = React.lazy(() => import('./components/SummaryLibrary').then(m => ({ default: m.SummaryLibrary })));
 const ChemLabWriting = React.lazy(() => import('./components/ChemLabWriting').then(module => ({ default: module.ChemLabWriting })));
 const ChemMockExam = React.lazy(() => import('./components/ChemMockExam').then(module => ({ default: module.ChemMockExam })));
 const ChemPastAnalysisStudio = React.lazy(() => import('./components/ChemPastAnalysisStudio').then(module => ({ default: module.ChemPastAnalysisStudio })));
@@ -302,7 +304,7 @@ export default function App() {
    * 単元一覧の「戻る」の行き先。固めるページから英文法の演習に入ったときは固めるページへ戻す
    * （ホームへ飛ばすと、どこから来たのか分からなくなる）。
    */
-  const [chaptersBackTo, setChaptersBackTo] = useState<'home' | 'foundation' | 'study'>('home');
+  const [chaptersBackTo, setChaptersBackTo] = useState<'home' | 'foundation' | 'study' | 'summary_library'>('home');
   /** 科目を切り替えて、その科目の単元一覧を開く（固めるページから使う） */
   const openSubjectUnits = (subject: SubjectId, from: 'home' | 'foundation' | 'study') => {
     if (!isSubjectEnabled(subject)) return;
@@ -702,8 +704,8 @@ export default function App() {
                   }}
                   onOpenWriting={(taskKey) => { setWritingInitialTaskKey(taskKey); setWritingBackTo('chapters'); setAppState('writing'); }}
                   onOpenPastAnalysis={(tab) => { setPastAnalysisTab(tab ?? 'traps'); setPastAnalysisBackTo('chapters'); setAppState('past_analysis'); }}
-                  onBack={() => setAppState(chaptersBackTo === 'study' ? 'study' : chaptersBackTo === 'foundation' ? 'foundation' : studyEntry(selectedSubject) === 'chapters' ? 'home' : 'mode_selection')}
-                  backLabel={chaptersBackTo === 'study' ? '演習' : chaptersBackTo === 'foundation' ? '固める' : studyEntry(selectedSubject) === 'chapters' ? 'ホーム' : '学習モード'}
+                  onBack={() => setAppState(chaptersBackTo === 'study' || chaptersBackTo === 'summary_library' || chaptersBackTo === 'foundation' ? chaptersBackTo : studyEntry(selectedSubject) === 'chapters' ? 'home' : 'mode_selection')}
+                  backLabel={chaptersBackTo === 'study' ? '演習' : chaptersBackTo === 'summary_library' ? 'まとめ一覧' : chaptersBackTo === 'foundation' ? '固める' : studyEntry(selectedSubject) === 'chapters' ? 'ホーム' : '学習モード'}
                   rememberedGroup={chapterGroups[selectedSubject]}
                   onGroupChange={(group) => setChapterGroups(prev => ({ ...prev, [selectedSubject]: group }))}
                   subject={selectedSubject}
@@ -753,6 +755,21 @@ export default function App() {
                 onBack={() => setAppState('home')}
                 lastContentId={studyLastContent}
                 progressOf={(subject) => studyProgressOf(subject)}
+                onLibrary={() => setAppState('summary_library')}
+              />
+            </React.Suspense>}
+            {appState === 'summary_library' && <React.Suspense fallback={<ScreenLoading />}>
+              <SummaryLibrary
+                onBack={() => setAppState('study')}
+                onStart={({ course, chapterId, resume, index, skipBriefing, group }) => {
+                  if (!isSubjectEnabled(course)) return;
+                  setSelectedSubject(course);
+                  setAppMode('practice');
+                  setChaptersBackTo('summary_library');
+                  if (group) setChapterGroups(prev => ({ ...prev, [course]: group }));
+                  handleSelectChapter(chapterId, index, resume, null, 'practice');
+                  if (skipBriefing) setBriefingSkip(chapterId);
+                }}
               />
             </React.Suspense>}
             {appState === 'writing' && <React.Suspense fallback={<ScreenLoading />}><ChemLabWriting key={auth.currentUser?.uid || 'guest'} uid={auth.currentUser?.uid || 'guest'} grade={selectedSubject as import('./chemistry/config').ChemCourseId} onGrade={setSelectedSubject} initialTaskKey={writingInitialTaskKey} onBack={() => setAppState(writingBackTo)} /></React.Suspense>}
@@ -829,7 +846,7 @@ export default function App() {
                   // ★「学習」は必ず教科の選択画面（演習する）へ（2026-10-04）★
                   //   以前は「前回の学習画面（英文法の単元一覧など）」に戻していたため、押すたびに出る画面が違い、
                   //   学習画面の中で押しても反応しなかった。いつ押しても同じ入口に着くようにする。
-                  { id: 'study', label: '学習', ariaLabel: '学習画面へ移動', current: appState === 'study', onClick: () => {
+                  { id: 'study', label: '学習', ariaLabel: '学習画面へ移動', current: appState === 'study' || appState === 'summary_library', onClick: () => {
                     setWordbookBackTo('home');
                     navigateMain('study');
                     requestAnimationFrame(() => document.querySelector('.app-shell')?.scrollTo?.({ top: 0 }));

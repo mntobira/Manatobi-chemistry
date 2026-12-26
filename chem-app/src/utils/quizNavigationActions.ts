@@ -25,6 +25,7 @@ import { safeSetItem } from './storageGuard';
 import { quizAnswersKey, quizDoneKey, quizExplKey, quizIndexKey, quizStepKey } from './quizStorageKeys';
 import { recordStagePlayAndSync } from './stagePlay';
 import { maybeAwardChapterTitle } from './chapterTitleAward';
+import { confirmAction } from './dialog';
 import type { ScoreBreakdown } from './scoring';
 import type { Chapter, Problem, SubQuestion } from '../types/curriculum';
 
@@ -129,6 +130,14 @@ export function createQuizFocusActions({
   return { moveFocus, goMobileAns, isLastNavSub, handleMobileCardKeyDown };
 }
 
+/**
+ * 答え合わせの対象のうち、まだ解答していない小問の数。
+ * 記述は紙に書いて自己採点する使い方があるので数えない。
+ */
+export function countUnanswered(subs: readonly SubQuestion[], answers: Record<string, string>) {
+  return subs.filter((sq) => sq.type !== 'descriptive' && !String(answers[sq.id] ?? '').trim()).length;
+}
+
 /** 次へ／前へに要る値 */
 export type QuizStepDeps = {
   chapter: Chapter;
@@ -145,6 +154,8 @@ export type QuizStepDeps = {
   isLastQuestion: boolean;
   safeStepIndex: number;
   showingExplanation: boolean;
+  /** いま答え合わせする小問（採点済みなら空） */
+  submittingSubs: readonly SubQuestion[];
   scoreCurrentQuestionIfNeeded: () => Scored;
   setScoreAnimationData: (d: { breakdown: ScoreBreakdown; totalScore: number }) => void;
   setShowScoreAnimation: (v: boolean) => void;
@@ -158,7 +169,7 @@ export type QuizStepDeps = {
 export function createQuizStepActions({
   chapter, mode, isGuest, questions, answers, questionRange, rangeStart, rangeEnd,
   currentQuestionIndex, perStep, isLastStep, isLastQuestion, safeStepIndex, showingExplanation,
-  scoreCurrentQuestionIfNeeded, setScoreAnimationData, setShowScoreAnimation, setShowingExplanation,
+  submittingSubs, scoreCurrentQuestionIfNeeded, setScoreAnimationData, setShowScoreAnimation, setShowingExplanation,
   setStepIndex, setCurrentQuestionIndex, onExplanationChange, onFinish,
 }: QuizStepDeps) {
 
@@ -186,6 +197,9 @@ export function createQuizStepActions({
   const handleNext = () => {
     if (!showingExplanation) {
       // 解答提出 → 採点して解説へ
+      // 解説を見ると解答を変えられないので、解き残しがあれば先に確かめる。
+      const rest = countUnanswered(submittingSubs, answers);
+      if (rest > 0 && !confirmAction(`未解答の小問が${rest}つあります。\nこのまま解答と解説を見ますか？（あとから解答は変えられません）`)) return;
       const scored = scoreCurrentQuestionIfNeeded();
       
       // スコアアニメーションのデータを取得

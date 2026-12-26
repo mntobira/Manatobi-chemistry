@@ -17,6 +17,7 @@ import {
   splitTableRows,
 } from '../chemistry/summaryPaginate';
 import { pageLabels } from '../chemistry/summaryHeadings';
+import { blockLines, foldForSearch } from '../chemistry/summaryText';
 import type { SummaryPrintUnit, SummaryUnitData } from '../chemistry/summaryPrint.types';
 import type { Chapter } from '../types/curriculum';
 import { applyFigures } from './summary/figures/apply';
@@ -32,6 +33,12 @@ export interface ChemSummaryDocPrintProps {
   onReturnToBattle?: () => void;
   onStart: () => void;
   isOverlay?: boolean;
+  /** 戻るボタンの読み上げ名（まとめプリント一覧から開いたときは「一覧に戻る」） */
+  exitLabel?: string;
+  /** 下の主ボタンの文言 */
+  startLabel?: string;
+  /** 検索で開いたとき：この言葉（foldForSearch 済み）があるページを最初に出す */
+  focusText?: string;
 }
 
 interface FlatPage {
@@ -70,6 +77,9 @@ export function ChemSummaryDocPrint({
   onReturnToBattle,
   onStart,
   isOverlay = false,
+  exitLabel = '単元選択に戻る',
+  startLabel,
+  focusText,
 }: ChemSummaryDocPrintProps) {
   const [datas, setDatas] = useState<Record<string, SummaryUnitData>>({});
   const [loadError, setLoadError] = useState(false);
@@ -225,6 +235,17 @@ export function ChemSummaryDocPrint({
     if (at >= 0) setPage(at);
   }, [pages]);
 
+  // 検索した言葉があるページへ（開いた直後の1回だけ。上の「同じ場所を保つ」より後に置く）
+  const focusedRef = useRef(false);
+  useLayoutEffect(() => {
+    if (!focusText || focusedRef.current || pages.length === 0) return;
+    focusedRef.current = true;
+    const at = pages.findIndex(p =>
+      blockLines(p.blocks.map(bi => blocksByUnit[p.unitIndex][bi]).filter(Boolean)).some(line => foldForSearch(line).includes(focusText)),
+    );
+    if (at > 0) setPage(at);
+  }, [pages, blocksByUnit, focusText]);
+
   const labels = useMemo(
     () =>
       units.flatMap((u, ui) =>
@@ -330,8 +351,8 @@ export function ChemSummaryDocPrint({
               <button
                 type="button"
                 onClick={onExit}
-                title="単元選択に戻る"
-                aria-label="単元選択に戻る"
+                title={exitLabel}
+                aria-label={exitLabel}
                 className="-ml-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-amber-100/60"
               >
                 <ArrowLeft size={20} aria-hidden="true" />
@@ -564,7 +585,7 @@ export function ChemSummaryDocPrint({
               isOverlay || page >= total - 1 ? 'bg-[#2C3E50] text-white shadow-md hover:bg-[#1B2631]' : 'bg-white text-[#2C3E50] hover:bg-slate-50'
             }`}
           >
-            <span>{isOverlay ? '問題・解説にもどる' : `確認問題へ進む（全${subQuestionCount}問）`}</span>
+            <span>{isOverlay ? '問題・解説にもどる' : (startLabel ?? `確認問題へ進む（全${subQuestionCount}問）`)}</span>
             <ChevronRight size={17} className="shrink-0 stroke-[2.5]" aria-hidden="true" />
           </button>
         </div>

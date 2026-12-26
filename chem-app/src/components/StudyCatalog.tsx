@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, BookOpen, Briefcase, ChevronLeft, FlaskConical, Globe2, Headphones, PenLine, Sigma } from 'lucide-react';
+import { ArrowRight, BookOpen, BookOpenCheck, Briefcase, ChevronLeft, FlaskConical, Globe2, Headphones, PenLine, Sigma } from 'lucide-react';
 import { STUDY_CATALOG, findStudySubject, type StudyContent, type StudyIcon, type StudySubject } from '../data/studyCatalog';
 import './study-catalog.css';
 import { TobiraBuddy } from './TobiraBuddy';
@@ -27,6 +27,8 @@ export interface StudyCatalogProps {
   progressOf?: (progressSubject: string) => StudyProgress | undefined;
   /** 前回開いたコンテンツ（カードに「前回」を付ける） */
   lastContentId?: string | null;
+  /** まとめプリント一覧（演習を始めずに読む・探す）を開く */
+  onLibrary?: () => void;
 }
 
 const ICONS: Record<StudyIcon, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>> = {
@@ -78,7 +80,7 @@ function subjectMeta(s: StudySubject): string {
   return s.contents.map(c => c.title).join('・');
 }
 
-export function StudyCatalog({ subjectId, onSubject, onContent, onBack, progressOf, lastContentId }: StudyCatalogProps) {
+export function StudyCatalog({ subjectId, onSubject, onContent, onBack, progressOf, lastContentId, onLibrary }: StudyCatalogProps) {
   // ★2026-10-01 D：科目は英語だけなので「科目を選ぶ」を出さない★
   //   科目が1つのときはその科目のコンテンツを直接出し、戻るはホームへ。
   //   科目が2つ以上に増えたら、従来どおり科目選択 → コンテンツの2段に戻る。
@@ -99,6 +101,9 @@ export function StudyCatalog({ subjectId, onSubject, onContent, onBack, progress
           <h1><KineticText text={title} /></h1>
           <p>{sub}</p>
         </div>
+        {onLibrary && !showSubjects && <button type="button" className="sc-library" data-study-library onClick={onLibrary} aria-label="まとめプリント一覧を開く">
+          <BookOpenCheck size={16} aria-hidden="true" /><span>まとめ一覧</span>
+        </button>}
       </header>
 
       {!showSubjects && <div className="sc-buddy-row">
