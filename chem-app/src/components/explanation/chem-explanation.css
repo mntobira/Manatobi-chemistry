@@ -38,8 +38,8 @@
 .cex-mat-btn { flex-shrink: 0; min-height: 48px; padding: 0 12px; border-radius: 14px; border: 1.5px solid #9ec3e8; background: #eaf4fd; color: #14416f; font: 800 13px/1.15 var(--mt-font-body, sans-serif); display: inline-flex; align-items: center; gap: 5px; }
 .cex-tabs-row:not(:has(.cex-tabs)) { justify-content: flex-end; }
 
-.cex-page { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding: 2px 1px 4px;
-  animation: cex-rise .24s cubic-bezier(.2, .8, .2, 1) both; --f-fs: 15.5px; --f-why: 12.8px; --f-lh: 1.42; --f-py: 9px; --f-gap: 7px; }
+.cex-page { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; padding: 4px 2px 24px;
+  animation: cex-rise .24s cubic-bezier(.2, .8, .2, 1) both; --f-fs: 16px; --f-why: 14px; --f-lh: 1.65; --f-py: 13px; --f-gap: 12px; }
 @keyframes cex-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cex-page { animation: none; } }
 
@@ -68,20 +68,6 @@
 .cex-choice[data-tone=right] .cex-why { color: #165a37; } .cex-choice[data-tone=right] .cex-why i { color: var(--cex-ok); }
 .cex-choice[data-tone=wrong] .cex-why { color: #8a2a3b; } .cex-choice[data-tone=wrong] .cex-why i { color: var(--cex-ng); }
 .cex-choice[data-tone=plain] .cex-why i { color: #8a95a0; }
-
-/* 1画面に収まらないときだけ段階的に縮める（JS が data-fit=1..4 を付ける） */
-.cex-page[data-fit="1"] { --f-fs: 14.6px; --f-why: 12.2px; --f-lh: 1.36; --f-py: 7px; --f-gap: 6px; }
-.cex-page[data-fit="2"] { --f-fs: 13.8px; --f-why: 11.6px; --f-lh: 1.32; --f-py: 5px; --f-gap: 5px; }
-.cex-page[data-fit="3"] { --f-fs: 13px; --f-why: 11px; --f-lh: 1.28; --f-py: 4px; --f-gap: 4px; }
-.cex-page[data-fit="4"] { --f-fs: 12.8px; --f-why: 10.8px; --f-lh: 1.25; --f-py: 4px; --f-gap: 4px; }
-.cex-page[data-fit="3"] .cex-mark, .cex-page[data-fit="4"] .cex-mark { width: 22px; height: 22px; font-size: 12px; }
-.cex-page[data-fit="3"] .cex-verdict, .cex-page[data-fit="4"] .cex-verdict { padding: 4px 9px; }
-.cex-page[data-fit="5"] { --f-fs: 12.4px; --f-why: 10.4px; --f-lh: 1.22; --f-py: 3px; --f-gap: 3px; }
-.cex-page[data-fit="5"] .cex-mark { width: 20px; height: 20px; font-size: 11px; }
-.cex-page[data-fit="5"] .cex-verdict { padding: 3px 9px; }
-.cex-page[data-fit="6"] { --f-fs: 12.2px; --f-why: 10.2px; --f-lh: 1.2; --f-py: 3px; --f-gap: 3px; }
-.cex-page[data-fit="6"] .cex-mark { width: 19px; height: 19px; font-size: 10.5px; }
-.cex-page[data-fit="6"] .cex-verdict { padding: 2px 8px; }
 
 /* ---------- 解き方ボタン／下から出るシート ---------- */
 .cex-solve-btn { flex-shrink: 0; min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1.5px solid #f0d58c; background: #fff7dc; color: #6b4b00; font: 800 14.5px/1 var(--mt-font-body, sans-serif); display: flex; align-items: center; gap: 8px; }
@@ -140,8 +126,7 @@
   .cex-mat .crq-text { font-size: 17px; line-height: 1.6; }
   .cex-mat .crq-fig { height: clamp(240px, 40vh, 420px); }
   .cex-main { flex: 1.1 1 0; min-width: 0; padding: 0 0 16px; max-width: 720px; }
-  .cex-page { --f-fs: 16px; --f-why: 13.5px; --f-py: 11px; --f-gap: 9px; gap: 12px; padding-right: 4px; }
-  .cex-page[data-fit] { --f-fs: 16px; --f-why: 13.5px; }
+  .cex-page { --f-fs: 16.5px; --f-why: 14.5px; --f-py: 14px; --f-gap: 12px; gap: 14px; padding-right: 4px; }
   .cex-tabs > button { min-height: 44px; font-size: 15px; }
   .cex-solve { margin-top: 6px; padding: 14px 16px; border-radius: 16px; background: #fffdf5; box-shadow: inset 0 0 0 1.5px var(--cex-line); }
   .cex-head { padding-top: 10px; }
@@ -155,10 +140,7 @@
 
 .cex-point { margin: 6px 0 0; display: flex; gap: 7px; align-items: flex-start; padding: 7px 10px; border-radius: 12px; background: #fff6d6; font-size: 13px; font-weight: 700; line-height: 1.45; color: #5b4300; }
 .cex-point b { flex-shrink: 0; padding: 0 7px; border-radius: 99px; background: #8a6400; color: #fff; font-size: 11.5px; line-height: 1.7; }
-.cex-page[data-fit] .cex-point { font-size: 12px; line-height: 1.3; margin-top: 4px; padding: 5px 8px; }
 
-.cex-page[data-fit="5"] .cex-prompt { font-size: 12.6px; }
-.cex-page[data-fit="6"] .cex-prompt { font-size: 12px; }
 
 .cex-q { display: contents; }
 
@@ -177,3 +159,18 @@
   .cex[data-solo] .cex-solve { min-height: 0; overflow-y: auto; margin-top: 0; padding: 20px 22px; }
   .cex[data-solo] .cex-solve > * { flex-shrink: 0; }
 }
+
+/* ===== 読みやすさ（2026-12-26）：詰め込まず、項目ごとに区切る ===== */
+.cex-page > *, .cex-q > * { flex-shrink: 0; }
+.cex-prompt { font-weight: 700; line-height: 1.7; }
+.cex-ctext { gap: 9px; }
+.cex-why { gap: 8px; line-height: 1.75; padding-top: 9px; border-top: 1px dashed #d9cfbb; }
+.cex-choice[data-tone=right] .cex-why { border-top-color: var(--cex-ok-line); }
+.cex-choice[data-tone=wrong] .cex-why { border-top-color: var(--cex-ng-line); }
+.cex-solve { gap: 22px; }
+.cex-solve > * { flex-shrink: 0; }
+.cex-solve h4 { margin-bottom: 10px; font-size: 14.5px; }
+.cex-steps { gap: 10px; }
+.cex-steps li { padding: 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--cex-line); font-size: 15.5px; line-height: 1.8; }
+.cex-prose { font-size: 15.5px; line-height: 2; }
+.cex-point { font-size: 14px; line-height: 1.7; padding: 10px 12px; }

@@ -85,9 +85,15 @@ export function parseChemLead(leadText: string): { proseText: string; tables: Ch
 export function ChemFitFigure({
   src,
   caption,
+  hideCaption = false,
+  badge,
 }: {
   src: string;
   caption?: string;
+  /** 図の下の説明文を出さない（alt には残る） */
+  hideCaption?: boolean;
+  /** 図の上に重ねる「図1」などの札 */
+  badge?: React.ReactNode;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
@@ -148,7 +154,9 @@ export function ChemFitFigure({
       <div
         ref={wrapRef}
         className="relative flex flex-1 min-h-[150px] items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-[#FCFBF8] p-1"
+        data-fig-frame
       >
+        {badge}
         <div
           onClick={placeStamp}
           style={fitted ? { width: fitted.w, height: fitted.h } : undefined}
@@ -205,7 +213,7 @@ export function ChemFitFigure({
         </div>
       </div>
 
-      {caption && (
+      {caption && !hideCaption && (
         <p className="mt-1 truncate text-center text-[11px] font-bold text-slate-600">
           {formatText(caption)}
         </p>

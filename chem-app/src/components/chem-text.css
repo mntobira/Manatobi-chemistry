@@ -1,0 +1,34 @@
+/* 化学の問題・解説：書体と行組みをそろえる（2026-12-26） */
+
+/* 元素記号・単位・化学式も本文と同じ書体・立体にする（明朝や斜体を混ぜない） */
+:is(.crq, .cex) span[style*="Cambria Math"] {
+  font-family: var(--mt-font-body) !important; font-style: normal !important;
+  font-size: inherit !important; letter-spacing: normal !important; margin-inline: 0 !important;
+}
+:is(.crq, .cex) .mtb-math .katex { font-family: var(--mt-font-body); font-size: 1em; }
+:is(.crq, .cex) .mtb-math .katex .mathrm { font-family: var(--mt-font-body); }
+
+/* (a)〜(e) の箇条 */
+.ct-line { display: block; }
+.ct-line:first-child { display: inline; } /* 「問1」の札と同じ行から本文を始める */
+.ct-item { display: flex; gap: 8px; align-items: baseline; margin-top: 8px; font-weight: 500; }
+.ct-item > b { flex: none; width: 1.55em; height: 1.55em; display: inline-grid; place-items: center; border-radius: 7px; background: #e7eef8; color: #14315f; font-size: .82em; font-weight: 800; line-height: 1; }
+.ct-item > span { min-width: 0; }
+:is(.crq, .cex) u { text-decoration-line: underline; text-decoration-color: #d9940a; text-decoration-thickness: 2.5px; text-underline-offset: 4px; font-weight: 800; }
+
+/* 順位の図 */
+.ct-ranks { display: flex; flex-direction: column; gap: 14px; }
+.ct-ranks figure { margin: 0; }
+.ct-ranks figcaption { margin-bottom: 6px; font-size: 13px; font-weight: 800; color: #14315f; }
+.ct-rank { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
+.ct-rank li { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px #d5e2f3; }
+.ct-rank li:first-child { background: #e7eef8; box-shadow: inset 0 0 0 2px #2458a6; }
+.ct-rank i { font-style: normal; font-size: 11px; font-weight: 800; color: #5a6573; }
+.ct-rank b { font-size: 19px; line-height: 1.1; color: #14315f; }
+.ct-rank small { font-size: 11px; color: #5a6573; text-align: center; line-height: 1.2; }
+
+/* 解説は本文の文字をひと回り控えめにして、正解の選択肢が早く見えるようにする */
+.cex .cex-prompt { font-size: 15px; line-height: 1.65; }
+.cex .cex-prompt .ct-item { margin-top: 6px; }
+/* 問題・解説の中のボタンと見出しも本文と同じ書体 */
+.crq .crq-next, .crq .crq-qno, .cex :is(.cex-next, .cex-verdict b, .cex-title b, .cex-score b, .cex-mark, .cex-sheet-head h3, .cex-step-no) { font-family: var(--mt-font-body); }

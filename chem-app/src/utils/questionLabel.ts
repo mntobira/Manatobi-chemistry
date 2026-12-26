@@ -34,7 +34,8 @@ import type { ProblemLike, SubQuestionLike } from '../types/curriculum';
  */
 export function cleanQuestionText(text: string): string {
   return String(text || '')
-    .replace(/^\s*(?:【\s*問?\s*\d+\s*】|問\s*\d+|第\s*\d+\s*問|\d+[.．、\s]+)\s*/u, '')
+    // 数字だけの番号は「1.」「1、」「1 次の…」の形に限る。「0.10 mol/L」「25 ℃」の数値は消さない
+    .replace(/^\s*(?:【\s*問?\s*\d+\s*】|問\s*\d+|第\s*\d+\s*問|\d+(?:[.．、](?![0-9０-９])|\s+(?=次の|下の|以下の)))\s*/u, '')
     .replace(/\n\s*(?:問\s*\d+|【\s*問?\s*\d+\s*】)\s*/gu, '\n');
 }
 

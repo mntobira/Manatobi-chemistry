@@ -38,8 +38,8 @@
 .crq-label { margin: 0 0 4px; font: 800 12px/1.3 var(--mt-font-body, sans-serif); color: #8b7a5c; letter-spacing: .04em; }
 
 .crq-q { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding: 2px 1px 8px; }
-.crq-prompt { margin: 0; display: flex; gap: 8px; align-items: baseline; font: 700 16.5px/1.45 var(--mt-font-body, sans-serif); color: var(--crq-ink); }
-.crq-qno { flex-shrink: 0; padding: 2px 9px; border-radius: 99px; background: linear-gradient(180deg, #172a4f, #2d4f8e); color: #fff; font: 800 13px/18px var(--mt-font-display, sans-serif); }
+.crq-prompt { margin: 0; font: 700 16.5px/1.6 var(--mt-font-body, sans-serif); color: var(--crq-ink); }
+.crq-qno { display: inline-block; margin-right: 8px; vertical-align: 1px; padding: 2px 9px; border-radius: 99px; background: linear-gradient(180deg, #172a4f, #2d4f8e); color: #fff; font: 800 13px/18px var(--mt-font-display, sans-serif); }
 .crq-q > * { flex-shrink: 0; }
 .crq-choices [class*="text-[15px]"] { font-size: 16.5px; line-height: 1.4; }
 .crq-choices button { min-height: 50px; }
@@ -53,7 +53,7 @@
 @media (prefers-reduced-motion: reduce) { .crq-next:active, .crq-back:active { transform: none; } }
 
 /* ページ切替のやわらかい登場（英文解釈UIの「1画面に1つ」の切替感）。動きを減らす設定では無効 */
-@keyframes crq-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes crq-rise { from { opacity: 0; } to { opacity: 1; } } /* 位置を動かすと「はみ出し」と誤判定するので透明度だけ */
 .crq-card, .crq-q { animation: crq-rise .26s cubic-bezier(.2, .8, .2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .crq-card, .crq-q { animation: none; } }
 
@@ -129,15 +129,6 @@
 .crq-card[data-fit="4"] { --mf-fs: 12.8px; --mf-lh: 1.25; --mf-fig: clamp(120px, 18vh, 190px); --mf-gap: 3px; --mf-pad: 7px 9px 7px; }
 .crq-card[data-fit="5"] { --mf-fs: 12.2px; --mf-lh: 1.2; --mf-fig: clamp(110px, 15vh, 160px); --mf-gap: 2px; --mf-pad: 6px 8px 6px; }
 
-/* 最小段階でも1画面に収まらないときだけ：下端にフェードと「↓ 続きあり」を出す（末尾までスクロールすると消える） */
-.crq-card[data-more], .crq-q[data-more] { position: relative; }
-.crq-card[data-more]::after, .crq-q[data-more]::after {
-  content: '↓ 下に続きがあります'; display: block; position: sticky; bottom: -1px; left: 0; right: 0; margin: 0 -14px -16px; padding: 18px 0 5px;
-  text-align: center; font: 800 11.5px/1 var(--mt-font-body, sans-serif); color: #5a6573; pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 253, 245, 0), rgba(255, 253, 245, .96) 55%);
-}
-.crq-q[data-more]::after { margin: 0 -1px -2px; background: linear-gradient(180deg, rgba(249, 241, 236, 0), rgba(249, 241, 236, .97) 55%); }
-
 /* 表も一緒に縮める（セルの余白・文字）。段階が深いときは「セルタップでメモ」の注記を隠して1行分を回収 */
 .crq-card[data-fit] table { font-size: var(--mf-fs); }
 .crq-card[data-fit] table th, .crq-card[data-fit] table td { padding: var(--mf-cp); line-height: var(--mf-lh); }
@@ -151,25 +142,12 @@
 .crq-card[data-fit="5"] .crq-block .space-y-1\.5 > div:first-child > span:last-child { display: none; }
 .crq-card[data-fit] .crq-block .space-y-1\.5 { gap: 2px; }
 
-/* ---------- スマホ：資料と設問を同じ画面に（上＝資料／下＝設問） ---------- */
+/* ---------- スマホ：資料と設問を同じ画面に（上＝資料／下＝設問）。入らない問題は資料と問を分ける ---------- */
 .crq-stem { display: contents; }
-.crq-grip { flex-shrink: 0; min-height: 44px; padding: 0 10px; border-radius: 14px; border: 1.5px solid #9ec3e8; background: #eaf4fd; color: #14416f; font: 800 12.5px/1.2 var(--mt-font-body, sans-serif); display: inline-flex; align-items: center; gap: 3px; }
-.crq-body[data-split] { gap: 6px; }
+.crq-body { gap: 6px; }
 .crq[data-chem-reading]:not([data-desktop]):not([data-inline]) { padding-top: 5px; padding-bottom: 5px; }
-.crq:not([data-desktop]):not([data-inline]) .crq-tabs > button, .crq:not([data-desktop]):not([data-inline]) .crq-grip { min-height: 40px; }
+.crq:not([data-desktop]):not([data-inline]) .crq-tabs > button { min-height: 40px; }
 .crq:not([data-desktop]):not([data-inline]) .crq-foot button { min-height: 44px; }
-.crq-body[data-split] > .crq-pane { flex: 1 1 0; min-height: 36%; padding: 7px 10px 8px; display: flex; flex-direction: column; }
-.crq-body[data-split] > .crq-pane > * { flex-shrink: 0; }
-.crq-body[data-split] > .crq-pane .crq-head { display: none; }
-.crq-body[data-split] > .crq-pane .crq-text { font-size: 13.5px; line-height: 1.45; }
-.crq-body[data-split] > .crq-pane [data-crq-figs] { flex: 1 0 auto; display: flex; flex-direction: column; margin-top: 5px; }
-.crq-body[data-split] > .crq-pane .crq-fig { flex: 1 0 132px; height: 132px; }
-.crq-body[data-split] > .crq-q { flex: 0 1 auto; max-height: 64%; gap: 6px; padding-bottom: 2px; }
-.crq-body[data-split] > .crq-pane[data-figfirst] [data-crq-figs] { order: -1; margin: 0 0 6px; }
-.crq-body[data-split=material] > .crq-pane { min-height: 0; }
-.crq-body[data-split=material] > .crq-pane .crq-text { font-size: 16px; line-height: 1.6; }
-.crq-body[data-split=material] > .crq-pane .crq-fig { flex-basis: 260px; height: 260px; }
-.crq-body[data-split=material] > .crq-q { max-height: 26%; }
 
 /* ---------- PC：一画面の問題は「左＝問題文／右＝選択肢」で画面いっぱいに使う ---------- */
 @media (min-width: 900px) {
@@ -193,7 +171,7 @@
 
 /* ---------- 長い選択肢は問題欄に ①〜④ を並べ、ボタンは番号だけ（2026-12-25 ご指摘） ---------- */
 .crq-opts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.crq-opts li { display: flex; gap: 8px; align-items: baseline; font: 500 15.5px/1.5 var(--mt-font-body, sans-serif); color: var(--crq-ink); }
+.crq-opts li { display: flex; gap: 8px; align-items: baseline; font: 500 16px/1.6 var(--mt-font-body, sans-serif); color: var(--crq-ink); }
 .crq-opts li b { flex-shrink: 0; font-weight: 800; }
 .crq-opts li span { min-width: 0; overflow-wrap: anywhere; }
 .crq[data-desktop] .crq-opts li { font-size: 17px; line-height: 1.6; }
@@ -201,7 +179,6 @@
 .crq-q[data-fit] .crq-opts { gap: var(--fit-gap); }
 .crq[data-chem-reading] .crq-q[data-fit] .crq-opts li { font-size: var(--fit-prompt); line-height: var(--fit-lh); }
 .crq-q[data-fit] .crq-choices button .crq-mark { font-size: 21px; }
-.crq-q[data-marks] .crq-choices { position: sticky; bottom: 0; z-index: 2; padding: 4px 0 2px; background: #f9f1ec; }
 .crq-q[data-marks] .crq-choices [data-mc-marks] button { justify-content: center; align-items: center; width: 100%; }
 @media (min-width: 900px) {
   .crq[data-desktop][data-inline] .crq-q[data-marks] { display: flex; flex-direction: column; }
@@ -211,3 +188,112 @@
   .crq[data-desktop][data-inline] .crq-q[data-marks] .crq-choices .flex.w-full.flex-col { flex: 0 0 auto; }
   .crq[data-desktop][data-inline] .crq-q[data-marks] .crq-choices [data-mc-marks] { flex: 0 0 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; }
 }
+
+/* ---------- 1画面に必ず収める（2026-12-26）：スクロールしない。溢れる分は JS が縮める ---------- */
+.crq[data-chem-reading] .crq-card, .crq[data-chem-reading] .crq-q { overflow: hidden; }
+.crq-q[data-zoomed] > *, .crq-q[data-zoomed] .crq-stem > *, .crq-card[data-zoomed] > * { zoom: var(--z); }
+.crq-q[data-zoomed] > .crq-stem { zoom: 1; }
+.crq[data-chem-reading] .crq-pane { display: flex; flex-direction: column; padding: 7px 8px 8px; }
+.crq[data-chem-reading] .crq-pane > *, .crq[data-chem-reading] .crq-card-static > * { flex-shrink: 0; }
+.crq[data-chem-reading] .crq-card-static { display: flex; flex-direction: column; }
+/* 図は残った高さをすべて使う */
+.crq[data-chem-reading] .crq-pane [data-crq-figs], .crq[data-chem-reading] .crq-card-static [data-crq-figs] { flex: 1 0 auto; display: flex; flex-direction: column; }
+.crq[data-chem-reading] .crq-pane .crq-fig, .crq[data-chem-reading] .crq-card-static .crq-fig { flex: 1 0 140px; height: 140px; min-height: 140px; }
+.crq[data-paged] .crq-pane .crq-fig { flex-basis: 170px; height: 170px; }
+.crq[data-paged] .crq-pane[data-fit] .crq-fig, .crq[data-chem-reading] .crq-card-static[data-fit] .crq-fig { flex-basis: 130px; height: 130px; min-height: 130px; }
+.crq[data-chem-reading] .crq-card [data-fig-frame] { min-height: 0; padding-top: 16px; }
+.crq[data-chem-reading] .crq-pane > .crq-block:first-child { margin-top: 0; }
+.crq[data-chem-reading] .crq-pane[data-figfirst] [data-crq-figs] { order: -1; margin: 0 0 6px; }
+.crq[data-chem-reading] .crq-pane[data-figfirst] > .crq-text:empty + [data-crq-figs] { margin-bottom: 0; }
+/* 表の操作説明は省いて高さを回す */
+.crq[data-chem-reading] .crq-card .crq-block .space-y-1\.5 > div:first-child > span:last-child > span { display: none; }
+/* 図の上に重ねる「図1」の札 */
+.crq-figtags { position: absolute; top: 2px; left: 2px; z-index: 2; display: flex; gap: 3px; }
+.crq-figtag { padding: 1px 8px; border: 1px solid #14315f; border-radius: 6px; background: #fff; color: #14315f; font: 800 11.5px/15px var(--mt-font-body, sans-serif); }
+button.crq-figtag { min-width: 44px; min-height: 28px; }
+.crq-figtag[aria-current=true] { background: #14315f; color: #fff; }
+.crq[data-chem-reading] .crq-card:has(button.crq-figtag) [data-fig-frame] { padding-top: 30px; }
+
+.crq-body[data-split] > .crq-pane { flex: 1 1 0; min-height: 0; }
+.crq-body[data-split] > .crq-q { flex: 0 0 auto; max-height: 100%; min-height: 0; gap: 6px; padding-bottom: 2px; }
+.crq-body[data-split] > .crq-pane:not(:has(.crq-fig)) { flex: 0 1 auto; }
+.crq-body[data-split] > .crq-pane .crq-text:not(:empty) { font-size: 13.5px; line-height: 1.45; }
+.crq[data-chem-reading] .crq-body[data-split] > .crq-pane[data-fit] .crq-text { font-size: 12.8px; line-height: 1.35; }
+.crq[data-chem-reading] .crq-body[data-split] .crq-q:not([data-fit]) .crq-prompt { font-size: 14.5px; line-height: 1.48; }
+.crq[data-chem-reading] .crq-body[data-split] .crq-q:not([data-fit]) .crq-opts { gap: 4px; }
+.crq[data-chem-reading] .crq-body[data-split] .crq-q:not([data-fit]) .crq-opts li { font-size: 14px; line-height: 1.42; }
+.crq[data-chem-reading] .crq-body[data-split] .crq-q:not([data-fit]) .crq-choices button { min-height: 46px; }
+.crq[data-chem-reading] .crq-body[data-split] .crq-q[data-fit="1"] { --fit-fs: 13.8px; --fit-prompt: 13.8px; --fit-lh: 1.35; --fit-minh: 40px; --fit-py: 4px; --fit-gap: 4px; }
+.crq[data-chem-reading] .crq-body[data-split] .crq-q[data-fit="2"] { --fit-fs: 13px; --fit-prompt: 13px; --fit-lh: 1.3; --fit-minh: 36px; --fit-py: 3px; --fit-gap: 3px; }
+.crq[data-chem-reading] .crq-body[data-split] > .crq-pane[data-fit] .crq-fig { flex-basis: 124px; height: 124px; min-height: 124px; }
+.crq[data-chem-reading] .crq-body[data-split] > .crq-pane[data-fit] { padding: 4px 6px 5px; }
+.crq[data-chem-reading] .crq-body[data-split] .crq-q[data-fit="3"] { --fit-fs: 12.4px; --fit-prompt: 12.6px; --fit-lh: 1.24; --fit-minh: 34px; --fit-py: 2px; --fit-gap: 2px; }
+/* 長い反応式は切らずに折り返す（KaTeX は ＋ や → の位置で改行できる） */
+.crq[data-chem-reading] .mtb-math { white-space: normal; }
+.crq[data-chem-reading] .mtb-math .katex, .crq[data-chem-reading] .mtb-math .katex-display > .katex { white-space: normal; }
+/* 図だけの画面は図を画面いっぱいに */
+.crq[data-chem-reading] .crq-pane > [data-crq-figs]:only-child, .crq[data-chem-reading] .crq-pane > .crq-text:empty + [data-crq-figs]:last-child { flex: 1 1 auto; margin: 0; }
+.crq[data-chem-reading] .crq-pane > [data-crq-figs]:only-child .crq-fig, .crq[data-chem-reading] .crq-pane > .crq-text:empty + [data-crq-figs]:last-child .crq-fig { flex: 1 1 0; height: auto; }
+/* 長い設問の番号ボタンは1段にして、本文の高さを確保する */
+.crq[data-chem-reading] .crq-q[data-marks]:is([data-fit="3"], [data-fit="4"], [data-fit="5"], [data-fit="6"]) .crq-choices .grid:has(> :nth-child(5)) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.crq[data-chem-reading] .mtb-math, .crq[data-chem-reading] .mtb-math > .katex, .crq[data-chem-reading] .mtb-math-block { overflow: visible; }
+/* 反応式は ＋ や → の前後で折り返す（縮めすぎて読めなくなるのを防ぐ） */
+.crq[data-chem-reading] .mtb-math .katex-html, .crq[data-chem-reading] .mtb-math .katex-base, .crq[data-chem-reading] .mtb-math .katex-base .mord:has(> .mspace) { display: inline; white-space: normal; }
+/* 長い選択肢の前半・後半の切り替え */
+.crq-optpages { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; flex-shrink: 0; }
+.crq-optpages button { min-height: 34px; border: 1.5px solid #14315f; border-radius: 10px; background: #fff; color: #14315f; font: 800 13px/1.2 var(--mt-font-body, sans-serif); }
+.crq-optpages button[aria-pressed=true] { background: #14315f; color: #fff; }
+/* PCの左欄を「本文・表」と「図」に切り替えたとき */
+.crq[data-chem-reading] .crq-card-static > .crq-optpages { margin-bottom: 6px; }
+.crq[data-chem-reading] .crq-card-static > .crq-optpages + [data-crq-figs] { flex: 1 1 0; }
+.crq[data-chem-reading] .crq-card-static > .crq-optpages + [data-crq-figs] .crq-fig { flex: 1 1 0; height: auto; }
+/* 図の画像は枠の大きさに影響させない（枠→画像→枠の循環で大きさが少しずつ動くのを防ぐ） */
+.crq[data-chem-reading] .crq-card [data-fig-frame] > div[title] { position: absolute; inset: 16px 4px 4px; margin: auto; }
+.crq[data-chem-reading] .crq-card:has(button.crq-figtag) [data-fig-frame] > div[title] { top: 30px; }
+/* 「拡大」は図に重ねず、「図1」の札と同じ上の段の右端に置く */
+.crq[data-chem-reading] .crq-card [data-fig-frame] { padding-top: 32px; }
+.crq[data-chem-reading] .crq-card [data-fig-frame] > div[title] { top: 32px; }
+.crq[data-chem-reading] .crq-card [data-fig-frame] > div:not([title]):not(.crq-figtags) { top: 2px; right: 2px; bottom: auto; }
+.crq[data-chem-reading] .crq-card [data-fig-frame] [data-chem-fig-zoom], .crq[data-chem-reading] .crq-card [data-fig-frame] > div:not([title]):not(.crq-figtags) > button { min-height: 28px; }
+/* 大きさが変わるアニメーションは止める（動いている途中で高さを測ると、ずれる） */
+.crq[data-chem-reading] * { transition-property: color, background-color, border-color, box-shadow, opacity, transform !important; }
+.crq[data-chem-reading] .crq-body[data-split] > .crq-pane:not([data-fit]) .crq-fig { flex-basis: 140px; height: 140px; min-height: 140px; }
+/* 設問と同じ画面で図の枠が低いときは高さが貴重：「図1」の札と拡大ボタンを左の列に縦に置き、図を上下いっぱいに使う。
+   枠が高いときは左の列を作らず、図を横幅いっぱいに使う */
+.crq[data-chem-reading] .crq-body[data-split] > .crq-pane .crq-fig { container: crqfig / size; }
+@container crqfig (max-height: 188px) {
+  .crq[data-chem-reading] .crq-body[data-split] > .crq-pane [data-fig-frame] { padding: 3px 3px 3px 50px; }
+  .crq[data-chem-reading] .crq-body[data-split] > .crq-pane [data-fig-frame] > div[title] { inset: 3px 3px 3px 50px; }
+  .crq[data-chem-reading] .crq-body[data-split] > .crq-pane .crq-figtags { flex-direction: column; top: 3px; left: 3px; }
+  .crq[data-chem-reading] .crq-body[data-split] > .crq-pane button.crq-figtag { min-width: 44px; min-height: 26px; padding: 0 4px; }
+  .crq[data-chem-reading] .crq-body[data-split] > .crq-pane [data-fig-frame] > div:not([title]):not(.crq-figtags) { top: auto; left: 3px; right: auto; bottom: 3px; flex-direction: row-reverse; }
+  .crq[data-chem-reading] .crq-body[data-split] > .crq-pane [data-chem-fig-zoom] { justify-content: center; min-width: 44px; min-height: 30px; padding: 0; }
+  .crq[data-chem-reading] .crq-body[data-split] > .crq-pane [data-chem-fig-zoom] > svg { display: none; }
+  .crq[data-chem-reading] .crq-body[data-split] > .crq-pane [data-chem-fig-zoom] > span { font-size: 11.5px; }
+}
+/* タブが多いとき（本文・表1／図1／図2／問1…）も横にはみ出さず1段に収める */
+.crq[data-chem-reading]:not([data-desktop]) .crq-tabs[data-many] { gap: 2px; }
+.crq[data-chem-reading]:not([data-desktop]) .crq-tabs[data-many] > button { position: relative; flex: 1 1 auto; padding: 0 2px; font-size: 12.5px; white-space: nowrap; }
+.crq[data-chem-reading]:not([data-desktop]) .crq-tabs[data-many] > button .crq-done { position: absolute; top: 0; right: 1px; font-size: 9px; }
+/* PC：図の無い問題は2問を左右に並べる。本文があれば上に横いっぱいで置く */
+.crq[data-chem-reading][data-desktop][data-pair] .crq-main:only-child { flex: 1 1 0; max-width: 1240px; }
+.crq[data-chem-reading][data-pair] .crq-band { flex: 0 1 auto; min-height: 0; max-height: 46%; overflow: hidden; padding: 10px 18px 12px; }
+.crq[data-chem-reading][data-pair] .crq-band .crq-text { font-size: 16px; line-height: 1.55; }
+.crq[data-chem-reading][data-pair] .crq-band .crq-block { margin-top: 6px; }
+.crq[data-chem-reading][data-pair] .crq-body { flex-direction: row; justify-content: center; gap: 18px; }
+.crq[data-chem-reading][data-pair] .crq-q { flex: 1 1 0; min-width: 0; max-width: 760px; padding: 2px 2px 6px; }
+.crq[data-chem-reading][data-pair] .crq-stem { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 14px 20px; border-radius: 18px; background: var(--crq-card); box-shadow: inset 0 0 0 1.5px var(--crq-line), 0 4px 0 #e6d7b8; }
+.crq[data-chem-reading] .crq-top[hidden] { display: none; }
+.crq[data-chem-reading][data-pair] .crq-choices { display: flex; flex-direction: column; }
+.crq[data-chem-reading][data-pair] .crq-choices > *, .crq[data-chem-reading][data-pair] .crq-choices .flex.w-full.flex-col { flex: 1; display: flex; flex-direction: column; }
+.crq[data-chem-reading][data-pair] .crq-choices .grid { flex: 1; grid-auto-rows: minmax(min-content, 1fr); }
+.crq[data-chem-reading][data-pair] .crq-choices button { align-items: center; }
+/* 選んだり消去したりしても高さが変わらないようにする（押した後に画面からはみ出さない） */
+.crq[data-chem-reading] .crq-q { overflow-x: hidden; padding-left: 3px; padding-right: 3px; }
+.crq[data-chem-reading] .crq-choices button[aria-pressed=true] { scale: none; }
+.crq[data-chem-reading] .crq-choices button > span.absolute { top: -6px; right: -1px; }
+/* 完答の注意書きは1行のまま */
+.crq[data-chem-reading] .crq-choices p[role=note] { padding: 3px 8px; font-size: 12px; line-height: 1.5; white-space: nowrap; }
+.crq[data-chem-reading][data-desktop] .crq-choices p[role=note] { font-size: 14px; }
+/* 「○個を消去中」は行を増やさない（斜線と✕で分かる。読み上げには残す） */
+.crq[data-chem-reading] .crq-choices p[aria-live=polite] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ChevronRight, Home, ListOrdered, ArrowLeft, BookOpen, CheckCircle2, ChevronUp, Circle, FileText, Lightbulb, Save, Target, X, XCircle, BookOpenCheck } from 'lucide-react';
 import '../step-explanation.css';
 import './chem-explanation.css';
@@ -7,6 +7,7 @@ import { formatText } from '../../utils/textFormatter';
 import { answerCardMarker, optionCircledMark, splitQuestionLabel } from '../../utils/questionDisplay';
 import { isAnswerCorrect } from '../../utils/answerJudge';
 import { ExplanationBody } from '../ExplanationBody';
+import { PromptText, RankChains, breakSentences } from '../ChemText';
 import { LeadText, Visuals, isInlineLead, leadProse, useChemParts } from '../ChemReadingView';
 import { buildExplanationSlices } from './explanationSlices';
 import { isAttempted } from './helpers';
@@ -72,7 +73,6 @@ function CexReviewBar({ reviewNav }: { reviewNav: ReviewNav }) {
   );
 }
 
-const FIT_MAX = 6;
 const SEP = /[・、,，\s]+/;
 const toSet = (s: unknown) => new Set(String(s ?? '').split(SEP).map((t) => t.trim()).filter(Boolean));
 /** 理由の末尾に付く「（要点：…）」は選択肢ごとに繰り返さず、一覧の下に1回だけ出す */
@@ -131,25 +131,6 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   const mineMarks = options.filter((o) => mineSet.has(o.trim())).map((o) => optionCircledMark(o, options.indexOf(o)) || o).join('・');
   const rightMarks = options.filter((o) => rightSet.has(o.trim())).map((o) => optionCircledMark(o, options.indexOf(o)) || o).join('・');
 
-  // 選択肢が1画面に収まらないときだけ、文字と余白を段階的に縮める（モバイルのみ）
-  const pageRef = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const el = pageRef.current;
-    if (!el || isDesktop) return undefined;
-    // 資料を開いている間は文字を縮めない（下半分をスクロールして読む）
-    if (showMat) { el.removeAttribute('data-fit'); return undefined; }
-    const fit = () => {
-      el.removeAttribute('data-fit');
-      for (let lv = 0; lv <= FIT_MAX; lv++) {
-        if (lv > 0) el.setAttribute('data-fit', String(lv));
-        if (el.scrollHeight <= el.clientHeight + 1) return;
-      }
-    };
-    fit();
-    window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
-  }, [tab, question.id, isDesktop, focusSubQuestionId, showMat]);
-
   const sqSlice = sq ? sliceForSq(sq).trim() : '';
   const dd = sq?.detailedExplanation;
   const steps = dd?.steps ?? [];
@@ -158,6 +139,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   const solveContent = sq ? (
     <div className="cex-solve">
       {dd?.theme && <p className="cex-theme"><Lightbulb size={15} aria-hidden="true" /><span>{formatText(dd.theme)}</span></p>}
+      <RankChains text={[...steps, sqSlice].join('\n')} />
       {steps.length > 0 && (
         <section>
           <h4><Target size={15} aria-hidden="true" />正解までの道すじ</h4>
@@ -171,7 +153,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
       {sqSlice && (
         <section>
           <h4><BookOpen size={15} aria-hidden="true" />解説</h4>
-          <div className="cex-prose"><ExplanationBody text={sqSlice} tone="light" /></div>
+          <div className="cex-prose"><ExplanationBody text={breakSentences(sqSlice)} tone="light" /></div>
         </section>
       )}
       <PrintExcerpt chapterId={chapter.id} query={excerptQuery(sq)} onOpenFull={onOpenSummaryPrint} />
@@ -270,7 +252,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
           {!isDesktop && hasMaterial && showMat && <div className="cex-matpane" aria-label="問題・資料">{materialContent}</div>}
 
           {sq && (
-            <div className="cex-page" ref={pageRef} key={sq.id} data-verdict={verdict}>
+            <div className="cex-page" key={sq.id} data-verdict={verdict}>
               <div className="cex-q">
               <p className="cex-verdict" data-state={verdict}>
                 {verdict === 'ok' ? <CheckCircle2 size={17} aria-hidden="true" /> : verdict === 'ng' ? <XCircle size={17} aria-hidden="true" /> : <Circle size={16} aria-hidden="true" />}
@@ -284,7 +266,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
                   <LeadText parts={parts} />
                 </div>
               )}
-              {prompt && <p className="cex-prompt" data-cex-prompt>{formatText(prompt)}</p>}
+              {prompt && <p className="cex-prompt" data-cex-prompt><PromptText text={prompt} /></p>}
               <ol className="cex-choices" data-cex-choices>
                 {options.map((opt, oi) => {
                   const isRight = rightSet.has(opt.trim());
