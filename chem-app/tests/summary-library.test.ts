@@ -9,7 +9,7 @@ import {
 import { SUMMARY_PRINT_UNITS } from '../src/chemistry/summaryPrintMap';
 import { locate, foldForSearch, plainMath } from '../src/chemistry/summaryText';
 import { SUBJECT_INDEX } from '../src/data/chapterIndex.generated';
-import { quizDoneKey, quizIndexKey } from '../src/utils/quizStorageKeys';
+import { quizAnsweredKey, quizDoneKey, quizIndexKey } from '../src/utils/quizStorageKeys';
 import { readQuizResume } from '../src/utils/quizResume';
 import { chemStorage } from '../src/chemistry/storage';
 
@@ -90,9 +90,24 @@ describe('途中の単元の判定', () => {
     expect(readQuizResume('x', 'practice', 4).hasSavedProgress).toBe(false);
   });
 
-  it('途中なら続きから、解き終えていれば続きにしない', () => {
+  it('解答せずにめくっただけなら、続きにしない', () => {
     stub();
     chemStorage.setItem(quizIndexKey('x', 'practice'), '2');
+    expect(readQuizResume('x', 'practice', 4).hasSavedProgress).toBe(false);
+  });
+
+  it('めくった先ではなく、最後に解答した問題の次から', () => {
+    stub();
+    chemStorage.setItem(quizAnsweredKey('x', 'practice'), '0');
+    chemStorage.setItem(quizIndexKey('x', 'practice'), '3');
+    expect(readQuizResume('x', 'practice', 4)).toMatchObject({ hasSavedProgress: true, savedIndex: 1, finished: false });
+    chemStorage.setItem(quizAnsweredKey('x', 'practice'), '3');
+    expect(readQuizResume('x', 'practice', 4)).toMatchObject({ hasSavedProgress: false, finished: true });
+  });
+
+  it('途中なら続きから、解き終えていれば続きにしない', () => {
+    stub();
+    chemStorage.setItem(quizAnsweredKey('x', 'practice'), '1');
     expect(readQuizResume('x', 'practice', 4)).toMatchObject({ hasSavedProgress: true, savedIndex: 2 });
     chemStorage.setItem(quizDoneKey('x', 'practice'), '1');
     expect(readQuizResume('x', 'practice', 4)).toMatchObject({ hasSavedProgress: false, finished: true });

@@ -32,7 +32,7 @@ import { requireLocalStorage, setItemOrThrow } from './safeLocalStorage';
 export const chapterRunKey = quizRunKey;
 
 /** 1問分の採点結果（制限時間と実際にかかった時間を添えたもの） */
-export type ScoredQuestion = ScoreBreakdown & { timeLimit: number; timeUsed: number };
+export type ScoredQuestion = ScoreBreakdown & { timeLimit: number; timeUsed: number; unanswered?: boolean };
 
 export interface ChapterRunState {
   totalScore: number;

@@ -19,6 +19,7 @@ function submit(answers: Record<string, string>, confirmResult: boolean, subs = 
     showingExplanation: false, answers, submittingSubs: subs,
     scoreCurrentQuestionIfNeeded: score, setShowingExplanation: show,
     setScoreAnimationData: vi.fn(), setShowScoreAnimation: vi.fn(),
+    chapter: { id: 'x' }, mode: 'practice', currentQuestionIndex: 0,
   } as unknown as QuizStepDeps).handleNext();
   return { confirm, score, show };
 }

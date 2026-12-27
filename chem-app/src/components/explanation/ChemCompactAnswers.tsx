@@ -6,6 +6,8 @@ import { isAnswerCorrect } from '../../utils/answerJudge';
 import { answerCardMarker, optionCircledMark } from '../../utils/questionDisplay';
 import { stripScriptBox } from '../../utils/chemExplanation';
 import { ExplanationBody } from '../ExplanationBody';
+import { OptionBody } from '../ChemText';
+import { breakSlashes } from '../chemOptionLayout';
 import { ChemEvidenceScript } from '../ChemAudioPlayer';
 import { isAttempted, pictureCellOf } from './helpers';
 import type { AudioTrack, Problem, SubQuestion } from '../../types/curriculum';
@@ -89,7 +91,7 @@ export function ChemCompactAnswers({
                       <div className="min-w-0 flex-1">
                         {body && (
                           <span className="lx-choice-text block">
-                            {formatText(body, [], { prose: isEnglishChapter })}
+                            {question.isChemistryProblem ? <OptionBody text={body} /> : formatText(body, [], { prose: isEnglishChapter })}
                           </span>
                         )}
                         {(() => {
@@ -106,7 +108,7 @@ export function ChemCompactAnswers({
                               }`}
                             >
                               {isRight ? '○ ' : '× '}
-                              {formatText(dWhy, [], { prose: isEnglishChapter })}
+                              <span className="whitespace-pre-line">{formatText(question.isChemistryProblem ? breakSlashes(dWhy) : dWhy, [], { prose: isEnglishChapter })}</span>
                             </span>
                           );
                         })()}
@@ -166,7 +168,7 @@ export function ChemCompactAnswers({
                                               {theme && (
                                                 <p className="lx-core">
                                                   <KeyRound size={14} aria-hidden="true" />
-                                                  {formatText(theme, [], { prose: isEnglishChapter })}
+                                                  {formatText(question.isChemistryProblem ? breakSlashes(theme) : theme, [], { prose: isEnglishChapter })}
                                                 </p>
                                               )}
                                               {steps.length > 0 && isPracticeMode && (
@@ -178,7 +180,7 @@ export function ChemCompactAnswers({
                                                     {steps.map((step, i) => (
                                                       <li key={i}>
                                                         <b>{i + 1}</b>
-                                                        <span>{formatText(step, [], { prose: isEnglishChapter })}</span>
+                                                        <span>{formatText(question.isChemistryProblem ? breakSlashes(step) : step, [], { prose: isEnglishChapter })}</span>
                                                       </li>
                                                     ))}
                                                   </ol>
@@ -191,7 +193,7 @@ export function ChemCompactAnswers({
                                                       【計算・根拠の丁寧な確認】
                                                     </div>
                                                     <ExplanationBody
-                                                      text={slice}
+                                                      text={question.isChemistryProblem ? breakSlashes(slice) : slice}
                                                       tone="light"
                                                       prose={isEnglishChapter}
                                                       className={`${explBodyFontClass} text-gray-800`}

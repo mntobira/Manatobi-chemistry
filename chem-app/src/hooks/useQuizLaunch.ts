@@ -22,7 +22,8 @@ import { safeSetItem } from '../utils/storageGuard';
 import { confirmAction, notify } from '../utils/dialog';
 import { completedKey } from '../utils/userStorageKeys';
 import { setBriefingSkip } from '../utils/briefingSkip';
-import { quizAnswersKey, quizDoneKey, quizRunKey, quizExplKey, quizIndexKey, quizStepKey } from '../utils/quizStorageKeys';
+import { quizAnsweredKey, quizAnswersKey, quizDoneKey, quizRunKey, quizExplKey, quizIndexKey, quizStepKey } from '../utils/quizStorageKeys';
+import { readLastAnswered } from '../utils/quizResume';
 import { resolveBattlePractice } from '../utils/battlePracticeBridge';
 import type { QuizRange } from './useAppPersistence';
 
@@ -78,8 +79,19 @@ export function useQuizLaunch({
       safeRemoveItem(quizExplKey(chapterId, targetMode));
       safeRemoveItem(quizStepKey(chapterId, targetMode));
       // 問を選んで解くだけ（範囲あり）のときは、単元を最後まで解いた記録を残す
-      if (!range) safeRemoveItem(quizDoneKey(chapterId, targetMode));
+      if (!range) {
+        safeRemoveItem(quizDoneKey(chapterId, targetMode));
+        safeRemoveItem(quizAnsweredKey(chapterId, targetMode));
+      }
       safeSetItem(quizIndexKey(chapterId, targetMode), questionIndex.toString());
+    } else {
+      // 続きから：最後に解答した問題の次を、解答画面で開く（解答せずにめくった分は戻る）
+      const answered = readLastAnswered(chapterId, targetMode);
+      if (answered !== null && questionIndex === answered + 1) {
+        safeSetItem(quizIndexKey(chapterId, targetMode), questionIndex.toString());
+        safeSetItem(quizExplKey(chapterId, targetMode), 'false');
+        safeSetItem(quizStepKey(chapterId, targetMode), '0');
+      }
     }
   };
 
@@ -163,7 +175,10 @@ export function useQuizLaunch({
    */
   const startFocusedRetry = (chapterId: string, targets: ReviewTargetItem[], targetMode: AppMode) => {
     if (targets.length === 0) return;
+    // 解き直しを挟んでも「続きから」の位置は変えない
+    const answered = readLastAnswered(chapterId, targetMode);
     handleSelectChapter(chapterId, 0, false, null, targetMode);
+    if (answered !== null) safeSetItem(quizAnsweredKey(chapterId, targetMode), String(answered));
     setReviewFocus({ chapterId, targets });
   };
 

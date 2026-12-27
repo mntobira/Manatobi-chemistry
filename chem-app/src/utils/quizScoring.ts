@@ -122,11 +122,8 @@ export function createScoreCurrentQuestion({
       ? stepScoreKey(currentQuestion.id, activeStepSub.id)
       : currentQuestion.id;
 
-    if (perStep) {
-      if (run.perStep?.[scoringKey]) return null;
-    } else if (run.perQuestion[scoringKey]) {
-      return null;
-    }
+    const previous = perStep ? run.perStep?.[scoringKey] : run.perQuestion[scoringKey];
+    if (previous && !previous.unanswered) return null;
     if (lastScoredQuestionRef.current === scoringKey) return null;
     lastScoredQuestionRef.current = scoringKey;
 
@@ -161,14 +158,15 @@ export function createScoreCurrentQuestion({
     //   キーをそのまま大問IDとして数えている。ここに小問単位のキーを混ぜると
     //   存在しない大問を「解いた」と数えて進捗が分母を超えてしまう。
     //   そのため小問単位は perStep という別の入れ物に分ける。
-    const scoreRecord = { ...finalBreakdown, timeLimit: questionTimeLimit, timeUsed };
+    const unanswered = !subQuestions.some((sq) => String(answers[sq.id] ?? '').trim());
+    const scoreRecord = { ...finalBreakdown, timeLimit: questionTimeLimit, timeUsed, ...(unanswered ? { unanswered } : {}) };
     const nextRun: ChapterRunState = {
       ...run,
       totalScore: run.totalScore + boostedScore,
       runningCombo: nextRunningCombo,
       totalCorrect: run.totalCorrect + breakdown.correctCount,
-      totalJudgeable: run.totalJudgeable + breakdown.judgeableCount,
-      totalTimeSec: run.totalTimeSec + timeUsed,
+      totalJudgeable: run.totalJudgeable + breakdown.judgeableCount - (previous?.judgeableCount ?? 0),
+      totalTimeSec: run.totalTimeSec + timeUsed - (previous?.timeUsed ?? 0),
       perQuestion: perStep
         ? run.perQuestion
         : { ...run.perQuestion, [scoringKey]: scoreRecord },

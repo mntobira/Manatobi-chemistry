@@ -102,3 +102,13 @@ export const QUIZ_DONE_KEY_PREFIX = 'quiz_done_';
 export function quizDoneKey(chapterId: string, mode: string): string {
   return chapterModeKey(QUIZ_DONE_KEY_PREFIX, chapterId, mode);
 }
+
+/**
+ * 「最後に解答して提出した問題」の添字。続きからは、この次の問題で始める。
+ * 解答せずにめくった問題は数えない（2026-12-27 ご要望）。
+ */
+export const QUIZ_ANSWERED_KEY_PREFIX = 'quiz_answered_';
+
+export function quizAnsweredKey(chapterId: string, mode: string): string {
+  return chapterModeKey(QUIZ_ANSWERED_KEY_PREFIX, chapterId, mode);
+}

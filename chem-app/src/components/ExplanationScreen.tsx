@@ -39,6 +39,8 @@ export interface ExplanationScreenProps {
    *  onExplanationChange(false) の両方を行う） */
   onBackFromExplanation: () => void;
   onHome?: () => void;
+  /** 解説の左上の ←：問題画面の ← と同じく、演習をいったん終えて単元選択へ */
+  onExit?: () => void;
   scoreAnimationData: { breakdown: ScoreBreakdown; totalScore: number } | null;
   showScoreAnimation: boolean;
 }
@@ -59,6 +61,7 @@ export function ExplanationScreen({
   onReturnToBattle,
   onBackFromExplanation,
   onHome,
+  onExit,
   scoreAnimationData,
   showScoreAnimation,
 }: ExplanationScreenProps) {
@@ -69,6 +72,7 @@ export function ExplanationScreen({
     <>
       <Explanation
         onHome={onHome}
+        onExit={onExit}
         onReturnToBattle={onReturnToBattle} 
         mode={mode} 
         chapter={chapter} 

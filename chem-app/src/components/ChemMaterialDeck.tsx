@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { textWidth } from './chemOptionLayout';
 import { createPortal } from 'react-dom';
 import { Eye, FileText, FlaskConical, Table2, X } from 'lucide-react';
 import { FigureCarousel } from './ChemMaterials';
@@ -313,19 +314,22 @@ export function MarkableChemTable({
     setMarks(prev => ({ ...prev, [key]: NEXT_MARK[prev[key] ?? ''] }));
   };
 
+  // 共通テストの表：白黒・罫線は細い実線・短い語は中央ぞろえ
+  const centered = headers.map((_, ci) => rows.every(row => textWidth(row[ci] ?? '') <= 14));
+
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-1">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-extrabold text-slate-600">
+        <span className="flex-1 text-center text-[13px] font-extrabold text-black">
           {caption ? formatText(caption) : '実験条件・測定データ表'}
         </span>
-        <span className="flex items-center gap-1.5 text-[10px] font-bold text-slate-500">
+        <span className="flex items-center gap-1.5 text-[10px] font-bold text-neutral-500">
           <span>セルタップで ○/× メモ</span>
           {hasAnyMark && (
             <button
               type="button"
               onClick={() => setMarks({})}
-              className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-extrabold text-slate-700"
+              className="rounded border border-neutral-400 bg-white px-1.5 py-0.5 text-[10px] font-extrabold text-neutral-700"
             >
               クリア
             </button>
@@ -333,14 +337,14 @@ export function MarkableChemTable({
         </span>
       </div>
 
-      <div className="overflow-x-auto rounded-md border border-slate-400 bg-white shadow-2xs">
-        <table className={`w-full border-collapse text-left ${large ? 'text-[14.5px]' : 'text-xs'}`}>
+      <div className="overflow-x-auto bg-white">
+        <table className={`w-full border-collapse text-black [word-break:auto-phrase] ${large ? 'text-[14.5px]' : 'text-xs'}`}>
           <thead>
-            <tr className="bg-slate-100 text-slate-800">
+            <tr>
               {headers.map((h, hi) => (
                 <th
                   key={hi}
-                  className="border border-slate-400 px-2 py-1.5 font-extrabold whitespace-normal break-words"
+                  className="border border-neutral-800 px-1.5 py-1 text-center align-middle font-bold leading-tight whitespace-normal break-words [text-wrap:balance]"
                 >
                   {formatText(h)}
                 </th>
@@ -349,7 +353,7 @@ export function MarkableChemTable({
           </thead>
           <tbody>
             {rows.map((row, ri) => (
-              <tr key={ri} className={ri % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'}>
+              <tr key={ri}>
                 {headers.map((_, ci) => {
                   const cell = row[ci] ?? '';
                   const key = `${ri}:${ci}`;
@@ -359,23 +363,15 @@ export function MarkableChemTable({
                       key={ci}
                       onClick={() => toggleCell(key)}
                       data-cell-mark={mk || undefined}
-                      className={`relative cursor-pointer select-none border border-slate-400 px-2 py-1.5 align-top leading-snug transition-colors ${
-                        ci === 0 ? 'font-extrabold text-slate-900 bg-slate-50/80' : 'text-slate-800'
-                      } ${
-                        mk === '○'
-                          ? '!bg-rose-50/90'
-                          : mk === '×'
-                          ? '!bg-slate-100/90 text-slate-400 line-through'
-                          : 'active:bg-amber-50/60'
-                      }`}
+                      className={`relative cursor-pointer select-none border border-neutral-800 px-1.5 py-1 align-middle leading-snug ${
+                        centered[ci] ? 'text-center' : 'text-left'
+                      } ${mk === '○' ? 'bg-neutral-100' : mk === '×' ? 'text-neutral-400 line-through' : 'active:bg-neutral-100'}`}
                     >
                       <span>{formatText(cell)}</span>
                       {mk && (
                         <span
                           aria-label={`メモ ${mk}`}
-                          className={`ml-1 inline-flex items-center justify-center rounded-full px-1 text-[11px] font-black leading-none ${
-                            mk === '○' ? 'text-rose-600' : 'text-slate-600'
-                          }`}
+                          className="ml-1 inline-flex items-center justify-center px-1 text-[11px] font-black leading-none text-black"
                         >
                           {mk}
                         </span>

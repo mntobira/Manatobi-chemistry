@@ -63,6 +63,8 @@ export interface MultipleChoiceControlProps {
   chemTrackMaterialsMobile?: boolean;
   /** 選択肢の本文を問題欄に並べる問題：ボタンは①②③④だけにする。 */
   marksOnly?: boolean;
+  /** PC版：選択肢の本文をボタン（カード）の中に組んで、そのまま押せるようにする。 */
+  bodies?: React.ReactNode[];
 }
 
 export function MultipleChoiceControl({
@@ -83,6 +85,7 @@ export function MultipleChoiceControl({
   chemMobileWithFigure = false,
   chemTrackMaterialsMobile = false,
   marksOnly = false,
+  bodies,
 }: MultipleChoiceControlProps) {
   // Quiz.tsx にあったときの呼び名をそのまま残す（下の JSX を書き換えないため）
   const handleOptionSelect = onSelect;
@@ -113,7 +116,7 @@ export function MultipleChoiceControl({
     */
     // Graphs are shown full-size in the shared material pane on mobile.
     const graphMarksOnly = chemTrackMaterialsMobile && Array.isArray(sq.optionImages);
-    const optionTexts: string[] | undefined = graphMarksOnly || marksOnly ? undefined : chemOptionTexts.get(sq.id);
+    const optionTexts: string[] | undefined = graphMarksOnly || marksOnly || bodies ? undefined : chemOptionTexts.get(sq.id);
     /*
       ★図が選択肢そのもの（英語リスニング 第6問 問37）★
       ------------------------------------------------------------------
@@ -145,7 +148,7 @@ export function MultipleChoiceControl({
       ((sq.options.length >= (chemTrackMaterialsMobile ? 4 : 5) && optionTexts.every((t) => widthOf(t) <= 20)) ||
         (sq.options.length === 4 && optionTexts.every((t) => widthOf(t) <= SHORT_OPTION_MAX)));
     // 本文つきの選択肢は必ず縦1列（英文は長いので横並びにすると読めない）。
-    const stacked = (isLongOptionList || !!optionTexts) && !optionImages;
+    const stacked = (isLongOptionList || !!optionTexts || !!bodies) && !optionImages;
 
     return (
       // ★スマホでは「選択肢が先・説明が後」にする（ご指摘：(ア)(イ) が欠けている）★
@@ -191,7 +194,7 @@ export function MultipleChoiceControl({
             `　いま ${(answers[sq.id] || '').split(multiSep as string).filter(Boolean).length} つ選択中`}
         </p>
       )}
-      <div data-mc-marks={marksOnly || undefined} className={`order-1 md:order-none ${marksOnly
+      <div data-mc-marks={marksOnly || undefined} data-mc-cards={bodies ? true : undefined} className={`order-1 md:order-none ${marksOnly
         ? `grid gap-2 w-full ${sq.options.length === 4 ? 'grid-cols-4' : 'grid-cols-3'}`
         : optionImages
         // 図が選択肢：必ず 2×2（見比べて選ぶ問題なので縦1列にしない）
@@ -236,7 +239,7 @@ export function MultipleChoiceControl({
           const strikeAnimating = struck && justStruck === `${sq.id}\u0000${opt}`;
           const body = optionTexts?.[optIdx];
           // 丸文字（①②③…）。既に丸数字を持つ選択肢には付けない（実測 321件）。
-          const optionMark = body || marksOnly ? '' : optionCircledMark(opt, optIdx);
+          const optionMark = body || marksOnly || bodies ? '' : optionCircledMark(opt, optIdx);
           return (
             <button
               key={opt}
@@ -246,7 +249,7 @@ export function MultipleChoiceControl({
               aria-disabled={struck}
               // 見た目（斜線・グレー）に頼らず、状態を言葉でも伝える。
               // 「今どの状態か視覚情報だけで判断させない」ためのラベル。
-              aria-label={`${marksOnly ? `選択肢${CIRCLED[optIdx]}` : opt}${body ? ` ${body}` : ''}／${
+              aria-label={`${bodies ? `選択肢${CIRCLED[optIdx]} ${sq.optionTexts?.[optIdx] ?? ''}` : marksOnly ? `選択肢${CIRCLED[optIdx]}` : opt}${body ? ` ${body}` : ''}／${
                 struck ? '消去済み。タップで元に戻します' : isSelected ? '選択中。タップで斜線を引きます' : '未選択'
               }`}
               title={struck ? '消去済み（タップで元に戻す／長押しでまとめて戻す）' : undefined}
@@ -371,6 +374,11 @@ export function MultipleChoiceControl({
             >
               {marksOnly ? (
                 <span className="crq-mark">{CIRCLED[optIdx]}</span>
+              ) : bodies ? (
+                <span className="crq-cardbody">
+                  <b className="crq-mark">{CIRCLED[optIdx]}</b>
+                  <span>{bodies[optIdx]}</span>
+                </span>
               ) : optionImages ? (
                 // 図が選択肢：左上にマーク、下に図。図はセルの幅いっぱいに広げる。
                 <>

@@ -60,6 +60,8 @@ import {
 import { captureWrongAnswers, type WrongAnswerInput } from '../utils/reviewList';
 import { safeLocalStorage } from '../utils/safeLocalStorage';
 import { formatText } from '../utils/textFormatter';
+import { OptionBody } from './ChemText';
+import { breakSlashes } from './chemOptionLayout';
 import './unit-select.css';
 import './unit-card.css';
 import './chem-mock-exam.css';
@@ -557,7 +559,7 @@ export function ChemMockExam({
                       </div>
 
                       <h3 className="mt-2 text-base font-extrabold text-[#1c2a39]">{exam.title}</h3>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600">{exam.subtitle}</p>
+                      <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-slate-600">{breakSlashes(exam.subtitle)}</p>
 
                       <div className="mt-2.5 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
                         {exam.sections.map(sec => {
@@ -1033,7 +1035,7 @@ export function ChemMockExam({
                 </div>
                 {constantsOpen && activeExam.constantsNote && (
                   <div className="shrink-0 border-b border-amber-200 bg-amber-50/70 px-2.5 py-1 text-[11px] font-bold text-slate-700">
-                    {activeExam.constantsNote}
+                    <span className="whitespace-pre-line">{breakSlashes(activeExam.constantsNote)}</span>
                   </div>
                 )}
                 <ChemMaterialDeck
@@ -1140,7 +1142,7 @@ export function ChemMockExam({
                             {CIRCLED_NUMS[cIdx] ?? cIdx + 1}
                           </span>
                           <span className="min-w-0 flex-1 break-words text-left text-[14px] leading-snug">
-                            {formatText(choice)}
+                            <OptionBody text={choice} />
                           </span>
                         </button>
                         <button
@@ -1187,7 +1189,7 @@ export function ChemMockExam({
 
               {constantsOpen && activeExam.constantsNote && (
                 <div className="em-booklet-constants-box">
-                  {activeExam.constantsNote}
+                  <span className="whitespace-pre-line">{breakSlashes(activeExam.constantsNote)}</span>
                 </div>
               )}
             </div>
@@ -1383,7 +1385,7 @@ export function ChemMockExam({
                                 {CIRCLED_NUMS[cIdx] ?? cIdx + 1}
                               </span>
                               <span className="min-w-0 flex-1 break-words text-left">
-                                {formatText(choice)}
+                                <OptionBody text={choice} />
                               </span>
                             </button>
                             <button
@@ -1904,7 +1906,7 @@ export function ChemMockExam({
                               <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-teal-700 text-[10px] font-extrabold text-white">
                                 {sIdx + 1}
                               </span>
-                              <span className="min-w-0">{formatText(st)}</span>
+                              <span className="min-w-0">{formatText(breakSlashes(st))}</span>
                             </li>
                           ))}
                         </ol>
@@ -1916,7 +1918,7 @@ export function ChemMockExam({
 
               <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 text-sm leading-relaxed">
                 <strong className="block text-xs font-extrabold text-emerald-900 mb-1">【解説・計算プロセス】</strong>
-                <div className="whitespace-pre-line text-slate-800">{formatText(item.explanation)}</div>
+                <div className="whitespace-pre-line text-slate-800">{formatText(breakSlashes(item.explanation))}</div>
               </div>
 
               <ul className="space-y-1.5 text-xs leading-relaxed text-slate-700">
@@ -1937,7 +1939,7 @@ export function ChemMockExam({
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <span className="font-extrabold mr-1">{CIRCLED_NUMS[cIdx]}</span>
-                          {formatText(choice)}
+                          <OptionBody text={choice} />
                         </div>
                         {(isAns || isUserPick) && (
                           <span
@@ -1952,7 +1954,7 @@ export function ChemMockExam({
                       {item.reasons[cIdx] && (
                         <div className={`mt-1 ${isAns ? 'text-emerald-800 font-semibold' : isUserPick ? 'text-rose-800 font-semibold' : 'text-slate-600'}`}>
                           {isAns ? '○ ' : '× '}
-                          {formatText(item.reasons[cIdx])}
+                          {formatText(breakSlashes(item.reasons[cIdx]))}
                         </div>
                       )}
                     </li>

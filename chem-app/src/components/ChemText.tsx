@@ -4,20 +4,52 @@
  *  - RankChains … 本文にある「O ＞ Si ＞ Al ＞ Fe」の順位を図にする（本文にある内容だけを使う）
  */
 import { formatText } from '../utils/textFormatter';
+import { splitUnits } from './chemFit';
+import { breakItems, splitNote, splitOption } from './chemOptionLayout';
 import './chem-text.css';
 
-const ITEM = /^\s*(?:[(（]([a-eア-オ])[)）]|([ア-オ])\s*[:：])\s*(.+)$/;
+const ITEM = /^\s*(?:[(（]([a-eア-オ])[)）]|([ア-オA-HⅠ-Ⅴ])\s*[:：])\s*(.+)$/;
 
-export function PromptText({ text }: { text: string }) {
+const withNote = (text: string) => {
+  const [main, note] = splitNote(text);
+  return <>{formatText(main)}{note && <span className="ct-note">{formatText(note)}</span>}</>;
+};
+
+/** 選択肢の文。区切り記号「／」で並べず、項目ごとに改行する */
+export function OptionBody({ text, differs }: { text: string; differs?: readonly number[] }) {
+  const segs = splitOption(text);
+  if (segs.length < 2) return withNote(text);
+  return (
+    <span className="ct-segs">
+      {segs.map((s, i) => {
+        const m = /^((?:[A-HⅠ-Ⅴア-オ]|[(（][a-eア-オ][)）]))[ \u3000]*([：:]?)[ \u3000]*(.+)$/.exec(s);
+        return m && (m[2] || /^[(（]/.test(m[1]!))
+          ? <span className="ct-seg" key={i} data-diff={differs?.includes(i) || undefined}><b>{m[1]}{m[2]}</b><span>{withNote(m[3]!)}</span></span>
+          : <span className="ct-seg" key={i} data-diff={differs?.includes(i) || undefined}><span>{withNote(s)}</span></span>;
+      })}
+    </span>
+  );
+}
+
+/** units：問題画面で、入らないときに行・文の単位で送れるようにする */
+export function PromptText({ text: source, units = false }: { text: string; units?: boolean }) {
+  const text = breakItems(source);
   const lines = text.split('\n').filter((l) => l.trim());
-  if (lines.filter((l) => ITEM.test(l)).length < 2) return <>{formatText(text)}</>;
+  const listed = lines.filter((l) => ITEM.test(l)).length >= 2;
+  if (!listed && !units) return <>{formatText(text)}</>;
+  const rows: string[][] = units ? splitUnits(text) : lines.map((l) => [l]);
   return (
     <>
-      {lines.map((line, i) => {
-        const m = line.match(ITEM);
-        return m
-          ? <span className="ct-item" key={i}><b>{m[1] || m[2]}</b><span>{formatText(m[3])}</span></span>
-          : <span className="ct-line" key={i}>{formatText(line)}</span>;
+      {rows.map((row, i) => {
+        const m = listed ? row.join('').match(ITEM) : null;
+        if (m) {
+          return <span className="ct-item" key={i} data-unit={units ? 'text' : undefined}><b>{m[1] || m[2]}</b><span>{formatText(m[3])}</span></span>;
+        }
+        return (
+          <span className="ct-line" key={i} data-unit-group={units ? '' : undefined}>
+            {units ? row.map((s, k) => <span data-unit="text" key={k}>{formatText(s)}</span>) : formatText(row[0]!)}
+          </span>
+        );
       })}
     </>
   );

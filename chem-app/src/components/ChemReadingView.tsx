@@ -1,8 +1,10 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { PromptText } from './ChemText';
+import { OptionBody, PromptText } from './ChemText';
+import { breakItems, optionLayout, textWidth, shortHead, splitOption } from './chemOptionLayout';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './chem-reading.css';
 import { screenLead } from './chemScreenLead';
+import { fitWide, goPage, overflows, pageCount, paginate, resetFit, shrinkToFit, splitUnits, zoomToFit, transposeWide } from './chemFit';
 import type { Problem, SubQuestion } from '../types/curriculum';
 import { formatText } from '../utils/textFormatter';
 import { answerCardMarker, splitQuestionLabel } from '../utils/questionDisplay';
@@ -28,7 +30,7 @@ import { FigureCarousel } from './ChemMaterials';
 export interface ChemReadingViewProps {
   currentQuestion: Problem;
   answers: Record<string, string | string[]>;
-  renderMultipleChoiceControl: (sq: SubQuestion, opts?: { marksOnly?: boolean }) => React.ReactNode;
+  renderMultipleChoiceControl: (sq: SubQuestion, opts?: { marksOnly?: boolean; bodies?: React.ReactNode[] }) => React.ReactNode;
   canGoPrevious: boolean;
   handlePrevious: () => void;
   handleNext: () => void;
@@ -36,48 +38,14 @@ export interface ChemReadingViewProps {
 }
 
 /*
- * 1画面に必ず収める（2026-12-26 ご指摘「絶対１画面」。スクロールも「続きがあります」も出さない）
- *   1. 図や本文がある問題は、まず資料と設問を同じ画面に並べ、文字を3段階まで小さくする
- *   2. それでも入らないときだけ「資料」と「問N」の画面に分ける
- *   3. 分けた画面でも溢れるときは、文字・余白を縮め、最後に全体を縮小する
+ * 1画面に必ず収める。ただし文字は読める大きさより小さくしない（2026-12-26 ご指摘）
+ *   1. 資料と設問を同じ画面に並べる。読める大きさで入らなければ「資料」と「問N」の画面に分ける
+ *   2. 選択肢が入らないときは、問題文を残したまま選択肢だけをタブで切り替える（chemFit.ts）
+ *      図や資料も、十分な大きさで置けるなら問題文の上に残す
+ * data-fit の段階：スマホは 0〜2（最小15px）、PC は 0〜1（最小16px）
  */
-const SPLIT_FIT_MAX = 3;
-const Q_FIT_MAX = 6;
-const CARD_FIT_MAX = 5;
-
-const overflows = (el: HTMLElement) => el.scrollHeight > el.clientHeight + 1;
-
-/** 横に長い式・表は、切れたり横スクロールしたりしないよう、その要素だけ縮める */
-function fitWide(root: HTMLElement) {
-  root.querySelectorAll<HTMLElement>('.mtb-math, .overflow-x-auto').forEach(box => {
-    const inner = box.querySelector<HTMLElement>(':scope > table, :scope > .katex, :scope > .katex-display');
-    if (!inner) return;
-    inner.style.removeProperty('zoom');
-    // scrollWidth は添字の余白でも超えるので、見た目の右端で判定する
-    const drawn = inner.tagName === 'TABLE' ? inner : (inner.querySelector<HTMLElement>('.katex-html') ?? inner);
-    const cut = () => drawn.getBoundingClientRect().right > box.getBoundingClientRect().right + 2;
-    for (let z = 0.96; z > 0.5 && cut(); z -= 0.04) inner.style.setProperty('zoom', z.toFixed(2));
-  });
-}
-
-function resetFit(el: HTMLElement) {
-  el.removeAttribute('data-fit');
-  el.removeAttribute('data-zoomed');
-  el.style.removeProperty('--z');
-}
-
-function fitBox(el: HTMLElement, max: number) {
-  resetFit(el);
-  fitWide(el);
-  for (let lv = 1; lv <= max && overflows(el); lv++) {
-    el.setAttribute('data-fit', String(lv));
-    fitWide(el);
-  }
-  for (let z = 0.96; z > 0.4 && overflows(el); z -= 0.03) {
-    el.setAttribute('data-zoomed', '');
-    el.style.setProperty('--z', z.toFixed(2));
-  }
-}
+const SPLIT_FIT_MAX = 1;
+const PAGE_LEVEL = 1;
 
 /** 図をほかの物と同じ画面に置くのは、図だけで出すときの9割以上の大きさを保てる場合だけ */
 const FIG_KEEP = 0.9;
@@ -101,8 +69,50 @@ function figureLargeEnough(card: HTMLElement, column: HTMLElement, ratios: numbe
   return ratios.every(r => Math.min(h, w / r) >= FIG_KEEP * Math.min(fullH, fullW / r));
 }
 
+/** 選択肢を切り替えて資料と同じ画面に置くとき、図は図だけのときのこの割合以上の大きさを保つ */
+/** 短い選択肢は横に2〜3個並べて、切り替えを減らす。PC は幅があるので、1行が長めでも2列 */
+const optionCols = (texts: readonly string[], deskLimit: number) => {
+  const w = Math.max(...texts.map(textWidth));
+  if (w <= 10) return 3;
+  return w <= 18 || Math.max(...texts.flatMap(splitOption).map(textWidth)) <= deskLimit ? 2 : undefined;
+};
+
+const FIG_MIN = 0.72;
+
+function unfix(card: HTMLElement, q: HTMLElement) {
+  card.style.removeProperty('flex');
+  card.removeAttribute('data-fixed');
+  q.style.removeProperty('flex');
+}
+
+/** 資料を上に残し、問題文も残して、選択肢だけを切り替えれば同じ画面に置けるか */
+function fitSplitPaged(card: HTMLElement, q: HTMLElement, ratios: number[]): boolean {
+  const body = q.parentElement!;
+  resetFit(card);
+  resetFit(q);
+  const rest = Array.from(card.children).filter(el => !el.matches('[data-crq-figs], [data-crq-pager]')) as HTMLElement[];
+  const others = () => rest.reduce((h, el) => h + (el.offsetHeight ? el.offsetHeight + 8 : 0), 0);
+  const full = ratios.length ? Math.min(body.clientHeight - 110, (card.clientWidth - 22) / Math.min(...ratios)) : 0;
+  card.setAttribute('data-fixed', '');
+  q.style.flex = '1 1 0';
+  for (const limit of [2, 3]) {
+    for (const scale of ratios.length ? [1, 0.9, 0.8, FIG_MIN] : [1]) {
+      const img = full * scale;
+      // 低い枠では「図1」の札と拡大を左の列に置くので、上の段の高さは要らない
+      card.style.flex = `0 0 ${Math.ceil(others() + (full ? img + (img <= 170 ? 18 : 46) : 16))}px`;
+      fitWide(card);
+      if (overflows(card)) continue;
+      if (shrinkToFit(q, 2) || (paginate(q, 1, 2) && pageCount(q) <= limit)) return true;
+    }
+  }
+  unfix(card, q);
+  resetFit(q);
+  return false;
+}
+
 /** 資料と設問を同じ画面に置けるか。置けたら true */
 function fitSplit(card: HTMLElement, q: HTMLElement, figOk: () => boolean): boolean {
+  unfix(card, q);
   resetFit(card);
   resetFit(q);
   for (let lv = 0; lv <= SPLIT_FIT_MAX; lv++) {
@@ -116,6 +126,23 @@ function fitSplit(card: HTMLElement, q: HTMLElement, figOk: () => boolean): bool
     if (!overflows(card) && !overflows(q) && !overflows(body) && figOk()) return true;
   }
   return false;
+}
+
+/** 入らない分の切り替えタブ。中のボタンは chemFit が作る */
+function Pager() {
+  return (
+    <div
+      className="crq-pager"
+      data-crq-pager
+      hidden
+      role="tablist"
+      aria-label="表示の切り替え"
+      onClick={e => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-crq-go]');
+        if (b) goPage(b, Number(b.dataset.crqGo));
+      }}
+    />
+  );
 }
 
 export function useChemParts(problem: Problem) {
@@ -171,13 +198,14 @@ function ScreenFigures({ figs, names }: { figs: ChemParts['figs']; names?: strin
   );
 }
 
-export function Visuals({ parts, onScreen = false, figNames }: { parts: ChemParts; onScreen?: boolean; figNames?: string[] }) {
-  const { tables, figs } = parts;
+export function Visuals({ parts, onScreen = false, narrow = false, figNames }: { parts: ChemParts; onScreen?: boolean; narrow?: boolean; figNames?: string[] }) {
+  const { figs } = parts;
+  const tables = narrow ? parts.tables.map(transposeWide) : parts.tables;
   return (
     <>
       {tables.map((t, i) => (
-        <div className="crq-block" key={`t${i}`}>
-          <MarkableChemTable caption={t.caption} headers={t.headers} rows={t.rows} large />
+        <div className="crq-block" key={`t${i}${narrow ? 'n' : ''}`} data-unit="table">
+          <MarkableChemTable caption={t.caption || `表${i + 1}`} headers={t.headers} rows={t.rows} large />
         </div>
       ))}
       {figs.length > 0 && (
@@ -206,10 +234,20 @@ export function leadProse(parts: ChemParts): string {
   return FILLER_LEAD.test(text) ? '' : text;
 }
 
-export function LeadText({ parts }: { parts: ChemParts }) {
+/** units：問題画面で、入らないときに文単位で送れるようにする */
+export function LeadText({ parts, units = false }: { parts: ChemParts; units?: boolean }) {
   const text = leadProse(parts);
   if (!text.trim()) return null;
-  return <p className="crq-text" data-crq-text>{formatText(text)}</p>;
+  if (!units) return <p className="crq-text" data-crq-text>{formatText(breakItems(text))}</p>;
+  return (
+    <p className="crq-text" data-crq-text data-unit-group>
+      {splitUnits(breakItems(text)).map((line, i) => (
+        <span className="ct-row" data-unit-group key={i}>
+          {line.map((s, k) => <span data-unit="text" key={k}>{formatText(s)}</span>)}
+        </span>
+      ))}
+    </p>
+  );
 }
 
 /** この字数以内で図表の無い前置きは、専用のページ／欄を作らず設問の上に置く */
@@ -228,7 +266,8 @@ const CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', 
 const LONG_CHOICE_WIDTH = 36;
 export function listsChoicesInStem(sq: SubQuestion | undefined): boolean {
   if (!sq?.optionTexts || sq.optionImages || sq.optionTexts.length !== sq.options.length) return false;
-  return sq.optionTexts.some(t => [...t].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e7f ? 2 : 1), 0) > LONG_CHOICE_WIDTH);
+  // 組合せ（区切りのある選択肢）は、短くても表にして問題欄に置く
+  return optionLayout(sq.optionTexts) !== null || sq.optionTexts.some(t => textWidth(t) > LONG_CHOICE_WIDTH);
 }
 
 export function ChemReadingView({
@@ -277,8 +316,15 @@ export function ChemReadingView({
   const page = Math.max(1, Math.min(n, view.page));
 
   const [size, setSize] = useState(0);
-  // 選択肢の本文が1画面に読める大きさで入らない設問は、本文を2つか3つに分けて切り替える
-  const [opts, setOpts] = useState({ key: '', part: 0, parts: 2 });
+  // ボタンに文が入った選択肢が読める大きさで収まらない設問は、文を上に並べて番号ボタンにする
+  const [asList, setAsList] = useState<{ id: string; subs: string[] }>({ id: '', subs: [] });
+  const listed = asList.id === id ? asList.subs : [];
+  // PC：選択肢は押せるカードにする。カードが入らない設問だけ、番号ボタンの形に戻す
+  const [plain, setPlain] = useState<{ id: string; subs: string[] }>({ id: '', subs: [] });
+  const noCards = plain.id === id ? plain.subs : [];
+  const usesCards = (sq: SubQuestion) =>
+    isDesktop && !noCards.includes(sq.id) && !sq.optionImages &&
+    sq.optionTexts?.length === sq.options.length && optionLayout(sq.optionTexts)?.kind !== 'table';
   // PC：一緒に置くと図が小さくなる問題は、左欄をタブで1つずつ見せる
   const [desk, setDesk] = useState({ id: '', key: '' });
   // スマホで分けた場合も、図が十分な大きさで入る設問には図を一緒に置く。表示前に全部の問を測る
@@ -321,7 +367,8 @@ export function ChemReadingView({
   const again = () => {
     setView(v => ({ ...v, paged: false, promoted: false, mat: '', visited: !v.mat && v.visited }));
     setSize(k => k + 1);
-    setOpts({ key: '', part: 0, parts: 2 });
+    setAsList({ id: '', subs: [] });
+    setPlain({ id: '', subs: [] });
     setDesk({ id: '', key: '' });
     setFigFit({ id: '', res: [] });
     setPairFit({ id: '', res: [] });
@@ -373,18 +420,59 @@ export function ChemReadingView({
     const qs = qRefs.current.slice(0, shownIdx.length).filter((el): el is HTMLDivElement => Boolean(el));
     const q = qs[0];
     const ratios = parts.figs.map(f => ratioCache.get(f.url) ?? DEFAULT_RATIO);
+    const qMax = isDesktop ? 1 : 2;
+
+    /** 設問1つを収める。画面の作りを変える必要があるときは true */
+    const settleQuestion = (el: HTMLElement, i: number): boolean => {
+      if (shrinkToFit(el, qMax)) return false;
+      const sub = subs[i]!;
+      if (el.hasAttribute('data-cards')) {
+        setPlain({ id, subs: [...noCards, sub.id] });
+        return true;
+      }
+      const canList = Boolean(sub.optionTexts?.length) && !listsChoicesInStem(sub) && !listed.includes(sub.id);
+      const toList = () => setAsList({ id, subs: [...listed, sub.id] });
+      const choices = el.querySelector<HTMLElement>('.crq-choices');
+      // ボタンの文が画面の大半を占めるときは、文を上に出して切り替えられるようにする
+      if (canList && choices && choices.offsetHeight > el.clientHeight * 0.45) {
+        toList();
+        return true;
+      }
+      // 問題文を残したまま、選択肢を2つのタブ（①②｜③④）で切り替える
+      if (paginate(el, PAGE_LEVEL, qMax)) return false;
+      // 入らなければ、短い前置きは「本文」の画面へ移して、設問の画面を空ける
+      if (!isDesktop && inlineLead && lead) {
+        setView({ ...view, id, promoted: true, paged: true, visited: true, mat: !view.visited && page === 1 ? 'first' : '' });
+        return true;
+      }
+      if (canList) {
+        toList();
+        return true;
+      }
+      // 6個がどうしても入らないときだけ、2個ずつ3タブ
+      if (!paginate(el, PAGE_LEVEL, qMax, 3)) zoomToFit(el);
+      return false;
+    };
 
     if (paired) {
       const band = bandRef.current;
       const blocks = qs.map(el => el.querySelector<HTMLElement>('.crq-choices')!);
       blocks.forEach(el => el.style.removeProperty('min-height'));
-      qs.forEach(el => fitBox(el, qs.length < 2 ? Q_FIT_MAX : 2));
       if (band) fitWide(band);
-      const ok = qs.length < 2 || (qs.every(el => !el.hasAttribute('data-zoomed') && !overflows(el)) && !(band && overflows(band)));
-      if (pairProbing) setPairFit({ id, res: [...pairKnown, ok] });
-      else if (!ok) setPairFit({ id, res: [false] });
+      if (qs.length < 2) {
+        if (q) settleQuestion(q, cur);
+        return;
+      }
+      const ok = qs.map(el => shrinkToFit(el, qMax)).every(Boolean) && !(band && overflows(band));
+      const carded = shownIdx.filter((_, k) => qs[k]?.hasAttribute('data-cards')).map(i => subs[i]!.id);
+      // 左右に並べて入らないときは、まず番号ボタンの形にしてみる。それでもだめなら1問ずつ（カードに戻す）
+      if (!ok && carded.length) setPlain({ id, subs: [...noCards, ...carded] });
+      else if (!ok) {
+        setPlain({ id: '', subs: [] });
+        setPairFit({ id, res: [false] });
+      } else if (pairProbing) setPairFit({ id, res: [...pairKnown, true] });
       // 左右の選択肢の上端をそろえる（入らなくなるなら、そろえない）
-      else if (blocks.length === 2) {
+      else {
         const tall = Math.max(...blocks.map(el => el.offsetHeight));
         blocks.forEach(el => { el.style.minHeight = `${tall}px`; });
         if (qs.some(overflows)) blocks.forEach(el => el.style.removeProperty('min-height'));
@@ -393,7 +481,14 @@ export function ChemReadingView({
     }
 
     if ((split || withFig) && card && q) {
-      const ok = fitSplit(card, q, () => figureLargeEnough(card, q.parentElement!, ratios));
+      const together = fitSplit(card, q, () => figureLargeEnough(card, q.parentElement!, ratios));
+      const ok = together || fitSplitPaged(card, q, hasFig ? ratios : []);
+      // 図と同じ画面に置くために、ボタンの中の文は上に出して切り替えられるようにする
+      const sub = subs[cur]!;
+      if (!ok && hasFig && sub.optionTexts?.length && !listsChoicesInStem(sub) && !listed.includes(sub.id)) {
+        setAsList({ id, subs: [...listed, sub.id] });
+        return;
+      }
       if (probing) setFigFit({ id, res: [...known, ok] });
       // 問1を開いた瞬間なら、先に資料の画面を見せる
       else if (!ok && split) setView({ ...view, id, paged: true, visited: true, mat: !view.visited && page === 1 ? 'first' : '' });
@@ -406,35 +501,19 @@ export function ChemReadingView({
       return;
     }
 
-    if (q) {
-      fitBox(q, Q_FIT_MAX);
-      const tooSmall = q.hasAttribute('data-zoomed') || Number(q.dataset.fit ?? 0) >= 5;
-      if (!isDesktop && inlineLead && lead && tooSmall) {
-        setView({ ...view, id, promoted: true, paged: true, visited: true, mat: !view.visited && page === 1 ? 'first' : '' });
-        return;
-      }
-      const sid = subs[cur]?.id ?? '';
-      if (q.querySelector('[data-crq-opts]')) {
-        if (opts.key !== sid && q.hasAttribute('data-zoomed')) {
-          setOpts({ key: sid, part: 0, parts: 2 });
-          return;
-        }
-        if (opts.key === sid && opts.parts === 2 && tooSmall) {
-          setOpts({ key: sid, part: 0, parts: 3 });
-          return;
-        }
-      }
-    }
+    if (q && settleQuestion(q, cur)) return;
     if (card) {
-      fitBox(card, CARD_FIT_MAX);
+      const ok = shrinkToFit(card, qMax);
       if (
         isDesktop && desk.id !== id && hasFig && mats.length >= 2 &&
-        (card.hasAttribute('data-zoomed') || !figureLargeEnough(card, card, ratios))
+        (!ok || !figureLargeEnough(card, card, ratios))
       ) {
         setDesk({ id, key: mats[0]!.key });
+        return;
       }
+      if (!ok && !paginate(card, PAGE_LEVEL, qMax)) zoomToFit(card);
     }
-  }, [id, view.page, view.mat, paged, split, probing, known.join(), paired, pairKnown.length, inlineLead, isDesktop, size, opts, desk, matKey, withFig]);
+  }, [id, view.page, view.mat, paged, split, probing, known.join(), paired, pairKnown.length, inlineLead, isDesktop, size, listed.join(), noCards.join(), desk, matKey, withFig]);
 
   const markers = subs.map((sq, i) => answerCardMarker(sq, i, currentQuestion));
   const marker = (i: number) => markers[i] || `問${i + 1}`;
@@ -461,48 +540,74 @@ export function ChemReadingView({
 
   const renderQuestion = (i: number, slot: number) => {
     const sub = subs[i]!;
-    const inStem = listsChoicesInStem(sub);
-    const optCount = sub.optionTexts?.length ?? 0;
-    const optSplit = !paired && inStem && opts.key === sub.id;
-    const perPart = Math.max(1, Math.ceil(optCount / opts.parts));
+    const cards = usesCards(sub);
+    const inStem = !cards && (listsChoicesInStem(sub) || listed.includes(sub.id));
+    // 短い選択肢は2列の大きなタイル、長い選択肢は縦に並ぶカード
+    const tiles = cards && sub.optionTexts!.every(t => textWidth(t) <= 30);
+    const layout = inStem ? optionLayout(sub.optionTexts!) : null;
+    const combo = layout?.kind === 'table' ? layout : null;
     const prompt = (sub.blankHint || splitQuestionLabel(sub.label || '', markers[i] ?? '').body || '').trim();
     return (
       <div
         className="crq-q"
-        key={`${sub.id}${split || withFig ? 's' : ''}${paired ? 'p' : ''}`}
+        key={`${sub.id}${split || withFig ? 's' : ''}${paired ? 'p' : ''}${inStem ? 'l' : ''}${cards ? 'c' : ''}`}
         ref={el => { qRefs.current[slot] = el; }}
         data-marks={inStem ? '' : undefined}
+        data-cards={cards ? (tiles ? 'tiles' : 'list') : undefined}
       >
         <div className="crq-stem">
           {!paired && inlineLead && lead && (
-            <div className="crq-lead">
-              <LeadText parts={parts} />
+            <div className="crq-lead" data-unit-group>
+              <LeadText parts={parts} units />
             </div>
           )}
-          <p className="crq-prompt" data-crq-prompt>
+          <p className="crq-prompt" data-crq-prompt data-unit-group>
             <span className="crq-qno">{marker(i)}</span>
-            <span className="crq-ptext">{prompt ? <PromptText text={prompt} /> : '正しいものを選べ。'}</span>
+            <span className="crq-ptext">{prompt ? <PromptText text={prompt} units /> : <span data-unit="text">正しいものを選べ。</span>}</span>
           </p>
-          {optSplit && (
-            <div className="crq-optpages" role="group" aria-label="選択肢の表示">
-              {Array.from({ length: Math.ceil(optCount / perPart) }, (_, k) => (
-                <button key={k} type="button" aria-pressed={opts.part === k} data-crq-optpage={k} onClick={() => setOpts({ ...opts, part: k })}>
-                  {`${CIRCLED[k * perPart]}〜${CIRCLED[Math.min(optCount, (k + 1) * perPart) - 1]}`}の文
-                </button>
+          {combo && combo.legend.length > 0 && (
+            <ul className="crq-legend" data-unit-group>
+              {combo.legend.map(l => (
+                <li key={l.key} data-unit="text"><b>{l.key}</b><span><OptionBody text={l.text} /></span></li>
+              ))}
+            </ul>
+          )}
+          <Pager />
+          {combo ? (
+            <div className="crq-combos" data-crq-opts data-unit-group>
+              {(combo.halves ? [0, Math.ceil(combo.rows.length / 2)] : [0]).map((from, half) => (
+                <table className="crq-combo" key={from} data-unit-group>
+                  {combo.heads.some(Boolean) && (
+                    <thead>
+                      <tr><th aria-label="番号" />{combo.heads.map((h, k) => <th key={k}>{(combo.halves ? shortHead(h) : h).split(/(?<=\S)(?=[（(])/).map((part, n) => <span className="block" key={n}>{formatText(part)}</span>)}</th>)}</tr>
+                    </thead>
+                  )}
+                  <tbody>
+                    {combo.rows.slice(from, combo.halves && !half ? Math.ceil(combo.rows.length / 2) : undefined).map((row, k) => (
+                      <tr
+                        key={k}
+                        data-unit="opt"
+                        data-mark={CIRCLED[from + k]}
+                        // PC は表の行を押しても、番号ボタンと同じように選べる
+                        onClick={isDesktop ? e => e.currentTarget.closest('.crq-q')?.querySelectorAll<HTMLButtonElement>('[data-crq-choices] button')[from + k]?.click() : undefined}
+                      >
+                        <th scope="row">{CIRCLED[from + k]}</th>
+                        {row.map((c, j) => <td key={j}><OptionBody text={c} /></td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               ))}
             </div>
-          )}
-          {inStem && (
-            <ol className="crq-opts" data-crq-opts>
-              {sub.optionTexts!.map((t, k) =>
-                optSplit && Math.floor(k / perPart) !== opts.part ? null : (
-                  <li key={k}><b>{CIRCLED[k]}</b><span>{formatText(t)}</span></li>
-                ),
-              )}
+          ) : inStem && (
+            <ol className="crq-opts" data-crq-opts data-unit-group data-cols={optionCols(sub.optionTexts!, !isDesktop ? 0 : paired ? 28 : 56)}>
+              {sub.optionTexts!.map((t, k) => (
+                <li key={k} data-unit="opt" data-mark={CIRCLED[k]}><b>{CIRCLED[k]}</b><span><OptionBody text={t} /></span></li>
+              ))}
             </ol>
           )}
         </div>
-        <div className="crq-choices" data-crq-choices>{renderMultipleChoiceControl(sub, { marksOnly: inStem })}</div>
+        <div className="crq-choices" data-crq-choices>{renderMultipleChoiceControl(sub, { marksOnly: inStem, bodies: cards ? sub.optionTexts!.map((t, k) => <OptionBody key={k} text={t} />) : undefined })}</div>
       </div>
     );
   };
@@ -520,7 +625,7 @@ export function ChemReadingView({
     >
       {isDesktop && twoPane && !paired && (
         <aside className="crq-mat" aria-label="問題・資料">
-          <div className="crq-card crq-card-static" key={deskKey || 'all'} ref={cardRef}>
+          <div className="crq-card crq-card-static" key={`${id}:${deskKey || 'all'}`} ref={cardRef}>
             <p className="crq-head"><i>{currentQuestion.category || '問題・資料'}</i><span>本文と図表</span></p>
             {deskKey && (
               <div className="crq-optpages" role="group" aria-label="資料の表示">
@@ -531,8 +636,9 @@ export function ChemReadingView({
                 ))}
               </div>
             )}
-            {(!deskKey || deskKey === 'text') && <LeadText parts={parts} />}
-            <Visuals parts={deskKey ? partsOf(deskKey) : parts} figNames={deskKey ? namesOf(deskKey) : figNames} onScreen />
+            {(!deskKey || deskKey === 'text') && <LeadText parts={parts} units />}
+            <Visuals parts={deskKey ? partsOf(deskKey) : parts} figNames={deskKey ? namesOf(deskKey) : figNames} onScreen narrow={!isDesktop} />
+            <Pager />
           </div>
         </aside>
       )}
@@ -553,15 +659,16 @@ export function ChemReadingView({
         {paired && hasMaterial && (
           <div className="crq-card crq-band" ref={bandRef} data-crq-material>
             <LeadText parts={parts} />
-            <Visuals parts={parts} onScreen />
+            <Visuals parts={parts} onScreen narrow={!isDesktop} />
           </div>
         )}
 
         <div className="crq-body" data-split={split || withFig ? '' : undefined}>
           {matKey ? (
-            <div className="crq-card crq-pane" key={matKey} ref={cardRef} data-crq-material>
-              {matKey === 'text' && <LeadText parts={parts} />}
-              <Visuals parts={partsOf(matKey)} figNames={namesOf(matKey)} onScreen />
+            <div className="crq-card crq-pane" key={`${id}:${matKey}`} ref={cardRef} data-crq-material>
+              {matKey === 'text' && <LeadText parts={parts} units />}
+              <Visuals parts={partsOf(matKey)} figNames={namesOf(matKey)} onScreen narrow={!isDesktop} />
+              <Pager />
             </div>
           ) : (
             (split || withFig) && (
@@ -573,7 +680,7 @@ export function ChemReadingView({
                 data-figfirst={figFirst || withFig ? '' : undefined}
               >
                 {split && <LeadText parts={parts} />}
-                <Visuals parts={withFig ? { ...parts, tables: [] } : parts} figNames={figNames} onScreen />
+                <Visuals parts={withFig ? { ...parts, tables: [] } : parts} figNames={figNames} onScreen narrow={!isDesktop} />
               </div>
             )
           )}

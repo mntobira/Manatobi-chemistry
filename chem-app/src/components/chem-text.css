@@ -32,3 +32,10 @@
 .cex .cex-prompt .ct-item { margin-top: 6px; }
 /* 問題・解説の中のボタンと見出しも本文と同じ書体 */
 .crq .crq-next, .crq .crq-qno, .cex :is(.cex-next, .cex-verdict b, .cex-title b, .cex-score b, .cex-mark, .cex-sheet-head h3, .cex-step-no) { font-family: var(--mt-font-body); }
+
+/* 選択肢は区切り記号で並べず、項目ごとに改行する */
+.ct-segs { display: flex; flex-direction: column; }
+.ct-seg { display: flex; gap: 2px; align-items: baseline; }
+.ct-seg > b { flex-shrink: 0; font-weight: 800; }
+.ct-seg > span { min-width: 0; }
+.ct-note { display: block; }

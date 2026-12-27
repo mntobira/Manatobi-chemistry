@@ -309,9 +309,9 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
   const clearAnswersForQuestionIfUnscored = (qIndex: number) => {
     const q = questions[qIndex];
     if (!q) return;
-    const scoredAsQuestion = !!run.perQuestion[q.id];
-    const scoredAsStep = Object.keys(run.perStep || {}).some(
-      (key) => key.startsWith(`${q.id}::`),
+    const scoredAsQuestion = !!run.perQuestion[q.id] && !run.perQuestion[q.id]!.unanswered;
+    const scoredAsStep = Object.entries(run.perStep || {}).some(
+      ([key, record]) => key.startsWith(`${q.id}::`) && !record.unanswered,
     );
     if (scoredAsQuestion || scoredAsStep) return; // 採点済みは残す
     const subIds: string[] = (q.subQuestions || []).map((sq) => sq.id);
@@ -465,9 +465,10 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
    * 選択肢が用意できない設問だけは、スマホでも入力のままにする。
    */
 
-  const renderMultipleChoiceControl = (sq: SubQuestion, opts?: { marksOnly?: boolean }) => (
+  const renderMultipleChoiceControl = (sq: SubQuestion, opts?: { marksOnly?: boolean; bodies?: React.ReactNode[] }) => (
     <MultipleChoiceControl
       marksOnly={opts?.marksOnly}
+      bodies={opts?.bodies}
       sq={sq}
       answers={answers}
       onSelect={handleOptionSelect}
@@ -674,9 +675,10 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
 
   // 次へ／前へ（採点 → 解説 → 次の問 → 次の回 → 結果）と章の送信は utils/quizNavigationActions.ts（フックなし）
   const stepSubs = activeStepSubs?.length ? activeStepSubs : activeStepSub ? [activeStepSub] : [];
-  const alreadyScored = !!currentQuestion && (perStep && activeStepSub
-    ? !!run.perStep?.[stepScoreKey(currentQuestion.id, activeStepSub.id)]
-    : !!run.perQuestion[currentQuestion.id]);
+  const scoredRecord = !currentQuestion ? undefined : perStep && activeStepSub
+    ? run.perStep?.[stepScoreKey(currentQuestion.id, activeStepSub.id)]
+    : run.perQuestion[currentQuestion.id];
+  const alreadyScored = !!scoredRecord && !scoredRecord.unanswered;
   const submittingSubs = alreadyScored ? [] : perStep && activeStepSub ? stepSubs : currentQuestion?.subQuestions ?? [];
   const { handleNext, handlePrevious } = createQuizStepActions({
     submittingSubs,
@@ -747,6 +749,7 @@ function QuizBody({ mode, chapter, onFinish, onBack, onReturnToBattle, isGuest, 
     return (
       <ExplanationScreen
         onHome={onHome}
+        onExit={handleExit}
         onReturnToBattle={onReturnToBattle}
         mode={mode}
         chapter={chapter}

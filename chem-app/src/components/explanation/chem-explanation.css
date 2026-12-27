@@ -1,176 +1,195 @@
 /*
- * 化学「解答と解説」専用画面（ChemExplanationView）2026-12-18
- *  スマホ … 上＝設問タブ（✓/✗）／中＝設問文＋選択肢①〜④に「正解・あなた・なぜ○×か」を直接表示（1画面）／下＝「解き方・解説」ボタン（押すと下から出る）
- *  PC     … 左＝問題・資料（常時）／右＝選択肢＋理由、その下に解き方・解説
+ * 化学「解答と解説」専用画面（ChemExplanationView）2026-12-27
+ *  スマホ … ← 見出し／問N／正誤／①②｜③④／問い・条件の抜粋＋選択肢ごとの 〇× と理由／補足・次へ
+ *  PC     … 左＝図表と本文（図表のある問題）／右＝選択肢の解説を2列で
  */
-.cex { --cex-ink: #2c3e50; --cex-ink-2: #5a6573; --cex-line: #e5dccc; --cex-ok: #1f7a4a; --cex-ok-bg: #e9f7ee; --cex-ok-line: #9fd8b7;
-  --cex-ng: #c0394f; --cex-ng-bg: #fdecef; --cex-ng-line: #f0aebb; --cex-brand: var(--mt-brand, #2458a6);
+.cex { --cex-ink: #24313f; --cex-ink-2: #5a6573; --cex-line: #e2d9c8; --cex-ok: #15703f; --cex-ok-bg: #eef9f2; --cex-ok-line: #8fd0ac;
+  --cex-ng: #b92d44; --cex-ng-bg: #fdf0f2; --cex-ng-line: #eea3b0; --cex-brand: var(--mt-brand, #2458a6);
   position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; min-height: 0;
-  background: radial-gradient(ellipse at 50% 0%, #fffdf8 12%, #f9f1ec 78%, #f4e8eb); color: var(--cex-ink); font-family: var(--mt-font-body, sans-serif); }
+  background: #fbf7f0; color: var(--cex-ink); font-family: var(--mt-font-body, sans-serif); }
 .cex button { cursor: pointer; }
 .cex :focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(36, 88, 166, .35); }
-.cex p { margin: 0; }
+.cex p, .cex ol { margin: 0; padding: 0; }
+.cex strong, .cex-sheet strong { font-weight: 800; color: #0d2a57; }
+.cex u { text-decoration: underline; text-decoration-color: #e89b00; text-decoration-thickness: 2.5px; text-underline-offset: 3px; }
 .cex-battle { flex-shrink: 0; min-height: 44px; border: 0; border-bottom: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a; font-weight: 800; font-size: 14px; padding: calc(6px + env(safe-area-inset-top, 0px)) 12px 6px; }
 
-/* ---------- ヘッダー ---------- */
-.cex-head { flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px; background: #ffffffee; border-bottom: 1px solid #ece4d3; }
-.cex-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; }
+/* ---------- ヘッダー（左上の ← は問題画面と同じ） ---------- */
+.cex-head { flex-shrink: 0; display: flex; align-items: center; gap: 6px; padding: calc(3px + env(safe-area-inset-top, 0px)) 8px 3px 4px; background: #fffaf0; border-bottom: 1px solid #eadfc8; }
+.cex-back { flex-shrink: 0; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #4b5563; }
+.cex-back:hover { background: #f1ece0; }
+.cex-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 14px; }
 .cex-title b { flex-shrink: 0; padding: 2px 10px; border-radius: 99px; background: linear-gradient(180deg, #172a4f, #2d4f8e); color: #fff; font-size: 13px; }
-.cex-title span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cex-ink); }
+.cex-title span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cex-head-nav { flex: 1; min-width: 0; }
+.cex-head-nav .practice-pager.is-review { position: static; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
 .cex-score { flex-shrink: 0; font-size: 12px; font-weight: 700; color: var(--cex-ink-2); }
 .cex-score b { font: 800 15px/1 var(--mt-font-display, sans-serif); }
-.cex-score[data-tone=hi] b { color: var(--cex-ok); } .cex-score[data-tone=lo] b { color: var(--cex-ng); } .cex-score[data-tone=mid] b { color: #b7791f; }
-.cex-icon { flex-shrink: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; border: 1px solid #d6dfd2; background: #fff; color: var(--cex-ink); }
+.cex-score[data-tone=hi] b { color: var(--cex-ok); } .cex-score[data-tone=lo] b { color: var(--cex-ng); } .cex-score[data-tone=mid] b { color: #a05f10; }
+.cex-icon { flex-shrink: 0; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; border: 1px solid #d6dfd2; background: #fff; color: var(--cex-ink); }
 .cex-icon:disabled { opacity: .45; }
+@media (max-width: 420px) { .cex-score { display: none; } }
 
 /* ---------- 本体 ---------- */
 .cex-layout { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.cex-mat { display: none; }
-.cex-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
-.cex-tabs-row { flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
-.cex-tabs { flex: 1; min-width: 0; display: flex; gap: 4px; padding: 3px; border-radius: 14px; background: #f1e8d7; overflow-x: auto; scrollbar-width: none; }
-.cex-tabs::-webkit-scrollbar { display: none; }
-.cex-tabs > button { flex: 1 0 auto; min-height: 42px; padding: 0 12px; border-radius: 11px; border: 0; background: transparent; color: var(--cex-ink-2); font: 800 14px/1 var(--mt-font-body, sans-serif); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.cex-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 5px; padding: 5px 8px calc(6px + env(safe-area-inset-bottom)); }
+.cex-tabs { flex-shrink: 0; display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: #efe6d4; }
+.cex-tabs > button { flex: 1; min-height: 34px; border-radius: 9px; border: 0; background: transparent; color: var(--cex-ink-2); font: 800 14px/1 var(--mt-font-body, sans-serif); display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
 .cex-tabs > button[data-state=ok] svg { color: var(--cex-ok); }
 .cex-tabs > button[data-state=ng] svg { color: var(--cex-ng); }
-.cex-tabs > button[data-state=none] svg { color: #9aa4ab; }
-.cex-tabs > button[aria-selected=true] { background: #fff; color: #14315f; box-shadow: 0 2px 0 #e2d4b8, inset 0 0 0 1.5px var(--cex-brand); }
-.cex-mat-btn { flex-shrink: 0; min-height: 48px; padding: 0 12px; border-radius: 14px; border: 1.5px solid #9ec3e8; background: #eaf4fd; color: #14416f; font: 800 13px/1.15 var(--mt-font-body, sans-serif); display: inline-flex; align-items: center; gap: 5px; }
-.cex-tabs-row:not(:has(.cex-tabs)) { justify-content: flex-end; }
+.cex-tabs > button[aria-selected=true] { background: #fff; color: #14315f; box-shadow: inset 0 0 0 1.5px var(--cex-brand); }
 
-.cex-page { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; padding: 4px 2px 24px;
-  animation: cex-rise .24s cubic-bezier(.2, .8, .2, 1) both; --f-fs: 16px; --f-why: 14px; --f-lh: 1.65; --f-py: 13px; --f-gap: 12px; }
-@keyframes cex-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .cex-page { animation: none; } }
-
-.cex-verdict { flex-shrink: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 7px 11px; border-radius: 12px; font-size: 13px; font-weight: 700; }
-.cex-verdict b { font: 800 15px/1 var(--mt-font-display, sans-serif); }
+.cex-verdict { flex-shrink: 0; display: flex; align-items: center; gap: 14px; padding: 4px 11px; border-radius: 10px; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.cex-verdict b { font: 800 16px/1.4 var(--mt-font-display, sans-serif); }
+.cex-verdict strong { font-size: 17px; }
 .cex-verdict[data-state=ok] { background: var(--cex-ok-bg); color: var(--cex-ok); box-shadow: inset 0 0 0 1.5px var(--cex-ok-line); }
 .cex-verdict[data-state=ng] { background: var(--cex-ng-bg); color: var(--cex-ng); box-shadow: inset 0 0 0 1.5px var(--cex-ng-line); }
-.cex-verdict[data-state=none] { background: #f2f4f3; color: #5f6b66; box-shadow: inset 0 0 0 1.5px #dde3e0; }
-.cex-verdict span { color: var(--cex-ink); font-weight: 700; }
-.cex-prompt { flex-shrink: 0; font: 700 var(--f-fs)/1.4 var(--mt-font-body, sans-serif); color: var(--cex-ink); padding: 0 2px; }
+.cex-verdict[data-state=none] { background: #f1f2f2; color: #56615c; box-shadow: inset 0 0 0 1.5px #d9dedb; }
+.cex-verdict span { color: var(--cex-ink); }
 
-.cex-choices { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--f-gap); }
-.cex-choice { display: flex; gap: 9px; align-items: flex-start; padding: var(--f-py) 10px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--cex-line); }
-.cex-choice[data-tone=right] { background: var(--cex-ok-bg); box-shadow: inset 0 0 0 2px var(--cex-ok-line); }
-.cex-choice[data-tone=wrong] { background: var(--cex-ng-bg); box-shadow: inset 0 0 0 2px var(--cex-ng-line); }
-.cex-mark { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 800 14px/1 var(--mt-font-display, sans-serif); background: #f1ece0; color: var(--cex-ink-2); margin-top: 1px; }
-.cex-choice[data-tone=right] .cex-mark { background: var(--cex-ok); color: #fff; }
-.cex-choice[data-tone=wrong] .cex-mark { background: var(--cex-ng); color: #fff; }
-.cex-ctext { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
-.cex-copt { font: 600 var(--f-fs)/var(--f-lh) var(--mt-font-body, sans-serif); color: var(--cex-ink); overflow-wrap: anywhere; }
-.cex-choice[data-tone=plain] .cex-copt { color: #44505c; font-weight: 500; }
-.cex-chip { font-style: normal; display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 99px; font: 800 11px/16px var(--mt-font-body, sans-serif); vertical-align: 1px; color: #fff; }
-.cex-chip[data-tone=right] { background: var(--cex-ok); } .cex-chip[data-tone=wrong] { background: var(--cex-ng); }
-.cex-why { display: flex; gap: 6px; font: 500 var(--f-why)/1.45 var(--mt-font-body, sans-serif); color: #4b5866; overflow-wrap: anywhere; }
-.cex-why i { flex-shrink: 0; font-style: normal; font-weight: 800; }
-.cex-choice[data-tone=right] .cex-why { color: #165a37; } .cex-choice[data-tone=right] .cex-why i { color: var(--cex-ok); }
-.cex-choice[data-tone=wrong] .cex-why { color: #8a2a3b; } .cex-choice[data-tone=wrong] .cex-why i { color: var(--cex-ng); }
-.cex-choice[data-tone=plain] .cex-why i { color: #8a95a0; }
+.cex-seg { flex-shrink: 0; display: flex; gap: 4px; }
+.cex-seg > button { flex: 1; min-height: 36px; border-radius: 10px 10px 0 0; border: 0; border-bottom: 3px solid #ddd3bf; background: #f3ecdd; color: var(--cex-ink-2); font: 800 15px/1 var(--mt-font-body, sans-serif); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.cex-seg > button[aria-selected=true] { background: #fff; color: #14315f; border-bottom-color: var(--cex-brand); }
+.cex-seg em { font-style: normal; white-space: nowrap; font-size: 11.5px; padding: 2px 6px; border-radius: 99px; background: var(--cex-ok); color: #fff; }
+.cex-seg[data-many] > button { gap: 3px; min-width: 0; }
+.cex-seg[data-many] em { padding: 1px 3px; }
+.cex-same { font-size: 12.5px; font-weight: 700; color: var(--cex-ink-2); }
+.cex-ask button { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; min-height: 24px; padding: 0 8px; border-radius: 99px; border: 1.5px solid #9ec3e8; background: #eaf4fd; color: #14416f; font: 800 12px/1 var(--mt-font-body, sans-serif); vertical-align: middle; }
 
-/* ---------- 解き方ボタン／下から出るシート ---------- */
-.cex-solve-btn { flex-shrink: 0; min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1.5px solid #f0d58c; background: #fff7dc; color: #6b4b00; font: 800 14.5px/1 var(--mt-font-body, sans-serif); display: flex; align-items: center; gap: 8px; }
-.cex-solve-btn span { flex: 1; text-align: left; }
-.cex-foot { flex-shrink: 0; display: flex; gap: 8px; }
-.cex-foot:not([data-two]) .cex-solve-btn { flex: 1; }
-.cex-foot[data-two] .cex-solve-btn { flex: 0 0 auto; min-height: 50px; padding: 0 12px; }
-.cex-foot[data-two] .cex-solve-btn span { flex: none; }
-.cex-foot[data-two] .cex-next { min-width: 0; }
-.cex-next { flex: 1; min-height: 50px; padding: 0 16px; border-radius: 14px; border: 0; background: var(--cex-brand); color: #fff; font: 800 15.5px/1 var(--mt-font-display, sans-serif); box-shadow: 0 3px 0 #14315f; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.cex-next[data-final] { background: #2c3e50; box-shadow: 0 3px 0 #1b2631; }
+.cex-pages { flex: 1; min-height: 0; position: relative; }
+.cex-pg { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; visibility: hidden; }
+.cex-pg[data-on] { visibility: visible; }
+.cex-pages[data-last] .cex-pg { overflow-y: auto; }
+.cex-pg > * { flex-shrink: 0; }
+
+/* 問い・条件の抜粋 */
+.cex-context { display: flex; flex-direction: column; gap: 4px; }
+.cex-context:empty { display: none; }
+.cex-ask, .cex-cond { font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.cex-ask { font-weight: 700; }
+.cex-ask i, .cex-cond > i { font-style: normal; display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 5px; font-size: 11.5px; font-weight: 800; line-height: 18px; vertical-align: 1px; background: #24313f; color: #fff; }
+.cex-cond { color: #3d4956; padding: 4px 8px; border-radius: 8px; background: #fff; border: 1px dashed #c9bd9f; }
+.cex-cond > i { background: #7a6a45; }
+.cex-cond button { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; min-height: 24px; padding: 0 8px; border-radius: 99px; border: 1.5px solid #9ec3e8; background: #eaf4fd; color: #14416f; font: 800 12px/1 var(--mt-font-body, sans-serif); vertical-align: middle; }
+
+/* 選択肢ごとの 〇× と理由 */
+.cex-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.cex-item { display: flex; flex-direction: column; gap: 3px; padding: 6px 9px 7px; border-radius: 12px; background: #fff; border: 1.5px solid var(--cex-line); border-left: 6px solid var(--cex-ng-line); }
+.cex-item[data-right] { background: var(--cex-ok-bg); border-color: var(--cex-ok); border-left-width: 6px; }
+.cex-item[data-mine]:not([data-right]) { background: var(--cex-ng-bg); border-color: var(--cex-ng); }
+.cex-ihead { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; line-height: 1.4; }
+.cex-mark { font: 800 17px/1 var(--mt-font-display, sans-serif); }
+.cex .cex-judge { font: 800 15.5px/1.3 var(--mt-font-display, sans-serif); color: var(--cex-ng); }
+.cex .cex-item[data-right] .cex-judge { color: var(--cex-ok); }
+.cex-chip { font-style: normal; padding: 0 8px; border-radius: 99px; font-size: 11.5px; font-weight: 800; line-height: 18px; color: #fff; background: #24313f; }
+.cex-truth { font-size: 12.5px; font-weight: 800; color: #7a5200; }
+.cex-item-more { margin-left: auto; min-height: 24px; padding: 0 10px; border-radius: 99px; border: 1.5px solid #e2c46c; background: #fff7dc; color: #6b4b00; font: 800 12px/1 var(--mt-font-body, sans-serif); }
+.cex-copt { font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.cex-copt .ct-seg[data-diff] > span { background: #ffe9a8; }
+.cex-item[data-right] .cex-copt .ct-seg[data-diff] > span { background: none; }
+.cex-whybox { display: flex; flex-direction: column; gap: 2px; border-top: 1px dashed #cfc4ac; padding-top: 4px; }
+.cex-why, .cex-diff, .cex-ans { font-size: 15px; font-weight: 500; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-line; color: #333f4c; }
+.cex-why-h { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 5px; font-size: 12px; font-weight: 800; line-height: 19px; vertical-align: 1px; background: #fbdde2; color: #8c1f33; }
+.cex-item[data-right] .cex-why-h { background: #cdeeda; color: #0f5530; }
+.cex-part { font-weight: 800; }
+.cex-diff { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
+.cex-diff s, .cex-diff strong { min-width: 0; }
+.cex-diff em { font-style: normal; font-size: 12px; font-weight: 800; line-height: 19px; padding: 0 5px; border-radius: 5px; background: #fbdde2; color: #8c1f33; }
+.cex-diff em[data-right] { background: #cdeeda; color: #0f5530; }
+.cex-diff b { font-size: 13px; }
+.cex-diff s { color: var(--cex-ng); text-decoration-thickness: 2px; }
+.cex-diff i { font-style: normal; font-weight: 800; }
+.cex-diff strong, .cex .cex-ans strong { color: var(--cex-ok); }
+.cex-pages[data-tight] .cex-item { padding: 4px 8px 5px; gap: 2px; }
+.cex-pages[data-tight] .cex-why { line-height: 1.45; }
+.cex-pages[data-tight] .cex-pg, .cex-pages[data-tight] .cex-list { gap: 4px; }
+/* さらに詰める：番号・判定と選択肢の文を続けて書く（文字は小さくしない） */
+.cex-pages[data-dense] .cex-item { display: block; }
+.cex-pages[data-dense] .cex-ihead { display: inline; margin-right: 6px; }
+.cex-pages[data-dense] .cex-ihead > * { margin-right: 6px; }
+.cex-pages[data-dense] .cex-item-more { float: right; margin: 0 0 0 6px; }
+.cex-pages[data-dense] .cex-copt { display: inline; }
+.cex-pages[data-dense] .cex-whybox { margin-top: 3px; padding-top: 3px; }
+.cex-pages[data-level="6"] .cex-copt, .cex-pages[data-level="7"] .cex-copt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.cex-pages[data-level="7"] .cex-copt, .cex-pages[data-level="8"] .cex-copt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.cex-pages[data-level="8"] .cex-why { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; white-space: normal; }
+/* 組合せの長い選択肢は、項目ごとに先頭の行だけにする（全文は「くわしく」） */
+.cex-pages[data-level="7"] .ct-seg > span, .cex-pages[data-level="8"] .ct-seg > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.cex-pages[data-level="8"] .ct-seg > span { -webkit-line-clamp: 1; }
+.cex-ask-mini { display: flex; align-items: center; }
+.cex-ask-mini > i { flex-shrink: 0; }
+.cex-ask-mini > span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cex-ask-mini > button { flex-shrink: 0; }
+.cex-seg em[data-mine] { background: #24313f; }
+
+/* ---------- 下のボタン ---------- */
+.cex-foot, .cex-exit { flex-shrink: 0; display: flex; gap: 8px; align-items: stretch; }
+.cex-solve-btn { flex: 0 0 auto; min-height: 46px; padding: 0 12px; border-radius: 13px; border: 1.5px solid #e2c46c; background: #fff7dc; color: #6b4b00; font: 800 14px/1 var(--mt-font-body, sans-serif); display: inline-flex; align-items: center; gap: 5px; }
+.cex-next { flex: 1; min-width: 0; min-height: 46px; padding: 0 12px; border-radius: 13px; border: 0; background: var(--cex-brand); color: #fff; font: 800 15.5px/1.2 var(--mt-font-display, sans-serif); box-shadow: 0 3px 0 #14315f; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.cex-next[data-final] { background: #24313f; box-shadow: 0 3px 0 #11181f; }
 .cex-next:active { transform: translateY(2px); }
-.rotate-180 { transform: rotate(180deg); }
+.cex-exit-icon { flex: 0 0 46px; border-radius: 13px; border: 1.5px solid #d6dfd2; background: #fff; color: var(--cex-ink); display: grid; place-items: center; }
 
-.cex-sheet-wrap { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; }
+/* ---------- 下から出るシート ---------- */
+.cex-sheet-wrap { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
 .cex-sheet-scrim { position: absolute; inset: 0; border: 0; background: rgba(20, 30, 45, .45); }
-.cex-sheet { position: relative; width: 100%; max-height: 82dvh; display: flex; flex-direction: column; border-radius: 22px 22px 0 0; background: #fffdf8; box-shadow: 0 -10px 30px rgba(20, 30, 45, .25); animation: cex-up .26s cubic-bezier(.2, .8, .2, 1) both; padding-bottom: env(safe-area-inset-bottom); }
+.cex-sheet { position: relative; width: 100%; max-width: 860px; max-height: 86dvh; display: flex; flex-direction: column; border-radius: 22px 22px 0 0; background: #fffdf8; box-shadow: 0 -10px 30px rgba(20, 30, 45, .25); padding-bottom: env(safe-area-inset-bottom); animation: cex-up .22s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes cex-up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cex-sheet { animation: none; } }
-.cex-sheet-head { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 8px; border-bottom: 1px solid #ece4d3; }
-.cex-sheet-head h3 { margin: 0; font: 800 15px/1.3 var(--mt-font-display, sans-serif); color: var(--cex-ink); }
+.cex-sheet-head { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 6px; }
+.cex-sheet-head h3 { margin: 0; font: 800 15px/1.3 var(--mt-font-display, sans-serif); }
 .cex-sheet-close { min-height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid #d6dfd2; background: #fff; font-weight: 800; font-size: 13px; color: var(--cex-ink); display: inline-flex; align-items: center; gap: 4px; }
-.cex-sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px 18px; }
+.cex-sheet .cex-seg { padding: 0 12px; }
+.cex-sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px 18px; display: flex; flex-direction: column; gap: 10px; }
+.cex-sheet-body > * { flex-shrink: 0; }
+.cex-sheet-body .cex-copt { font-size: 16px; padding-bottom: 8px; border-bottom: 1px dashed #cfc4ac; }
 .cex-mat-inner { position: static; padding: 0; background: none; display: block; }
 .cex-mat-inner .crq-card { overflow: visible; box-shadow: none; padding: 0; background: none; animation: none; }
 
-/* ---------- 解き方の中身 ---------- */
-.cex-solve { display: flex; flex-direction: column; gap: 14px; }
-.cex-solve h4 { margin: 0 0 6px; display: flex; align-items: center; gap: 6px; font: 800 13.5px/1.3 var(--mt-font-body, sans-serif); color: #14315f; }
-.cex-theme { display: flex; gap: 8px; align-items: flex-start; padding: 9px 12px; border-radius: 12px; background: #eaf4fd; color: #14416f; font: 800 14px/1.45 var(--mt-font-body, sans-serif); }
+.cex-solve { display: flex; flex-direction: column; gap: 10px; }
+.cex-solve > * { flex-shrink: 0; }
+.cex-theme { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-radius: 12px; background: #eaf4fd; color: #14416f; font: 800 14.5px/1.45 var(--mt-font-body, sans-serif); }
 .cex-theme svg { flex-shrink: 0; margin-top: 2px; }
-.cex-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.cex-steps li { display: flex; gap: 9px; align-items: flex-start; font: 500 15px/1.55 var(--mt-font-body, sans-serif); color: var(--cex-ink); overflow-wrap: anywhere; }
+.cex-steps { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.cex-steps li { display: flex; gap: 9px; align-items: flex-start; padding: 8px 10px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--cex-line); font: 500 15px/1.6 var(--mt-font-body, sans-serif); overflow-wrap: anywhere; }
 .cex-step-no { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #dff1e6; color: var(--cex-ok); font: 800 12px/1 var(--mt-font-display, sans-serif); margin-top: 2px; }
-.cex-prose { font: 500 15px/1.6 var(--mt-font-body, sans-serif); color: var(--cex-ink); overflow-wrap: anywhere; }
-.cex-rule { padding: 10px 12px; border-radius: 12px; background: #fff7dc; box-shadow: inset 0 0 0 1.5px #f0d58c; }
-.cex-rule h4 { color: #6b4b00; }
-.cex-rule p { font: 800 14px/1.55 var(--mt-font-body, sans-serif); color: #3b2f05; }
-.cex-more { border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--cex-line); }
-.cex-more summary { min-height: 44px; display: flex; align-items: center; padding: 0 12px; font: 800 13.5px/1 var(--mt-font-body, sans-serif); color: #14315f; cursor: pointer; }
-.cex-more-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; font: 500 14px/1.55 var(--mt-font-body, sans-serif); color: var(--cex-ink); }
+.cex-prose { font: 500 15px/1.75 var(--mt-font-body, sans-serif); overflow-wrap: anywhere; }
+.cex-rule { padding: 10px 12px; border-radius: 12px; background: #fff7dc; box-shadow: inset 0 0 0 1.5px #f0d58c; font: 700 14.5px/1.6 var(--mt-font-body, sans-serif); color: #3b2f05; }
+.cex-know { font: 500 15px/1.6 var(--mt-font-body, sans-serif); }
+.cex-point { display: flex; gap: 7px; align-items: flex-start; padding: 8px 10px; border-radius: 12px; background: #fff6d6; font-size: 14px; font-weight: 700; line-height: 1.6; color: #5b4300; }
+.cex-point b { flex-shrink: 0; padding: 0 7px; border-radius: 99px; background: #8a6400; color: #fff; font-size: 11.5px; line-height: 1.9; }
 
-/* ---------- 詳しい結果から開いたときの下の出口 ---------- */
-.cex-exit { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid #ece4d3; background: #fffdf8; box-shadow: 0 -6px 18px #2c3e5014; }
-.cex-exit .cex-next { flex: none; min-height: 46px; }
-.cex-exit-sub { display: flex; gap: 6px; }
-.cex-exit-sub button { flex: 1; min-height: 42px; border-radius: 12px; border: 1.5px solid #d6dfd2; background: #fff; color: var(--cex-ink); font: 700 12.5px/1 var(--mt-font-body, sans-serif); display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
-.cex .practice-pager.is-review { position: static; }
+/* 左上の小さな「← ホーム」（結果の一覧画面で使う） */
+.cex-homebar { flex-shrink: 0; display: flex; padding: env(safe-area-inset-top, 0px) 8px 0; background: #ffffffee; }
+.cex-home { display: inline-flex; align-items: center; gap: 3px; min-height: 30px; padding: 0 8px 0 4px; font-size: 12px; font-weight: 800; color: #6b7280; border-radius: 8px; cursor: pointer; }
 
 /* ---------- PC ---------- */
 @media (min-width: 900px) {
-  .cex-layout { flex-direction: row; gap: 18px; padding: 14px 22px 0; max-width: 1360px; width: 100%; margin: 0 auto; }
-  .cex-mat { display: flex; flex: 1 1 0; min-width: 0; min-height: 0; flex-direction: column; padding-bottom: 16px; }
-  .cex-mat .cex-mat-inner { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .cex-mat .crq-card { flex: 1; min-height: 0; overflow-y: auto; border-radius: 16px; background: #fffdf5; box-shadow: inset 0 0 0 1.5px var(--cex-line), 0 3px 0 #e6d7b8; padding: 18px 22px 22px; }
-  .cex-mat .crq-text { font-size: 17px; line-height: 1.6; }
-  .cex-mat .crq-fig { height: clamp(240px, 40vh, 420px); }
-  .cex-main { flex: 1.1 1 0; min-width: 0; padding: 0 0 16px; max-width: 720px; }
-  .cex-page { --f-fs: 16.5px; --f-why: 14.5px; --f-py: 14px; --f-gap: 12px; gap: 14px; padding-right: 4px; }
-  .cex-tabs > button { min-height: 44px; font-size: 15px; }
-  .cex-solve { margin-top: 6px; padding: 14px 16px; border-radius: 16px; background: #fffdf5; box-shadow: inset 0 0 0 1.5px var(--cex-line); }
-  .cex-head { padding-top: 10px; }
+  .cex-head { padding: 8px 18px 8px 12px; }
+  .cex-title { font-size: 16px; }
+  .cex-layout { flex-direction: row; gap: 18px; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 18px; }
+  .cex-mat { display: flex; flex: 0 0 36%; min-width: 0; min-height: 0; padding: 12px 0 16px; }
+  .cex-mat-fit { flex: 1; min-width: 0; min-height: 0; overflow: hidden; padding: 16px 18px; border-radius: 16px; background: #fff; border: 1.5px solid var(--cex-line); }
+  .cex-mat-fit[data-zoomed] > * { zoom: var(--z); }
+  .cex-mat .crq-text { font-size: 16px; line-height: 1.6; }
+  .cex-mat .crq-fig { height: var(--fig-h, clamp(220px, 40vh, 420px)); }
+  .cex-layout[data-wide] .cex-mat { flex-basis: 45%; }
+  .cex-main { gap: 9px; padding: 10px 0 14px; }
+  .cex-verdict { font-size: 15px; gap: 22px; padding: 6px 16px; }
+  .cex-seg > button, .cex-tabs > button { min-height: 40px; }
+  .cex-pg { gap: 10px; }
+  .cex-ask { font-size: 16.5px; }
+  .cex-cond { font-size: 15px; line-height: 1.6; padding: 7px 12px; }
+  .cex-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cex-list[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+  .cex-item { padding: 12px 16px 14px; gap: 6px; }
+  .cex-mark { font-size: 20px; }
+  .cex .cex-judge { font-size: 18px; }
+  .cex-copt { font-size: 16.5px; line-height: 1.6; }
+  .cex-why, .cex-diff, .cex-ans { font-size: 16px; line-height: 1.75; }
+  .cex-foot, .cex-exit { justify-content: flex-end; }
+  .cex-next { flex: 0 0 360px; }
+  .cex-solve-btn { padding: 0 22px; margin-right: auto; }
+  .cex-sheet-wrap { align-items: center; }
+  .cex-sheet { border-radius: 20px; }
 }
-
-/* 左上の小さな「← ホーム」（どの解説からでもすぐ戻れる） */
-.cex-homebar { flex-shrink: 0; display: flex; padding: env(safe-area-inset-top, 0px) 8px 0; background: #ffffffee; }
-.cex-home { display: inline-flex; align-items: center; gap: 3px; min-height: 30px; padding: 0 8px 0 4px; font-size: 12px; font-weight: 800; color: #6b7280; border-radius: 8px; cursor: pointer; }
-.cex-homebar + .cex-head { padding-top: 2px; }
-.cex-homebar ~ .practice-pager { margin-top: 0; }
-
-.cex-point { margin: 6px 0 0; display: flex; gap: 7px; align-items: flex-start; padding: 7px 10px; border-radius: 12px; background: #fff6d6; font-size: 13px; font-weight: 700; line-height: 1.45; color: #5b4300; }
-.cex-point b { flex-shrink: 0; padding: 0 7px; border-radius: 99px; background: #8a6400; color: #fff; font-size: 11.5px; line-height: 1.7; }
-
-
-.cex-q { display: contents; }
-
-/* スマホ：資料を解説の上に並べる */
-.cex-matpane { flex: 0 0 40%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 6px; padding: 8px 10px; border-radius: 14px; background: #fffdf5; box-shadow: inset 0 0 0 1.5px var(--cex-line); }
-.cex-matpane .crq-head { display: none; }
-.cex-matpane .crq-text { font-size: 14px; line-height: 1.5; }
-.cex-matpane .crq-fig { height: 190px; }
-
-/* PC：一画面の問題の解説は「左＝選択肢の正誤／右＝解き方・解説」 */
-@media (min-width: 900px) {
-  .cex[data-solo] .cex-main { flex: 1 1 0; max-width: none; }
-  .cex[data-solo] .cex-page { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 20px; overflow: hidden; padding-right: 0; }
-  .cex[data-solo] .cex-q { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; padding-right: 4px; }
-  .cex[data-solo] .cex-q > * { flex-shrink: 0; }
-  .cex[data-solo] .cex-solve { min-height: 0; overflow-y: auto; margin-top: 0; padding: 20px 22px; }
-  .cex[data-solo] .cex-solve > * { flex-shrink: 0; }
-}
-
-/* ===== 読みやすさ（2026-12-26）：詰め込まず、項目ごとに区切る ===== */
-.cex-page > *, .cex-q > * { flex-shrink: 0; }
-.cex-prompt { font-weight: 700; line-height: 1.7; }
-.cex-ctext { gap: 9px; }
-.cex-why { gap: 8px; line-height: 1.75; padding-top: 9px; border-top: 1px dashed #d9cfbb; }
-.cex-choice[data-tone=right] .cex-why { border-top-color: var(--cex-ok-line); }
-.cex-choice[data-tone=wrong] .cex-why { border-top-color: var(--cex-ng-line); }
-.cex-solve { gap: 22px; }
-.cex-solve > * { flex-shrink: 0; }
-.cex-solve h4 { margin-bottom: 10px; font-size: 14.5px; }
-.cex-steps { gap: 10px; }
-.cex-steps li { padding: 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--cex-line); font-size: 15.5px; line-height: 1.8; }
-.cex-prose { font-size: 15.5px; line-height: 2; }
-.cex-point { font-size: 14px; line-height: 1.7; padding: 10px 12px; }

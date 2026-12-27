@@ -95,6 +95,8 @@ interface ExplanationProps {
   focusSubQuestionId?: string | null;
   /** 結果の「詳しい結果」画面の下に置く「ホームに戻る」 */
   onHome?: () => void;
+  /** 解答直後の解説の左上の ←（演習をいったん終える） */
+  onExit?: () => void;
   /** 結果の「詳しい結果」から開いたとき：上に問題の切り替え、下に「ホーム／単元選択／間違えた問題」を出す */
   reviewNav?: ReviewNav;
 }
@@ -107,7 +109,7 @@ import type { Chapter, Problem, SubQuestion } from '../types/curriculum';
 
 
 
-export function Explanation({ mode: initialMode, chapter, answers, onBack, onReturnToBattle, isGuest, singleQuestionIndex, onNextQuestion, isLastQuestion, isMobileView, totalScore, resultTotalScore, resultTotalCorrect, resultTotalJudgeable, resultTotalTimeSec, questionRange, onRetryWrong, onNextChapter, nextChapterTitle, focusSubQuestionId, onHome, reviewNav }: ExplanationProps) {
+export function Explanation({ mode: initialMode, chapter, answers, onBack, onReturnToBattle, isGuest, singleQuestionIndex, onNextQuestion, isLastQuestion, isMobileView, totalScore, resultTotalScore, resultTotalCorrect, resultTotalJudgeable, resultTotalTimeSec, questionRange, onRetryWrong, onNextChapter, nextChapterTitle, focusSubQuestionId, onHome, onExit, reviewNav }: ExplanationProps) {
   const isPracticeMode = initialMode === 'practice';
 
   const [openExplanationBySq, setOpenExplanationBySq] = useState<Record<string, boolean>>({});
@@ -497,7 +499,7 @@ export function Explanation({ mode: initialMode, chapter, answers, onBack, onRet
           savingNote={!!savingNote[chemQuestion.id]}
           onSaveNote={() => handleSaveNote(chemQuestion, singleQuestionIndex as number)}
           onBack={onBack}
-          onHome={onHome ?? reviewNav?.onHome}
+          onExit={onExit ?? reviewNav?.onChapters}
           onNextQuestion={onNextQuestion}
           isLastQuestion={isLastQuestion}
           onReturnToBattle={onReturnToBattle}

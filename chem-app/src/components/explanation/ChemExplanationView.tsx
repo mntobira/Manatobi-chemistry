@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { ChevronRight, Home, ListOrdered, ArrowLeft, BookOpen, CheckCircle2, ChevronUp, Circle, FileText, Lightbulb, Save, Target, X, XCircle, BookOpenCheck } from 'lucide-react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, BookOpenCheck, CheckCircle2, ChevronRight, Circle, FileText, Home, Lightbulb, Save, Target, X, XCircle } from 'lucide-react';
 import '../step-explanation.css';
 import './chem-explanation.css';
 import type { Chapter, Problem, SubQuestion } from '../../types/curriculum';
@@ -7,8 +7,11 @@ import { formatText } from '../../utils/textFormatter';
 import { answerCardMarker, optionCircledMark, splitQuestionLabel } from '../../utils/questionDisplay';
 import { isAnswerCorrect } from '../../utils/answerJudge';
 import { ExplanationBody } from '../ExplanationBody';
-import { PromptText, RankChains, breakSentences } from '../ChemText';
-import { LeadText, Visuals, isInlineLead, leadProse, useChemParts } from '../ChemReadingView';
+import { OptionBody, PromptText, RankChains, breakSentences } from '../ChemText';
+import { breakSlashes, splitOption, textWidth } from '../chemOptionLayout';
+import { LeadText, Visuals, leadProse, useChemParts } from '../ChemReadingView';
+import { optionSplits, overflows, resetFit, zoomToFit } from '../chemFit';
+import { askExcerpt, conditionExcerpt, emphasize, isNegativeAsk, isShortChoice, keyRest, optionDiff, parseWhy, shortAsk, type Why, type WhyPart } from './chemExplain';
 import { buildExplanationSlices } from './explanationSlices';
 import { isAttempted } from './helpers';
 import { PrintExcerpt, excerptQuery } from './PrintExcerpt';
@@ -17,19 +20,12 @@ import { ReviewTopNav } from './ReviewTopNav';
 import type { ReviewNav } from './types';
 
 /**
- * 化学の「解答と解説」専用画面（2026-12-18）
- * ------------------------------------------------------------
- * これまでは問題文・図の全文を上に固定し、その下に小問カード（あなたの解答／正解／解説／思考手順…）を縦に積んでいたため、
- *   ・選択肢が1画面に収まらない
- *   ・解説に要らない「図1の説明」が常に画面を占める
- * という状態だった。
- *
- * 新しい作り（1画面に1つのこと）
- *   ［問N］タブ  … 設問ごとに切り替え（✓/✗で正誤がひと目で分かる）
- *   本体        … 設問文 ＋ 選択肢①〜④それぞれに「正解／あなたの解答」と「なぜ○／×か」を直接つける（1画面に収める）
- *   解き方ボタン … 押すと下から「解き方・解説・鉄則・関連知識」が出る（普段は隠れていて画面を圧迫しない）
- *   問題・資料   … 押すと本文と図表が出る（解説に必要なときだけ見る）
- *  PC は左に問題・資料を常時表示し、右に選択肢と解き方を並べる。
+ * 化学の「解答と解説」画面（2026-12-27 作り直し）
+ *  ・選択肢ごとに「〇 正解／× 不正解」と、正しい理由・どこが違うかを直接書く（太字・下線つき）
+ *  ・長い条件は、表示中の選択肢に関係する部分だけを抜き出して載せる（全文はボタン）
+ *  ・1画面に収める。入らなければ ①②｜③④ のタブに分け、細かい補足はボタンの中へ
+ *  ・補足知識・解き方・関連知識は「補足・解き方」ボタンで開く
+ *  ・左上の ← で演習をいったん終える（続きから再開できる）
  */
 export interface ChemExplanationViewProps {
   question: Problem;
@@ -43,7 +39,8 @@ export interface ChemExplanationViewProps {
   savingNote: boolean;
   onSaveNote: () => void;
   onBack: () => void;
-  onHome?: () => void;
+  /** 左上の ←（問題画面の ← と同じ行き先） */
+  onExit?: () => void;
   onNextQuestion?: () => void;
   isLastQuestion?: boolean;
   onReturnToBattle?: () => void;
@@ -52,35 +49,62 @@ export interface ChemExplanationViewProps {
   focusSubQuestionId?: string | null;
 }
 
-/** 「詳しい結果」から開いたときの下の出口。3段にせず、主ボタン1つ＋小さな2〜3個に詰める */
-function CexReviewBar({ reviewNav }: { reviewNav: ReviewNav }) {
-  const main = reviewNav.onNext
-    ? <button type="button" className="cex-next" data-review-next onClick={reviewNav.onNext}><span>{reviewNav.nextLabel}</span><ChevronRight size={17} aria-hidden="true" /></button>
-    : reviewNav.onRetryWrong
-      ? <button type="button" className="cex-next" onClick={reviewNav.onRetryWrong}><Target size={16} aria-hidden="true" /><span>{reviewNav.retryLabel}</span></button>
-      : null;
-  return (
-    <nav className="cex-exit" data-review-actions aria-label="次にすること">
-      {main}
-      <div className="cex-exit-sub">
-        <button type="button" data-review-chapters onClick={reviewNav.onChapters}><ListOrdered size={15} aria-hidden="true" />単元選択</button>
-        {reviewNav.onHome && <button type="button" data-review-home onClick={reviewNav.onHome}><Home size={15} aria-hidden="true" />ホーム</button>}
-        {reviewNav.onNext && reviewNav.onRetryWrong && (
-          <button type="button" data-review-retry onClick={reviewNav.onRetryWrong}><Target size={15} aria-hidden="true" />解き直し</button>
-        )}
-      </div>
-    </nav>
-  );
-}
-
 const SEP = /[・、,，\s]+/;
-const toSet = (s: unknown) => new Set(String(s ?? '').split(SEP).map((t) => t.trim()).filter(Boolean));
-/** 理由の末尾に付く「（要点：…）」は選択肢ごとに繰り返さず、一覧の下に1回だけ出す */
-const POINT_SUFFIX = /（要点：(?:プリントの要点：)?(.*)）\s*$/s;
-const stripPoint = (why: string) => why.replace(POINT_SUFFIX, '');
-const stripCorrectLead = (why: string) => why.replace(/^\s*正しい[。、，,]\s*/, '');
+/** 式どうしの「→」は反応の矢印と紛らわしいので、誤・正の2行にする */
+const FORMULA = /\$|→|⟶|\\ce\{|rightarrow/;
+const toSet = (v: unknown) => new Set(String(v ?? '').split(SEP).map((t) => t.trim()).filter(Boolean));
 
 type Verdict = 'ok' | 'ng' | 'none';
+interface Layout { split: number[]; level: number }
+
+/**
+ * 試す順：全部1画面 → ①②｜③④（違う所だけ・補足はボタンへ・条件の抜粋を短く）
+ *   → さらに詰める（問いは1行・番号と文を続ける・長い選択肢文は先頭の数行）→ どうしても入らないときだけ1つずつ
+ */
+function layouts(n: number): Layout[] {
+  const loose = [0, 1, 2, 3, 4];
+  const dense = [5, 6, 7, 8];
+  const splits = n > 1 ? optionSplits(n, 3) : [];
+  const out: Layout[] = [{ split: [n], level: 0 }];
+  for (const levels of [loose, dense]) {
+    for (const size of [2, 3]) {
+      const same = splits.filter((x) => x.length === size).slice(0, levels === dense || n >= 6 ? 1 : 2);
+      for (const level of levels) for (const split of same) out.push({ split, level });
+    }
+  }
+  for (const level of [...loose, ...dense]) out.push({ split: n > 1 ? Array<number>(n).fill(1) : [n], level });
+  return out;
+}
+
+/** PCの左の資料：文字を小さくする前に、図を低くする → 列を広げる。それでも入らないときだけ縮める */
+function fitMaterial(box: HTMLElement) {
+  const layout = box.closest<HTMLElement>('.cex-layout');
+  layout?.removeAttribute('data-wide');
+  resetFit(box);
+  box.style.removeProperty('--fig-h');
+  const steps = [
+    () => box.style.setProperty('--fig-h', 'max(220px, 31vh)'),
+    () => layout?.setAttribute('data-wide', ''),
+    () => box.style.setProperty('--fig-h', 'max(180px, 23vh)'),
+  ];
+  for (const step of steps) {
+    if (!overflows(box)) return;
+    step();
+  }
+  if (overflows(box)) zoomToFit(box);
+}
+
+function useViewport() {
+  const read = () => `${window.innerWidth}x${window.innerHeight}`;
+  const [size, setSize] = useState(read);
+  useEffect(() => {
+    const on = () => setSize(read());
+    window.addEventListener('resize', on);
+    void document.fonts?.ready.then(() => setSize(`${read()}f`));
+    return () => window.removeEventListener('resize', on);
+  }, []);
+  return { size, wide: window.innerWidth >= 900 };
+}
 
 function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   return (
@@ -91,147 +115,326 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
           <h3>{title}</h3>
           <button type="button" className="cex-sheet-close" onClick={onClose}><X size={16} aria-hidden="true" />閉じる</button>
         </header>
-        <div className="cex-sheet-body">{children}</div>
+        {children}
       </div>
     </div>
   );
 }
 
+/** 中身が長いシートは、項目をタブにして1つずつ見せる */
+function SheetTabs({ tabs }: { tabs: { id: string; label: string; node: React.ReactNode }[] }) {
+  const [current, setCurrent] = useState(0);
+  return (
+    <>
+      {tabs.length > 1 && (
+        <div className="cex-seg" role="tablist">
+          {tabs.map((t, i) => (
+            <button key={t.id} type="button" role="tab" aria-selected={i === current} data-cex-sheettab={t.id} onClick={() => setCurrent(i)}>{t.label}</button>
+          ))}
+        </div>
+      )}
+      <div className="cex-sheet-body" key={tabs[current]?.id}>{tabs[current]?.node}</div>
+    </>
+  );
+}
+
+function WhyLines({ units, truthy, label, underline }: { units: WhyPart[]; truthy: boolean; label?: string; underline: boolean }) {
+  return (
+    <>
+      {units.map((u, i) => (
+        <p key={i} className="cex-why">
+          {i === 0 && label && <b className="cex-why-h">{label}</b>}
+          {u.head && <b className="cex-part">{formatText(u.head)}：</b>}
+          {formatText(emphasize(breakSlashes(u.text), truthy, underline && i === 0))}
+        </p>
+      ))}
+    </>
+  );
+}
+
 export function ChemExplanationView(props: ChemExplanationViewProps) {
   const {
-    question, chapter, answers, qNumber, isMobile, isGuest, scorePercentage, savingNote, onSaveNote, onBack,
-    onHome, onNextQuestion, isLastQuestion, onReturnToBattle, reviewNav, onOpenSummaryPrint, focusSubQuestionId,
+    question, chapter, answers, qNumber, isGuest, scorePercentage, savingNote, onSaveNote, onBack,
+    onExit, onNextQuestion, isLastQuestion, onReturnToBattle, reviewNav, onOpenSummaryPrint, focusSubQuestionId,
   } = props;
   const subs: SubQuestion[] = question.subQuestions ?? [];
-  const isDesktop = !isMobile;
+  const { size, wide } = useViewport();
 
   const verdictOf = (sq: SubQuestion): Verdict => (!isAttempted(answers[sq.id]) ? 'none' : isAnswerCorrect(sq, answers[sq.id]) ? 'ok' : 'ng');
   const firstWrong = subs.findIndex((sq) => verdictOf(sq) === 'ng');
-  const [tab, setTab] = useState(Math.max(0, firstWrong));
-  const [sheet, setSheet] = useState<null | 'solve'>(null);
-  // スマホ：資料はシートで覆わず、解説の上に並べて見る
-  const [showMat, setShowMat] = useState(false);
+  const [tab, setTab] = useState(() => Math.max(0, focusSubQuestionId ? subs.findIndex((s) => s.id === focusSubQuestionId) : firstWrong));
+  const [sheet, setSheet] = useState<null | { kind: 'more' } | { kind: 'material' } | { kind: 'option'; index: number }>(null);
 
   const { sliceForSq } = useMemo(() => buildExplanationSlices(question, focusSubQuestionId ?? null), [question, focusSubQuestionId]);
   const parts = useChemParts(question);
-  // 図表の無い短い前置きは「問題・資料」の欄を作らず、設問の上に表示する
-  const inlineLead = isInlineLead(parts);
-  const hasMaterial = !inlineLead && Boolean(leadProse(parts) || parts.tables.length || parts.figs.length);
+  const lead = leadProse(parts);
+  const hasVisuals = Boolean(parts.tables.length || parts.figs.length);
+  // PC は図表を左に出したままにする（本文も左に置く）
+  const aside = wide && hasVisuals;
 
   const sq = subs[Math.min(tab, subs.length - 1)];
-  const sqIndex = Math.max(0, subs.indexOf(sq));
-  const marker = answerCardMarker(sq, sqIndex, question);
+  const sqIndex = Math.max(0, subs.indexOf(sq!));
+  const marker = sq ? answerCardMarker(sq, sqIndex, question) : '';
   const verdict = sq ? verdictOf(sq) : 'none';
   const rightSet = toSet(sq?.correctAnswer);
   const mineSet = toSet(answers[sq?.id ?? '']);
   const options = sq?.options ?? [];
-  const texts = sq?.optionTexts ?? [];
-  const sharedPoint = sq?.distractors?.map((d) => d.why.match(POINT_SUFFIX)?.[1]).find(Boolean);
+  const texts = options.map((o, i) => sq?.optionTexts?.[i] ?? o);
+  const marks = options.map((o, i) => optionCircledMark(o, i) || o);
+  const whys: Why[] = options.map((_, i) => parseWhy(sq?.distractors?.find((d) => d.no === i + 1)?.why ?? ''));
+  const rights = options.map((o) => rightSet.has(o.trim()));
+  const mine = options.map((o) => mineSet.has(o.trim()));
+  const negative = isNegativeAsk(sq?.label ?? '');
+  const answerIndex = rights.filter(Boolean).length === 1 ? rights.indexOf(true) : -1;
   const prompt = sq ? (sq.blankHint || splitQuestionLabel(sq.label || '', marker).body || '').trim() : '';
-  const mineMarks = options.filter((o) => mineSet.has(o.trim())).map((o) => optionCircledMark(o, options.indexOf(o)) || o).join('・');
-  const rightMarks = options.filter((o) => rightSet.has(o.trim())).map((o) => optionCircledMark(o, options.indexOf(o)) || o).join('・');
+  const ask = shortAsk(prompt);
+  const pick = (flags: boolean[]) => marks.filter((_, i) => flags[i]).join('・');
+
+  const matRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const box = matRef.current;
+    if (!box) return;
+    const run = () => fitMaterial(box);
+    run();
+    box.addEventListener('load', run, true);
+    return () => box.removeEventListener('load', run, true);
+  }, [size, aside, question.id]);
+
+  /* ---------- 1画面に収まる分け方を実測で決める ---------- */
+  const list = useMemo(() => layouts(options.length), [options.length]);
+  const fitKey = `${sq?.id}|${size}`;
+  const [fit, setFit] = useState({ key: fitKey, at: 0, page: 0 });
+  if (fit.key !== fitKey) setFit({ key: fitKey, at: 0, page: 0 });
+  const layout = list[Math.min(fit.at, list.length - 1)]!;
+  const groups: number[][] = [];
+  layout.split.reduce((from, count) => {
+    groups.push(Array.from({ length: count }, (_, k) => from + k));
+    return from + count;
+  }, 0);
+  const page = Math.min(fit.page, groups.length - 1);
+  const pagesRef = useRef<HTMLDivElement>(null);
+  const lastResort = fit.at >= list.length - 1;
+  useLayoutEffect(() => {
+    const root = pagesRef.current;
+    if (!root || fit.key !== fitKey || lastResort) return;
+    const over = Array.from(root.children).some((el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
+    if (over) setFit((f) => ({ ...f, at: f.at + 1 }));
+  }, [fit.at, fit.key, fitKey, lastResort]);
+  const setPage = (p: number) => setFit((f) => ({ ...f, page: p }));
+
+  const level = layout.level;
+  const dense = level >= 5;
+  const condLimit = (wide ? [260, 210, 160, 90, 0] : [92, 80, 56, 32, 0])[Math.min(level, 4)]!;
+  const askLimit = (wide ? [320, 260, 200, 150, 120] : [110, 96, 72, 56, 44])[Math.min(level, 4)]!;
 
   const sqSlice = sq ? sliceForSq(sq).trim() : '';
   const dd = sq?.detailedExplanation;
   const steps = dd?.steps ?? [];
-  const hasSolve = Boolean(sqSlice || steps.length || sq || dd?.theme || (question.surroundingKnowledge?.length ?? 0) > 0);
+  const points = [...new Set(whys.map((w) => w.point).filter(Boolean) as string[])];
+  const rules = [...new Set([dd?.printRule, ...whys.map((w) => w.rule)].filter(Boolean) as string[])];
+  const knowledge = question.surroundingKnowledge ?? [];
 
-  const solveContent = sq ? (
-    <div className="cex-solve">
-      {dd?.theme && <p className="cex-theme"><Lightbulb size={15} aria-hidden="true" /><span>{formatText(dd.theme)}</span></p>}
-      <RankChains text={[...steps, sqSlice].join('\n')} />
-      {steps.length > 0 && (
-        <section>
-          <h4><Target size={15} aria-hidden="true" />正解までの道すじ</h4>
-          <ol className="cex-steps">
-            {steps.map((st, i) => (
-              <li key={i}><span className="cex-step-no">{i + 1}</span><span>{formatText(st.replace(/^[①-⑩]\s*/, ''))}</span></li>
-            ))}
-          </ol>
-        </section>
-      )}
-      {sqSlice && (
-        <section>
-          <h4><BookOpen size={15} aria-hidden="true" />解説</h4>
-          <div className="cex-prose"><ExplanationBody text={breakSentences(sqSlice)} tone="light" /></div>
-        </section>
-      )}
-      <PrintExcerpt chapterId={chapter.id} query={excerptQuery(sq)} onOpenFull={onOpenSummaryPrint} />
-      {(question.surroundingKnowledge?.length ?? 0) > 0 && (
-        <details className="cex-more">
-          <summary>関連知識・類似問題</summary>
-          <div className="cex-more-body">
-            {question.surroundingKnowledge.map((k, i) => {
-              const m = k.match(/^(【.*?】)(.*)/s);
-              return m
-                ? <p key={i}><b>{m[1].replace(/[【】]/g, '')}</b><br />{formatText(m[2].trim())}</p>
-                : <p key={i}>{formatText(k)}</p>;
-            })}
-          </div>
-        </details>
-      )}
-      {!isGuest && (
-        <ReasonBox chapterId={chapter.id} questionId={question.id} correct={scorePercentage === 100} qNo={qNumber} />
-      )}
-    </div>
-  ) : null;
+  const moreTabs = sq ? [
+    {
+      id: 'way', label: '解き方', node: (
+        <div className="cex-solve">
+          {dd?.theme && <p className="cex-theme"><Lightbulb size={15} aria-hidden="true" /><span>{formatText(breakSlashes(dd.theme))}</span></p>}
+          {steps.length > 0 && (
+            <ol className="cex-steps">
+              {steps.map((st, i) => (
+                <li key={i}><span className="cex-step-no">{i + 1}</span><span>{formatText(emphasize(breakSlashes(st.replace(/^[①-⑩]\s*/, '')), true, false))}</span></li>
+              ))}
+            </ol>
+          )}
+          {points.map((t) => <p key={t} className="cex-point"><b>要点</b><span>{formatText(t)}</span></p>)}
+          {!isGuest && <ReasonBox chapterId={chapter.id} questionId={question.id} correct={scorePercentage === 100} qNo={qNumber} />}
+        </div>
+      ),
+    },
+    {
+      id: 'text', label: '解説', node: (
+        <div className="cex-solve">
+          <RankChains text={[...steps, sqSlice].join('\n')} />
+          {sqSlice && <div className="cex-prose"><ExplanationBody text={breakSentences(breakSlashes(sqSlice))} tone="light" /></div>}
+          <PrintExcerpt chapterId={chapter.id} query={excerptQuery(sq)} onOpenFull={onOpenSummaryPrint} />
+        </div>
+      ),
+    },
+    ...(knowledge.length || rules.length ? [{
+      id: 'know', label: '関連知識', node: (
+        <div className="cex-solve">
+          {rules.map((r) => <p key={r} className="cex-rule">{formatText(breakSlashes(r))}</p>)}
+          {knowledge.map((k, i) => {
+            const m = k.match(/^(【.*?】)(.*)/s);
+            return m
+              ? <p key={i} className="cex-know"><b>{m[1]!.replace(/[【】]/g, '')}</b><br />{formatText(breakSlashes(m[2]!.trim()))}</p>
+              : <p key={i} className="cex-know">{formatText(breakSlashes(k))}</p>;
+          })}
+        </div>
+      ),
+    }] : []),
+  ] : [];
 
-  const materialContent = (
+  const material = (
     <div className="crq cex-mat-inner">
       <div className="crq-card crq-card-static">
-        <p className="crq-head"><i>{question.category || '問題・資料'}</i><span>本文と図表</span></p>
         <LeadText parts={parts} />
-        <Visuals parts={parts} />
+        <Visuals parts={parts} onScreen />
       </div>
     </div>
   );
 
-  // 次へボタン（同じ大問に未確認の設問があれば先にそちらへ）
-  const hasNextSub = tab < subs.length - 1;
-  const nextLabel = hasNextSub
-    ? `${answerCardMarker(subs[tab + 1], tab + 1, question)}へ`
-    : isLastQuestion ? '結果を見る' : '次の問題へ';
-  const onNext = () => { if (hasNextSub) setTab(tab + 1); else onNextQuestion?.(); };
+  // 理由の行：組合せは、項目ごとに整理した説明を使う（正しい値は「正しくは」の行で示す）
+  const diffOf = (i: number) => (!rights[i] && !negative && answerIndex >= 0 ? optionDiff(texts[i]!, texts[answerIndex]!) : null);
+  const reasonsOf = (i: number) => (diffOf(i) && whys[i]!.swaps) || whys[i]!.parts;
 
-  const verdictLabel = verdict === 'ok' ? '正解' : verdict === 'ng' ? '不正解' : '未解答';
+  const renderOption = (i: number) => {
+    const right = rights[i]!;
+    const truthy = negative ? !right : right;
+    const why = whys[i]!;
+    const diff = diffOf(i);
+    const { key, rest } = keyRest(reasonsOf(i));
+    const diffShort = Boolean(diff && diff.reduce((n, d) => n + textWidth(d.mine) + textWidth(d.right), 0) <= 56);
+    // 入らないときは、組合せは「違う項目だけ」にする（全文は「くわしく」）
+    const compact = Boolean(level > 0 && diff && diff.length < splitOption(texts[i]!).length);
+    const showRest = level === 0;
+    const label = truthy ? '正しい理由' : negative ? '誤っている点' : '違う点';
+    // 項目が全部違って長いときは、色だけ付けて正しい内容は「くわしく」に回す
+    const hideRows = Boolean(level >= 2 && diff && !compact && !diffShort);
+    const allRows = diff && !hideRows && (compact || diffShort || why.swaps) ? diff : null;
+    // いちばん詰める段：違う項目と理由は先頭の1つだけ（残りは「くわしく」）
+    const rows = allRows && level >= 8 ? allRows.slice(0, 1) : allRows;
+    return (
+      <li key={i} className="cex-item" data-right={right || undefined} data-mine={mine[i] || undefined}>
+        <p className="cex-ihead">
+          <span className="cex-mark" aria-label={`選択肢${marks[i]}`}>{marks[i]}</span>
+          <strong className="cex-judge">{right ? '〇 正解' : '× 不正解'}</strong>
+          {mine[i] && <em className="cex-chip">あなたの解答</em>}
+          {negative && <span className="cex-truth">{right ? 'この文が誤り' : 'この文は正しい'}</span>}
+          {(compact || hideRows || level >= 6 || (!showRest && rest.length > 0)) && (
+            <button type="button" className="cex-item-more" data-cex-option={i + 1} onClick={() => setSheet({ kind: 'option', index: i })}>くわしく</button>
+          )}
+        </p>
+        {!compact && <p className="cex-copt"><OptionBody text={texts[i]!} differs={diff?.map((d) => d.index)} /></p>}
+        <div className="cex-whybox" data-compact={compact || undefined}>
+          {rows?.map((d) => (
+            compact || diffShort
+              ? FORMULA.test(d.mine + d.right)
+                ? (
+                  <React.Fragment key={d.index}>
+                    <p className="cex-diff">{d.label && <b>{formatText(d.label)}</b>}<em>誤</em><s>{formatText(d.mine)}</s></p>
+                    <p className="cex-diff">{d.label && <b>{formatText(d.label)}</b>}<em data-right>正</em><strong>{formatText(d.right)}</strong></p>
+                  </React.Fragment>
+                )
+                : (
+                  <p key={d.index} className="cex-diff">
+                    {d.label && <b>{formatText(d.label)}</b>}<s>{formatText(d.mine)}</s><i aria-label="正しくは">→</i><strong>{formatText(d.right)}</strong>
+                  </p>
+                )
+              : <p key={d.index} className="cex-diff">{d.label && <b>{formatText(d.label)}</b>}<i>正しくは</i><strong>{formatText(d.right)}</strong></p>
+          ))}
+          {hideRows && <p className="cex-same">色の付いた項目が違う（正しくは {pick(rights)}）</p>}
+          {compact && rows?.length === allRows?.length && <p className="cex-same">ほかの項目は正解と同じ</p>}
+          {allRows && rows && allRows.length > rows.length && <p className="cex-same">違う項目はほかにもあります（くわしく）</p>}
+          <WhyLines units={showRest ? [...key, ...rest] : level >= 8 ? key.slice(0, 1) : key} truthy={truthy} label={label} underline />
+          {!right && !negative && !diff && answerIndex >= 0 && isShortChoice(texts[answerIndex]!) && (
+            <p className="cex-ans">正しくは <strong>{marks[answerIndex]} {formatText(texts[answerIndex]!)}</strong></p>
+          )}
+        </div>
+      </li>
+    );
+  };
+
+  const renderContext = (group: number[]) => {
+    // 詰めるとき：問いは1行にして、条件は「全文」の中で読む
+    if (dense) {
+      return (
+        <div className="cex-context">
+          <p className="cex-ask cex-ask-mini" data-cex-prompt>
+            <i>問い</i><span>{formatText(askExcerpt(ask.split('\n')[0] ?? '', wide ? 90 : 30).text)}</span>
+            <button type="button" data-cex-material onClick={() => setSheet({ kind: 'material' })}><FileText size={13} aria-hidden="true" />全文</button>
+          </p>
+        </div>
+      );
+    }
+    const about = group.map((i) => `${texts[i]} ${whys[i]!.parts.map((p) => p.text).join('')}`).join(' ');
+    const askCut = askExcerpt(ask, askLimit);
+    const leadCut = !aside && lead && condLimit ? conditionExcerpt(lead, about, condLimit) : null;
+    const full = !aside && (hasVisuals || (lead && (!leadCut || leadCut.cut)));
+    const fullBtn = (full || askCut.cut) && (
+      <button type="button" data-cex-material onClick={() => setSheet({ kind: 'material' })}>
+        <FileText size={13} aria-hidden="true" />{full && hasVisuals ? '図表・全文' : '全文'}
+      </button>
+    );
+    return (
+      <div className="cex-context">
+        {ask && (
+          <p className="cex-ask" data-cex-prompt>
+            <i>問い</i><PromptText text={askCut.text} />
+            {!leadCut && fullBtn}
+          </p>
+        )}
+        {(leadCut || (!ask && full)) && (
+          <p className="cex-cond" data-cex-cond>
+            <i>条件</i>
+            {leadCut && <span>{formatText(leadCut.text)}</span>}
+            {fullBtn}
+          </p>
+        )}
+      </div>
+    );
+  };
+
+  // 次へ：まだ見ていない選択肢のタブ → 同じ大問の次の問 → 次の問題
+  const hasNextPage = page < groups.length - 1;
+  const hasNextSub = tab < subs.length - 1;
+  const nextLabel = hasNextPage
+    ? `${groups[page + 1]!.map((i) => marks[i]).join('')}の解説へ`
+    : hasNextSub ? `${answerCardMarker(subs[tab + 1]!, tab + 1, question)}の解説へ` : isLastQuestion ? '結果を見る' : '次の問題へ';
+  const onNext = () => {
+    if (hasNextPage) setPage(page + 1);
+    else if (hasNextSub) setTab(tab + 1);
+    else onNextQuestion?.();
+  };
+
+  const moreBtn = sq ? (
+    <button type="button" className="cex-solve-btn" data-cex-solve onClick={() => setSheet({ kind: 'more' })}>
+      <Lightbulb size={16} aria-hidden="true" /><span>補足・解き方</span>
+    </button>
+  ) : null;
 
   return (
-    <div className="cex" data-chem-explanation data-desktop={isDesktop ? '' : undefined} data-solo={isDesktop && !hasMaterial && hasSolve ? '' : undefined} role="region" aria-label="解答と解説">
+    <div className="cex" data-chem-explanation role="region" aria-label="解答と解説">
       {onReturnToBattle && (
         <button type="button" onClick={onReturnToBattle} className="cex-battle">バトル結果・解説に戻る</button>
       )}
-      {onHome && (
-        <div className="cex-homebar">
-          <button type="button" className="cex-home" data-explanation-home onClick={onHome} aria-label="ホームに戻る"><ArrowLeft size={14} aria-hidden="true" />ホーム</button>
-        </div>
-      )}
-      {reviewNav ? (
-        <ReviewTopNav reviewNav={reviewNav} />
-      ) : (
-        <header className="cex-head">
-          {!onNextQuestion && (
-            <button type="button" className="cex-icon" onClick={onBack} aria-label="単元選択に戻る"><ArrowLeft size={18} aria-hidden="true" /></button>
-          )}
-          <div className="cex-title">
-            <b>Q{qNumber}</b>
-            <span>{question.category || chapter.realTitle}</span>
-          </div>
-          <span className="cex-score" data-tone={scorePercentage >= 80 ? 'hi' : scorePercentage <= 40 ? 'lo' : 'mid'} aria-label={`正答率 ${scorePercentage}%`}>
-            正答率 <b>{scorePercentage}%</b>
-          </span>
-          {onOpenSummaryPrint && (
-            <button type="button" className="cex-icon" onClick={onOpenSummaryPrint} aria-label="まとめプリントを見る"><BookOpenCheck size={17} aria-hidden="true" /></button>
-          )}
-          <button type="button" className="cex-icon" onClick={onSaveNote} disabled={savingNote} aria-label={savingNote ? 'ノートに保存中' : 'ノートに保存'}><Save size={17} aria-hidden="true" /></button>
-        </header>
-      )}
+      <header className="cex-head">
+        <button type="button" className="cex-back" data-explanation-home onClick={onExit ?? onBack} aria-label="単元選択に戻る"><ArrowLeft size={20} aria-hidden="true" /></button>
+        {reviewNav ? (
+          <div className="cex-head-nav"><ReviewTopNav reviewNav={reviewNav} /></div>
+        ) : (
+          <>
+            <div className="cex-title">
+              <b>Q{qNumber}</b>
+              <span>{question.category || chapter.realTitle}</span>
+            </div>
+            <span className="cex-score" data-tone={scorePercentage >= 80 ? 'hi' : scorePercentage <= 40 ? 'lo' : 'mid'} aria-label={`正答率 ${scorePercentage}%`}>
+              正答率 <b>{scorePercentage}%</b>
+            </span>
+            {onOpenSummaryPrint && (
+              <button type="button" className="cex-icon" onClick={onOpenSummaryPrint} aria-label="まとめプリントを見る"><BookOpenCheck size={17} aria-hidden="true" /></button>
+            )}
+            <button type="button" className="cex-icon" onClick={onSaveNote} disabled={savingNote} aria-label={savingNote ? 'ノートに保存中' : 'ノートに保存'}><Save size={17} aria-hidden="true" /></button>
+          </>
+        )}
+      </header>
 
-      <div className="cex-layout">
-        {isDesktop && hasMaterial && <aside className="cex-mat" aria-label="問題・資料">{materialContent}</aside>}
+      <div className="cex-layout" data-aside={aside || undefined}>
+        {aside && <aside className="cex-mat" aria-label="問題・資料"><div className="cex-mat-fit" ref={matRef} key={question.id}>{material}</div></aside>}
 
         <div className="cex-main">
-          <div className="cex-tabs-row">
-            {subs.length > 1 && <div className="cex-tabs" role="tablist" aria-label="設問">
+          {subs.length > 1 && (
+            <div className="cex-tabs" role="tablist" aria-label="設問">
               {subs.map((s, i) => {
                 const v = verdictOf(s);
                 return (
@@ -241,89 +444,82 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
                   </button>
                 );
               })}
-            </div>}
-            {!isDesktop && hasMaterial && (
-              <button type="button" className="cex-mat-btn" data-cex-material aria-pressed={showMat} onClick={() => setShowMat(v => !v)}>
-                <FileText size={15} aria-hidden="true" />{showMat ? '資料を閉じる' : '問題・資料'}
-              </button>
-            )}
-          </div>
-
-          {!isDesktop && hasMaterial && showMat && <div className="cex-matpane" aria-label="問題・資料">{materialContent}</div>}
-
-          {sq && (
-            <div className="cex-page" key={sq.id} data-verdict={verdict}>
-              <div className="cex-q">
-              <p className="cex-verdict" data-state={verdict}>
-                {verdict === 'ok' ? <CheckCircle2 size={17} aria-hidden="true" /> : verdict === 'ng' ? <XCircle size={17} aria-hidden="true" /> : <Circle size={16} aria-hidden="true" />}
-                <b>{verdictLabel}</b>
-                {verdict === 'ng' && <span>あなた {mineMarks || '—'} → 正解 {rightMarks}</span>}
-                {verdict === 'ok' && <span>正解 {rightMarks}</span>}
-                {verdict === 'none' && <span>正解は {rightMarks}</span>}
-              </p>
-              {inlineLead && leadProse(parts) && (
-                <div className="crq-lead">
-                  <LeadText parts={parts} />
-                </div>
-              )}
-              {prompt && <p className="cex-prompt" data-cex-prompt><PromptText text={prompt} /></p>}
-              <ol className="cex-choices" data-cex-choices>
-                {options.map((opt, oi) => {
-                  const isRight = rightSet.has(opt.trim());
-                  const isMine = mineSet.has(opt.trim());
-                  const tone = isRight ? 'right' : isMine ? 'wrong' : 'plain';
-                  const why = sq.distractors?.find((d) => d.no === oi + 1)?.why;
-                  const mark = optionCircledMark(opt, oi) || opt;
-                  return (
-                    <li key={opt + oi} className="cex-choice" data-tone={tone} data-mine={isMine || undefined}>
-                      <span className="cex-mark" aria-label={`選択肢${mark}`}>{mark}</span>
-                      <div className="cex-ctext">
-                        <p className="cex-copt">
-                          {(isRight || isMine) && (
-                            <em className="cex-chip" data-tone={tone}>{isRight && isMine ? 'あなた・正解' : isRight ? '正解' : 'あなた'}</em>
-                          )}
-                          {formatText(texts[oi] ?? opt)}
-                        </p>
-                        {why && (
-                          <p className="cex-why">
-                            <i aria-hidden="true">{isRight ? '○' : '×'}</i>
-                            <span>{formatText(isRight ? stripCorrectLead(stripPoint(why)) : stripPoint(why))}</span>
-                          </p>
-                        )}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-              {sharedPoint && <p className="cex-point"><b>要点</b><span>{formatText(sharedPoint)}</span></p>}
-              </div>
-              {isDesktop && hasSolve && solveContent}
             </div>
           )}
 
-          {(() => {
-            const solveBtn = !isDesktop && hasSolve ? (
-              <button type="button" className="cex-solve-btn" data-cex-solve onClick={() => setSheet('solve')}>
-                <Lightbulb size={16} aria-hidden="true" />
-                <span>解き方・解説</span>
-                <ChevronUp size={16} aria-hidden="true" />
-              </button>
-            ) : null;
-            const nextBtn = !reviewNav && onNextQuestion ? (
-              <button type="button" className="cex-next" data-cex-next data-final={!hasNextSub ? '' : undefined} onClick={onNext}>
-                <span>{nextLabel}</span>
-                <ChevronRight size={17} aria-hidden="true" />
-              </button>
-            ) : null;
-            if (!solveBtn && !nextBtn) return null;
-            return <footer className="cex-foot" data-two={solveBtn && nextBtn ? '' : undefined}>{solveBtn}{nextBtn}</footer>;
-          })()}
+          {sq && (
+            <>
+              {!dense && <p className="cex-verdict" data-state={verdict}>
+                <b>{verdict === 'ok' ? '〇 正解' : verdict === 'ng' ? '× 不正解' : '未解答'}</b>
+                {verdict !== 'none' && <span>あなた <strong>{pick(mine) || '—'}</strong></span>}
+                <span>正解 <strong>{pick(rights)}</strong></span>
+              </p>}
+              {groups.length > 1 && (
+                <div className="cex-seg" role="tablist" aria-label="選択肢の解説" data-many={groups.length > 3 || undefined}>
+                  {groups.map((g, k) => (
+                    <button key={k} type="button" role="tab" aria-selected={k === page} data-cex-go={k} data-has-right={g.some((i) => rights[i]) || undefined} onClick={() => setPage(k)}>
+                      {g.map((i) => marks[i]).join('')}
+                      {g.some((i) => rights[i]) && <em aria-label="正解">{groups.length > 3 ? '〇' : '正解'}</em>}
+                      {groups.length <= 3 && !g.some((i) => rights[i]) && g.some((i) => mine[i]) && <em data-mine>あなた</em>}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="cex-pages" ref={pagesRef} data-level={level} data-tight={level >= 2 || undefined} data-dense={dense || undefined} data-last={lastResort || undefined} data-cex-choices>
+                {groups.map((g, k) => (
+                  <section key={`${sq.id}-${fit.at}-${k}`} className="cex-pg" data-on={k === page || undefined} aria-hidden={k !== page}>
+                    {renderContext(g)}
+                    <ol className="cex-list" data-count={g.length}>{g.map(renderOption)}</ol>
+                  </section>
+                ))}
+              </div>
+            </>
+          )}
+
+          {!reviewNav && (moreBtn || onNextQuestion) && (
+            <footer className="cex-foot">
+              {moreBtn}
+              {onNextQuestion && (
+                <button type="button" className="cex-next" data-cex-next data-final={!hasNextPage && !hasNextSub ? '' : undefined} onClick={onNext}>
+                  <span>{nextLabel}</span>
+                  <ChevronRight size={17} aria-hidden="true" />
+                </button>
+              )}
+            </footer>
+          )}
+          {reviewNav && (
+            <nav className="cex-exit" data-review-actions aria-label="次にすること">
+              {moreBtn}
+              {hasNextPage || hasNextSub ? (
+                <button type="button" className="cex-next" data-cex-next onClick={onNext}><span>{nextLabel}</span><ChevronRight size={17} aria-hidden="true" /></button>
+              ) : reviewNav.onNext ? (
+                <button type="button" className="cex-next" data-review-next onClick={reviewNav.onNext}><span>{reviewNav.nextLabel}</span><ChevronRight size={17} aria-hidden="true" /></button>
+              ) : reviewNav.onRetryWrong ? (
+                <button type="button" className="cex-next" onClick={reviewNav.onRetryWrong}><Target size={16} aria-hidden="true" /><span>{reviewNav.retryLabel}</span></button>
+              ) : null}
+              {reviewNav.onHome && <button type="button" className="cex-exit-icon" data-review-home onClick={reviewNav.onHome} aria-label="ホームに戻る"><Home size={17} aria-hidden="true" /></button>}
+              {reviewNav.onNext && reviewNav.onRetryWrong && !hasNextPage && !hasNextSub && (
+                <button type="button" className="cex-exit-icon" data-review-retry onClick={reviewNav.onRetryWrong} aria-label="解き直し"><Target size={17} aria-hidden="true" /></button>
+              )}
+            </nav>
+          )}
         </div>
       </div>
 
-      {reviewNav && <CexReviewBar reviewNav={reviewNav} />}
-
-      {sheet === 'solve' && <Sheet title={`${marker}の解き方`} onClose={() => setSheet(null)}>{solveContent}</Sheet>}
+      {sheet?.kind === 'more' && <Sheet title={`${marker}の補足・解き方`} onClose={() => setSheet(null)}><SheetTabs tabs={moreTabs} /></Sheet>}
+      {sheet?.kind === 'material' && <Sheet title="問題の全文" onClose={() => setSheet(null)}><div className="cex-sheet-body">{material}{ask && <p className="cex-ask"><i>問い</i><PromptText text={prompt} /></p>}</div></Sheet>}
+      {sheet?.kind === 'option' && sq && (
+        <Sheet title={`${marks[sheet.index]} ${rights[sheet.index] ? '〇 正解' : '× 不正解'}`} onClose={() => setSheet(null)}>
+          <div className="cex-sheet-body">
+            <p className="cex-copt"><OptionBody text={texts[sheet.index]!} differs={diffOf(sheet.index)?.map((d) => d.index)} /></p>
+            {diffOf(sheet.index)?.map((d) => (
+              <p key={d.index} className="cex-diff">{d.label && <b>{formatText(d.label)}</b>}<i>正しくは</i><strong>{formatText(d.right)}</strong></p>
+            ))}
+            <WhyLines units={(() => { const k = keyRest(reasonsOf(sheet.index)); return [...k.key, ...k.rest]; })()} truthy={negative ? !rights[sheet.index] : rights[sheet.index]!} underline />
+            {whys[sheet.index]!.point && <p className="cex-point"><b>要点</b><span>{formatText(whys[sheet.index]!.point!)}</span></p>}
+          </div>
+        </Sheet>
+      )}
     </div>
   );
 }

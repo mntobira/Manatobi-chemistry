@@ -22,7 +22,9 @@ import { buildChemSteps, isPerSubQuestionChem } from './chemSteps';
 import { stageKey } from './stageRecords';
 import { safeRemoveItem } from './safeLocalStorage';
 import { safeSetItem } from './storageGuard';
-import { quizAnswersKey, quizDoneKey, quizExplKey, quizIndexKey, quizStepKey } from './quizStorageKeys';
+import { quizAnsweredKey, quizAnswersKey, quizDoneKey, quizExplKey, quizIndexKey, quizStepKey } from './quizStorageKeys';
+import { readReviewFocus } from './reviewFocus';
+import { readLastAnswered } from './quizResume';
 import { recordStagePlayAndSync } from './stagePlay';
 import { maybeAwardChapterTitle } from './chapterTitleAward';
 import { confirmAction } from './dialog';
@@ -201,6 +203,14 @@ export function createQuizStepActions({
       const rest = countUnanswered(submittingSubs, answers);
       if (rest > 0 && !confirmAction(`未解答の小問が${rest}つあります。\nこのまま解答と解説を見ますか？（あとから解答は変えられません）`)) return;
       const scored = scoreCurrentQuestionIfNeeded();
+      // 続きから用：解答して提出した問題だけを記録する（通しで解いているときだけ）
+      const wholeRun = !questionRange || (rangeStart === 0 && rangeEnd === questions.length - 1);
+      // 「間違えた問題だけ解き直す」は絞り込んだ並びなので記録しない。1問ずつの形式は最後の小問まで解いてから
+      const focused = readReviewFocus()?.chapterId === chapter.id;
+      const lastPart = !perStep || isLastStep;
+      if (wholeRun && !focused && lastPart && submittingSubs.some((sq) => String(answers[sq.id] ?? '').trim())) {
+        safeSetItem(quizAnsweredKey(chapter.id, mode), String(currentQuestionIndex));
+      }
       
       // スコアアニメーションのデータを取得
       if (scored) {
@@ -248,14 +258,16 @@ export function createQuizStepActions({
           }
         } catch { /* 記録の失敗で学習を止めない */ }
         finalizeChapterRun(latest);
+        const partial = !!questionRange && !(rangeStart === 0 && rangeEnd === questions.length - 1);
+        // 後ろの問題を解答せずにめくって終わった場合は「途中」のまま残し、続きから解けるようにする
+        const unsolvedTail = !partial && (readLastAnswered(chapter.id, mode) ?? -1) < questions.length - 1;
         // 新たな挑戦のためにラン状態リセット
-        clearRun(chapter.id, mode);
+        if (!unsolvedTail) clearRun(chapter.id, mode);
         onFinish(answers, latest);
         // 単元を最後まで解いたら一覧は「初めから」。問を選んで一部だけ解いたときは途中位置を残さない
-        const partial = !!questionRange && !(rangeStart === 0 && rangeEnd === questions.length - 1);
         if (partial) {
           [quizIndexKey, quizExplKey, quizStepKey, quizAnswersKey].forEach(key => safeRemoveItem(key(chapter.id, mode)));
-        } else {
+        } else if (!unsolvedTail) {
           safeSetItem(quizDoneKey(chapter.id, mode), '1');
         }
         if (onExplanationChange) onExplanationChange(false);
