@@ -53,7 +53,7 @@ export const CHEM_MOCK_EXAMS_WAVE3: readonly ChemMockExamSpec[] = [
           {
             url: FIG_CRYSTAL_LATTICES,
             label: '図1 結晶格子',
-            caption: '図1：結晶の単位格子モデル（金属結晶・イオン結晶）',
+            caption: '図1：金属結晶の単位格子（体心立方・面心立方）',
           },
           {
             url: FIG_COOLING_CURVE,
@@ -474,7 +474,7 @@ export const CHEM_MOCK_EXAMS_WAVE3: readonly ChemMockExamSpec[] = [
             label: '問3',
             difficulty: 'kyotsu_2ji',
             points: 7,
-            stem: '水 500 g に非電解質の尿素（分子量 60）15.0 g を溶かした水溶液 A と、水 500 g に完全電離する塩化ナトリウム $\\ce{NaCl}$（式量 58.5）5.85 g を溶かした水溶液 B がある。水のモル凝固点降下を $K_f = 1.85\\,\\text{K\\cdot kg/mol}$ としたとき、図2における水溶液 A と B の凝固点降下度 $\\Delta T_A,\\ \\Delta T_B$ の大小と $\\Delta T_A$ の値の組合せとして正しいものを①〜④から1つ選べ。',
+            stem: '水 500 g に非電解質の尿素（分子量 60）15.0 g を溶かした水溶液 A と、水 500 g に完全電離する塩化ナトリウム $\\ce{NaCl}$（式量 58.5）5.85 g を溶かした水溶液 B がある。水のモル凝固点降下を $K_f = 1.85\\,\\text{K}\\cdot\\text{kg/mol}$ としたとき、図2における水溶液 A と B の凝固点降下度 $\\Delta T_A,\\ \\Delta T_B$ の大小と $\\Delta T_A$ の値の組合せとして正しいものを①〜④から1つ選べ。',
             choices: [
               'ΔTA ＝ 0.925 K であり、ΔTA ＞ ΔTB（A の方が凝固点が低い）',
               'ΔTA ＝ 0.925 K であり、ΔTA ＜ ΔTB（B の方が凝固点が低い）',
@@ -740,8 +740,8 @@ export const CHEM_MOCK_EXAMS_WAVE3: readonly ChemMockExamSpec[] = [
           },
           {
             url: FIG_ORGANIC_STRUCTURE_PUZZLE,
-            label: '図2 構造決定マップ',
-            caption: '図2：エステルの加水分解と酸化段階による構造決定',
+            label: '図2 構造決定の流れ',
+            caption: '図2：有機化合物の構造を決める流れ',
           },
         ],
         items: [

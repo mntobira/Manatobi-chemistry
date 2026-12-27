@@ -16,6 +16,8 @@ import { applyRatingResult } from '../data/battleRanking';
 import { settleRatingLater } from '../data/pendingRating';
 import type { BattlePlayerScore, BattleResultSummary, BattleRoom } from '../core/types';
 import { areAttestationsAgreed } from './battleRoomSelectors';
+import { displaySafeNickname } from '../../features/safety/nicknameFilter';
+import { maskNickname } from '../../utils/nicknamePrivacy';
 
 export function useBattlePostMatch({
   roomId, room, uid, result, scores, subject, opponentUid, opponent, byForfeit, explicitForfeit, questionIds, setError,
@@ -90,6 +92,9 @@ export function useBattlePostMatch({
 
     ratedRef.current = true;
     const opponentRating = opponent?.rating ?? 1500;
+    // 履歴にも対戦画面と同じ形で残す（全国対戦の相手の名前は伏せる）
+    const safeName = displaySafeNickname(opponent?.nickname || '対戦相手');
+    const historyName = room?.joinCode ? safeName : maskNickname(safeName);
 
     void applyRatingResult(roomId, opponentRating, result.outcome, forfeit, opponentUid).then((change) => {
       if (change) setRating(change);
@@ -99,14 +104,14 @@ export function useBattlePostMatch({
         outcome: result.outcome,
         myScore: scores.me.score,
         opponentScore: scores.other.score,
-        opponentNickname: opponent?.nickname || '対戦相手',
+        opponentNickname: historyName,
         ratingBefore: change?.before ?? 0,
         ratingAfter: change?.after ?? 0,
         // 履歴から「間違えた問題だけ再対戦」できるように、間違えた出題IDを残す（最大30）
         wrongIds: scores.me.perQuestion.filter((q) => !q.correct).map((q) => questionIds?.[q.index]).filter((id): id is string => typeof id === 'string').slice(0, 30),
       });
     });
-  }, [roomId, result, scores, subject, attest, uid, opponentUid, opponent, byForfeit, explicitForfeit]);
+  }, [roomId, result, scores, subject, attest, uid, opponentUid, opponent, byForfeit, explicitForfeit, room?.joinCode]);
 
   // ★B6：相手の申告が届く前に画面を閉じても、裏で待ってレートを反映する★
   //   （フレンド戦で「部屋に戻って次の問題を選ぶ」をすぐ押すと、ここが消えてレートが動かなかった）

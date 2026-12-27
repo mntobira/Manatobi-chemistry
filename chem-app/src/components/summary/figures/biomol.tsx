@@ -367,15 +367,17 @@ export function ProteinLevels() {
 }
 
 export function EnzymeCurves() {
-  const curve = (x0: number, f: (u: number) => number, max: number, color: string, dash?: boolean) => (
+  const curve = (x0: number, f: (u: number) => number, max: number, color: string, dash?: string) => (
     <polyline
       points={Array.from({ length: 81 }, (_, i) => {
         const u = (i / 80) * max;
         return `${x0 + (i / 80) * 132},${124 - f(u) * 96}`;
       }).join(' ')}
-      fill="none" stroke={color} strokeWidth={dash ? 1.4 : 2.2} strokeDasharray={dash ? '4 3' : undefined}
+      fill="none" stroke={color} strokeWidth={dash ? 1.6 : 2.2} strokeDasharray={dash}
     />
   );
+  /* 白黒でも見分けられるよう、3つの酵素は線の種類で分ける */
+  const sample = (cx: number, dash?: string) => <line x1={cx - 16} x2={cx + 16} y1={159} y2={159} stroke={C.ink} strokeWidth={2} strokeDasharray={dash} />;
   const axis = (x0: number, label: string, x: string, ticks: [number, string][]) => (
     <g>
       <line x1={x0} y1={20} x2={x0} y2={124} stroke={C.ink} />
@@ -391,17 +393,20 @@ export function EnzymeCurves() {
       <Svg h={176} title="最適温度と最適pH" maxH="none">
         {axis(22, '最適温度', '温度〔℃〕', [[0, '0'], [0.5, '40'], [1, '80']])}
         {curve(22, t => (t <= 40 ? 0.86 * 2 ** ((t - 40) / 18) : 0.86 * Math.exp(-(((t - 40) / 11) ** 2))), 80, C.navy)}
-        {curve(22, t => 0.08 + (t / 80) ** 1.6 * 0.86, 80, C.muted, true)}
+        {curve(22, t => 0.08 + (t / 80) ** 1.6 * 0.86, 80, C.muted, '4 3')}
         <T x={146} y={28} s={9.5} a="end" color={C.muted}>無機触媒</T>
         {axis(192, '最適pH', 'pH', [[0.17, '2'], [0.58, '7'], [1, '12']])}
-        {curve(192, p => bell(2)(p), 12, '#B45309')}
-        {curve(192, p => bell(7)(p), 12, '#047857')}
-        {curve(192, p => bell(8.4)(p), 12, '#6D28D9')}
+        {curve(192, p => bell(2)(p), 12, C.ink)}
+        {curve(192, p => bell(7)(p), 12, C.ink, '7 3')}
+        {curve(192, p => bell(8.4)(p), 12, C.ink, '2 2.5')}
         <T x={8} y={32} s={10}>速</T>
         <T x={8} y={46} s={10}>度</T>
-        <T x={56} y={170} s={10.5} color="#B45309">{'ペプシン（胃）{2}'}</T>
-        <T x={164} y={170} s={10.5} color="#047857">{'アミラーゼ（だ液）{7}'}</T>
-        <T x={283} y={170} s={10.5} color="#6D28D9">{'トリプシン（すい液）{8}'}</T>
+        {sample(56)}
+        {sample(164, '7 3')}
+        {sample(283, '2 2.5')}
+        <T x={56} y={172} s={10.5}>{'ペプシン（胃）{2}'}</T>
+        <T x={164} y={172} s={10.5}>{'アミラーゼ（だ液）{7}'}</T>
+        <T x={283} y={172} s={10.5}>{'トリプシン（すい液）{8}'}</T>
       </Svg>
     </Card>
   );

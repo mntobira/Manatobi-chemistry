@@ -240,7 +240,7 @@ export const INORGANIC_UNITS_1: readonly ChemChapterSpec[] = [
         title: '接触法による硫酸製造の計算と濃硫酸・希硫酸の性質識別',
         format: 'calculation',
         imageUrl: FIG_INDUSTRIAL_INORGANIC_FLOW,
-        imageCaption: '4大無機工業製法（ソルベー法・接触法・オストワルト法・融解塩電解）の反応条件と物質フロー',
+        imageCaption: '無機工業製法の原料と製品',
         stem: `接触法では、硫黄 S（または黄鉄鉱 FeS₂）を燃焼させて得た二酸化硫黄 SO₂ を酸化バナジウム(V) V₂O₅ を触媒として酸素で酸化して三酸化硫黄 SO₃ とし、最終的に硫酸 H₂SO₄ を製造する。原子量を H=1.0, O=16, S=32（H₂SO₄ = 98）とする。`,
         subItems: [
           {

@@ -1,4 +1,5 @@
 /** growth.ts から分割（growthItems）。外部からは従来どおり growth.ts 経由で import できる。 */
+import { CHEM_PDF_CATALOG } from '../../chemistry/chemistryPdfCatalog.generated';
 import { GACHA_PRINTS } from '../../data/gachaPrints.generated';
 import type { GachaPrintDef } from '../../data/gachaPrints.generated';
 import { KYOTSU_MOCK_PRINTS } from '../../data/kyotsuMockPrints';
@@ -68,10 +69,11 @@ export interface ItemDef {
  */
 /**
  * レベル報酬の学習プリント（UR）。ガチャからは出ない。レベルに届いたら自動で手に入る。
- * 英検版PDFは scripts/build-level-guide.py で作る。共通の解放レベル・報酬IDは保つ。
+ * 中身は化学の「過去問分析＆満点バイブル」PDF。解放レベル・報酬IDは保存データのため変えない。
  */
+const LEVEL_GUIDE = CHEM_PDF_CATALOG.find((e) => e.kind === 'bible')!;
 export const LEVEL_PRINTS: readonly GachaPrintDef[] = [
-  { id: 'print_level_listening_howto', label: '共通テスト化学基礎・化学 得点アップ学習ガイド', subject: 'chem_basic_matter', category: '出題傾向', file: '/prints/print_level_eiken_howto.pdf', thumb: '/prints/thumbs/print_level_eiken_howto.webp', pages: 2, kb: 82 },
+  { id: 'print_level_listening_howto', label: '共通テスト化学基礎・化学 得点アップ学習ガイド', subject: 'chem_basic_matter', category: '出題傾向', file: LEVEL_GUIDE.file, thumb: LEVEL_GUIDE.thumb, pages: LEVEL_GUIDE.pages, kb: LEVEL_GUIDE.kb },
 ];
 
 /** 学習プリントのレア度：完全版の本・筆記1回分の冊子セットは UR（大当たり）、その他は SR */

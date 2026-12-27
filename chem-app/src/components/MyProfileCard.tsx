@@ -14,6 +14,8 @@ import { readStudyTime } from '../utils/studyTime';
 import { GOAL_OPTIONS, TARGET_SCHOOL_MAX, normalizeTargetSchool, readGoal, writeGoal, type GoalId } from '../utils/vocabGoal';
 import { requireLocalStorage, setItemOrThrow } from '../utils/safeLocalStorage';
 import { logRejection } from '../utils/reportError';
+import { HelpLines } from '../features/safety/HelpLines';
+import { needsHelpLines } from '../features/safety/crisisWords';
 import './profile-settings.css';
 
 /**
@@ -145,6 +147,7 @@ export function MyProfileCard() {
       <label className="ps-select" data-motto><Compass size={15} aria-hidden="true" /><span className="ps-field-label" aria-label="志（ひとこと）">志</span>
         <input value={motto} maxLength={MOTTO_MAX} onChange={e => edit(setMotto)(e.target.value)} placeholder="志（例：医者になって地元を支える）" aria-invalid={!mottoCheck.ok || undefined} /><Pencil size={15} aria-hidden="true" />
       </label>
+      {(needsHelpLines(motto) || needsHelpLines(bio)) && <div style={{ gridColumn: '1 / -1' }}><HelpLines title="ひとりで抱えないで。すぐに話せる窓口があります" /></div>}
       {/* 自己紹介：入力欄と同じ見た目のボタン。押すと既存と同じ窓で書く（マイページを1画面のまま保つ） */}
       <button type="button" className="ps-select mypage-profile-bio" onClick={() => setShowBio(true)} data-profile-bio aria-invalid={!bioCheck.ok || undefined}>
         <span className="ps-field-label">自己紹介</span><span className="mypage-profile-bio-text">{bio.trim() ? bio.trim().split('\n')[0] : '書く（任意）'}</span><ChevronDown size={16} aria-hidden="true" />
@@ -209,6 +212,7 @@ function BioDialog({ value, onChange, error, onClose }: { value: string; onChang
     <div className="game-details-body mypage-bio-body">
       <textarea value={value} maxLength={BIO_MAX} rows={5} autoFocus onChange={e => onChange(e.target.value)} aria-label="自己紹介"
         placeholder="例）共通テストでリスニング40点→80点が目標。毎朝15分やってます。" aria-invalid={!!error || undefined} />
+      {needsHelpLines(value) && <HelpLines title="ひとりで抱えないで。すぐに話せる窓口があります" />}
       {error ? <p role="alert" className="ps-help" data-error>{error}</p>
         : <p className="ps-help">公開すると、ほかの人のプロフィール画面に表示されます。URL・メールアドレス・SNSのID・学校名など、あなたが特定される内容は書かないでください。</p>}
       <button type="button" className="mypage-profile-save" onClick={onClose}>OK（あとで「保存」を押す）</button>

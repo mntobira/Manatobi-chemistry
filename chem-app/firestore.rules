@@ -143,20 +143,57 @@ service cloud.firestore {
       return exists(/databases/$(database)/documents/chem_friend_requests/$(toUid + '_' + fromUid));
     }
 
-    // 申請が存在し、かつ承認の根拠として有効な状態か。
-    //
-    // 注意: トランザクション／バッチ内の get() は「コミット前の状態」を見る。
-    // 承認処理が同一トランザクションで
-    //   (1) status を accepted に更新
-    //   (2) 双方の friends を作成
-    // を行う場合、(2) の評価時点では status はまだ pending に見える。
-    // 一方、承認を2段階（先に status 更新 → 後で friends 作成）で行う実装や
-    // リトライ時には accepted が見える。両方を許容する。
-    // rejected / canceled は承認の根拠にならないので除外する。
-    function requestUsableForFriendship(fromUid, toUid) {
+    // ★承認の根拠は「1回しか使えない」（2026-12-23 安全対策）★
+    //   書き込み前は承認待ちで、同じ書き込みで承認済み（または削除）になるときだけ使える。
+    //   以前は承認済みの申請が残っていれば何度でも使えたため、
+    //   解除した相手が勝手にフレンドへ戻り、学習記録を読めた。
+    function requestConsumedNow(fromUid, toUid) {
       return requestExists(fromUid, toUid)
         && get(/databases/$(database)/documents/chem_friend_requests/$(toUid + '_' + fromUid))
-             .data.status in ['pending', 'accepted'];
+             .data.get('status', 'pending') == 'pending'
+        && (!existsAfter(/databases/$(database)/documents/chem_friend_requests/$(toUid + '_' + fromUid))
+            || getAfter(/databases/$(database)/documents/chem_friend_requests/$(toUid + '_' + fromUid))
+                 .data.get('status', 'pending') == 'accepted');
+    }
+
+    // 承認待ちの申請があるか
+    function requestPending(fromUid, toUid) {
+      return requestExists(fromUid, toUid)
+        && get(/databases/$(database)/documents/chem_friend_requests/$(toUid + '_' + fromUid))
+             .data.get('status', 'pending') == 'pending';
+    }
+
+    // ★見せてよいかは「持ち主の側の一覧」で決める★（持ち主が解除すれば必ず見られなくなる）
+    function isFriendOf(ownerUid) {
+      return isAuthenticated()
+        && exists(/databases/$(database)/documents/chem_friends/$(ownerUid)/items/$(request.auth.uid));
+    }
+
+    // ---------------------------------------------------------------
+    // クラス（先生と生徒）の共通判定
+    // ---------------------------------------------------------------
+    function classroomPath(classId) {
+      return /databases/$(database)/documents/chem_classrooms/$(classId);
+    }
+    function classroomData(classId) {
+      return get(classroomPath(classId)).data;
+    }
+    function isClassTeacher(classId) {
+      return isAuthenticated()
+        && exists(classroomPath(classId))
+        && classroomData(classId).teacherUid == request.auth.uid;
+    }
+    function isClassMember(classId, uid) {
+      return exists(/databases/$(database)/documents/chem_class_members/$(classId + '_' + uid));
+    }
+    function isJukuClass(classId) {
+      return exists(classroomPath(classId))
+        && classroomData(classId).get('plan', 'free') == 'juku';
+    }
+
+    // 他の利用者に写真（Googleアカウントの顔写真など）は渡さない
+    function noPhoto(data, key) {
+      return !(key in data) || data[key] == '';
     }
 
     // ===============================================================
@@ -213,7 +250,8 @@ service cloud.firestore {
 
     // 章ごとのベストスコア。ドキュメントID = `${chapterId}_${uid}`
     match /chem_leaderboard_chapter/{docId} {
-      allow read: if true;
+      // 旧ランキング（画面では使っていない）。名前と写真を他人に読ませない
+      allow read: if isAuthenticated() && resource.data.uid == request.auth.uid;
       allow create, update: if isAuthenticated()
         // 書き込めるのは本人の行だけ（ID にも uid を含めて二重に縛る）
         && request.resource.data.uid == request.auth.uid
@@ -248,7 +286,8 @@ service cloud.firestore {
 
     // 全章合計スコア。ドキュメントID = uid
     match /chem_leaderboard_total/{uid} {
-      allow read: if true;
+      // 旧ランキング（画面では使っていない）。名前と写真を他人に読ませない
+      allow read: if isOwner(uid);
       allow create, update: if isAuthenticated()
         && request.auth.uid == uid
         && request.resource.data.uid == uid
@@ -272,7 +311,8 @@ service cloud.firestore {
 
     // プレイ履歴（週間/月間ランキング集計用）。任意ドキュメントID。
     match /chem_leaderboard_events/{eventId} {
-      allow read: if true;
+      // 旧ランキング（画面では使っていない）。名前と写真を他人に読ませない
+      allow read: if isAuthenticated() && resource.data.uid == request.auth.uid;
       allow create: if isAuthenticated()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly([
@@ -314,9 +354,11 @@ service cloud.firestore {
     //   自分自身でなければ update 不可
     function validCodeDoc() {
       return request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'nickname', 'photoURL', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'nickname', 'photoURL', 'updatedAt', 'v'])
+        && (!('v' in request.resource.data) || request.resource.data.v == 2)
         && request.resource.data.nickname is string
-        && request.resource.data.nickname.size() <= 24;
+        && request.resource.data.nickname.size() <= 24
+        && noPhoto(request.resource.data, 'photoURL');
     }
 
     // ============================================================
@@ -354,7 +396,7 @@ service cloud.firestore {
     }
     match /chem_study_posts/{postId} {
       allow get, list: if isAuthenticated()
-        && (resource.data.uid == request.auth.uid || isMyFriend(resource.data.uid));
+        && (resource.data.uid == request.auth.uid || isFriendOf(resource.data.uid));
       allow create: if isAuthenticated() && validStudyPost(postId, request.resource.data);
       allow update: if isAuthenticated() && resource.data.uid == request.auth.uid
         && validStudyPost(postId, request.resource.data);
@@ -364,10 +406,10 @@ service cloud.firestore {
         function postDoc() { return get(/databases/$(database)/documents/chem_study_posts/$(postId)); }
         function postExists() { return exists(/databases/$(database)/documents/chem_study_posts/$(postId)); }
         allow read: if isAuthenticated() && postExists()
-          && (postDoc().data.uid == request.auth.uid || isMyFriend(postDoc().data.uid));
+          && (postDoc().data.uid == request.auth.uid || isFriendOf(postDoc().data.uid));
         allow create, update: if isOwner(reactorUid) && postExists()
           && postDoc().data.uid != request.auth.uid
-          && isMyFriend(postDoc().data.uid)
+          && isFriendOf(postDoc().data.uid)
           && request.resource.data.keys().hasOnly(['uid', 'type', 'at'])
           && request.resource.data.uid == reactorUid
           && request.resource.data.type in ['cheer', 'nice']
@@ -402,16 +444,18 @@ service cloud.firestore {
     // - list は禁止 → 全ユーザーのプロフィール収集を防止
     // - 書き込みは本人のみ、uid の偽装も不可
     match /chem_friend_profiles/{userId} {
+      // 本人／持ち主がフレンドにした人／持ち主から申請が届いている人だけ。
+      // 「自分が申請を送っただけ」では読めない（承認前にのぞけないように）
       allow get: if isOwner(userId)
-        || isMyFriend(userId)
-        || (isAuthenticated() && requestExists(request.auth.uid, userId))
-        || (isAuthenticated() && requestExists(userId, request.auth.uid));
+        || isFriendOf(userId)
+        || (isAuthenticated() && requestPending(userId, request.auth.uid));
       allow list: if false;
 
       allow create, update: if isOwner(userId)
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.nickname is string
-        && request.resource.data.nickname.size() <= 24;
+        && request.resource.data.nickname.size() <= 24
+        && noPhoto(request.resource.data, 'photoURL');
       allow delete: if isOwner(userId);
     }
 
@@ -435,7 +479,16 @@ service cloud.firestore {
         && requestIdMatches(requestId, request.resource.data.fromUid, request.resource.data.toUid)
         && request.resource.data.keys().hasOnly(
              ['fromUid', 'toUid', 'fromNickname', 'fromPhotoURL', 'status',
-              'createdAt', 'updatedAt'])
+              'createdAt', 'updatedAt', 'viaCode'])
+        && noPhoto(request.resource.data, 'fromPhotoURL')
+        // ★相手のフレンドコードを知っている人だけが申請できる★
+        //   uid はランキングから読めるので、uid だけでは申請させない
+        && request.resource.data.viaCode is string
+        && request.resource.data.viaCode.matches('^MNTB-[A-Z0-9]{4}-[A-Z0-9]{4}$')
+        && get(/databases/$(database)/documents/chem_friend_codes/$(request.resource.data.viaCode)).data.uid
+             == request.resource.data.toUid
+        // uid から割り出せた旧方式のコードは使えない（乱数コードは v == 2）
+        && get(/databases/$(database)/documents/chem_friend_codes/$(request.resource.data.viaCode)).data.get('v', 1) == 2
         && request.resource.data.fromNickname is string
         && request.resource.data.fromNickname.size() <= 24
         // 新規申請は必ず pending から始まる
@@ -485,19 +538,20 @@ service cloud.firestore {
         && request.resource.data.uid == friendUid
         && friendUid != userId
         && request.resource.data.keys().hasOnly(['uid', 'nickname', 'photoURL', 'addedAt'])
+        && noPhoto(request.resource.data, 'photoURL')
         && (
           // (1) 受信者が承認する場合:
           //     自分の配下に「自分へ申請してきた相手」を登録する
           (
             request.auth.uid == userId
-            && requestUsableForFriendship(friendUid, userId)
+            && requestConsumedNow(friendUid, userId)
           )
           // (2) 承認の副作用として、申請してきた相手の配下に自分を登録する:
           //     「相手 → 自分」の申請が実在することを検証するので、
           //     無関係な他人の friends に勝手に割り込むことはできない。
           || (
             request.auth.uid == friendUid
-            && requestUsableForFriendship(userId, friendUid)
+            && requestConsumedNow(userId, friendUid)
           )
         );
 
@@ -507,9 +561,10 @@ service cloud.firestore {
       allow update: if isAuthenticated()
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.keys().hasOnly(['uid', 'nickname', 'photoURL', 'addedAt'])
+        && noPhoto(request.resource.data, 'photoURL')
         && (
           isOwner(userId)
-          || (request.auth.uid == friendUid && requestUsableForFriendship(userId, friendUid))
+          || (request.auth.uid == friendUid && requestConsumedNow(userId, friendUid))
         );
 
       // 削除は「自分の一覧から消す」か「相手の一覧から自分を消す」のみ。
@@ -568,7 +623,9 @@ service cloud.firestore {
           && (!('appVersion' in data) || (data.appVersion is string && data.appVersion.size() <= 40))
           && (!('createdAtIso' in data) || (data.createdAtIso is string && data.createdAtIso.size() <= 40))
           && (!('displayName' in data) || data.displayName == null || (data.displayName is string && data.displayName.size() <= 100))
-          && (!('authEmail' in data) || data.authEmail == null || (data.authEmail is string && data.authEmail.size() <= 200))
+          // ★ログインのメール欄は本人のものだけ★（運営の返信が他人に送られないように）
+          && (!('authEmail' in data) || data.authEmail == null
+              || (isAuthenticated() && data.authEmail == request.auth.token.email))
           && (!('contactEmail' in data) || data.contactEmail == null || (data.contactEmail is string && data.contactEmail.size() <= 200))
           // 新規投函は必ず status = 'new'（運営が Admin SDK 側で更新する）
           && (!('status' in data) || data.status == 'new')
@@ -761,8 +818,16 @@ service cloud.firestore {
         && d.lastStudiedAt <= request.time.toMillis()
         && d.updatedAt == request.time;
     }
+    // ★先生が読めるのは「本人が出した許可」があり、今もそのクラスに在籍し、
+    //   自分がそのクラスの担任のときだけ★（許可だけが残っても、除籍後は読めない）
+    function teacherMayReadProgress(studentUid) {
+      let access = /databases/$(database)/documents/chem_study_access/$(studentUid + '_' + request.auth.uid);
+      return exists(access)
+        && isClassMember(get(access).data.classId, studentUid)
+        && isClassTeacher(get(access).data.classId);
+    }
     match /chem_study_progress/{uid} {
-      allow get: if owner(uid) || (request.auth != null && exists(/databases/$(database)/documents/chem_study_access/$(uid + '_' + request.auth.uid)));
+      allow get: if owner(uid) || (request.auth != null && teacherMayReadProgress(uid));
       allow create, update: if owner(uid) && validProgress(uid);
       allow list, delete: if false;
     }
@@ -847,18 +912,20 @@ service cloud.firestore {
             || resource.data.teacherUid == request.auth.uid);
       allow list: if false;
 
-      // 作成できるのは生徒本人のみ。
-      // ドキュメントIDを `${studentUid}_${teacherUid}` に固定することで、
-      // 中身とIDの食い違い（別人の許可をこっそり作る）を防ぐ。
+      // 出せるのは生徒本人だけ。相手は「いま在籍しているクラスの担任」に限る。
+      // ドキュメントIDを `${studentUid}_${teacherUid}` に固定し、中身との食い違いを防ぐ。
       allow create, update: if isAuthenticated()
+        && request.resource.data.keys().hasOnly(['studentUid', 'teacherUid', 'classId', 'grantedAt'])
         && request.resource.data.studentUid == request.auth.uid
-        && request.resource.data.teacherUid is string
         && request.resource.data.classId is string
-        && accessId == request.resource.data.studentUid + '_' + request.resource.data.teacherUid;
+        && accessId == request.auth.uid + '_' + request.resource.data.teacherUid
+        && isClassMember(request.resource.data.classId, request.auth.uid)
+        && classroomData(request.resource.data.classId).teacherUid == request.resource.data.teacherUid;
 
-      // 取り消せるのは生徒本人のみ（先生に許可を消させない＝
-      // 生徒が抜けたのに許可だけ残る、の逆も防ぐ）
-      allow delete: if isAuthenticated() && resource.data.studentUid == request.auth.uid;
+      // 取り消せるのは生徒本人のみ（途中で失敗して許可が無いときの削除もエラーにしない）
+      allow delete: if isAuthenticated() && (resource == null
+        ? accessId.split('_')[0] == request.auth.uid
+        : resource.data.studentUid == request.auth.uid);
     }
 
     // ============================================================
@@ -934,17 +1001,17 @@ service cloud.firestore {
       allow get: if isAuthenticated();
       allow list: if false;
 
+      // 自分が担任のクラスの、そのクラスに書いてあるコードだけを登録できる
       allow create: if isAuthenticated()
         && joinCode.matches('^[ACDEFGHJKMNPQRSTWXYZ2345679]{6}$')
         && request.resource.data.keys().hasOnly(['classId', 'teacherUid', 'createdAt'])
         && request.resource.data.classId is string
-        && request.resource.data.teacherUid == request.auth.uid;
+        && request.resource.data.teacherUid == request.auth.uid
+        && isClassTeacher(request.resource.data.classId)
+        && classroomData(request.resource.data.classId).joinCode == joinCode;
 
-      // 既にあるコードは奪えない（別の先生が上書きして
-      // 生徒の参加先をすり替えることを防ぐ）
-      allow update: if isAuthenticated()
-        && resource.data.teacherUid == request.auth.uid
-        && request.resource.data.teacherUid == resource.data.teacherUid;
+      // 発行したあとは書き換えない（生徒の参加先をすり替えられないように）
+      allow update: if false;
 
       allow delete: if isAuthenticated() && resource.data.teacherUid == request.auth.uid;
     }
@@ -976,31 +1043,28 @@ service cloud.firestore {
           && memberId == data.classId + '_' + data.uid;
       }
 
-      // 担任か本人が読める。
-      // 担任判定はクラスを1回 get するだけで済む。
-      function isClassTeacher(classId) {
-        return isAuthenticated()
-          && exists(/databases/$(database)/documents/chem_classrooms/$(classId))
-          && get(/databases/$(database)/documents/chem_classrooms/$(classId)).data.teacherUid == request.auth.uid;
-      }
-
-      allow get, list: if isAuthenticated()
+      // 担任か本人が読める。参加前の本人が「もう参加しているか」を確かめる読み取りも許す。
+      allow get: if isAuthenticated()
+        && (resource == null
+              ? memberId.split('_').size() == 2 && memberId.split('_')[1] == request.auth.uid
+              : resource.data.uid == request.auth.uid || isClassTeacher(resource.data.classId));
+      allow list: if isAuthenticated()
         && (resource.data.uid == request.auth.uid || isClassTeacher(resource.data.classId));
 
-      // 参加するのは生徒本人のみ（先生が生徒を勝手に登録できない）
+      // 参加できるのは生徒本人だけ・受付中のクラスだけ。出席番号などの欄は担任だけが付ける。
       allow create: if isAuthenticated()
         && request.resource.data.uid == request.auth.uid
-        && isValidMember(request.resource.data);
+        && isValidMember(request.resource.data)
+        && !('rosterName' in request.resource.data)
+        && classroomData(request.resource.data.classId).joinOpen == true;
 
-      // 更新は
-      //   ・本人（表示名の変更）
-      //   ・担任（rosterName = 出席番号などの設定）
-      // のみ。uid / classId は変更不可。
+      // 本人は表示名だけ、担任は rosterName だけを直せる
       allow update: if isAuthenticated()
         && isValidMember(request.resource.data)
-        && request.resource.data.uid == resource.data.uid
-        && request.resource.data.classId == resource.data.classId
-        && (resource.data.uid == request.auth.uid || isClassTeacher(resource.data.classId));
+        && ((resource.data.uid == request.auth.uid
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'updatedAt']))
+            || (isClassTeacher(resource.data.classId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rosterName', 'updatedAt'])));
 
       // 退出は本人、除籍は担任
       allow delete: if isAuthenticated()
@@ -1019,21 +1083,6 @@ service cloud.firestore {
     //   → 生徒の書き込みは増えず、同意の仕組みもそのまま。
     // ============================================================
     match /chem_class_assignments/{assignmentId} {
-      function caRoom(classId) {
-        return get(/databases/$(database)/documents/chem_classrooms/$(classId)).data;
-      }
-      function caIsTeacher(classId) {
-        return isAuthenticated()
-          && exists(/databases/$(database)/documents/chem_classrooms/$(classId))
-          && caRoom(classId).teacherUid == request.auth.uid;
-      }
-      function caIsMember(classId) {
-        return isAuthenticated()
-          && exists(/databases/$(database)/documents/chem_class_members/$(classId + '_' + request.auth.uid));
-      }
-      function caIsJuku(classId) {
-        return caRoom(classId).get('plan', 'free') == 'juku';
-      }
       function isValidAssignment(data) {
         return data.keys().hasOnly(['classId', 'teacherUid', 'title', 'chapterIds', 'dueAt', 'createdAt'])
           && data.classId is string
@@ -1045,15 +1094,15 @@ service cloud.firestore {
       }
 
       allow get, list: if isAuthenticated()
-        && (caIsTeacher(resource.data.classId) || caIsMember(resource.data.classId));
+        && (isClassTeacher(resource.data.classId) || isClassMember(resource.data.classId, request.auth.uid));
 
       allow create: if isValidAssignment(request.resource.data)
-        && caIsTeacher(request.resource.data.classId)
-        && caIsJuku(request.resource.data.classId);
+        && isClassTeacher(request.resource.data.classId)
+        && isJukuClass(request.resource.data.classId);
 
       // 書き換えは無し（締切を変えたいときは消して作り直す＝記録が食い違わない）
       allow update: if false;
-      allow delete: if caIsTeacher(resource.data.classId);
+      allow delete: if isClassTeacher(resource.data.classId);
     }
 
     // ============================================================
@@ -1068,18 +1117,6 @@ service cloud.firestore {
     // ■ 消せるのは本人（送った理由を取り消せる）
     // ============================================================
     match /chem_answer_reasons/{reasonId} {
-      function arRoom(classId) {
-        return get(/databases/$(database)/documents/chem_classrooms/$(classId)).data;
-      }
-      function arIsJuku(classId) {
-        return exists(/databases/$(database)/documents/chem_classrooms/$(classId))
-          && arRoom(classId).get('plan', 'free') == 'juku';
-      }
-      function arIsTeacher(classId) {
-        return isAuthenticated()
-          && exists(/databases/$(database)/documents/chem_classrooms/$(classId))
-          && arRoom(classId).teacherUid == request.auth.uid;
-      }
       function isValidReason(data) {
         return data.keys().hasOnly(['classId', 'uid', 'teacherUid', 'chapterId', 'questionId', 'qNo', 'reason', 'correct', 'updatedAt'])
           && data.classId is string
@@ -1095,18 +1132,22 @@ service cloud.firestore {
           && reasonId.matches('^' + data.classId + '_' + data.uid + '_[A-Za-z0-9_-]{1,160}$');
       }
 
+      function teacherMayReadReason() {
+        return isClassTeacher(resource.data.classId) && isJukuClass(resource.data.classId);
+      }
+      // まだ送っていない理由の読み取り（本人の分）はエラーにしない
       allow get: if isAuthenticated()
-        && (resource.data.uid == request.auth.uid
-            || (arIsTeacher(resource.data.classId) && arIsJuku(resource.data.classId)));
+        && (resource == null
+              ? reasonId.split('_')[1] == request.auth.uid
+              : resource.data.uid == request.auth.uid || teacherMayReadReason());
       allow list: if isAuthenticated()
-        && (resource.data.uid == request.auth.uid
-            || (arIsTeacher(resource.data.classId) && arIsJuku(resource.data.classId)));
+        && (resource.data.uid == request.auth.uid || teacherMayReadReason());
 
       allow create, update: if isAuthenticated()
         && isValidReason(request.resource.data)
-        && exists(/databases/$(database)/documents/chem_class_members/$(request.resource.data.classId + '_' + request.auth.uid))
-        && arIsJuku(request.resource.data.classId)
-        && arRoom(request.resource.data.classId).teacherUid == request.resource.data.teacherUid
+        && isClassMember(request.resource.data.classId, request.auth.uid)
+        && isJukuClass(request.resource.data.classId)
+        && classroomData(request.resource.data.classId).teacherUid == request.resource.data.teacherUid
         && (resource == null || resource.data.uid == request.auth.uid);
 
       allow delete: if isAuthenticated() && resource.data.uid == request.auth.uid;
@@ -1278,8 +1319,7 @@ service cloud.firestore {
         && request.resource.data.profile.uid == uid
         && request.resource.data.profile.nickname is string
         && request.resource.data.profile.nickname.size() <= 40
-        && request.resource.data.profile.photoURL is string
-        && request.resource.data.profile.photoURL.size() <= 500
+        && request.resource.data.profile.photoURL == ''
         && request.resource.data.profile.rating is number
         && request.resource.data.profile.rating >= 0
         && request.resource.data.profile.rating <= 4000
@@ -1345,7 +1385,7 @@ service cloud.firestore {
           && p.keys().hasOnly(['uid', 'nickname', 'photoURL', 'rating'])
           && p.uid == playerUid
           && p.nickname is string && p.nickname.size() <= 40
-          && p.photoURL is string && p.photoURL.size() <= 500
+          && p.photoURL == ''
           && p.rating is number && p.rating >= 0 && p.rating <= 4000;
       }
       function lobbyValidFriendNew(d) {
@@ -1491,6 +1531,7 @@ service cloud.firestore {
           && d.players.size() >= 1 && d.players.size() <= 2
           && request.auth.uid in d.players
           && d.profiles is map && d.profiles.size() <= 2
+          && noPhoto(d.profiles.get(request.auth.uid, {}), 'photoURL')
           // ★出題は作成時に確定させる★
           //   数を制限するのは、巨大な配列を書き込んで
           //   ドキュメント上限（1MiB）を狙う攻撃を防ぐため。
@@ -1736,7 +1777,8 @@ service cloud.firestore {
           && request.resource.data.profiles is map
           && request.resource.data.profiles.keys()
                .hasOnly(request.resource.data.players)
-          && battleSameProfileSlot(resource.data.players[0]);
+          && battleSameProfileSlot(resource.data.players[0])
+          && noPhoto(request.resource.data.profiles.get(request.auth.uid, {}), 'photoURL');
       }
 
       // (B)(C)(D) 参加者による進行。
@@ -2474,7 +2516,7 @@ service cloud.firestore {
                ])
           && d.uid == uid
           && d.nickname is string && d.nickname.size() <= 40
-          && d.photoURL is string && d.photoURL.size() <= 500
+          && d.photoURL == ''
           && d.rating is number && d.rating >= 800 && d.rating <= 4000
           && d.wins is number && d.wins >= 0
           && d.losses is number && d.losses >= 0
@@ -2526,6 +2568,15 @@ service cloud.firestore {
         && request.resource.data.lastRoomId.size() > 0
         // 4. その試合が本当にあったか
         && battleRoomProof();
+
+      // 名前の変更・写真の消去・退会時の匿名化だけは試合なしで行える。
+      // 変えられる項目を限定しているので、レートや勝敗は動かせない
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nickname', 'photoURL', 'updatedAt'])
+        && request.resource.data.nickname is string && request.resource.data.nickname.size() <= 40
+        && request.resource.data.photoURL == ''
+        && (request.resource.data.updatedAt == resource.data.updatedAt
+            || request.resource.data.updatedAt == request.time);
 
       // ★削除を禁止する理由★
       // 負けたレートを消して作り直せると、レートが意味を失う。

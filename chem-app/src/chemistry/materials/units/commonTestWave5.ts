@@ -82,8 +82,8 @@ export const WAVE5_BASIC_MATTER_UNITS: readonly ChemChapterSpec[] = [
         figures: [
           {
             url: FIG_CRYSTAL_LATTICES,
-            label: '図1 結晶格子・構造比較',
-            caption: '図1：結晶構造と粒子間結合の比較模式図',
+            label: '図1 結晶格子',
+            caption: '図1：金属結晶の単位格子（体心立方・面心立方）',
           },
           {
             url: FIG_IONIZATION_ENERGY,
@@ -177,7 +177,7 @@ export const WAVE5_BASIC_MATTER_UNITS: readonly ChemChapterSpec[] = [
             id: 'chem_basic_matter_ch24_p1_q4',
             label: '問4',
             difficulty: 'kyotsu_2ji',
-            prompt: '図2の第一イオン化エネルギー I₁ において、同一周期内で原則として右へ行くほど I₁ が増大するにもかかわらず、「₁₂Mg ＞ ₁₃Al」および「₁₅P ＞ ₁₆S」のようなわずかな逆転が生じること、および希ガス（He, Ne, Ar）が各周期で最大値をとることと整合する記述として最も適当なものを①〜④から1つ選べ。',
+            prompt: '図2の第一イオン化エネルギー I₁ において、同一周期内で原則として右へ行くほど I₁ が増大するにもかかわらず、「₁₂Mg ＞ ₁₃Al」および「₁₅P ＞ ₁₆S」のようなわずかな逆転が生じること、および貴ガス（He, Ne, Ar）が各周期で最大値をとることと整合する記述として最も適当なものを①〜④から1つ選べ。',
             choices: [
               '第一イオン化エネルギーが最小となる族はハロゲン（17族）であり、1価の陽イオンに最もなりやすい。',
               '同一族（たとえば Li → Na → K）で下へ行くほど第一イオン化エネルギーが小さくなるのは、最外殻が原子核から遠ざかり核からの静電引力が弱まるためである。',
@@ -186,7 +186,7 @@ export const WAVE5_BASIC_MATTER_UNITS: readonly ChemChapterSpec[] = [
             ],
             answer: 1,
             skill: '同素体・イオン半径・熱量・気体精製・芳香族・高分子の総合理解',
-            printRule: '【イオン化エネルギーと電子親和力の鉄則】I₁ 最小＝1族アルカリ金属、I₁ 最大＝18族希ガス！同族で下へ行くほど電子殻が増えて核から遠ざかるため I₁ は減少する！',
+            printRule: '【イオン化エネルギーと電子親和力の鉄則】I₁ 最小＝1族アルカリ金属、I₁ 最大＝18族貴ガス！同族で下へ行くほど電子殻が増えて核から遠ざかるため I₁ は減少する！',
             steps: [
               '① I₁ が各周期で最小なのは 1族（アルカリ金属）であり、17族ハロゲンは電子親和力が最大（誤り）。',
               '② 同族で周期が大きくなると（Li → Na → K）、内殻電子による遮へいと原子半径の増大により最外殻電子への引力が弱まり、より小さいエネルギーで電子を取り去れる（正しい）。',
@@ -268,17 +268,17 @@ export const WAVE5_BASIC_CHANGE_UNITS: readonly ChemChapterSpec[] = [
           {
             url: FIG_BAOH2_H2SO4_CONDUCTIVITY,
             label: '図1 電気伝導度と沈殿量の変化',
-            caption: '図1：Ba(OH)₂ への H₂SO₄ 滴下に伴う電気伝導度（V字型）・BaSO₄ 沈殿量・主なイオン',
+            caption: '図1：Ba(OH)₂ 水溶液に H₂SO₄ 水溶液を滴下したときの電気伝導度と沈殿量',
           },
           {
             url: FIG_LI_ION_BATTERY,
             label: '図2 リチウムイオン電池',
-            caption: '図2：リチウムイオン二次電池の放電反応と Li⁺ インターカレーション',
+            caption: '図2：リチウムイオン二次電池の模式図',
           },
           {
             url: FIG_LEAD_ACID_BATTERY,
             label: '図3 鉛蓄電池（比較）',
-            caption: '図3：鉛蓄電池の放電時質量収支（両極とも増加）との対比',
+            caption: '図3：鉛蓄電池の構造',
           },
         ],
         subItems: [
@@ -457,8 +457,8 @@ export const WAVE5_THEORY_UNITS: readonly ChemChapterSpec[] = [
         figures: [
           {
             url: FIG_CALORIMETRY_ENTHALPY,
-            label: '図1 冷却直線外挿とエンタルピー図',
-            caption: '図1：放熱を伴う温度変化グラフの混合時刻 t₀ への直線外挿法と発熱エンタルピー図',
+            label: '図1 液温の時間変化',
+            caption: '図1：混合後の液温の時間変化',
           },
           {
             url: FIG_TITRATION_CURVE,
@@ -567,7 +567,7 @@ export const WAVE5_THEORY_UNITS: readonly ChemChapterSpec[] = [
               '一方、基準の単体 C(黒鉛) + 2H₂(気) から CH₄(気) は −75 kJ だけ低いエネルギー状態にある。',
               'よって気体原子 C(気) + 4H(気) から CH₄(気)（C−H 結合 4本）になるとき放出されるエネルギー 4E(C−H) は 1589 − (−75) ＝ 1664 kJ となり、E(C−H) ＝ 1664 ÷ 4 ＝ 416 kJ/mol。',
             ],
-            explanation: '図1右のようなエンタルピー図で「頂上＝バラバラの気体原子 C(気) + 4H(気)」を描けば一目瞭然です！頂上までの高さが 1589 + 75 = 1664 kJ で、それを C−H 4本で等分して 416 kJ/mol と求まります。',
+            explanation: 'エンタルピー図を描き「頂上＝バラバラの気体原子 C(気) + 4H(気)」とすれば一目瞭然です！頂上までの高さが 1589 + 75 = 1664 kJ で、それを C−H 4本で等分して 416 kJ/mol と求まります。',
             reasons: [
               'H₂ が 2 mol あるのに 436 を2倍し忘れ、かつ −75 の符号を逆に引いています。',
               '生成エンタルピー −75 kJ/mol の符号を取り違えて (1589 − 75) ÷ 4 としています（(1589 + 75) ÷ 4 が正しい）。',
@@ -630,7 +630,7 @@ export const WAVE5_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
         id: 'chem_inorganic_ch27_p1',
         title: '塩素の発生・洗気精製装置と気体乾燥・硝酸酸化の多資料考察',
         format: 'experiment_inquiry',
-        stem: '実験室における気体の発生・精製・捕集データ（表1）および塩素精製装置と乾燥剤マトリックス（図1）、無機反応マップ（図2）を参照し、問1〜問4に答えよ。',
+        stem: '実験室における気体の発生・精製・捕集データ（表1）および塩素の発生・精製装置（図1）、気体の捕集装置（図2）を参照し、問1〜問4に答えよ。',
         dataTable: {
           caption: '表1　代表的な気体の実験室発生法・水への溶解性・空気に対する密度',
           headers: ['気体', '主な発生反応（試薬）', '水への溶解性', '分子量（空気平均 28.8）'],
@@ -644,13 +644,13 @@ export const WAVE5_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
         figures: [
           {
             url: FIG_GAS_COLLECTION_DRYING,
-            label: '図1 Cl₂精製と乾燥剤NG表',
-            caption: '図1：塩素発生時の洗気びん連結順（水→濃硫酸）と気体乾燥剤の可否マトリックス',
+            label: '図1 Cl₂ の発生と精製',
+            caption: '図1：塩素の発生と捕集の装置',
           },
           {
             url: FIG_GAS_PRECIPITATE_COLORS,
-            label: '図2 気体・沈殿の色のまとめ',
-            caption: '図2：代表的な気体の色・におい・発生法・捕集法と、主な沈殿の色（白・黄・黒・赤褐など）のまとめ',
+            label: '図2 気体の捕集装置',
+            caption: '図2：気体の捕集装置',
           },
         ],
         subItems: [
@@ -658,7 +658,7 @@ export const WAVE5_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
             id: 'chem_inorganic_ch27_p1_q1',
             label: '問1',
             difficulty: 'kyotsu_standard',
-            prompt: '図1左のように酸化マンガン(IV) に濃塩酸を加えて加熱し、純粋で乾燥した塩素 Cl₂ を得る実験に関する記述として【誤っているもの】を①〜④から1つ選べ。',
+            prompt: '図1のように酸化マンガン(IV) に濃塩酸を加えて加熱し、純粋で乾燥した塩素 Cl₂ を得る実験に関する記述として【誤っているもの】を①〜④から1つ選べ。',
             choices: [
               '加熱したフラスコから出る気体には揮発した塩化水素 HCl と水蒸気 H₂O が混入しているため、まず「水」に通して HCl を除き、次に「濃硫酸」に通して H₂O を除く。',
               '2つの洗気びんの順番を逆にして「濃硫酸 → 水」の順に通すと、せっかく乾燥した気体に再び水蒸気が混入してしまうため乾燥塩素が得られない。',
@@ -685,7 +685,7 @@ export const WAVE5_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
             id: 'chem_inorganic_ch27_p1_q2',
             label: '問2',
             difficulty: 'kyotsu_standard',
-            prompt: '図1右および表1を参照し、「気体」と「その乾燥に適した乾燥剤」、および「捕集法」の3つの組合せがすべて正しいものを①〜④から1つ選べ。',
+            prompt: '表1を参照し、「気体」と「その乾燥に適した乾燥剤」、および「捕集法」の3つの組合せがすべて正しいものを①〜④から1つ選べ。',
             choices: [
               'アンモニア NH₃ ／ 塩化カルシウム CaCl₂ ／ 上方置換',
               '硫化水素 H₂S ／ 濃硫酸 H₂SO₄ ／ 下方置換',
@@ -832,13 +832,13 @@ export const WAVE5_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
         figures: [
           {
             url: FIG_DIAZO_COUPLING_MAP,
-            label: '図1 ジアゾ化・カップリング系統図',
-            caption: '図1：アニリンの氷冷ジアゾ化と熱分解・アゾカップリングの分岐マップ',
+            label: '図1 アニリンからの反応',
+            caption: '図1：アニリンを出発物質とする反応',
           },
           {
             url: FIG_ORGANIC_EXTRACTION,
             label: '図2 芳香族の酸塩基分液フロー',
-            caption: '図2：塩基性アニリン・弱酸性フェノール・中性ニトロベンゼンの抽出分離',
+            caption: '図2：芳香族化合物の分液操作',
           },
         ],
         subItems: [
@@ -1020,12 +1020,12 @@ export const WAVE5_POLYMER_UNITS: readonly ChemChapterSpec[] = [
           {
             url: FIG_CHROMATOGRAPHY_ION_EXCHANGE,
             label: '図1 陽イオン交換カラム',
-            caption: '図1：R−SO₃H 型強酸性陽イオン交換樹脂における電荷保存則',
+            caption: '図1：薄層クロマトグラフィーと陽イオン交換樹脂カラム',
           },
           {
             url: FIG_DNA_DOUBLE_HELIX,
             label: '図2 DNA の二重らせんと塩基対',
-            caption: '図2：DNA の二重らせん構造と塩基対（A＝T 2本・G≡C 3本の水素結合）、シャルガフの規則',
+            caption: '図2：DNA の二重らせんと塩基',
           },
         ],
         subItems: [

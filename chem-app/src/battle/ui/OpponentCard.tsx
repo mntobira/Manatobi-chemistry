@@ -11,14 +11,13 @@ import { GraduationCap, Clock, Flag, Star } from 'lucide-react';
 import { leagueOf } from '../core/leagues';
 import { maskNickname } from '../../utils/nicknamePrivacy';
 import { displaySafeNickname, displaySafePublicText } from '../../features/safety/nicknameFilter';
-import { safeAvatarUrl } from '../../features/safety/avatarUrl';
 import { watchPublicStudyProfiles, type PublicStudyProfile } from '../../utils/publicStudyProfile';
 import { formatStudyTime } from '../../utils/studyTime';
 import { FIREBASE_CONFIGURED, USE_EMULATORS } from '../../firebase';
 import './opponent-card.css';
 
-export function OpponentCard({ uid, nickname, photoURL, rating, mask = false, isAi = false, aiNote }: {
-  uid?: string; nickname: string; photoURL?: string; rating: number; mask?: boolean; isAi?: boolean; aiNote?: string;
+export function OpponentCard({ uid, nickname, rating, mask = false, isAi = false, aiNote }: {
+  uid?: string; nickname: string; rating: number; mask?: boolean; isAi?: boolean; aiNote?: string;
 }) {
   const [study, setStudy] = useState<PublicStudyProfile | null>(null);
   useEffect(() => {
@@ -27,14 +26,13 @@ export function OpponentCard({ uid, nickname, photoURL, rating, mask = false, is
   }, [uid, isAi]);
   const league = leagueOf(rating);
   const name = mask ? maskNickname(displaySafeNickname(nickname)) : displaySafeNickname(nickname);
-  const avatar = safeAvatarUrl(photoURL);
   const school = study ? displaySafePublicText(study.targetSchool) : '';
   const motto = study ? displaySafePublicText(study.motto) : '';
   return (
     <section className="opponent-card" data-opponent-card aria-label="対戦相手のプロフィール" style={{ ['--league' as string]: league.color, ['--league-tint' as string]: league.tint }}>
       <span className="opponent-card-kicker">対戦相手</span>
       <div className="opponent-card-main">
-        <span className="opponent-card-avatar">{avatar ? <img src={avatar} alt="" /> : <img src="/mascots/thinking.webp" alt="" />}</span>
+        <span className="opponent-card-avatar"><img src="/mascots/thinking.webp" alt="" /></span>
         <div className="opponent-card-id">
           <strong>{name}</strong>
           <span className="opponent-card-league">{league.label}<b>{Math.round(rating)}</b></span>

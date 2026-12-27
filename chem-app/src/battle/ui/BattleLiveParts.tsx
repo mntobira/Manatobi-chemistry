@@ -36,6 +36,7 @@ import {
 } from '../core/battleLive';
 import type { LiveToast as LiveToastData } from '../hooks/useBattleLive';
 import { INK, INK_SUB, LINE, WRONG } from './BattleParts';
+import { displaySafeNickname } from '../../features/safety/nicknameFilter';
 
 /** 自分の色（既存の下ナビの選択色） */
 export const ME_BLUE = '#2E86C1';
@@ -120,7 +121,7 @@ export function LiveScoreboard({
 }) {
   const me = useTweenedScore(myScore);
   const op = useTweenedScore(opponentScore);
-  const oppName = maskOpponent ? maskNickname(opponentNickname) : opponentNickname;
+  const oppName = maskOpponent ? maskNickname(displaySafeNickname(opponentNickname)) : displaySafeNickname(opponentNickname);
 
   return (
     <section

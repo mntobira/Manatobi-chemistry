@@ -232,7 +232,7 @@ export function BattleAiRoomScreen({
       <BattleShell className="arena-matching">
         <BattleTitle subtitle="全国対戦・開始準備" />
         <ArenaFighters matched />
-        <OpponentCard nickname={b.opponent.nickname} photoURL={b.opponent.photoURL} rating={b.opponent.rating} mask isAi />
+        <OpponentCard nickname={b.opponent.nickname} rating={b.opponent.rating} mask isAi />
         <p className="text-center font-bold" data-ghost-ready>2人がそろいました。まもなくスタート</p>
         <BattleButton variant="ghost" onClick={() => onExit()}>対戦を終了する</BattleButton>
       </BattleShell>

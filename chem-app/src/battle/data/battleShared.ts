@@ -43,7 +43,8 @@ export function myProfile(rating: number): BattlePlayer {
   return {
     uid: user?.uid || '',
     nickname: resolveNickname(),
-    photoURL: user?.photoURL || '',
+    // Google アカウントの顔写真は、対戦相手に渡さない
+    photoURL: '',
     rating,
   };
 }

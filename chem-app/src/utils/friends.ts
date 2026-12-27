@@ -48,6 +48,9 @@ import { auth, db } from '../firebase';
 import { resolveNickname } from './leaderboard';
 import { isPermissionDenied, toFriendlyFirestoreError, type FirestoreErrorMessages } from './firestoreErrors';
 import { reportError } from './reportError';
+import { blockedUidSet } from '../features/safety/userSafety';
+import { safeLocalStorage, safeRemoveItem } from './safeLocalStorage';
+import { displaySafeNickname } from '../features/safety/nicknameFilter';
 
 export interface FriendProfile {
   uid: string;
@@ -55,6 +58,8 @@ export interface FriendProfile {
   photoURL?: string;
   friendCode: string;
   updatedAt?: Timestamp | null;
+  /** 安全のためコードを作り直した直後だけ true */
+  renewed?: boolean;
 }
 
 export type FriendRequestStatus = 'pending' | 'accepted' | 'rejected' | 'canceled';
@@ -79,8 +84,7 @@ function requestId(fromUid: string, toUid: string) {
 
 /** friends.ts 用の Firestore エラー文言（コード → 表示文）。 */
 const FRIEND_ERROR_MESSAGES: FirestoreErrorMessages = {
-  'permission-denied':
-    'この操作は許可されていません。本番の Firestore セキュリティルールが古いままです。管理者は Firebase Console（console.firebase.google.com → Firestore → ルール）でリポジトリの firestore.rules を貼り付けて「公開」するか、firebase deploy --only firestore:rules を実行してください。詳細は docs/FIRESTORE_RULES_DEPLOY.md を参照。',
+  'permission-denied': 'この操作はできませんでした。画面を更新してもう一度お試しください。',
   unauthenticated: 'ログインの有効期限が切れています。もう一度Googleログインしてください。',
   unavailable: 'Firestore に接続できません。通信状態を確認してもう一度お試しください。',
   'failed-precondition': 'オフラインのため実行できません。オンラインに戻ってからお試しください。',
@@ -99,18 +103,33 @@ function toFriendlyError(rawError: unknown, fallback: string): Error {
   return toFriendlyFirestoreError(rawError, fallback, FRIEND_ERROR_MESSAGES);
 }
 
-function makeFriendCode(uid: string, salt = 0) {
-  // UIDそのものを露出せず、UID全体から安定したコードを生成する。
-  // salt はハッシュ衝突時の再試行用（salt=0 なら常に同じコードになる）。
-  let hashA = 2166136261 ^ salt;
-  let hashB = (0x9e3779b9 ^ (salt * 2654435761)) >>> 0;
-  for (const char of uid || 'mntb') {
-    const value = char.charCodeAt(0);
-    hashA = Math.imul(hashA ^ value, 16777619) >>> 0;
-    hashB = Math.imul(hashB ^ value, 2246822519) >>> 0;
+// ★フレンドコードは乱数で作る（2026-12-23 安全対策）★
+//   以前は uid から計算していた。uid は公開ランキングから読めるので、
+//   知らない人でも子どものコードを割り出して申請できた。
+const CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // 32文字（0/O・1/I は使わない）
+const CODE_VERSION = 2;
+// コードを作り直したことを、本人がフレンド画面で見るまで端末に覚えておく
+const renewedKey = (uid: string) => `friend_code_renewed_${uid}`;
+export function acknowledgeCodeRenewal(): void {
+  const uid = auth.currentUser?.uid;
+  if (uid) safeRemoveItem(renewedKey(uid));
+}
+// 保存領域が使えない・いっぱいでも、コードの用意は止めない
+function renewalNotice(uid: string, mark: boolean): boolean {
+  try {
+    const store = safeLocalStorage();
+    if (mark) store?.setItem(renewedKey(uid), '1');
+    return mark || store?.getItem(renewedKey(uid)) === '1';
+  } catch {
+    return mark;
   }
-  const base = `${hashA.toString(36)}${hashB.toString(36)}`.toUpperCase().replace(/[^A-Z0-9]/g, '0').padEnd(8, '0').slice(0, 8);
-  return `MNTB-${base.slice(0, 4)}-${base.slice(4, 8)}`;
+}
+
+export function randomFriendCode(): string {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  const body = Array.from(bytes, (b) => CODE_ALPHABET[b % CODE_ALPHABET.length]).join('');
+  return `MNTB-${body.slice(0, 4)}-${body.slice(4)}`;
 }
 
 /** 入力されたコードを `MNTB-XXXX-XXXX` 形式へ正規化する。 */
@@ -125,45 +144,56 @@ export function normalizeFriendCode(input: string): string {
 
 /**
  * 自分のプロフィールとフレンドコード逆引きインデックスを用意する。
- * 一度発行したコードは変更せず、共有済みコードを無効にしない。
+ * 乱数コードは一度発行したら変えない。旧方式（uid から計算できる）コードは作り直す。
  */
-export async function ensureFriendProfile(): Promise<FriendProfile | null> {
+export function ensureFriendProfile(): Promise<FriendProfile | null> {
   const user = auth.currentUser;
-  if (!user) return null;
+  if (!user) return Promise.resolve(null);
+  // 同時に呼ばれてもコードを2つ発行しないように、実行中の1回を共有する
+  if (inFlight?.uid !== user.uid) {
+    const uid = user.uid;
+    const promise = createFriendProfile(uid).finally(() => { if (inFlight?.promise === promise) inFlight = null; });
+    inFlight = { uid, promise };
+  }
+  return inFlight.promise;
+}
 
+let inFlight: { uid: string; promise: Promise<FriendProfile | null> } | null = null;
+
+async function createFriendProfile(uid: string): Promise<FriendProfile | null> {
+  const user = { uid };
   const nickname = resolveNickname();
-  const photoURL = user.photoURL || '';
+  // Google アカウントの顔写真は、他の利用者に渡さない
+  const photoURL = '';
 
-  // すでに発行済みのコードがあれば、それを維持する（共有済みコードを無効にしない）。
+  // ★乱数コードは secureCode に保存する★
+  //   旧版アプリは friendCode を「uid から計算したコード」で上書きする。secureCode は触らないので残る。
+  const validCode = (v: unknown) => (typeof v === 'string' && FRIEND_CODE_PATTERN.test(v) ? v : null);
   let savedCode: string | null = null;
+  let secureCode: string | null = null;
   try {
     const existing = await getDoc(doc(db, 'friend_profiles', user.uid));
-    const value = existing.data()?.friendCode;
-    if (typeof value === 'string' && FRIEND_CODE_PATTERN.test(value)) savedCode = value;
-  } catch {
-    // オフライン・初回でも決定的なコードを表示できる。
+    savedCode = validCode(existing.data()?.friendCode);
+    secureCode = validCode(existing.data()?.secureCode);
+  } catch (e) {
+    // 読めないまま新しいコードを作ると、共有済みのコードが勝手に変わるので中断する
+    throw toFriendlyError(e, 'フレンドコードを読み込めませんでした。通信状態を確認してください。');
   }
 
-  // 逆引きインデックスを確保する。ハッシュ衝突（別ユーザーが同じコードを
-  // 使用中）の場合は salt を変えて再試行し、コードの一意性を保証する。
-  let friendCode = savedCode ?? makeFriendCode(user.uid);
-  if (!savedCode) {
-    for (let salt = 0; salt < 8; salt += 1) {
-      const candidate = makeFriendCode(user.uid, salt);
+  let friendCode = secureCode ?? randomFriendCode();
+  if (!secureCode) {
+    for (let attempt = 0; attempt < 5; attempt += 1) {
       try {
-        const snap = await getDoc(doc(db, 'friend_codes', candidate));
-        const ownerUid = snap.exists() ? (snap.data()?.uid as string | undefined) : undefined;
-        if (!snap.exists() || ownerUid === user.uid) {
-          friendCode = candidate;
-          break;
-        }
-        // 他人が使用中 → 次の salt へ
+        const snap = await getDoc(doc(db, 'friend_codes', friendCode));
+        if (!snap.exists() || snap.data()?.uid === user.uid) break;
+        friendCode = randomFriendCode(); // 他人が使用中
       } catch {
-        // 読み取り失敗時は既定コードのまま進める（表示は可能）。
         break;
       }
     }
   }
+  const stale = savedCode !== null && savedCode !== friendCode ? savedCode : null;
+  const renewed = renewalNotice(uid, stale !== null && secureCode === null);
 
   const profile: FriendProfile = { uid: user.uid, nickname, photoURL, friendCode };
 
@@ -177,18 +207,28 @@ export async function ensureFriendProfile(): Promise<FriendProfile | null> {
   */
   void setDoc(
     doc(db, 'friend_profiles', user.uid),
-    { ...profile, updatedAt: serverTimestamp() },
+    { ...profile, secureCode: friendCode, ...(stale ? { retiredCode: stale } : {}), updatedAt: serverTimestamp() },
     { merge: true }
   ).catch((e) => reportError('フレンドプロフィールの保存に失敗しました（コードは利用できます）', e));
 
   // 逆引きインデックス。これが無いと相手からコード検索されない。
-  void setDoc(
-    doc(db, 'friend_codes', friendCode),
-    { uid: user.uid, nickname, photoURL, updatedAt: serverTimestamp() },
-    { merge: true }
-  ).catch((e) => reportError('フレンドコードの登録に失敗しました', e));
+  const codeDoc = { uid: user.uid, nickname, photoURL, updatedAt: serverTimestamp() };
+  void setDoc(doc(db, 'friend_codes', friendCode), { ...codeDoc, v: CODE_VERSION }, { merge: true })
+    .catch((e) => {
+      // ルールの公開前は v を受け付けないので、v なしで登録し直す
+      if (!isPermissionDenied(e)) throw e;
+      return setDoc(doc(db, 'friend_codes', friendCode), codeDoc, { merge: true });
+    })
+    .catch((e) => reportError('フレンドコードの登録に失敗しました', e));
 
-  return profile;
+  // ★割り出せる古いコードは「消さずに」使えなくする★
+  //   消すと他人が同じコードを登録して本人になりすませる。v を付けずに本人名義で残すと申請は通らない。
+  if (stale) {
+    void setDoc(doc(db, 'friend_codes', stale), { uid: user.uid, nickname: '', photoURL: '', updatedAt: serverTimestamp() })
+      .catch((e) => reportError('古いフレンドコードの停止に失敗しました', e));
+  }
+
+  return renewed ? { ...profile, renewed } : profile;
 }
 
 /**
@@ -217,16 +257,17 @@ async function lookupByProfileQuery(code: string): Promise<{ uid: string; nickna
  * 逆引きインデックスが書き込めず存在しない場合）は、旧ルールで許可されて
  * いた friend_profiles の where 検索へフォールバックする。
  */
-async function lookupByFriendCode(code: string): Promise<{ uid: string; nickname: string; photoURL: string } | null> {
+async function lookupByFriendCode(code: string): Promise<{ uid: string; nickname: string; photoURL: string; version?: number } | null> {
   try {
     const snap = await getDoc(doc(db, 'friend_codes', code));
     if (snap.exists()) {
-      const data = snap.data() as { uid?: string; nickname?: string; photoURL?: string };
+      const data = snap.data() as { uid?: string; nickname?: string; v?: number };
       if (typeof data.uid === 'string' && data.uid.length > 0) {
         return {
           uid: data.uid,
           nickname: data.nickname || '名無しの化学者',
-          photoURL: data.photoURL || '',
+          photoURL: '',
+          version: Number(data.v) || 1,
         };
       }
     }
@@ -273,7 +314,7 @@ export async function sendFriendRequest(friendCode: string): Promise<string> {
   // すでにフレンドか？（自分の配下なので必ず読める）
   try {
     const friendship = await getDoc(doc(db, 'friends', me.uid, 'items', target.uid));
-    if (friendship.exists()) throw new Error(`${target.nickname} さんとはすでにフレンドです。`);
+    if (friendship.exists()) throw new Error(`${displaySafeNickname(target.nickname)} さんとはすでにフレンドです。`);
   } catch (e) {
     if (e instanceof Error && e.message.includes('すでにフレンド')) throw e;
     throw toFriendlyError(e, 'フレンド状態の確認に失敗しました。');
@@ -300,7 +341,7 @@ export async function sendFriendRequest(friendCode: string): Promise<string> {
       where('toUid', '==', target.uid),
     ));
     const pendingOutgoing = outgoing.docs.find((d) => (d.data().status ?? 'pending') === 'pending');
-    if (pendingOutgoing) return `${target.nickname} さんへ申請済みです。`;
+    if (pendingOutgoing) return `${displaySafeNickname(target.nickname)} さんへ申請済みです。`;
   } catch (e) {
     if (e instanceof Error && e.message.includes('申請が届いています')) throw e;
     throw toFriendlyError(e, '申請状況の確認に失敗しました。');
@@ -311,30 +352,31 @@ export async function sendFriendRequest(friendCode: string): Promise<string> {
     fromUid: me.uid,
     toUid: target.uid,
     fromNickname: me.nickname,
-    fromPhotoURL: me.photoURL || '',
+    fromPhotoURL: '',
     createdAt: serverTimestamp(),
   };
-  try {
-    // 最新ルール向け: status 状態機械つきの申請
-    await setDoc(reqRef, {
-      ...basePayload,
-      status: 'pending' satisfies FriendRequestStatus,
-      updatedAt: serverTimestamp(),
-    });
-  } catch (e) {
-    if (!isPermissionDenied(e)) throw toFriendlyError(e, '申請の送信に失敗しました。');
-    // 【旧ルール互換】本番ルールが status/updatedAt を知らない版
-    // （keys().hasOnly が createdAt までしか許可しない）だと上の書き込みは
-    // フィールド超過で拒否される。旧ルールが許可する形へ落として再試行する。
-    // 読み取り側は status 欠落を 'pending' として扱うため互換性がある。
+  const fullPayload = {
+    ...basePayload,
+    status: 'pending' satisfies FriendRequestStatus,
+    updatedAt: serverTimestamp(),
+  };
+  // viaCode＝相手のコードを知っている証明（ルールが照合する）。
+  // 後ろの2つはルール公開前のサーバー向け。新しいルールでは通らない
+  const attempts = [{ ...fullPayload, viaCode: code }, fullPayload, basePayload];
+  for (let i = 0; i < attempts.length; i += 1) {
     try {
-      await setDoc(reqRef, basePayload);
-    } catch (e2) {
-      throw toFriendlyError(e2, '申請の送信に失敗しました。');
+      await setDoc(reqRef, attempts[i]);
+      break;
+    } catch (e) {
+      if (isPermissionDenied(e) && i < attempts.length - 1) continue;
+      if (isPermissionDenied(e) && target.version !== CODE_VERSION) {
+        throw new Error('このコードは古い形式です。相手にフレンド画面を一度開いてもらい、表示されたコードで申請し直してください。');
+      }
+      throw toFriendlyError(e, '申請の送信に失敗しました。');
     }
   }
 
-  return `${target.nickname} さんへ申請しました。`;
+  return `${displaySafeNickname(target.nickname)} さんへ申請しました。`;
 }
 
 export async function fetchFriendRequests(): Promise<FriendRequest[]> {
@@ -376,7 +418,9 @@ export async function countIncomingFriendRequests(): Promise<number> {
     //   承認・拒否済みの申請も残るので、上限が無いと使い続けるほど
     //   1分ごとの読み取りが増える。バッジは「9+」で十分なので 50 件まで見る。
     const snaps = await getDocs(query(collection(db, 'friend_requests'), where('toUid', '==', user.uid), limit(50)));
-    return snaps.docs.filter((s) => (s.data().status ?? 'pending') === 'pending').length;
+    // ブロックした相手の申請は、画面に出さないので数にも入れない
+    const blocked = blockedUidSet();
+    return snaps.docs.filter((s) => (s.data().status ?? 'pending') === 'pending' && !blocked.has(s.data().fromUid)).length;
   } catch {
     return 0;
   }
@@ -407,13 +451,13 @@ export async function acceptFriendRequest(req: FriendRequest) {
     batch.set(doc(db, 'friends', me.uid, 'items', req.fromUid), {
       uid: req.fromUid,
       nickname: req.fromNickname || '名無しの化学者',
-      photoURL: req.fromPhotoURL || '',
+      photoURL: '',
       addedAt: serverTimestamp(),
     });
     batch.set(doc(db, 'friends', req.fromUid, 'items', me.uid), {
       uid: me.uid,
       nickname: me.nickname,
-      photoURL: me.photoURL || '',
+      photoURL: '',
       addedAt: serverTimestamp(),
     });
     batch.delete(reqRef);
@@ -438,13 +482,13 @@ export async function acceptFriendRequest(req: FriendRequest) {
       tx.set(doc(db, 'friends', me.uid, 'items', req.fromUid), {
         uid: req.fromUid,
         nickname: req.fromNickname || '名無しの化学者',
-        photoURL: req.fromPhotoURL || '',
+        photoURL: '',
         addedAt: serverTimestamp(),
       });
       tx.set(doc(db, 'friends', req.fromUid, 'items', me.uid), {
         uid: me.uid,
         nickname: me.nickname,
-        photoURL: me.photoURL || '',
+        photoURL: '',
         addedAt: serverTimestamp(),
       });
     });
@@ -518,6 +562,14 @@ export async function fetchFriends(): Promise<Array<{ uid: string; nickname: str
   }
 }
 
+/** 2人のあいだに残っている申請を、どちら向きも消す（残っていると承認してフレンドに戻れてしまう）。 */
+async function deleteRequestsBetween(me: string, other: string): Promise<void> {
+  for (const [fromUid, toUid] of [[me, other], [other, me]]) {
+    const snaps = await getDocs(query(collection(db, 'friend_requests'), where('fromUid', '==', fromUid), where('toUid', '==', toUid)));
+    await Promise.all(snaps.docs.map((d) => deleteDoc(d.ref)));
+  }
+}
+
 /**
  * フレンドを解除する。
  * 自分の配下と、相手の配下にある「自分」の2件だけを削除する。
@@ -527,6 +579,11 @@ export async function fetchFriends(): Promise<Array<{ uid: string; nickname: str
 export async function removeFriend(friendUid: string) {
   const user = auth.currentUser;
   if (!user) throw new Error('Googleログインが必要です。');
+  try {
+    await deleteRequestsBetween(user.uid, friendUid);
+  } catch (e) {
+    reportError('解除した相手との申請を消せませんでした', e);
+  }
   const batch = writeBatch(db);
   batch.delete(doc(db, 'friends', user.uid, 'items', friendUid));
   batch.delete(doc(db, 'friends', friendUid, 'items', user.uid));
@@ -537,11 +594,25 @@ export async function removeFriend(friendUid: string) {
   }
 }
 
+/**
+ * ブロックした相手とのつながりを切る。
+ * ブロックは画面から隠すだけなので、フレンドのままだと共有した学習記録を読まれ続ける。
+ * フレンド関係と、どちら向きの申請も消す。
+ */
+export async function severConnection(otherUid: string): Promise<void> {
+  const user = auth.currentUser;
+  if (!user || !otherUid || otherUid === user.uid) return;
+  const friendship = await getDoc(doc(db, 'friends', user.uid, 'items', otherUid));
+  if (friendship.exists()) await removeFriend(otherUid);
+  else await deleteRequestsBetween(user.uid, otherUid);
+}
+
 export async function fetchFriendUids(includeMe = true): Promise<string[]> {
   const user = auth.currentUser;
   if (!user) return [];
   const friends = await fetchFriends();
-  return [...new Set([...(includeMe ? [user.uid] : []), ...friends.map((friend) => friend.uid)])];
+  const blocked = blockedUidSet();
+  return [...new Set([...(includeMe ? [user.uid] : []), ...friends.map((friend) => friend.uid).filter((uid) => !blocked.has(uid))])];
 }
 
 export interface FriendCompetitionEntry {

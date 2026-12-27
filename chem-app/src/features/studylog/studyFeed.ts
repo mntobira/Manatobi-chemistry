@@ -23,7 +23,7 @@ import { auth, db } from '../../firebase';
 import {
   collection, deleteDoc, doc, getDocs, limit, orderBy, query, serverTimestamp, setDoc, startAfter, where, Timestamp, writeBatch,
 } from '../../utils/firestoreMetered';
-import { toFriendlyFirestoreError } from '../../utils/firestoreErrors';
+import { isPermissionDenied, toFriendlyFirestoreError } from '../../utils/firestoreErrors';
 import { checkNickname, checkPublicText } from '../safety/nicknameFilter';
 import { COMMENT_MAX, MATERIAL_NAME_MAX, isDayKey, isStudySubject, type ManualRecord } from './manualLogCore';
 
@@ -128,17 +128,30 @@ export function mergeFeedPages(pages: StudyPost[][], pageSize = FEED_PAGE): { po
 
 /**
  * フレンド（と自分）の投稿を新しい順に。before（ミリ秒）より古いものを FEED_PAGE 件。
- *   in 句は30人ずつ。人数が多いときは組ごとに読み、まとめて並べ直す。
+ *   in 句は10人ずつ。人数が多いときは組ごとに読み、まとめて並べ直す。
  */
 export async function fetchFeed(uids: readonly string[], before?: number): Promise<{ posts: StudyPost[]; hasMore: boolean }> {
   const ids = [...new Set(uids)].filter(Boolean);
   if (!ids.length) return { posts: [], hasMore: false };
   const groups: string[][] = [];
-  for (let i = 0; i < ids.length; i += 30) groups.push(ids.slice(i, i + 30));
+  // 10人ずつ：ルールはフレンドかどうかを1人ずつ調べ、1回のクエリで調べられるのは10件まで
+  for (let i = 0; i < ids.length; i += 10) groups.push(ids.slice(i, i + 10));
+  const read = async (group: string[]) => {
+    const snap = await getDocs(query(collection(db, STUDY_POSTS), where('uid', 'in', group), orderBy('createdAt', 'desc'),
+      ...(before ? [startAfter(Timestamp.fromMillis(before))] : []), limit(FEED_PAGE + 1)));
+    return snap.docs.map(d => parsePost(d.id, d.data())).filter((p): p is StudyPost => !!p);
+  };
+  // 1人でも相手側の一覧に自分がいないと、組ごと拒否される。そのときは1人ずつ読み、読める分だけ出す
+  const readAllowed = async (group: string[]) => {
+    try { return [await read(group)]; }
+    catch (e) {
+      if (!isPermissionDenied(e) || group.length === 1) throw e;
+      const each = await Promise.all(group.map(uid => read([uid]).catch(err => { if (isPermissionDenied(err)) return []; throw err; })));
+      return each;
+    }
+  };
   try {
-    const snaps = await Promise.all(groups.map(g => getDocs(query(collection(db, STUDY_POSTS), where('uid', 'in', g), orderBy('createdAt', 'desc'),
-      ...(before ? [startAfter(Timestamp.fromMillis(before))] : []), limit(FEED_PAGE + 1)))));
-    return mergeFeedPages(snaps.map(s => s.docs.map(d => parsePost(d.id, d.data())).filter((p): p is StudyPost => !!p)));
+    return mergeFeedPages((await Promise.all(groups.map(readAllowed))).flat());
   } catch (e) { throw friendly(e, 'フレンドの記録を読み込めませんでした。'); }
 }
 

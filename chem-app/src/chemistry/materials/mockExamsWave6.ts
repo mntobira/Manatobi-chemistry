@@ -4,6 +4,7 @@ import {
   FIG_CRYSTAL_LATTICES,
   FIG_DANIELL_CELL,
   FIG_FAT_SAPONIFICATION_IODINE,
+  FIG_VINYLON_SYNTHESIS,
   FIG_INDUSTRIAL_INORGANIC_FLOW,
   FIG_IONIZATION_ENERGY,
   FIG_OSTWALD_HABER_FLOW,
@@ -55,7 +56,7 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
           {
             url: FIG_CRYSTAL_LATTICES,
             label: '図1 結晶格子モデル',
-            caption: '図1：金属結晶・イオン結晶・共有結合結晶・分子結晶の構造比較',
+            caption: '図1：金属結晶の単位格子（体心立方・面心立方）',
           },
           {
             url: FIG_IONIZATION_ENERGY,
@@ -234,7 +235,7 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
           {
             url: FIG_DANIELL_CELL,
             label: '図2 ダニエル電池の構造',
-            caption: '図2：素焼き板で仕切ったダニエル電池の放電反応とイオン移動',
+            caption: '図2：素焼き板で仕切ったダニエル電池',
           },
         ],
         items: [
@@ -406,13 +407,13 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
         figures: [
           {
             url: FIG_VAPOR_PISTON_BOYLE,
-            label: '図1 水蒸気圧のP–V挙動',
-            caption: '図1：水蒸気成分の気液共存域（Pvap 一定）と全気化後のボイル変化',
+            label: '図1 P–V グラフ',
+            caption: '図1：温度一定でピストンを引き上げたときの圧力と内容積',
           },
           {
             url: FIG_SOLUBILITY_HYDRATE_STEP,
             label: '図2 水和物の再結晶モデル',
-            caption: '図2：CuSO₄·5H₂O（式量 250）における無水塩 160 と結晶水 90 の比率',
+            caption: '図2：硫酸銅(II)飽和水溶液の冷却',
           },
         ],
         items: [
@@ -519,12 +520,12 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
           {
             url: FIG_BUFFER_SPECIES_FRACTION,
             label: '図1 酢酸のpH別存在分率',
-            caption: '図1：[CH₃COOH] と [CH₃COO⁻] の存在割合曲線（交点 pH ＝ pKa）',
+            caption: '図1：pH と CH₃COOH・CH₃COO⁻ の存在割合',
           },
           {
             url: FIG_TITRATION_CURVE,
             label: '図2 弱酸の中和滴定曲線',
-            caption: '図2：半中和点（緩衝領域）と当量点（塩の加水分解で弱塩基性）',
+            caption: '図2：弱酸の中和滴定曲線',
           },
         ],
         items: [
@@ -632,12 +633,12 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
           {
             url: FIG_OSTWALD_HABER_FLOW,
             label: '図1 オストワルト法と接触法',
-            caption: '図1：NO 再利用による硝酸合成と発煙硫酸を経由する硫酸合成',
+            caption: '図1：オストワルト法と接触法の工程',
           },
           {
             url: FIG_INDUSTRIAL_INORGANIC_FLOW,
-            label: '図2 ソルベー法の物質循環',
-            caption: '図2：アンモニアソーダ法における 2NaCl ＋ CaCO₃ → Na₂CO₃ ＋ CaCl₂',
+            label: '図2 無機工業製法',
+            caption: '図2：無機工業製法の原料と製品',
           },
         ],
         items: [
@@ -730,7 +731,7 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
         daimonLabel: '第4問',
         title: '油脂のけん化価・ヨウ素価と均一液相エステル化平衡の統合計算（配点 20点）',
         recommendedMinutes: 12,
-        leadText: '油脂の定量分析チャート（図1）と有機化合物の分離・平衡実験（表4・図2）を参照し、問1〜問3に答えよ（H = 1.0, C = 12, O = 16, K = 39, I = 127）。',
+        leadText: '油脂を調べる2つの操作（図1）と有機化合物の分離・平衡実験（表4・図2）を参照し、問1〜問3に答えよ（H = 1.0, C = 12, O = 16, K = 39, I = 127）。',
         dataTable: {
           caption: '表4　炭素数 18 の直鎖脂肪酸のみからなる3種類の純粋なトリグリセリド Y₁〜Y₃ の比較',
           headers: ['油脂', '構成脂肪酸（3本とも同一）', '分子量 M', '油脂 1 mol に付加する I₂ の物質量'],
@@ -744,12 +745,12 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
           {
             url: FIG_FAT_SAPONIFICATION_IODINE,
             label: '図1 油脂のけん化価・ヨウ素価',
-            caption: '図1：油脂 1 mol を基準とした KOH 3 mol 消費と I₂ 付加量の関係',
+            caption: '図1：油脂を調べる2つの操作',
           },
           {
             url: FIG_SOAP_SAPONIFICATION_MICELLE,
-            label: '図2 けん化・エステル加水分解と液性',
-            caption: '図2：油脂のけん化、エステル加水分解（酸触媒：可逆／塩基：不可逆）、セッケンと合成洗剤の液性',
+            label: '図2 セッケンをつくる実験',
+            caption: '図2：油脂からセッケンをつくる実験',
           },
         ],
         items: [
@@ -842,7 +843,7 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
         daimonLabel: '第5問',
         title: 'ビニロンのアセタール化定量、イオン交換膜とトリペプチド配列決定（配点 20点）',
         recommendedMinutes: 12,
-        leadText: 'ビニロン合成の「＋12の鉄則」チャート（図1）、機能性分離膜（図2）、およびトリペプチドの構造決定実験（表5）を参照し、問1〜問3に答えよ（H = 1.0, C = 12, N = 14, O = 16, S = 32）。',
+        leadText: 'ビニロンの合成（図1）、半透膜で仕切った容器（図2）、およびトリペプチドの構造決定実験（表5）を参照し、問1〜問3に答えよ（H = 1.0, C = 12, N = 14, O = 16, S = 32）。',
         dataTable: {
           caption: '表5　3種類の α-アミノ酸（グリシン・アラニン・システイン）を1個ずつ含む鎖状トリペプチド Z の実験結果',
           headers: ['実験操作', '観察された結果'],
@@ -854,14 +855,14 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
         },
         figures: [
           {
-            url: FIG_FAT_SAPONIFICATION_IODINE,
-            label: '図1 ビニロン「＋12」の鉄則',
-            caption: '図1右：PVA アセタール化における「反応した OH 1 mol あたり ＋6.0 g 増加」の関係',
+            url: FIG_VINYLON_SYNTHESIS,
+            label: '図1 ビニロンの合成',
+            caption: '図1：ビニロンの合成',
           },
           {
             url: FIG_REVERSE_OSMOSIS_VAPOR,
             label: '図2 機能性高分子膜の透過原理',
-            caption: '図2：半透膜・イオン交換膜による選択的分離',
+            caption: '図2：半透膜で仕切った容器と蒸気圧曲線',
           },
         ],
         items: [

@@ -33,7 +33,11 @@ export function plainMath(src: string): string {
   const symbols = src
     .replace(/\\times/g, '×')
     .replace(/\\div/g, '÷')
-    .replace(/\\to(?![a-zA-Z])/g, '→')
+    .replace(/\\(?:to|rightarrow)(?![a-zA-Z])/g, '→')
+    .replace(/\\approx(?![a-zA-Z])/g, '≈')
+    .replace(/\\Delta(?![a-zA-Z])/g, 'Δ')
+    .replace(/\\varepsilon(?![a-zA-Z])/g, 'ε')
+    .replace(/\\(ln|log|max)(?![a-zA-Z])/g, '$1')
     .replace(/\\%/g, '%')
     .replace(/\\(?:mathrm|text|boldsymbol|left|right)(?![a-zA-Z])/g, '')
     .replace(/\^(?:\{([0-9+\-−]+)\}|([0-9+−-]))/g, (_, a?: string, b?: string) => script(SUP, (a ?? b)!))

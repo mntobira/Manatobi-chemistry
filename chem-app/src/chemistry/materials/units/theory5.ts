@@ -51,7 +51,7 @@ export const THEORY_UNITS_5: readonly ChemChapterSpec[] = [
         title: '逆浸透法と減圧蒸留を用いた海水淡水化プロセスの定量解析',
         format: 'experiment_inquiry',
         imageUrl: FIG_REVERSE_OSMOSIS_VAPOR,
-        imageCaption: '逆浸透セルの圧力つり合い（左）と減圧下での純水・水溶液の蒸気圧曲線（右）',
+        imageCaption: '半透膜で仕切った容器（左）と純水・水溶液の蒸気圧曲線（右）',
         stem: `海水（完全に電離した塩化ナトリウム $\\text{NaCl}$ 水溶液とみなす）から純水（淡水）を取り出す2つの方法を考える。気体定数は $R = 8.3 \\times 10^3\\text{ Pa}\\cdot\\text{L/(K}\\cdot\\text{mol)}$ とする。\n【方法Ⅰ：逆浸透法】図の左のように半透膜で仕切った左側室に $0.50\\text{ mol/L}$ の $\\text{NaCl}$ 水溶液 $12\\text{ L}$、右側室に純水を入れ、温度 $300\\text{ K}$ に保ったまま右側を大気圧 $P_0 = 1.0 \\times 10^5\\text{ Pa}$、左側ピストンに一定圧力 $P_1 = 3.09 \\times 10^6\\text{ Pa}$ を加えて放置したところ、純水が右側へ移動してやがて平衡に達し移動が止まった。\n【方法Ⅱ：減圧蒸留】ある濃度の $\\text{NaCl}$ 水溶液（沸点上昇度 $\\Delta T_b = 6.0\\text{ K}$ とする）を減圧容器内で加熱したところ、$86\\text{℃}$ で沸騰が始まった。なお純水の飽和蒸気圧は $80\\text{℃}$ で $4.7 \\times 10^4\\text{ Pa}$、$86\\text{℃}$ で $6.0 \\times 10^4\\text{ Pa}$、$92\\text{℃}$ で $7.6 \\times 10^4\\text{ Pa}$ である。`,
         subItems: [
           {
@@ -223,7 +223,7 @@ export const THEORY_UNITS_5: readonly ChemChapterSpec[] = [
         title: '弱酸水溶液の希釈曲線とアンモニア合成の温度変更グラフの読解',
         format: 'experiment_inquiry',
         imageUrl: FIG_WEAK_ACID_DILUTION_EQUIL,
-        imageCaption: '強酸・弱酸の希釈倍率と pH 変化（左）および発熱可逆反応の温度変更曲線（右）',
+        imageCaption: '酸の希釈と pH（左）・生成量の時間変化（右）',
         stem: `水溶液の電離平衡と気体反応の化学平衡に関する図の左右2つのグラフについて、次の問いに答えよ（$\\log_{10} 2 = 0.30$、温度 $25\\text{℃}$ で $K_w = 1.0 \\times 10^{-14}\\text{ (mol/L)}^2$ とする）。`,
         subItems: [
           {
@@ -254,7 +254,7 @@ export const THEORY_UNITS_5: readonly ChemChapterSpec[] = [
           {
             id: 'chem_theory_ch21_p1_q2',
             label: '問2',
-            prompt: '発熱反応であるアンモニア合成 $\\text{N}_2 + 3\\text{H}_2 \\rightleftarrows 2\\text{NH}_3\\ (\\Delta H = -92\\text{ kJ})$ について、触媒・容器体積・初期物質量を同じにして反応温度だけを低温 $T_1$ から高温 $T_2\\ (T_2 > T_1)$ に変えたとき、生成する $\\text{NH}_3$ の物質量の時間変化（図の右グラフの実線）に関する記述として正しいものを 1 つ選べ。',
+            prompt: '発熱反応であるアンモニア合成 $\\text{N}_2 + 3\\text{H}_2 \\rightleftarrows 2\\text{NH}_3\\ (\\Delta H = -92\\text{ kJ})$ について、触媒・容器体積・初期物質量を同じにして反応温度だけを低温 $T_1$ から高温 $T_2\\ (T_2 > T_1)$ に変えたとき、生成する $\\text{NH}_3$ の物質量の時間変化（図の右グラフは低温 $T_1$ のときを表す）に関する記述として正しいものを 1 つ選べ。',
             choices: [
               '反応初期の立ち上がりは緩やかになり、平衡に達したときの NH₃ 量は少なくなる',
               '反応初期の立ち上がりは急になり、平衡に達するまでの時間は短くなるが、平衡時の NH₃ 量は少なくなる',

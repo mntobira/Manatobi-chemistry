@@ -107,7 +107,7 @@ export async function findOrEnqueueLobby(sessionId: string, signal?: AbortSignal
           id: lobbyId, status: 'open', players: [uid, other.id],
           profiles: {
             [uid]: myProfile(rating),
-            [other.id]: { uid: other.id, nickname: otherProfile?.nickname || '対戦相手', photoURL: otherProfile?.photoURL || '', rating: otherProfile?.rating ?? 1500 },
+            [other.id]: { uid: other.id, nickname: otherProfile?.nickname || '対戦相手', photoURL: '', rating: otherProfile?.rating ?? 1500 },
           },
           picks: {}, round: 0, roomId: '', chosen: null,
           createdAt: serverTimestamp(), updatedAt: serverTimestamp(),

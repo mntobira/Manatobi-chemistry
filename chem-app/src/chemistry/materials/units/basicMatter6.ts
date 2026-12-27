@@ -294,7 +294,7 @@ export const BASIC_MATTER_UNITS_6: readonly ChemChapterSpec[] = [
         format: 'experiment_inquiry',
         stem: `次の表は、原子または単原子イオンである粒子 ア〜エ について、1個あたりに含まれる陽子の数、中性子の数、電子の数をまとめたものである。\n\n| 粒子 | 陽子の数 | 中性子の数 | 電子の数 |\n|---|---|---|---|\n| ア | 8 | 8 | 10 |\n| イ | 11 | 12 | 10 |\n| ウ | 12 | 12 | 10 |\n| エ | 17 | 20 | 18 |`,
         imageUrl: FIG_IONIZATION_ENERGY,
-        imageCaption: '原子番号 1〜20 の第1イオン化エネルギーの周期変化（貴ガスが極大・アルカリ金属が極小）',
+        imageCaption: '原子番号 1〜20 の第1イオン化エネルギーの周期変化',
         subItems: [
           {
             id: 'chem_basic_matter_ch19_p2_q1',

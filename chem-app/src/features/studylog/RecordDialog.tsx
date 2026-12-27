@@ -16,6 +16,8 @@ import {
 import { readManualLog, updateManualLog } from './manualLogStore';
 import { checkShareable, shareRecord, unsharePost } from './studyFeed';
 import { SlogDialog, fmtMin } from './ui';
+import { HelpLines } from '../safety/HelpLines';
+import { needsHelpLines } from '../safety/crisisWords';
 
 const TIME_CHIPS = [15, 30, 60, 90];
 const SHARE_PREF = 'manual_log_share_pref_v1';
@@ -153,6 +155,7 @@ export function RecordDialog({ record, draft, onClose, onSaved }: {
           <label className="f"><span>コメント（任意・{[...comment].length}/{COMMENT_MAX}）</span>
             <textarea value={comment} maxLength={COMMENT_MAX} rows={2} onChange={e => setComment(e.target.value)} placeholder="例 二次関数の最大最小を復習" aria-invalid={show('comment') || undefined} />
           </label>
+          {needsHelpLines(comment) && <HelpLines title="ひとりで抱えないで。すぐに話せる窓口があります" />}
         </> : <button type="button" className="slog-more" onClick={() => setMore(true)}>学習量・コメントも書く</button>}
         <div className="ps-toggle-row">
           <div className="ps-toggle-text"><p>フレンドに共有</p><small>{signedIn ? (share ? '名前・教科・教材・時間・コメントが見えます' : 'いまは自分だけ') : 'Googleログインで使えます'}</small></div>

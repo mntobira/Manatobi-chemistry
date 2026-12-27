@@ -95,7 +95,7 @@ export function Card({ children, label, zoom, plain }: { children: ReactNode; la
             role="dialog"
             aria-modal="true"
             aria-label="図の拡大表示"
-            style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(31,27,36,.72)', display: 'flex', flexDirection: 'column', padding: 10 }}
+            style={{ filter: 'grayscale(1)', position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(31,27,36,.72)', display: 'flex', flexDirection: 'column', padding: 10 }}
           >
             <button type="button" onClick={() => setOpen(false)} style={{ alignSelf: 'flex-end', background: '#fff', borderRadius: 999, padding: '5px 14px', fontSize: 13, fontWeight: 700, color: C.ink, marginBottom: 8 }}>
               閉じる

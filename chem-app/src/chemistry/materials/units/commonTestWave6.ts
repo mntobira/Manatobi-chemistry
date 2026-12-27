@@ -2,6 +2,7 @@ import type { ChemChapterSpec } from '../../types';
 import {
   FIG_CRYSTAL_LATTICES,
   FIG_FAT_SAPONIFICATION_IODINE,
+  FIG_VINYLON_SYNTHESIS,
   FIG_GLASSWARE_RINSE,
   FIG_GAS_STP_CONVERSION,
   FIG_INDUSTRIAL_INORGANIC_FLOW,
@@ -80,13 +81,13 @@ export const WAVE6_BASIC_MATTER_UNITS: readonly ChemChapterSpec[] = [
         figures: [
           {
             url: FIG_CRYSTAL_LATTICES,
-            label: '図1 結晶格子と結合様式',
-            caption: '図1：金属結晶（体心立方・面心立方）・イオン結晶・共有結合結晶の単位格子比較',
+            label: '図1 結晶格子',
+            caption: '図1：金属結晶の単位格子（体心立方・面心立方）',
           },
           {
             url: FIG_IONIZATION_ENERGY,
             label: '図2 元素の周期的性質',
-            caption: '図2：典型元素・遷移元素におけるイオン化エネルギーの特徴',
+            caption: '図2：原子番号と第1イオン化エネルギー',
           },
         ],
         subItems: [
@@ -263,13 +264,13 @@ export const WAVE6_BASIC_CHANGE_UNITS: readonly ChemChapterSpec[] = [
         figures: [
           {
             url: FIG_GLASSWARE_RINSE,
-            label: '図1 滴定器具の洗い方',
-            caption: '図1：ビュレット・ホールピペットは使う溶液で共洗い、コニカルビーカー・メスフラスコは純水洗浄のみ',
+            label: '図1 滴定器具',
+            caption: '図1：滴定に用いるガラス器具',
           },
           {
             url: FIG_GAS_STP_CONVERSION,
-            label: '図2 標準状態の気体と換算',
-            caption: '図2：標準状態（22.4 L/mol）での物質量・体積・質量の換算と、CH₄・C₃H₈ 混合気体の燃焼の整理',
+            label: '図2 実験Ⅰ',
+            caption: '図2：実験Ⅰの模式図',
           },
         ],
         subItems: [
@@ -450,8 +451,8 @@ export const WAVE6_THEORY_UNITS: readonly ChemChapterSpec[] = [
           },
           {
             url: FIG_SOLUBILITY_HYDRATE_STEP,
-            label: '図2 五水和物の析出収支',
-            caption: '図2：CuSO₄·5H₂O（式量 250）が析出するときの無水塩(0.64x)と結晶水(0.36x)の内訳',
+            label: '図2 水和物の析出',
+            caption: '図2：硫酸銅(II)飽和水溶液の冷却',
           },
         ],
         subItems: [
@@ -617,7 +618,7 @@ export const WAVE6_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
         id: 'chem_inorganic_ch28_p1',
         title: 'オストワルト法・接触法・ソルベー法の工業プロセス比較と定量計算',
         format: 'calculation',
-        stem: '代表的な無機化学工業プロセスにおける原料・触媒・中間体を表1に、オストワルト法と接触法の物質収支フローを図1・図2に示す。表1および図1・図2を参照し、問1〜問4に答えよ（原子量：H = 1.0, N = 14, O = 16, Na = 23, S = 32, Cl = 35.5, Ca = 40, Fe = 56）。',
+        stem: '代表的な無機化学工業プロセスにおける原料・触媒・中間体を表1に、オストワルト法と接触法の工程を図1に、主な無機工業製法の原料と製品を図2に示す。表1および図1・図2を参照し、問1〜問4に答えよ（原子量：H = 1.0, N = 14, O = 16, Na = 23, S = 32, Cl = 35.5, Ca = 40, Fe = 56）。',
         dataTable: {
           caption: '表1　主な無機工業製法の主原料・触媒・中間物質',
           headers: ['工業製法', '出発原料', '使用する触媒', 'プロセス内の重要中間体'],
@@ -631,12 +632,12 @@ export const WAVE6_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
           {
             url: FIG_OSTWALD_HABER_FLOW,
             label: '図1 オストワルト法と接触法',
-            caption: '図1：オストワルト法の NO 循環合算式と接触法の濃硫酸吸収プロセス',
+            caption: '図1：オストワルト法と接触法の工程',
           },
           {
             url: FIG_INDUSTRIAL_INORGANIC_FLOW,
-            label: '図2 ソルベー法のリサイクル網',
-            caption: '図2：アンモニアソーダ法における NH₃・CO₂ 循環と CaCl₂ 副生',
+            label: '図2 無機工業製法',
+            caption: '図2：無機工業製法の原料と製品',
           },
         ],
         subItems: [
@@ -724,7 +725,7 @@ export const WAVE6_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
             id: 'chem_inorganic_ch28_p1_q4',
             label: '問4',
             difficulty: 'kyotsu_standard',
-            prompt: '図2のアンモニアソーダ法（ソルベー法）の各工程に関する記述として【誤っているもの】を①〜④から1つ選べ。',
+            prompt: 'アンモニアソーダ法（ソルベー法）の各工程に関する記述として【誤っているもの】を①〜④から1つ選べ。',
             choices: [
               '飽和食塩水に気体を吸収させる第1工程では、水に対する溶解度が小さい二酸化炭素 CO₂ を先に飽和させておき、後からアンモニア NH₃ を吹き込む。',
               '第1工程で炭酸ナトリウム Na₂CO₃ ではなく炭酸水素ナトリウム NaHCO₃ が沈殿するのは、同じ温度で NaHCO₃ の方が水に対する溶解度が小さいためである。',
@@ -800,7 +801,7 @@ export const WAVE6_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
         id: 'chem_organic_ch26_p1',
         title: '単一脂肪酸グリセリドのけん化価・ヨウ素価計算と界面活性剤の性質',
         format: 'calculation',
-        stem: '1種類の直鎖脂肪酸 R−COOH 3分子とグリセリン 1分子のみがエステル結合した純粋な油脂 X がある。油脂 X 1.00 g を完全にけん化するのに水酸化カリウム KOH（式量 56.0）を 190 mg 要した。また、油脂 X 100 g にヨウ素 I₂（分子量 254）を完全に付加させたところ 86.2 g のヨウ素が消費された。代表的な脂肪酸の一覧（表1）および定量チャート（図1）・抽出分離図（図2）を参照し、問1〜問4に答えよ（原子量：H = 1.0, C = 12, O = 16, K = 39, I = 127）。',
+        stem: '1種類の直鎖脂肪酸 R−COOH 3分子とグリセリン 1分子のみがエステル結合した純粋な油脂 X がある。油脂 X 1.00 g を完全にけん化するのに水酸化カリウム KOH（式量 56.0）を 190 mg 要した。また、油脂 X 100 g にヨウ素 I₂（分子量 254）を完全に付加させたところ 86.2 g のヨウ素が消費された。代表的な脂肪酸の一覧（表1）および油脂 X を調べる2つの操作（図1）・セッケンをつくる実験（図2）を参照し、問1〜問4に答えよ（原子量：H = 1.0, C = 12, O = 16, K = 39, I = 127）。',
         dataTable: {
           caption: '表1　油脂を構成する代表的な直鎖高級脂肪酸（炭素数 18 シリーズほか）',
           headers: ['脂肪酸名', '示性式', '分子量', '炭化水素基 R 中の C=C 二重結合数'],
@@ -815,13 +816,13 @@ export const WAVE6_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
         figures: [
           {
             url: FIG_FAT_SAPONIFICATION_IODINE,
-            label: '図1 けん化価・ヨウ素価の比例式',
-            caption: '図1：油脂 1 mol (M g) を基準としたけん化価 S とヨウ素価 I の関係',
+            label: '図1 油脂 X の操作',
+            caption: '図1：油脂 X を調べる2つの操作',
           },
           {
             url: FIG_SOAP_SAPONIFICATION_MICELLE,
-            label: '図2 けん化・セッケンとミセル',
-            caption: '図2：油脂のけん化、セッケンのミセル形成、硬水中でのセッケンと合成洗剤の比較',
+            label: '図2 セッケンをつくる実験',
+            caption: '図2：油脂からセッケンをつくる実験',
           },
         ],
         subItems: [
@@ -839,7 +840,7 @@ export const WAVE6_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
             answer: 0,
             printRule: '【けん化価→M・ヨウ素価→k の2連コンボ】① M ＝ 168000 ÷ けん化価 S！ ② k ＝ (ヨウ素価 I × M) ÷ (100 × 254)！（脂肪酸1本あたりではなく油脂1分子＝3本合計の k が出る！）',
             skill: 'けん化価からの油脂分子量算出とヨウ素価からの分子内二重結合数の決定',
-            explanation: '図1左の比例関係に当てはめるだけで鮮やかに解けます。①油脂 1 mol（M [g]）は 3 mol の KOH（3 × 56.0 g = 168 g = 168000 mg）と反応するので、1.00 g : 190 mg = M [g] : 168000 mg より M = 168000 ÷ 190 ≒ 884.2 ≒ 884。②油脂 100 g に I₂ が 86.2 g 付加するので、油脂 1 mol（884 g）に付加する I₂ は 86.2 × (884 / 100) = 762.0 g。I₂ の分子量は 254 なので物質量は 762.0 ÷ 254 = 3.00 mol。したがって油脂 X 1分子中に C=C 二重結合は k = 3 個存在します！',
+            explanation: '次の2つの比例関係に当てはめるだけで解けます。①油脂 1 mol（M [g]）は 3 mol の KOH（3 × 56.0 g = 168 g = 168000 mg）と反応するので、1.00 g : 190 mg = M [g] : 168000 mg より M = 168000 ÷ 190 ≒ 884.2 ≒ 884。②油脂 100 g に I₂ が 86.2 g 付加するので、油脂 1 mol（884 g）に付加する I₂ は 86.2 × (884 / 100) = 762.0 g。I₂ の分子量は 254 なので物質量は 762.0 ÷ 254 = 3.00 mol。したがって油脂 X 1分子中に C=C 二重結合は k = 3 個存在します！',
             reasons: [
               '正解です（M = 168000 / 190 ≒ 884、1 mol あたりの付加 I₂ = 86.2×8.84 / 254 = 3.00 mol より C=C は 3個）。',
               '脂肪酸 1 本あたりの二重結合数（1個）と油脂 1 分子全体（3本分＝3個）を取り違えています。',
@@ -983,7 +984,7 @@ export const WAVE6_POLYMER_UNITS: readonly ChemChapterSpec[] = [
         id: 'chem_polymer_ch22_p1',
         title: 'ポリ酢酸ビニル→PVA→ビニロンの定量収支と機能性膜の比較',
         format: 'calculation',
-        stem: '平均分子量 1.72 × 10⁵ のポリ酢酸ビニル 86.0 g を水酸化ナトリウム水溶液で完全にけん化してポリビニルアルコール（PVA）を得た。続いて、得られた PVA のすべてにホルムアルデヒド水溶液（硫酸触媒）を作用させて一部のヒドロキシ基（−OH）をアセタール化したところ、乾燥質量 48.8 g のビニロンが得られた。合成高分子の単位データ（表1）および定量チャート（図1）・機能性膜モデル（図2）を参照し、問1〜問4に答えよ（原子量：H = 1.0, C = 12, O = 16）。',
+        stem: '平均分子量 1.72 × 10⁵ のポリ酢酸ビニル 86.0 g を水酸化ナトリウム水溶液で完全にけん化してポリビニルアルコール（PVA）を得た。続いて、得られた PVA のすべてにホルムアルデヒド水溶液（硫酸触媒）を作用させて一部のヒドロキシ基（−OH）をアセタール化したところ、乾燥質量 48.8 g のビニロンが得られた。合成高分子の単位データ（表1）およびビニロンの合成（図1）・半透膜を用いた容器（図2）を参照し、問1〜問4に答えよ（原子量：H = 1.0, C = 12, O = 16）。',
         dataTable: {
           caption: '表1　ビニロン合成経路における各段階の単位式量と官能基',
           headers: ['段階', '高分子化合物', '1単位の化学式（式量）', '主鎖・側鎖の特徴'],
@@ -995,14 +996,14 @@ export const WAVE6_POLYMER_UNITS: readonly ChemChapterSpec[] = [
         },
         figures: [
           {
-            url: FIG_FAT_SAPONIFICATION_IODINE,
-            label: '図1 ビニロン「＋12」の鉄則',
-            caption: '図1右：PVA 2単位(88) ＋ HCHO(30) − H₂O(18) ＝ 100（反応した OH 1 mol あたり ＋6.0 g）',
+            url: FIG_VINYLON_SYNTHESIS,
+            label: '図1 ビニロンの合成',
+            caption: '図1：ビニロンの合成',
           },
           {
             url: FIG_REVERSE_OSMOSIS_VAPOR,
-            label: '図2 半透膜・逆浸透膜の原理',
-            caption: '図2：浸透圧 Π を超える外圧で純水のみを透過させる機能性高分子膜',
+            label: '図2 半透膜を用いた容器',
+            caption: '図2：半透膜で仕切った容器と蒸気圧曲線',
           },
         ],
         subItems: [
@@ -1046,7 +1047,7 @@ export const WAVE6_POLYMER_UNITS: readonly ChemChapterSpec[] = [
             answer: 3,
             printRule: '【プリント秘伝：ビニロン「＋12（OH 1molあたり＋6.0g）」秒殺公式】アセタール化による質量増加 ΔW ＝ 48.8 − 44.0 ＝ 4.80 g！反応した −OH モル数 ＝ ΔW ÷ 6.0 ＝ 0.800 mol！',
             skill: 'PVA からビニロンへの質量増加量を用いたアセタール化度の高速算出',
-            explanation: '図1右の「＋12（OH 1 mol あたり ＋6.0 g）の鉄則」が威力を発揮する最頻出計算です！PVA 44.0 g には −CH₂CH(OH)− 単位（式量 44.0）がちょうど 1.00 mol、すなわち −OH 基が 1.00 mol 含まれています。アセタール化では −OH 2 mol（1ペア）が反応するごとに HCHO(+30) が入って H₂O(−18) が抜けるため ＋12.0 g（＝反応した −OH 1 mol あたり ＋6.00 g）だけ質量が増加します。実際の質量増加は 48.8 − 44.0 ＝ 4.80 g なので、反応した −OH 基は 4.80 ÷ 6.00 ＝ 0.800 mol！元の −OH は 1.00 mol なのでアセタール化度は (0.800 / 1.00) × 100 ＝ 80.0 % と5秒で求まります！',
+            explanation: '「＋12（OH 1 mol あたり ＋6.0 g）の鉄則」が使える頻出計算です！PVA 44.0 g には −CH₂CH(OH)− 単位（式量 44.0）がちょうど 1.00 mol、すなわち −OH 基が 1.00 mol 含まれています。アセタール化では −OH 2 mol（1ペア）が反応するごとに HCHO(+30) が入って H₂O(−18) が抜けるため ＋12.0 g（＝反応した −OH 1 mol あたり ＋6.00 g）だけ質量が増加します。実際の質量増加は 48.8 − 44.0 ＝ 4.80 g なので、反応した −OH 基は 4.80 ÷ 6.00 ＝ 0.800 mol！元の −OH は 1.00 mol なのでアセタール化度は (0.800 / 1.00) × 100 ＝ 80.0 % と5秒で求まります！',
             reasons: [
               '増加量 4.8 g を HCHO の分子量 30 に近い 24 で割るなどした誤算です。',
               '反応した「ペア数（0.400 mol 組）」をそのまま反応した −OH のモル数と取り違えた典型ミス（1ペアで −OH は 2個反応するので 0.400 × 2 = 0.800 mol です！）。',
@@ -1108,7 +1109,7 @@ export const WAVE6_POLYMER_UNITS: readonly ChemChapterSpec[] = [
             ],
             steps: [
               '①透析（コロイドは残る→×）、③イオン交換膜（名前通りのイオンを通す→×）、④高吸水性樹脂（塩水で吸水量減→×）を切る。',
-              '図2の通り浸透圧超の外圧で水分子を透過させる逆浸透法を正しく述べた ② を選ぶ。',
+              '浸透圧超の外圧で水分子を透過させる逆浸透法を正しく述べた ② を選ぶ。',
             ],
           },
         ],

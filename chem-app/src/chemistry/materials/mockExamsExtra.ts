@@ -7,8 +7,8 @@ import {
   FIG_INDUSTRIAL_INORGANIC_FLOW,
   FIG_INORGANIC_COLOR_MAP,
   FIG_IONIZATION_ENERGY,
-  FIG_SERIES_ELECTROLYSIS,
-  FIG_ORGANIC_EXTRACTION,
+  FIG_SERIES_ELECTROLYSIS_PT,
+  FIG_ORGANIC_STRUCTURE_PUZZLE,
   FIG_PETROLEUM_FRACTIONATION,
   FIG_RATE_YIELD_SHIFT,
   FIG_REVERSE_OSMOSIS_VAPOR,
@@ -36,7 +36,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 13,
         leadText: '物質の構成粒子・結晶質と非晶質・分子の極性・同位体の存在比・塩の液性に関する次の各問い（問1〜問5）に答えよ。必要があれば原子量 H = 1.0, C = 12, N = 14, O = 16, Cl = 35.5, Ca = 40 を用いよ。',
         imageUrl: FIG_CRYSTAL_LATTICES,
-        imageCaption: '図1　代表的な結晶構造の模式図（イオン結晶・共有結合結晶・金属結晶）',
+        imageCaption: '図1　金属結晶の単位格子（体心立方・面心立方）',
         items: [
           {
             id: 'chem_mock_basic_05_q1',
@@ -181,7 +181,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
           },
         ],
         imageUrl: FIG_EXCESS_LIMITING_GRAPH,
-        imageCaption: '図1　一定体積の塩酸に金属や炭酸塩を加えたときの気体発生量と過不足の境界',
+        imageCaption: '図1　一定体積の塩酸に金属や炭酸塩を加えたときの気体発生量',
         items: [
           {
             id: 'chem_mock_basic_05_q6',
@@ -330,7 +330,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 12,
         leadText: '物質の結晶構造・半透膜による逆浸透・密閉容器内での気体燃焼後の全圧に関する次の各問いに答えよ。必要があれば気体定数 R = 8.3×10³ Pa·L/(K·mol)、原子量 H = 1.0, C = 12, N = 14, O = 16, Na = 23, Cl = 35.5 を用いよ。',
         imageUrl: FIG_REVERSE_OSMOSIS_VAPOR,
-        imageCaption: '図1　半透膜を用いた浸透と逆浸透（加圧 P ＞ π による純水の取り出し）',
+        imageCaption: '図1　半透膜で仕切った容器（左）と蒸気圧曲線（右）',
         items: [
           {
             id: 'chem_mock_adv_05_q1',
@@ -359,7 +359,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
           {
             id: 'chem_mock_adv_05_q2',
             label: '問2',
-            stem: '図1の逆浸透装置において、右室に 27 ℃ で浸透圧 π₀ ＝ 2.0×10⁶ Pa を示す水溶液 1.20 L を入れ、右室のピストンに大気圧より P ＝ 6.0×10⁶ Pa 大きい一定の圧力を加えて温度一定で放置した。半透膜を通じた純水の移動が止まって平衡に達したとき、右室から左室へ移動した純水の体積 [L] として正しいものを①〜④から選べ（半透膜は水分子のみを通すものとする）。',
+            stem: '図1の逆浸透装置において、左室に 27 ℃ で浸透圧 π₀ ＝ 2.0×10⁶ Pa を示す水溶液 1.20 L を入れ、左室のピストンに大気圧より P ＝ 6.0×10⁶ Pa 大きい一定の圧力を加えて温度一定で放置した。半透膜を通じた純水の移動が止まって平衡に達したとき、左室から右室へ移動した純水の体積 [L] として正しいものを①〜④から選べ（半透膜は水分子のみを通すものとする）。',
             choices: [
               '0.40 L',
               '0.60 L',
@@ -369,15 +369,15 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             answer: 2,
             points: 7,
             skill: '逆浸透平衡条件（π₀V₀ = PV\'）による純水回収体積の計算',
-            explanation: '右室の溶質物質量が一定なので π₀V₀ ＝ PV\' より、移動停止時の右室体積 V\' ＝ 1.20 L × (2.0×10⁶ / 6.0×10⁶) ＝「0.40 L」！\nしたがって左室へ移動した純水の体積は 1.20 − 0.40 ＝「0.80 L」（③）！',
+            explanation: '左室の溶質物質量が一定なので π₀V₀ ＝ PV\' より、移動停止時の左室体積 V\' ＝ 1.20 L × (2.0×10⁶ / 6.0×10⁶) ＝「0.40 L」！\nしたがって右室へ移動した純水の体積は 1.20 − 0.40 ＝「0.80 L」（③）！',
             reasons: [
-              '0.40 L は右室に残った濃縮溶液の体積 V\' であり、移動した水の体積ではない！',
+              '0.40 L は左室に残った濃縮溶液の体積 V\' であり、移動した水の体積ではない！',
               '半分移動するとした誤算値である。',
-              '正しい！濃縮後の右室体積 V\' = 1.20 × (2.0/6.0) = 0.40 L より、移動した純水は 1.20 − 0.40 = 0.80 L！',
+              '正しい！濃縮後の左室体積 V\' = 1.20 × (2.0/6.0) = 0.40 L より、移動した純水は 1.20 − 0.40 = 0.80 L！',
               '比率を 1/4 と見誤った値である。',
             ],
             steps: [
-              '① 濃縮停止時の右室体積 V\' ＝ V₀ × (π₀ / P) ＝ 1.20 × (1/3) ＝ 0.40 L。',
+              '① 濃縮停止時の左室体積 V\' ＝ V₀ × (π₀ / P) ＝ 1.20 × (1/3) ＝ 0.40 L。',
               '② 回収できた純水体積 ＝ 1.20 − 0.40 ＝ 0.80 L！',
             ],
           },
@@ -502,7 +502,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 11,
         leadText: '非金属・典型金属・遷移金属の工業的製法、実験室での気体捕集、および金属イオンの定性分析に関する次の各問い（問1〜問3）に答えよ。',
         imageUrl: FIG_INORGANIC_COLOR_MAP,
-        imageCaption: '図3　金属イオンの塩基沈殿と過剰 NaOH 水溶液・過剰 NH₃ 水による再溶解の整理',
+        imageCaption: '図3　金属イオンの水溶液に塩基を加える実験',
         items: [
           {
             id: 'chem_mock_adv_05_q7',
@@ -672,7 +672,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 12,
         leadText: '糖類・アミノ酸・ペプチドおよび合成高分子化合物に関する次の各問いに答えよ（H = 1.0, C = 12, N = 14, O = 16, S = 32, Ag = 108）。',
         imageUrl: FIG_GLYCINE_TITRATION,
-        imageCaption: '図5　陽イオン型アミノ酸の NaOH 二段階滴定曲線と等電点・緩衝領域',
+        imageCaption: '図5　陽イオン型アミノ酸の NaOH 滴定曲線',
         items: [
           {
             id: 'chem_mock_adv_05_q13',
@@ -777,7 +777,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
           {
             id: 'chem_mock_basic_06_q1',
             label: '問1',
-            stem: 'ネオン Ne（原子番号 10）と全く同じ電子配置（K殻2個・L殻8個）をもつ単原子イオンおよび中性の希ガス原子に関する記述として最も適当なものを、①〜④のうちから一つ選べ。',
+            stem: 'ネオン Ne（原子番号 10）と全く同じ電子配置（K殻2個・L殻8個）をもつ単原子イオンおよび中性の貴ガス原子に関する記述として最も適当なものを、①〜④のうちから一つ選べ。',
             choices: [
               'イオン半径の大きさを比較すると、原子番号が最も小さい酸化物イオン O²⁻ が最大であり、原子番号が大きいアルミニウムイオン Al³⁺ が最小である。',
               'ナトリウム原子 Na の原子半径よりもナトリウムイオン Na⁺ のイオン半径の方が大きく、フッ化物イオン F⁻ のイオン半径よりも Na⁺ の方が大きい。',
@@ -893,7 +893,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
               '正しい。希硝酸酸性下で AgNO₃ と白色沈殿 AgCl をつくるのは Cl⁻ を含む NaCl のみである（CO₃²⁻ は硝酸で分解されるため Ag₂CO₃ 沈殿を生じない）。',
             ],
             steps: [
-              '① 暗記鉄則：『フェノールフタレインで濃い赤＝Na₂CO₃、ごく薄い色＝NaHCO₃（重曹は口に入れられるほど穏やかな弱塩基！）』より③が誤り！',
+              '① 暗記鉄則：『フェノールフタレインで濃い赤＝Na₂CO₃、ごく薄い色＝NaHCO₃（重曹はふくらし粉にも使われる穏やかな弱塩基！）』より③が誤り！',
             ],
           },
         ],
@@ -1140,8 +1140,8 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         title: '化学反応とエネルギー・エントロピー・直列電気分解・電離平衡［20点］',
         recommendedMinutes: 13,
         leadText: '反応の自発性とエントロピー変化 ΔS、直列電解槽におけるファラデー計算、および酢酸緩衝液に関する次の各問いに答えよ（ファラデー定数 F = 9.65×10⁴ C/mol、原子量 H = 1.0, O = 16, Cu = 64, Ag = 108）。',
-        imageUrl: FIG_SERIES_ELECTROLYSIS,
-        imageCaption: '図2　直列電解槽（Pt｜AgNO₃ 水溶液 ＋ Cu｜CuSO₄ 水溶液）と電子の物質量の関係',
+        imageUrl: FIG_SERIES_ELECTROLYSIS_PT,
+        imageCaption: '図2　直列電解槽（槽Ⅰ・Ⅱとも白金電極）',
         items: [
           {
             id: 'chem_mock_adv_06_q4',
@@ -1226,7 +1226,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 11,
         leadText: '接触法における硫黄原子保存計算、オストワルト法・アンモニアソーダ法・ホール・エルー法、およびクロム酸イオン平衡に関する次の各問いに答えよ（H = 1.0, C = 12, N = 14, O = 16, Al = 27, S = 32, Fe = 56）。',
         imageUrl: FIG_INDUSTRIAL_INORGANIC_FLOW,
-        imageCaption: '図3　主な無機化学工業プロセス（接触法・オストワルト法・ソルベー法）の物質収支',
+        imageCaption: '図3　無機工業製法の原料と製品',
         items: [
           {
             id: 'chem_mock_adv_06_q7',
@@ -1309,8 +1309,8 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         title: '有機化合物（混合油脂の硬化・元素分析・C₈H₁₀ 対称性とオゾン分解）［20点］',
         recommendedMinutes: 12,
         leadText: '不飽和油脂への水素付加（硬化油）、芳香族炭化水素の対称性と置換体数、およびアルケンのオゾン分解による構造決定に関する次の各問いに答えよ（原子量 H = 1.0, C = 12, O = 16、標準状態の気体モル体積 22.4 L/mol）。',
-        imageUrl: FIG_ORGANIC_EXTRACTION,
-        imageCaption: '図4　有機化合物の官能基別反応・分離と構造決定のフロー',
+        imageUrl: FIG_ORGANIC_STRUCTURE_PUZZLE,
+        imageCaption: '図4　有機化合物の構造を決める流れ',
         items: [
           {
             id: 'chem_mock_adv_06_q10',
@@ -1395,7 +1395,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 12,
         leadText: 'デンプンの加水分解とアルコール発酵の量的計算、二本鎖 DNA のシャルガフ則と水素結合数、および機能性高分子に関する次の各問いに答えよ（原子量 H = 1.0, C = 12, N = 14, O = 16）。',
         imageUrl: FIG_DNA_DOUBLE_HELIX,
-        imageCaption: '図5　DNA の二重らせんと塩基対の水素結合（A＝T 2本・G≡C 3本）、シャルガフの規則',
+        imageCaption: '図5　DNA の二重らせんと塩基',
         items: [
           {
             id: 'chem_mock_adv_06_q13',

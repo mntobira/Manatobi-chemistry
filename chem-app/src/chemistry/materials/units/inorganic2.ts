@@ -6,10 +6,10 @@ export const INORGANIC_UNITS_2: readonly ChemChapterSpec[] = [
     id: 'chem_inorganic_ch07',
     course: 'chem_inorganic',
     tabTitle: '第2章 典型金属元素',
-    unitTitle: '第7回 2族元素（Mg vs アルカリ土類金属・石灰サイクル・セッコウ・硬水と軟水）',
-    topics: ['Be・Mg とアルカリ土類金属（Ca, Sr, Ba）の水反応・炎色反応の境界線', '石灰石 CaCO₃・生石灰 CaO・消石灰 Ca(OH)₂・さらし粉の石灰サイクル', 'セッコウ（CaSO₄·2H₂O ⇄ 焼きセッコウ CaSO₄·1/2H₂O）と2族硫酸塩・炭酸塩の溶解度'],
+    unitTitle: '第7回 2族元素（Mg と Ca・Ba の違い・石灰サイクル・セッコウ・硬水と軟水）',
+    topics: ['Be・Mg と Ca・Sr・Ba の水反応・炎色反応の境界線', '石灰石 CaCO₃・生石灰 CaO・消石灰 Ca(OH)₂・さらし粉の石灰サイクル', 'セッコウ（CaSO₄·2H₂O ⇄ 焼きセッコウ CaSO₄·1/2H₂O）と2族硫酸塩・炭酸塩の溶解度'],
     summarySheet: {
-      subtitle: '2族は「Be・Mg（炎色なし・冷水反応せず）」と「Ca・Sr・Ba（アルカリ土類金属：冷水と反応し強塩基）」の境界線がすべて！',
+      subtitle: '2族（アルカリ土類金属）は「Be・Mg（炎色なし・冷水反応せず）」と「Ca・Sr・Ba（冷水と反応し強塩基）」の境界線が重要！',
       formulas: [
         { label: '石灰サイクルの3連反応', expr: 'CaCO₃(石灰石) →[強熱] CaO(生石灰) + CO₂ ／ CaO + H₂O → Ca(OH)₂(消石灰・大発熱！) ／ Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O' },
         { label: 'セッコウと焼きセッコウの相互変換', expr: 'CaSO₄·2H₂O(セッコウ) ⇄[130℃加熱 / 水と混練硬化] CaSO₄·1/2H₂O(焼きセッコウ) + 3/2 H₂O' },
@@ -19,7 +19,7 @@ export const INORGANIC_UNITS_2: readonly ChemChapterSpec[] = [
         caption: '2族金属（Mg, Ca, Sr, Ba）の単体・水酸化物・硫酸塩・炭酸塩の溶解性トレンド',
         headers: ['比較項目', 'Mg（マグネシウム）', 'Ca（カルシウム）', 'Ba（バリウム）'],
         rows: [
-          ['分類と炎色反応', '2族（アルカリ土類に含めない） ／ 炎色反応なし！', 'アルカリ土類金属 ／ 橙赤色', 'アルカリ土類金属 ／ 黄緑色'],
+          ['炎色反応', '炎色反応なし！', '橙赤色', '黄緑色'],
           ['水との反応', '冷水とは反応せず、「熱水（水蒸気）」と反応して H₂↑', '冷水と常温で反応して H₂↑（Ca + 2H₂O → Ca(OH)₂ + H₂）', '冷水と激しく反応して H₂↑'],
           ['水酸化物 M(OH)₂', 'Mg(OH)₂ は水に難溶（弱塩基）！', 'Ca(OH)₂ は水に少し溶け「強塩基（石灰水）」！', 'Ba(OH)₂ は水によく溶け「強塩基」！（下へ行くほどよく溶ける！）'],
           ['硫酸塩 MSO₄', '★MgSO₄ は水に「よく溶ける」（にがりの成分）！', 'CaSO₄ は水に「難溶」（セッコウ）！', '★BaSO₄ は水にも強酸にも「極めて難溶」（X線造影剤）！（下ほど難溶！）'],
@@ -35,7 +35,7 @@ export const INORGANIC_UNITS_2: readonly ChemChapterSpec[] = [
         id: 'chem_inorganic_ch07_p1',
         title: '2族元素の境界線（Mg vs Ca・Ba）と石灰サイクル・セッコウ',
         format: 'statement_judge',
-        stem: `周期表2族に属する Be, Mg, Ca, Sr, Ba, Ra のうち、Ca, Sr, Ba, Ra の4元素は特に「アルカリ土類金属」と呼ばれ、同じ2族の Be や Mg とは単体の反応性や塩の溶解性に明確な違いがある。`,
+        stem: `周期表2族の Be, Mg, Ca, Sr, Ba, Ra はすべてアルカリ土類金属とよばれるが、Ca, Sr, Ba, Ra と Be, Mg とでは単体の反応性や塩の溶解性に明確な違いがある。`,
         subItems: [
           {
             id: 'chem_inorganic_ch07_p1_q1',
@@ -767,9 +767,9 @@ export const INORGANIC_UNITS_2: readonly ChemChapterSpec[] = [
         id: 'chem_inorganic_ch12_p1',
         title: '金属陽イオンの系統分離フローチャート（図解完全攻略）',
         format: 'experiment_inquiry',
-        stem: `図1のように、Ag⁺, Pb²⁺, Cu²⁺, Fe³⁺, Al³⁺, Zn²⁺, Ca²⁺, Na⁺ のうち複数の陽イオンを含む混合水溶液に対し、試薬①〜⑤を順に加えて沈殿とろ液に分離していく系統分析実験を行った。`,
+        stem: `図1のように、Ag⁺, Pb²⁺, Cu²⁺, Fe³⁺, Al³⁺, Zn²⁺, Ca²⁺, Na⁺ のうち複数の陽イオンを含む混合水溶液に対し、試薬①〜⑤を順に加えて沈殿とろ液に分離していく系統分析実験を行った（図1は操作③までを示す）。`,
         imageUrl: FIG_CATION_SEPARATION,
-        imageCaption: '図1 金属陽イオン（第1属〜第6属）の系統分離フロー',
+        imageCaption: '図1 金属陽イオンの系統分離フロー（操作③まで）',
         subItems: [
           {
             id: 'chem_inorganic_ch12_p1_q1',

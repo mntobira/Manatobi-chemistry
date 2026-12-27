@@ -51,7 +51,7 @@ export const INORGANIC_UNITS_5: readonly ChemChapterSpec[] = [
         title: '実用合金の組成識別とボーキサイト精製・製鉄・銅電解精錬の量的計算',
         format: 'calculation',
         imageUrl: FIG_INORGANIC_COLOR_MAP,
-        imageCaption: 'Al³⁺・Zn²⁺・Cu²⁺・Fe³⁺ の NaOH / NH₃ 水に対する溶解挙動（バイヤー法・合金分析の基礎）',
+        imageCaption: '金属イオンの水溶液に塩基を加える実験',
         stem: `金属の工業的製錬（鉄・アルミニウム・銅）および日常生活で広く使われる合金に関する次の問い（問1〜4）に答えよ（原子量 $\\text{C}=12, \\text{O}=16, \\text{Al}=27, \\text{Fe}=56, \\text{Cu}=64$）。`,
         subItems: [
           {

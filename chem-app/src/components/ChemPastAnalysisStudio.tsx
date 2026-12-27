@@ -34,6 +34,7 @@ import {
 import KyotsuCoverageSection from './KyotsuCoverageSection';
 import { goToPdfGacha, useOwnedPdfIds } from './mockPdfReward';
 import { CHEM_PDF_CATALOG, type ChemPdfEntry } from '../chemistry/chemistryPdfCatalog.generated';
+import { CHEM_MOCK_PDF_ROUNDS, CHEM_PDF_BOOK_COUNT } from '../chemistry/pdfCounts';
 import { CHEM_COURSES, type ChemCourseId } from '../chemistry/config';
 import { openPdf, type PdfVariantOption } from '../utils/pdfViewer';
 import { savePdf } from '../utils/pdfShare';
@@ -41,7 +42,7 @@ import { savePdf } from '../utils/pdfShare';
 export interface ChemPastAnalysisStudioProps {
   onBack: () => void;
   backLabel?: string;
-  /** ひっかけ18選から該当単元のまとめ＆演習へ1タップ直行 */
+  /** ひっかけ一覧から該当単元のまとめ＆演習へ1タップ直行 */
   onStartUnit?: (course: ChemCourseId, chapterId: string) => void;
   /** 実戦通し模試モードを開く */
   onOpenMock?: () => void;
@@ -155,7 +156,7 @@ export function ChemPastAnalysisStudio({
                   1990–2026 徹底解剖
                 </span>
                 <span className="hidden text-[11px] font-semibold text-sky-300 sm:inline">
-                  センター31年＋共通テスト6年・全39冊PDF収録
+                  センター31年＋共通テスト6年・全{CHEM_PDF_BOOK_COUNT}冊PDF収録
                 </span>
               </div>
               <h1 className="text-sm font-black leading-tight tracking-tight sm:text-base">
@@ -275,13 +276,13 @@ export function ChemPastAnalysisStudio({
               </section>
             )}
 
-            {/* セクションA：共通テスト実戦模試 全8回（問題冊子＋A4横マークシート＋ステップ詳解） */}
+            {/* セクションA：共通テスト実戦模試（問題冊子＋A4横マークシート＋ステップ詳解） */}
             <section className="space-y-3">
               <div className="flex flex-wrap items-end justify-between gap-2">
                 <div>
                   <h2 className="flex items-center gap-2 text-base font-black text-slate-900 sm:text-lg">
                     <FileSpreadsheet className="text-sky-700" size={20} aria-hidden="true" />
-                    <span>共通テスト実戦模試 本番形式PDFパック（全8回・3分冊対応）</span>
+                    <span>共通テスト実戦模試 本番形式PDFパック（全{CHEM_MOCK_PDF_ROUNDS.all}回・3分冊対応）</span>
                   </h2>
                   <p className="text-xs text-slate-600">
                     模試PDFはガチャの景品です。当てた回は、問題冊子・A4横マークシート・詳解を印刷できます。
@@ -399,12 +400,12 @@ export function ChemPastAnalysisStudio({
               </div>
             </section>
 
-            {/* セクションB：全6分野・全114単元「1単元1ページA4まとめプリント集」 */}
+            {/* セクションB：全6分野・全単元「1単元1ページA4まとめプリント集」 */}
             <section className="space-y-3">
               <div>
                 <h2 className="flex items-center gap-2 text-base font-black text-slate-900 sm:text-lg">
                   <BookOpen className="text-teal-700" size={20} aria-hidden="true" />
-                  <span>分野別「全114単元 A4まとめプリント集」PDF（全6冊・1単元1ページ完結）</span>
+                  <span>分野別「全単元 A4まとめプリント集」PDF（全6冊・1単元1ページ完結）</span>
                 </h2>
                 <p className="text-xs text-slate-600">
                   各単元の「重要公式・反応式」「比較整理テーブル」「共通テストの急所（ひっかけ注意）」を美しい1ページA4シートに凝縮。バインダー綴じ学習に最適です。
@@ -463,7 +464,7 @@ export function ChemPastAnalysisStudio({
         )}
 
         {/* ============================================================
-            TAB 2: センター〜共通テスト 歴代ひっかけ誤文＆秒殺ルール18選（赤シート＆単元直結）
+            TAB 2: センター〜共通テスト 歴代ひっかけ誤文＆秒殺ルール（赤シート＆単元直結）
            ============================================================ */}
         {tab === 'traps' && (
           <div className="space-y-4">

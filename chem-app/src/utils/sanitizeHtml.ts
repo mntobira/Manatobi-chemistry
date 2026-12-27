@@ -127,9 +127,17 @@ const SVG_ATTR_CANONICAL: Record<string, string> = {
  */
 const SAFE_COMMENT_BODY = /^[A-Za-z0-9_:.-]{1,64}$/;
 
-/** style 属性の値に含まれていたら危険と判断するパターン。 */
+/**
+ * style 属性の値に含まれていたら、その style ごと捨てるパターン。
+ *   ・\ と & … CSS エスケープや実体参照で url( を隠せる。表示用の style には不要
+ *   ・url( / image-set( など … 外部ファイルの読み込み
+ *   ・position: fixed / sticky … 画面に覆いをかぶせて偽のボタンを出せる
+ */
 const DANGEROUS_STYLE =
-  /(?:expression\s*\(|url\s*\(|javascript\s*:|@import|behaviou?r\s*:|-moz-binding)/i;
+  /[\\&<>@]|\/\*|(?:url|src|image|image-set|cross-fade|element|expression)\s*\(|javascript\s*:|behaviou?r\s*:|-moz-binding|position\s*:\s*(?:fixed|sticky)/i;
+
+/** 画面に覆いをかぶせる class（fixed / sticky と、その接頭辞つき・任意値指定） */
+const OVERLAY_CLASS = /(?:^|[:!])(?:fixed|sticky)!?$|\[position:|&/;
 
 /** タグ / コメント / それ以外のテキストに切り分けるための正規表現。 */
 const TOKEN_RE = /(<!--[\s\S]*?-->|<\/?[a-zA-Z][a-zA-Z0-9]*(?:"[^"]*"|'[^']*'|[^>"'])*>?)/g;
@@ -219,8 +227,12 @@ function sanitizeTag(rawTag: string, tagName: string, isClosing: boolean): strin
 
     if (name === 'style' && DANGEROUS_STYLE.test(rawValue)) continue;
 
+    const allowedValue = name === 'class'
+      ? rawValue.split(/\s+/).filter((c) => !OVERLAY_CLASS.test(c)).join(' ')
+      : rawValue;
+
     // 値の中の引用符・山かっこはエスケープしてタグを閉じられないようにする
-    const value = rawValue
+    const value = allowedValue
       .replace(KEEP_ENTITY, '&amp;')
       .replace(/"/g, '&quot;')
       .replace(/</g, '&lt;')

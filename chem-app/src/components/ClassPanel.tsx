@@ -23,6 +23,7 @@ import { subjectTheme } from '../data/subjectTheme';
 import { confirmAction } from '../utils/dialog';
 import { saveJukuMemberships } from '../utils/classAssignments';
 import { StudentAssignments } from './classroom/StudentAssignments';
+import { displaySafeNickname } from '../features/safety/nicknameFilter';
 
 /**
  * ===================================================================
@@ -194,7 +195,7 @@ export function ClassPanel({ defaultDisplayName = '', onStartChapter }: ClassPan
                           {theme.label}
                         </span>
                         <span className="text-xs text-gray-400">
-                          先生の画面での表示名：{membership.rosterName}
+                          先生の画面での表示名：{displaySafeNickname(membership.rosterName)}
                         </span>
                       </div>
                     </div>

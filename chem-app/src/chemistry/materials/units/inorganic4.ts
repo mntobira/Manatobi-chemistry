@@ -198,7 +198,7 @@ export const INORGANIC_UNITS_4: readonly ChemChapterSpec[] = [
         },
         {
           label: 'キレート滴定（EDTA 四価陰イオン Y⁴⁻ と金属イオン Mⁿ⁺ の反応比）',
-          expr: 'M^{n+} + Y^{4-} -> [MY]^{n-4}   （金属イオンの価数 n によらず常に 1 : 1 で反応！）',
+          expr: '$\\mathrm{M}^{n+} + \\mathrm{Y}^{4-} \\rightarrow [\\mathrm{MY}]^{n-4}$　（金属イオンの価数 n によらず常に 1 : 1 で反応！）',
           note: '6座配位子 EDTA は 1 分子で 1 個の金属イオンを包み込むため、常に n(金属) ＝ n(EDTA)！',
         },
       ],
@@ -223,7 +223,7 @@ export const INORGANIC_UNITS_4: readonly ChemChapterSpec[] = [
         title: '鉄・銅・銀イオンの錯イオン形成と呈色・沈殿反応の厳密判定',
         format: 'statement_judge',
         imageUrl: FIG_INORGANIC_COLOR_MAP,
-        imageCaption: '遷移金属・両性金属イオンの沈殿色と錯イオン再溶解の整理',
+        imageCaption: '金属イオンの水溶液に塩基を加える実験',
         stem: `遷移元素である鉄（$\\text{Fe}$）・銅（$\\text{Cu}$）・銀（$\\text{Ag}$）のイオンを含む水溶液の反応に関する次の問いに答えよ。`,
         subItems: [
           {

@@ -748,7 +748,7 @@ function ZoomImg({ im, env }: { im: SummaryImage; env: SummaryEnv }) {
             onTouchStart={e => e.stopPropagation()}
             onTouchEnd={e => e.stopPropagation()}
             style={{
-              position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(15,23,42,.78)', display: 'flex', flexDirection: 'column',
+              filter: 'grayscale(1)', position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(15,23,42,.78)', display: 'flex', flexDirection: 'column',
               alignItems: 'center', justifyContent: 'center', gap: 8, padding: 12, cursor: 'zoom-out',
             }}
           >
@@ -1541,7 +1541,7 @@ export function StageView({ blocks, fw = PAGE_PT }: { blocks: readonly SummaryBl
           <div
             role="dialog"
             aria-modal="true"
-            style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(15,23,42,.8)', display: 'flex', flexDirection: 'column' }}
+            style={{ filter: 'grayscale(1)', position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(15,23,42,.8)', display: 'flex', flexDirection: 'column' }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', color: '#fff', fontSize: 13 }}>
               <span>ドラッグでスクロールできます</span>

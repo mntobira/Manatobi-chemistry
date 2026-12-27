@@ -142,17 +142,21 @@ export function sanitizeNickname(raw: string, fallback = 'マナトビユーザ�
   return checkNickname(cut).ok ? cut : fallback;
 }
 
+/** アプリ自身が付ける名前。「マナトビ」は禁止語（なりすまし防止）を含むので、ここで除外する */
+const APP_NAMES: ReadonlySet<string> = new Set(['マナトビユーザー', '退会したユーザー', '対戦相手']);
+/** maskNickname が作る形（先頭1文字＋＊1〜3個）だけを素通しする */
+const MASKED_NAME = /^[^＊]＊{1,3}$/u;
+
 /**
  * 他人の名前を ★表示する直前★ に通す。
  * 送信側（resolveNickname）で弾いていても、改造クライアントは素通りできるため、
  * 表示側でも同じ判定をかけて使えない名前は伏せる（App Store 1.2 の二重の防波堤）。
  */
 export function displaySafeNickname(raw: string | null | undefined): string {
-  const name = (raw || '').trim();
+  const name = [...(raw || '').trim()].slice(0, NICKNAME_MAX).join('');
   if (!name) return '名前なし';
-  // マスク済み（山＊＊＊）や定型の名前はそのまま
-  if (/＊/.test(name) || name === '退会したユーザー' || name === '対戦相手') return [...name].slice(0, NICKNAME_MAX).join('');
-  return checkNickname([...name].slice(0, NICKNAME_MAX).join('')).ok ? [...name].slice(0, NICKNAME_MAX).join('') : '（表示できない名前）';
+  if (APP_NAMES.has(name) || MASKED_NAME.test(name)) return name;
+  return checkNickname(name).ok ? name : '（表示できない名前）';
 }
 
 /**

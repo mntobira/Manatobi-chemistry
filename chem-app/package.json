@@ -15,6 +15,9 @@
     "test:rules": "node --test tests/firestore-rules.test.mjs",
     "test:sdk": "tsx tests/firebase-sdk.emulator.ts"
   },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.0"
+  },
   "dependencies": {
     "@capacitor-community/admob": "^8.2.0",
     "@capacitor-firebase/authentication": "^8.5.2",

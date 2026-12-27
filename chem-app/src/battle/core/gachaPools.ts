@@ -6,6 +6,7 @@
  * このファイルは ITEMS を import しない（growthItems → ここ の循環を避けるため、ID だけ持つ）。
  */
 import { ADVANCED_MOCK_PRINT_IDS } from '../../data/kyotsuMockPrints';
+import { CHEM_MOCK_PDF_ROUNDS } from '../../chemistry/pdfCounts';
 import { NIJI_MOCK_PRINTS } from '../../data/nijiMockPrints';
 import { KOBE_MOCK_PRINTS } from '../../data/kobeMockPrints';
 import { OSAKA_MOCK_PRINTS } from '../../data/osakaMockPrints';
@@ -44,8 +45,8 @@ export const GACHA_POOLS: readonly GachaPoolDef[] = [
     title: '化学基礎 とびらコレクション',
     short: 'とびらコレクション',
     subject: '化学基礎',
-    lrName: '化学基礎の通し模試PDF（全4回）',
-    lrNote: '共通テスト『化学基礎』（物質の構成・化学結合・物質量・酸塩基・酸化還元・電池）の学習を彩る実験ゴーグル・白衣風フレーム・着せ替え装飾を収録。通し模試の問題冊子・マークシート・詳解PDF（全4回）はこのガチャの大当たりです。演習問題・模試のWeb受験・暗記帳は学習画面から無料で利用できます。',
+    lrName: `化学基礎の通し模試PDF（全${CHEM_MOCK_PDF_ROUNDS.basic}回）`,
+    lrNote: `共通テスト『化学基礎』（物質の構成・化学結合・物質量・酸塩基・酸化還元・電池）の学習を彩る実験ゴーグル・白衣風フレーム・着せ替え装飾を収録。通し模試の問題冊子・マークシート・詳解PDF（全${CHEM_MOCK_PDF_ROUNDS.basic}回）はこのガチャの大当たりです。演習問題・模試のWeb受験・暗記帳は学習画面から無料で利用できます。`,
     preferSubjects: ['chem_basic_matter', 'chem_basic_change'],
   },
   {
@@ -53,8 +54,8 @@ export const GACHA_POOLS: readonly GachaPoolDef[] = [
     title: '化学 がんばる実験・自習室',
     short: 'がんばる実験室',
     subject: '化学',
-    lrName: '化学の通し模試PDF（全4回）',
-    lrNote: '共通テスト〜国公立2次を見据えた『化学』（理論・無機・有機・高分子）向けの限定装備・お供・自習室ステージ背景を収録。通し模試の問題冊子・マークシート・詳解PDF（全4回）はこのガチャの大当たりです。演習問題・模試のWeb受験・構造決定ラボは学習画面から無料で利用できます。',
+    lrName: `化学の通し模試PDF（全${CHEM_MOCK_PDF_ROUNDS.advanced}回）`,
+    lrNote: `共通テスト〜国公立2次を見据えた『化学』（理論・無機・有機・高分子）向けの限定装備・お供・自習室ステージ背景を収録。通し模試の問題冊子・マークシート・詳解PDF（全${CHEM_MOCK_PDF_ROUNDS.advanced}回）はこのガチャの大当たりです。演習問題・模試のWeb受験・構造決定ラボは学習画面から無料で利用できます。`,
     preferSubjects: ['chem_theory', 'chem_inorganic', 'chem_organic', 'chem_polymer'],
   },
 ];

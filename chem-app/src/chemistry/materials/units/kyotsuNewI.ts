@@ -18,7 +18,7 @@ export const KYOTSU_NEW_I: Readonly<Record<string, readonly ChemProblemSpec[]>> 
       title: '【共通テスト型】貴ガスの性質・空気より軽い気体の判定・液体空気の分留',
       format: 'statement_judge',
       stem:
-        '貴ガス（希ガス）と空気に関する次の問いに答えよ。空気の平均分子量は 29 とし、原子量・分子量は ' +
+        '貴ガスと空気に関する次の問いに答えよ。空気の平均分子量は 29 とし、原子量・分子量は ' +
         'H₂＝2.0、He＝4.0、CH₄＝16、NH₃＝17、Ne＝20、N₂＝28、O₂＝32、H₂S＝34、HCl＝36.5、Ar＝40、CO₂＝44 とする。',
       items: [
         s(

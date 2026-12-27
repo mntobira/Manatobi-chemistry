@@ -207,7 +207,7 @@ export const POLYMER_UNITS_5: readonly ChemChapterSpec[] = [
         title: 'SBR・NBR 共重合ゴムのモル比決定と陽イオン交換樹脂カラムによる混合塩の連立定量',
         format: 'calculation',
         imageUrl: FIG_CHROMATOGRAPHY_ION_EXCHANGE,
-        imageCaption: '強酸性陽イオン交換樹脂カラムにおける価数に応じた H⁺ 放出（右図）',
+        imageCaption: '薄層クロマトグラフィー（左図）と陽イオン交換樹脂カラム（右図）',
         stem: `共重合によってつくられる合成ゴム（SBR・NBR）およびイオン交換樹脂を用いた定量分析に関する次の問い（問1〜4）に答えよ（原子量 $\\text{H}=1.0, \\text{C}=12, \\text{N}=14, \\text{Br}=80$）。`,
         subItems: [
           {

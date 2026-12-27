@@ -472,7 +472,7 @@ export const ORGANIC_UNITS_2: readonly ChemChapterSpec[] = [
         title: 'サリチル酸の合成（コルベ・シュミット法）と2大医薬品誘導体の完全識別',
         format: 'structure_synthesis',
         imageUrl: FIG_SALICYLIC_REACTION_MAP,
-        imageCaption: 'サリチル酸と2大医薬品誘導体（アセチルサリチル酸・サリチル酸メチル）の官能基・呈色・NaOH消費モルマップ',
+        imageCaption: 'サリチル酸を原料とする反応',
         stem: `ベンゼン環の隣り合う炭素原子（オルト位）にヒドロキシ基 −OH とカルボキシ基 −COOH が結合した「サリチル酸（o-ヒドロキシ安息香酸：分子式 C₇H₆O₃、分子量 138）」は、人類最古級の合成医薬品である解熱鎮痛薬と消炎鎮痛塗布薬の共通母体である。`,
         subItems: [
           {

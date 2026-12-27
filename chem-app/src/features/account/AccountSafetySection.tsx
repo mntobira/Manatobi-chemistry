@@ -12,6 +12,8 @@ import { deleteAccount } from './accountDeletion';
 import { LegalDialog, type LegalDoc } from '../legal/LegalDialog';
 import { SUPPORT_EMAIL, BUG_REPORT_FORM_URL } from '../legal/legalText';
 import { ListItem } from '../../components/ui';
+import { HelpLines } from '../safety/HelpLines';
+import { displaySafeNickname } from '../safety/nicknameFilter';
 
 export function AccountSafetySection({ onDeleted }: { onDeleted?: () => void }) {
   const [blocked, setBlocked] = useState<BlockedUser[]>(() => listBlockedUsers());
@@ -43,6 +45,7 @@ export function AccountSafetySection({ onDeleted }: { onDeleted?: () => void }) 
   return (
     <section className="ps-safety space-y-2" aria-labelledby="account-safety-title">
       <h3 id="account-safety-title" className="sr-only">安全とアカウント</h3>
+      <HelpLines />
 
       {/* C15 その他：共通の一覧（ListItem）。中身・行き先は以前と同じ */}
       <div className="mt-list">
@@ -61,7 +64,7 @@ export function AccountSafetySection({ onDeleted }: { onDeleted?: () => void }) 
           <ul className="mt-1 space-y-1">
             {blocked.map((b) => (
               <li key={b.uid} className="flex items-center gap-2 text-xs">
-                <span className="flex-1 truncate">{b.nickname || '（名前なし）'}</span>
+                <span className="flex-1 truncate">{displaySafeNickname(b.nickname)}</span>
                 <button type="button" className="min-h-[32px] px-2 text-[#2980B9] font-bold" onClick={() => unblockUser(b.uid)}>解除</button>
               </li>
             ))}

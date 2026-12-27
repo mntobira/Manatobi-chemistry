@@ -3,8 +3,9 @@
  * 1) Vite本体のOOMを防ぐため copyPublicDir: false でRollupを先に終了させる
  * 2) 生成された `dist/assets/*.js` を1ファイルずつ順番に開き、プレースホルダ差し替え＆esbuildミニファイ
  * 3) `public/` 配下の静的ファイルを `dist/` へ順番にコピーする
+ *    （解説入りの下敷き図 `-bw.png` のうち、アプリから参照していないものは配信しない）
  */
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { transformSync } from 'esbuild';
 
@@ -48,6 +49,14 @@ if (replacedTotal === 0) {
 
 const SKIP_PUBLIC_DIRS = new Set<string>();
 
+// 図の参照はビルド後のJSに文字列そのままで残る。パスを組み立てて -bw の図を指すと配信されないので注意。
+const builtCode = readdirSync(ASSETS_DIR)
+  .filter((f) => f.endsWith('.js'))
+  .map((f) => readFileSync(resolve(ASSETS_DIR, f), 'utf-8'))
+  .join('\n');
+const SOURCE_FIGURE_RE = /-bw(-sample)?\.png$/;
+let skippedSources = 0;
+
 function copyDirSequential(srcDir: string, dstDir: string, isRoot = false): number {
   mkdirSync(dstDir, { recursive: true });
   let count = 0;
@@ -58,6 +67,8 @@ function copyDirSequential(srcDir: string, dstDir: string, isRoot = false): numb
     const st = statSync(srcPath);
     if (st.isDirectory()) {
       count += copyDirSequential(srcPath, dstPath, false);
+    } else if (SOURCE_FIGURE_RE.test(name) && !builtCode.includes(`/chemistry/figures/${name}`)) {
+      skippedSources++;
     } else {
       copyFileSync(srcPath, dstPath);
       count++;
@@ -67,4 +78,10 @@ function copyDirSequential(srcDir: string, dstDir: string, isRoot = false): numb
 }
 
 const copiedFiles = copyDirSequential(PUBLIC_DIR, DIST_DIR, true);
-console.log(`[seq-step3] Injected ${replacedTotal} dataset(s), minified ${minifiedCount} JS chunks, and copied ${copiedFiles} public files sequentially.`);
+
+const missingFigures = [...new Set(builtCode.match(/\/chemistry\/figures\/[A-Za-z0-9_\-/]+\.(png|svg|webp)/g) ?? [])]
+  .filter((url) => !existsSync(join(DIST_DIR, url)));
+if (missingFigures.length > 0) {
+  throw new Error(`Figures referenced by the app are missing from dist: ${missingFigures.join(', ')}`);
+}
+console.log(`[seq-step3] Injected ${replacedTotal} dataset(s), minified ${minifiedCount} JS chunks, and copied ${copiedFiles} public files sequentially (skipped ${skippedSources} unreferenced source figures).`);

@@ -85,8 +85,8 @@ export const WAVE4_BASIC_MATTER_UNITS: readonly ChemChapterSpec[] = [
           },
           {
             url: FIG_SPECTROPHOTOMETRY_MS,
-            label: '図2 質量スペクトル',
-            caption: '図2：同位体存在比（³⁵Cl : ³⁷Cl ＝ 3 : 1）と分子の質量スペクトル',
+            label: '図2 同位体の存在比',
+            caption: '図2：吸光度の検量線と塩素の同位体の存在比',
           },
         ],
         subItems: [
@@ -195,12 +195,12 @@ export const WAVE4_BASIC_CHANGE_UNITS: readonly ChemChapterSpec[] = [
       formulas: [
         {
           label: 'ランベルト・ベールの法則',
-          expr: 'A ＝ −\\log_{10}(I / I_0) ＝ \\varepsilon c l',
+          expr: '$A = -\\log_{10}(I / I_0) = \\varepsilon c l$',
           note: 'ε：モル吸光係数、c：モル濃度 [mol/L]、l：セル光路長 [cm]',
         },
         {
           label: '段階希釈の元濃度逆算',
-          expr: '元液濃度 c_0 ＝ 測定液濃度 c_{\\text{測定}} × (V_{\\text{メスフラスコ}} / V_{\\text{ホールピペット}})',
+          expr: '元液濃度 $c_0$ ＝ 測定液濃度 $c_{\\text{測定}}$ × ($V_{\\text{メスフラスコ}}$ / $V_{\\text{ホールピペット}}$)',
           note: '※体積比の掛け忘れが失点原因 No.1！',
         },
       ],
@@ -239,7 +239,7 @@ export const WAVE4_BASIC_CHANGE_UNITS: readonly ChemChapterSpec[] = [
           {
             url: FIG_BEER_LAMBERT_CALIBRATION,
             label: '図1 検量線とセル',
-            caption: '図1：光路長 l ＝ 1.0 cm における KMnO₄ 標準溶液の検量線（A ＝ εcl）',
+            caption: '図1：光路長 l ＝ 1.0 cm における KMnO₄ 標準溶液の検量線',
           },
           {
             url: FIG_TITRATION_CURVE,
@@ -352,12 +352,12 @@ export const WAVE4_THEORY_UNITS: readonly ChemChapterSpec[] = [
       formulas: [
         {
           label: '蒸気圧判定（プリント2段階法）',
-          expr: '①全気体仮定 P_{\\text{仮}} ＝ nRT/V を計算 → ② P_{\\text{仮}} ＞ P_{\\text{飽和}} なら液体あり（圧力 ＝ P_{\\text{飽和}}）',
+          expr: '①全気体仮定 $P_{\\text{仮}}$ ＝ nRT/V を計算 → ② $P_{\\text{仮}}$ ＞ $P_{\\text{飽和}}$ なら液体あり（圧力 ＝ $P_{\\text{飽和}}$）',
           note: '※ P_仮 ≦ P_飽和 なら液体はすべて蒸発済み（そのまま P_仮 が答え）！',
         },
         {
           label: '弱酸の存在モル分率と pKa',
-          expr: '[\\ce{A-}] / [\\ce{HA}] ＝ K_a / [\\ce{H+}] ＝ 10^{\\mathrm{pH} - \\mathrm{p}K_a}',
+          expr: '$[\\ce{A-}] / [\\ce{HA}] = K_a / [\\ce{H+}] = 10^{\\mathrm{pH} - \\mathrm{p}K_a}$',
           note: 'pH ＝ pKa で 1 : 1（50%ずつ）、pH ＝ pKa ＋ 1 で [A⁻] : [HA] ＝ 10 : 1！',
         },
       ],
@@ -536,7 +536,7 @@ export const WAVE4_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
         id: 'chem_inorganic_ch26_p1',
         title: 'クロム・マンガン化合物の液性変化表とモール法（Ag₂CrO₄ 指示薬）の定量解析',
         format: 'experiment_inquiry',
-        stem: `遷移元素であるクロム $\\ce{Cr}$ およびマンガン $\\ce{Mn}$ のオキソ酸イオンについて、液性や加える試薬を変えた実験 A〜D の結果を表1にまとめた。また図1（クロム酸平衡モデル）および図2（分光検量線モデル）を参照し、問1〜問3に答えよ。`,
+        stem: `遷移元素であるクロム $\\ce{Cr}$ およびマンガン $\\ce{Mn}$ のオキソ酸イオンについて、液性や加える試薬を変えた実験 A〜D の結果を表1にまとめた。また図1（Cr・Mn を含むイオン）および図2（吸光度の検量線）を参照し、問1〜問3に答えよ。`,
         dataTable: {
           caption: '表1　クロム・マンガン水溶液の反応実験 A〜D',
           headers: ['実験', '出発水溶液（色）', '加えた試薬・操作', '観察された変化'],
@@ -550,13 +550,13 @@ export const WAVE4_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
         figures: [
           {
             url: FIG_CHROMATE_PERMANGANATE,
-            label: '図1 クロム酸平衡と MnO₄⁻ の還元',
-            caption: '図1：CrO₄²⁻（黄）⇄ Cr₂O₇²⁻（赤橙）の液性による平衡、Ag₂CrO₄ の沈殿、MnO₄⁻ の液性別還元生成物',
+            label: '図1 Cr・Mn を含むイオン',
+            caption: '図1：クロムとマンガンを含むイオンの反応',
           },
           {
             url: FIG_BEER_LAMBERT_CALIBRATION,
             label: '図2 吸光定量モデル',
-            caption: '図2：着色遷移金属イオンの吸光度検量線の原理',
+            caption: '図2：吸光度の検量線',
           },
         ],
         subItems: [
@@ -664,7 +664,7 @@ export const WAVE4_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
       formulas: [
         {
           label: 'アセチル化の式量増分（プリント即算法）',
-          expr: '\\Delta M ＝ \\ce{COCH3}(43) − \\ce{H}(1) ＝ +42',
+          expr: '$\\Delta M = \\ce{COCH3}(43) - \\ce{H}(1) = +42$',
           note: 'サリチル酸(138) → アスピリン(180)、アニリン(93) → アセトアニリド(135)！',
         },
         {
@@ -693,7 +693,7 @@ export const WAVE4_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
         id: 'chem_organic_ch24_p1',
         title: '芳香族医薬品の試薬判定マトリックス・分液抽出と多段階合成収率',
         format: 'structure_synthesis',
-        stem: `芳香族化合物 P〜S（アセチルサリチル酸、サリチル酸メチル、アセトアニリド、アニリンのいずれか）をジエチルエーテルに溶かし、分液ロート操作および呈色・発泡試験を行った結果を表1にまとめた。また図1（サリチル酸誘導体の反応マップ）および図2（分液抽出フロー）を参照し、問1〜問3に答えよ（原子量 $\\mathrm{H}=1.0,\\,\\mathrm{C}=12,\\,\\mathrm{N}=14,\\,\\mathrm{O}=16$）。`,
+        stem: `芳香族化合物 P〜S（アセチルサリチル酸、サリチル酸メチル、アセトアニリド、アニリンのいずれか）をジエチルエーテルに溶かし、分液ロート操作および呈色・発泡試験を行った結果を表1にまとめた。また図1（サリチル酸を原料とする反応）および図2（分液抽出フロー）を参照し、問1〜問3に答えよ（原子量 $\\mathrm{H}=1.0,\\,\\mathrm{C}=12,\\,\\mathrm{N}=14,\\,\\mathrm{O}=16$）。`,
         dataTable: {
           caption: '表1　化合物 P〜S の試薬反応と抽出挙動',
           headers: ['化合物', '希塩酸で水層へ移るか', 'NaHCO₃ aq で発泡し水層へ移るか', 'FeCl₃ aq 呈色', 'さらし粉水溶液呈色'],
@@ -708,7 +708,7 @@ export const WAVE4_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
           {
             url: FIG_SALICYLIC_REACTION_MAP,
             label: '図1 サリチル酸誘導体',
-            caption: '図1：サリチル酸からアスピリン・サリチル酸メチルへの誘導と性質比較',
+            caption: '図1：サリチル酸を原料とする反応',
           },
           {
             url: FIG_ORGANIC_EXTRACTION,
@@ -721,7 +721,7 @@ export const WAVE4_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
             id: 'chem_organic_ch24_p1_q1',
             label: '問1',
             difficulty: 'kyotsu_standard',
-            prompt: '表1および図1・図2から判断される化合物 P〜S の名称の組合せとして正しいものを①〜④から1つ選べ。',
+            prompt: '表1の結果から判断される化合物 P〜S の名称の組合せとして正しいものを①〜④から1つ選べ。',
             choices: [
               'P：アセチルサリチル酸 ／ Q：サリチル酸メチル ／ R：アニリン ／ S：アセトアニリド',
               'P：サリチル酸メチル ／ Q：アセチルサリチル酸 ／ R：アニリン ／ S：アセトアニリド',
@@ -823,7 +823,7 @@ export const WAVE4_POLYMER_UNITS: readonly ChemChapterSpec[] = [
       formulas: [
         {
           label: 'ミカエリス・メンテンの式と Km の定義',
-          expr: 'v ＝ \\dfrac{V_{\\max}[\\mathrm{S}]}{K_m + [\\mathrm{S}]} \\quad（v ＝ \\tfrac{1}{2}V_{\\max} \\text{ のとき } [\\mathrm{S}] ＝ K_m）',
+          expr: '$v = \\dfrac{V_{\\max}[\\mathrm{S}]}{K_m + [\\mathrm{S}]}$　（$v = \\tfrac{1}{2}V_{\\max}$ のとき $[\\mathrm{S}] = K_m$）',
           note: 'Km が小さいほど酵素と基質 ES 複合体の親和性が高い！',
         },
         {
@@ -864,8 +864,8 @@ export const WAVE4_POLYMER_UNITS: readonly ChemChapterSpec[] = [
         figures: [
           {
             url: FIG_MICHAELIS_INHIBITION,
-            label: '図1 基質濃度と阻害様式',
-            caption: '図1：阻害剤なし（ア）・競争的阻害（イ）・非競争的阻害（ウ）の反応速度曲線',
+            label: '図1 基質濃度と反応速度',
+            caption: '図1：基質濃度と反応速度（曲線ア〜ウ）',
           },
           {
             url: FIG_ENZYME_TEMP_PH,

@@ -19,7 +19,7 @@ export const THEORY_UNITS_6: readonly ChemChapterSpec[] = [
       formulas: [
         {
           label: '一次反応（v ＝ k[A]）の濃度減衰と一定半減期',
-          expr: '[A]_t = [A]_0 × (1/2)^(t / t_{1/2}) ,   t_{1/2} = (ln 2) / k ≈ 0.693 / k  (初濃度に無関係！)',
+          expr: '$[\\mathrm{A}]_t = [\\mathrm{A}]_0 \\times (1/2)^{t / t_{1/2}}$ ,　$t_{1/2} = (\\ln 2) / k \\approx 0.693 / k$　(初濃度に無関係！)',
           note: '例：1.0→0.5 mol/L に 10分かかる一次反応なら、0.5→0.25 mol/L にも必ず 10分かかる！',
         },
         {

@@ -345,7 +345,7 @@ export function BattleLobby({
           )}
         </div>
       </section>
-      {opponent && <OpponentCard uid={opponentUid} nickname={opponent.nickname} photoURL={opponent.photoURL} rating={opponent.rating} mask={!room.joinCode} />}
+      {opponent && <OpponentCard uid={opponentUid} nickname={opponent.nickname} rating={opponent.rating} mask={!room.joinCode} />}
 
       {room.rules.note && (
         <p className="mt-4 text-center text-xs font-bold leading-relaxed" style={{ color: AMBER }}>

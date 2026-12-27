@@ -77,6 +77,7 @@ import {
   query,
   runTransaction,
   serverTimestamp,
+  setDoc,
   where,
   type Timestamp,
 } from '../../utils/firestoreMetered';
@@ -144,7 +145,7 @@ export async function applyRatingResult(
 
   const ref = doc(db, COL_RANKING, user.uid);
   const nickname = resolveNickname();
-  const photoURL = user.photoURL || '';
+  const photoURL = ''; // ランキングは誰でも読めるので顔写真は載せない
 
   try {
     return await runTransaction(db, async (tx) => {
@@ -201,14 +202,18 @@ export async function ensureBattleRankingEntry(): Promise<void> {
   const ref = doc(db, COL_RANKING, user.uid);
   try {
     const snap = await getDoc(ref);
-    if (snap.exists()) return;
+    if (snap.exists()) {
+      // 以前に載せた顔写真が残っていれば消す
+      if (snap.data()?.photoURL) await setDoc(ref, { photoURL: '', updatedAt: serverTimestamp() }, { merge: true });
+      return;
+    }
     await runTransaction(db, async (tx) => {
       const again = await tx.get(ref);
       if (again.exists()) return;
       tx.set(ref, {
         uid: user.uid,
         nickname: resolveNickname(),
-        photoURL: user.photoURL || '',
+        photoURL: '',
         rating: RATING_INITIAL,
         wins: 0,
         losses: 0,

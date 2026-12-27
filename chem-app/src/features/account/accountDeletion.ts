@@ -3,7 +3,7 @@
  * UI は AccountSafetySection.tsx。
  *
  * ★今の firestore.rules で本人が消せるもの★
- *   study_progress / user_data / battle_queue / class_members + study_access（退出）/
+ *   study_progress / user_data / battle_queue / class_members + study_access（退出）/ answer_reasons /
  *   friends（双方向）/ friend_requests / friend_profiles / friend_codes / battle_history /
  *   public_study_profiles / クラン在籍（manaClan 関数の leave）
  * ★ルールで削除禁止のため残るもの★
@@ -14,6 +14,7 @@ import { deleteUser, type User } from 'firebase/auth';
 import { db } from '../../firebase';
 import { collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, where } from '../../utils/firestoreMetered';
 import { fetchMyMemberships, leaveClassroom } from '../../utils/classroom';
+import { ANSWER_REASONS_COLLECTION } from '../../utils/classAssignments';
 import { STUDY_PROGRESS_COLLECTION } from '../../utils/studySync';
 import { USER_DATA_COLLECTION } from '../../utils/userDataSync';
 import { submitFeedback } from '../../utils/feedback';
@@ -40,6 +41,12 @@ export async function deleteMyCloudData(uid: string): Promise<void> {
   await quiet(deleteAllMyPosts(uid));
   await quiet(clanCall('leave'));
 
+  // 課題の解答理由（本人の文章が入るので、クラスを抜けたあとに残さない）
+  try {
+    const reasons = await getDocs(query(collection(db, ANSWER_REASONS_COLLECTION), where('uid', '==', uid)));
+    for (const r of reasons.docs) await quiet(deleteDoc(r.ref));
+  } catch (error) { reportError('account.delete.answerReasons', error); }
+
   try {
     for (const m of await fetchMyMemberships()) await quiet(leaveClassroom(m.classId));
   } catch (error) { reportError('account.delete.classrooms', error); }
@@ -61,13 +68,19 @@ export async function deleteMyCloudData(uid: string): Promise<void> {
 
   try {
     const profile = await getDoc(doc(db, 'friend_profiles', uid));
-    const code = (profile.data() as { friendCode?: string } | undefined)?.friendCode;
-    if (code) await quiet(deleteDoc(doc(db, 'friend_codes', code)));
+    const data = profile.data() as { friendCode?: string; secureCode?: string; retiredCode?: string } | undefined;
+    for (const code of new Set([data?.friendCode, data?.secureCode, data?.retiredCode])) {
+      if (code) await quiet(deleteDoc(doc(db, 'friend_codes', code)));
+    }
   } catch (error) { reportError('account.delete.friendCode', error); }
   await quiet(deleteDoc(doc(db, 'friend_profiles', uid)));
 
   // ランキングは削除できない（ルール）ので、名前とアイコンを外して個人が分からないようにする
   const ANON = '退会したユーザー';
+  try {
+    const rating = doc(db, 'battle_ranking', uid);
+    if ((await getDoc(rating)).exists()) await quiet(setDoc(rating, { nickname: ANON, photoURL: '', updatedAt: serverTimestamp() }, { merge: true }));
+  } catch (error) { reportError('account.delete.battleRanking', error); }
   await quiet(setDoc(doc(db, 'leaderboard_total', uid), { nickname: ANON, photoURL: '', updatedAt: serverTimestamp() }, { merge: true }));
   try {
     const rows = await getDocs(query(collection(db, 'leaderboard_chapter'), where('uid', '==', uid)));

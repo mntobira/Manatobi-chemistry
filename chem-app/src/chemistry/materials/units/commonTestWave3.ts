@@ -81,7 +81,7 @@ export const WAVE3_BASIC_MATTER_UNITS: readonly ChemChapterSpec[] = [
           {
             url: FIG_CRYSTAL_LATTICES,
             label: '図1 結晶格子',
-            caption: '図1：金属結晶およびイオン結晶の単位格子モデル',
+            caption: '図1：金属結晶の単位格子（体心立方・面心立方）',
           },
           {
             url: FIG_IONIZATION_ENERGY,
@@ -634,7 +634,7 @@ export const WAVE3_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
           {
             url: FIG_CU_ELECTROREFINING,
             label: '図2 電解精錬・電解槽',
-            caption: '図2：粗銅の電解精錬装置（陽極：粗銅、陰極：純銅、陽極泥）',
+            caption: '図2：銅の電解精錬の装置',
           },
         ],
         subItems: [
@@ -799,7 +799,7 @@ export const WAVE3_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
         id: 'chem_organic_ch23_p1',
         title: '分子式 C₈H₈O₂ の芳香族化合物 A〜D の反応マトリックス・抽出・構造決定',
         format: 'structure_synthesis',
-        stem: `分子式がいずれも $\\ce{C8H8O2}$ で表される芳香族化合物 A〜D（すべてベンゼン環を1個もつ）について、各種試薬との反応および $\\ce{NaOH}$ 水溶液と加熱したときの反応物質量を調べ、表1にまとめた。また図1（芳香族抽出フロー）および図2（構造決定反応マップ）を参照し、問1〜問4に答えよ。（$\\ce{H}=1.0, \\ce{C}=12, \\ce{O}=16$）`,
+        stem: `分子式がいずれも $\\ce{C8H8O2}$ で表される芳香族化合物 A〜D（すべてベンゼン環を1個もつ）について、各種試薬との反応および $\\ce{NaOH}$ 水溶液と加熱したときの反応物質量を調べ、表1にまとめた。また図1（芳香族抽出フロー）および図2（構造決定の流れ）を参照し、問1〜問4に答えよ。（$\\ce{H}=1.0, \\ce{C}=12, \\ce{O}=16$）`,
         dataTable: {
           caption: '表1　化合物 A〜D（C₈H₈O₂）の実験結果マトリックス',
           headers: ['化合物', 'NaHCO₃ aq', 'アンモニア性硝酸銀 aq', '1mol と反応する NaOH 量', '追加実験の手がかり'],
@@ -818,8 +818,8 @@ export const WAVE3_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
           },
           {
             url: FIG_ORGANIC_STRUCTURE_PUZZLE,
-            label: '図2 構造決定マップ',
-            caption: '図2：加水分解・酸化段階・呈色反応による芳香族構造決定ルート',
+            label: '図2 構造決定の流れ',
+            caption: '図2：有機化合物の構造を決める流れ',
           },
         ],
         subItems: [

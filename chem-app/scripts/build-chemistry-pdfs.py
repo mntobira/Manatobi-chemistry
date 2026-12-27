@@ -1,16 +1,19 @@
 """Offline PDF generator for Manatobi Chemistry (化学基礎・化学):
-1) 8 Common Test Full Mock Exam Booklets (basic 1-4, adv 1-4):
+1) 20 Common Test Full Mock Exam Booklets (basic 1-10, adv 1-10):
    - _questions.pdf : Authentic Common Test Cover + Problem Booklet (SVG figures, data tables, dialogues, atomic weights)
    - _answers.pdf   : Landscape A4 Optical-style Mark Sheet (katakana ア〜ト slots + oval ①〜⑥ + self-scoring box)
    - _explanations.pdf : Answer Summary Table + Full Step-by-Step Explanations & Distractor Diagnosis
    - .pdf           : Combined all-in-one print pack
-2) 6 Course Complete Summary Sheet Compendiums (全114単元の1ページまとめプリント総集編 PDF)
+2) 6 Course Complete Summary Sheet Compendiums (全単元の1ページまとめプリント総集編 PDF)
 3) 1 Master 37-Year Center Exam (1990-2020) & Common Test (2021-2026) Analysis & Trap Bible PDF
 4) Generates src/chemistry/chemistryPdfCatalog.generated.ts with exact page counts and KB sizes.
 """
 from __future__ import annotations
 
+# Every printable is black and white, like the real exam booklet: use gray values only.
+
 import base64
+import functools
 import io
 import json
 import math
@@ -19,20 +22,25 @@ import urllib.parse
 from html import escape
 from pathlib import Path
 
+import chem_tex
 import pymupdf
 from PIL import Image as PILImage
+from PIL import ImageOps
 from reportlab import rl_config
 
 rl_config.invariant = True
+rl_config.useA85 = 0  # binary streams: every PDF is ~20% smaller
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 from reportlab.platypus import (
+    Flowable,
     Image as RLImage,
     KeepTogether,
     PageBreak,
@@ -94,20 +102,46 @@ SUB_MAP = str.maketrans("₀₁₂₃₄₅₆₇₈₉₊₋", "0123456789+-")
 SUP_MAP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "0123456789+-")
 
 
+TEX_TAGS = {
+    chem_tex.SUB_ON: '<sub rise="1.8" size="70%">',  # <sub> lowers by `rise`; "-1.8" would drop a full line.
+    chem_tex.SUB_OFF: "</sub>",
+    chem_tex.SUP_ON: '<super rise="3.2" size="70%">',
+    chem_tex.SUP_OFF: "</super>",
+    chem_tex.BOLD_ON: '<font name="ChemSerifBold">',
+    chem_tex.BOLD_OFF: "</font>",
+    chem_tex.OVER_ON: '<u offset="0.86*F" width="0.05*F">',  # an underline lifted above the letters
+    chem_tex.OVER_OFF: "</u>",
+}
+# Letter scripts that the bundled fonts lack: draw the normal letter, raised or lowered.
+LETTER_SCRIPTS = str.maketrans({
+    **{c: chem_tex.SUB_ON + a + chem_tex.SUB_OFF for c, a in zip("ₐₓₙᵧ", "axny")},
+    **{c: chem_tex.SUP_ON + a + chem_tex.SUP_OFF for c, a in zip("ⁿᵃᵇᴬᴮ", "nabAB")},
+})
+FONT_NAMES = ("ChemSerif", "ChemSerifBold", "ChemSansBold")
+
+
+@functools.lru_cache(maxsize=None)
+def glyph_markup(ch: str) -> str:
+    """Escape one character; if a bundled font lacks it, pin a font that has it (never print a blank)."""
+    have = [f for f in FONT_NAMES if ord(ch) in pdfmetrics.getFont(f).face.charToGlyph]
+    if len(have) == len(FONT_NAMES) or ch.isspace():
+        return escape(ch)
+    if not have:
+        raise ValueError(f"no bundled font has U+{ord(ch):04X} {ch!r}")
+    return f'<font name="{have[0]}">{escape(ch)}</font>'
+
+
+ASCII_SIGNS = (("<=>", "⇔"), ("<->", "⇔"), ("->", "→"), ("=>", "⇒"), ("<=", "≦"), (">=", "≧"), (" << ", " ≪ "), (" >> ", " ≫ "))
+
+
 def chem_markup(raw: str, bold_head: bool = False) -> str:
-    """Convert Unicode subscripts/superscripts & newlines to ReportLab XML markup for crisp textbook typesetting."""
+    """Convert TeX, Unicode sub/superscripts, **bold** and newlines to ReportLab XML markup."""
     if not raw:
         return ""
-    s = str(raw)
-    # Normalize rare symbols (e.g. U+2212 '−' minus, U+21CC '⇌') so every font renders clean glyphs
-    s = (
-        s.replace("−", "-")
-        .replace("⇄", "⇔")
-        .replace("⇌", "⇔")
-        .replace("⇒", "→")
-        .replace("≪", "&lt;&lt;")
-        .replace("≫", "&gt;&gt;")
-    )
+    # U+2212 minus prints as a hyphen; U+21CC is missing from one font, U+21C4 is in all of them.
+    s = chem_tex.convert(str(raw)).replace("−", "-").replace("⇌", "⇄").translate(LETTER_SCRIPTS)
+    for typed, sign in ASCII_SIGNS:
+        s = s.replace(typed, sign)
     out: list[str] = []
     i = 0
     n = len(s)
@@ -118,7 +152,7 @@ def chem_markup(raw: str, bold_head: bool = False) -> str:
             while j < n and s[j] in "₀₁₂₃₄₅₆₇₈₉₊₋":
                 j += 1
             sub_txt = escape(s[i:j].translate(SUB_MAP))
-            out.append(f'<sub rise="-1.8" size="70%">{sub_txt}</sub>')
+            out.append(f'<sub rise="1.8" size="70%">{sub_txt}</sub>')
             i = j
         elif ch in "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻":
             j = i
@@ -127,11 +161,8 @@ def chem_markup(raw: str, bold_head: bool = False) -> str:
             sup_txt = escape(s[i:j].translate(SUP_MAP))
             out.append(f'<super rise="3.2" size="70%">{sup_txt}</super>')
             i = j
-        elif ch == "\n":
-            out.append("<br/>")
-            i += 1
         else:
-            out.append(escape(ch))
+            out.append("<br/>" if ch == "\n" else TEX_TAGS.get(ch) or glyph_markup(ch))
             i += 1
     res = "".join(out)
     # Highlight katakana mark boxes like ［ ア ］ or [ア]
@@ -151,7 +182,7 @@ STYLES = {
         fontName="ChemSansBold",
         fontSize=10.8,
         leading=15,
-        textColor=colors.HexColor("#111827"),
+        textColor=colors.HexColor("#080808"),
         wordWrap="CJK",
     ),
     "daimon_right": ParagraphStyle(
@@ -160,7 +191,7 @@ STYLES = {
         fontSize=9.2,
         leading=14,
         alignment=2,
-        textColor=colors.HexColor("#1f2937"),
+        textColor=colors.HexColor("#0e0e0e"),
         wordWrap="CJK",
     ),
     "lead": ParagraphStyle(
@@ -200,7 +231,7 @@ STYLES = {
         alignment=1,
         spaceBefore=2,
         spaceAfter=5,
-        textColor=colors.HexColor("#1e293b"),
+        textColor=colors.HexColor("#0e0e0e"),
         wordWrap="CJK",
     ),
     "tbl_head": ParagraphStyle(
@@ -208,7 +239,7 @@ STYLES = {
         fontName="ChemSansBold",
         fontSize=8.4,
         leading=12.2,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.HexColor("#080808"),
         wordWrap="CJK",
     ),
     "tbl_cell": ParagraphStyle(
@@ -224,7 +255,7 @@ STYLES = {
         fontName="ChemSansBold",
         fontSize=8.5,
         leading=13.0,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.HexColor("#080808"),
         wordWrap="CJK",
     ),
     "dlg_text": ParagraphStyle(
@@ -240,7 +271,7 @@ STYLES = {
         fontName="ChemSansBold",
         fontSize=10.0,
         leading=14.5,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.HexColor("#080808"),
         wordWrap="CJK",
     ),
     "exp_body": ParagraphStyle(
@@ -249,7 +280,7 @@ STYLES = {
         fontSize=9.0,
         leading=14.4,
         spaceAfter=3,
-        textColor=colors.HexColor("#111827"),
+        textColor=colors.HexColor("#080808"),
         wordWrap="CJK",
     ),
     "exp_step": ParagraphStyle(
@@ -260,7 +291,7 @@ STYLES = {
         leftIndent=12,
         firstLineIndent=-12,
         spaceAfter=2,
-        textColor=colors.HexColor("#0f5132"),
+        textColor=colors.HexColor("#171717"),
         wordWrap="CJK",
     ),
     "exp_reason": ParagraphStyle(
@@ -271,7 +302,7 @@ STYLES = {
         leftIndent=14,
         firstLineIndent=-14,
         spaceAfter=1.5,
-        textColor=colors.HexColor("#334155"),
+        textColor=colors.HexColor("#161616"),
         wordWrap="CJK",
     ),
     "sum_title": ParagraphStyle(
@@ -279,7 +310,7 @@ STYLES = {
         fontName="ChemSansBold",
         fontSize=13.0,
         leading=18.0,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.HexColor("#080808"),
         wordWrap="CJK",
     ),
     "sum_sub": ParagraphStyle(
@@ -287,10 +318,38 @@ STYLES = {
         fontName="ChemSansBold",
         fontSize=9.4,
         leading=14.2,
-        textColor=colors.HexColor("#1e3a5f"),
+        textColor=colors.HexColor("#131313"),
         wordWrap="CJK",
     ),
 }
+
+
+class IfRoom(Flowable):
+    """ページに余白が残っているときだけ描く（メモ欄だけのページを作らない）。"""
+
+    def __init__(self, inner: Flowable):
+        super().__init__()
+        self.inner = inner
+        self.hAlign = getattr(inner, "hAlign", "LEFT")
+        self.fits = False
+
+    def wrap(self, avail_w, avail_h):
+        w, h = self.inner.wrap(avail_w, avail_h)
+        self.fits = h <= avail_h
+        return (w, h) if self.fits else (0, 0)
+
+    def draw(self):
+        if self.fits:
+            self.inner.drawOn(self.canv, 0, 0)
+
+
+def title_band(left: Paragraph, right: str, style: list) -> Table:
+    """見出し帯。右の注記は1行に収まる幅を取り、残りを題名に使う。"""
+    note = Paragraph(right, STYLES["daimon_right"])
+    note_w = stringWidth(right, note.style.fontName, note.style.fontSize) + 18
+    band = Table([[left, note]], colWidths=[BODY_W - note_w, note_w])
+    band.setStyle(TableStyle(style))
+    return band
 
 
 def P(text: str, style_key: str = "stem") -> Paragraph:
@@ -321,7 +380,7 @@ def rasterize_svg_data_uri(data_uri: str, target_dpi: int = 180) -> tuple[bytes,
 
     with pymupdf.open(stream=svg_bytes, filetype="svg") as doc:
         page = doc[0]
-        pix = page.get_pixmap(dpi=target_dpi, alpha=False)
+        pix = page.get_pixmap(dpi=target_dpi, alpha=False, colorspace=pymupdf.csGRAY)
         png_bytes = pix.tobytes("png")
         res = (png_bytes, pix.width, pix.height)
         _SVG_CACHE[data_uri] = res
@@ -331,21 +390,25 @@ def rasterize_svg_data_uri(data_uri: str, target_dpi: int = 180) -> tuple[bytes,
 _STATIC_CACHE: dict[str, tuple[bytes, int, int]] = {}
 
 
-def load_static_figure(url: str, max_px: int = 1600) -> tuple[bytes, int, int] | None:
+def load_static_figure(url: str, max_px: int = 1400) -> tuple[bytes, int, int] | None:
     """Load `/chemistry/figures/*.png` (public/ 配下の静的画像) をPDF用に縮小して返す。"""
     if not url or url.startswith("data:") or not url.startswith("/"):
         return None
     if url in _STATIC_CACHE:
         return _STATIC_CACHE[url]
-    path = Path(__file__).resolve().parent.parent / "public" / url.lstrip("/")
+    path = PUBLIC / url.lstrip("/")
     if not path.exists():
         return None
-    from PIL import Image as PILImage
-
     with PILImage.open(path) as im:
-        im = im.convert("RGB")
+        im = im.convert("L")
+        # Trim the white margin so the drawing itself prints as large as possible.
+        box = ImageOps.invert(im).point(lambda p: 255 if p > 12 else 0).getbbox()
+        if box:
+            im = im.crop((max(0, box[0] - 16), max(0, box[1] - 16), min(im.width, box[2] + 16), min(im.height, box[3] + 16)))
         if im.width > max_px:
             im = im.resize((max_px, round(im.height * max_px / im.width)), PILImage.LANCZOS)
+        # 16 gray levels look the same on a monochrome printout and compress to less than half of JPEG.
+        im = im.point(lambda p: (p + 8) // 17 * 17)
         buf = io.BytesIO()
         im.save(buf, "PNG", optimize=True)
         res = (buf.getvalue(), im.width, im.height)
@@ -436,7 +499,7 @@ def build_mock_cover_pdf(path: Path, exam: dict) -> None:
     # Precautions Box (注意事項)
     box_top = 224
     box_h = 148
-    c.setFillColor(colors.HexColor("#f8fafc"))
+    c.setFillColor(colors.HexColor("#fafafa"))
     c.setLineWidth(0.7)
     c.rect(52, H - box_top - box_h, W - 104, box_h, stroke=1, fill=1)
     c.setFillColor(colors.black)
@@ -459,7 +522,7 @@ def build_mock_cover_pdf(path: Path, exam: dict) -> None:
     # Atomic weights & Physical Constants Box (原子量・気体定数・ファラデー定数)
     const_top = box_top + box_h + 12
     const_h = 68
-    c.setFillColor(colors.HexColor("#fffbeb"))
+    c.setFillColor(colors.HexColor("#fbfbfb"))
     c.setLineWidth(0.8)
     c.rect(52, H - const_top - const_h, W - 104, const_h, stroke=1, fill=1)
     c.setFillColor(colors.black)
@@ -488,7 +551,7 @@ def build_mock_cover_pdf(path: Path, exam: dict) -> None:
         s_first = KATAKANA_SLOTS[slot_cursor]
         s_last = KATAKANA_SLOTS[min(slot_cursor + cnt - 1, len(KATAKANA_SLOTS) - 1)]
         slot_cursor += cnt
-        clean_title = re.sub(r"（配点\s*\d+点）", "", sec["title"]).strip()
+        clean_title = re.sub(r"（配点\s*\d+点）|［\d+点］", "", sec["title"]).strip()
         table_rows.append([
             Paragraph(f'<font name="ChemSansBold">{escape(sec["daimonLabel"])}</font>', STYLES["tbl_cell"]),
             Paragraph(chem_markup(clean_title), STYLES["tbl_cell"]),
@@ -501,8 +564,8 @@ def build_mock_cover_pdf(path: Path, exam: dict) -> None:
     col_w = [44, BODY_W - 266, 66, 48, 42, 66]
     t = Table(table_rows, colWidths=col_w)
     t.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e2e8f0")),
-        ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#334155")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e7e7e7")),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#161616")),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("LEFTPADDING", (0, 0), (-1, -1), 5),
         ("RIGHTPADDING", (0, 0), (-1, -1), 5),
@@ -514,7 +577,7 @@ def build_mock_cover_pdf(path: Path, exam: dict) -> None:
 
     # Candidate Name / Score Footer Box
     rec_y = 66
-    c.setFillColor(colors.HexColor("#f8fafc"))
+    c.setFillColor(colors.HexColor("#fafafa"))
     c.setLineWidth(0.6)
     c.rect(52, rec_y, W - 104, 46, stroke=1, fill=1)
     c.setFillColor(colors.black)
@@ -549,44 +612,44 @@ def build_mock_questions_pdf(path: Path, exam: dict) -> int:
 
         sec_pts = sum(it["points"] for it in sec["items"])
         rec_min = sec.get("recommendedMinutes", 12)
-        clean_title = re.sub(r"（配点\s*\d+点）", "", sec["title"]).strip()
+        clean_title = re.sub(r"（配点\s*\d+点）|［\d+点］", "", sec["title"]).strip()
 
         # Daimon Header Band
-        bar = Table(
-            [[
-                Paragraph(f"{escape(sec['daimonLabel'])}　{chem_markup(clean_title)}", STYLES["daimon_bar"]),
-                Paragraph(f"（必答・配点 {sec_pts}点 ／ 目安 {rec_min}分）", STYLES["daimon_right"]),
-            ]],
-            colWidths=[BODY_W * 0.70, BODY_W * 0.30],
-        )
-        bar.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#e2e8f0")),
+        bar = title_band(
+            Paragraph(f"{escape(sec['daimonLabel'])}　{chem_markup(clean_title)}", STYLES["daimon_bar"]),
+            f"（必答・配点 {sec_pts}点 ／ 目安 {rec_min}分）",
+            [
+            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#e7e7e7")),
             ("BOX", (0, 0), (-1, -1), 0.9, colors.black),
-            ("LINEBEFORE", (0, 0), (0, 0), 4.0, colors.HexColor("#0f172a")),
+            ("LINEBEFORE", (0, 0), (0, 0), 4.0, colors.HexColor("#080808")),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
             ("LEFTPADDING", (0, 0), (-1, -1), 8),
             ("RIGHTPADDING", (0, 0), (-1, -1), 8),
             ("TOPPADDING", (0, 0), (-1, -1), 5),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-        ]))
+        ])
         story.append(bar)
         story.append(Spacer(1, 6))
 
         if sec.get("leadText"):
             story.append(P(sec["leadText"], "lead"))
 
-        if sec.get("imageUrl"):
-            img = make_rl_image(sec["imageUrl"], max_w=BODY_W * 0.86, max_h=148)
-            if img:
-                fig_parts = [img]
-                if sec.get("imageCaption"):
-                    fig_parts.append(P(sec["imageCaption"], "caption"))
-                story.append(KeepTogether(fig_parts))
+        single = {"url": sec.get("imageUrl"), "caption": sec.get("imageCaption")}
+        for fig in sec.get("figures") or ([single] if single["url"] else []):
+            img = make_rl_image(fig["url"], max_w=BODY_W * 0.9, max_h=212)
+            if not img:
+                raise ValueError(f"{exam['id']}: figure not found: {fig['url'][:80]}")
+            fig_parts = [img]
+            caption = fig.get("caption") or fig.get("label")
+            if caption:
+                fig_parts.append(P(caption, "caption"))
+            story.append(KeepTogether(fig_parts))
 
         if sec.get("dataTable"):
             dt = sec["dataTable"]
             if dt.get("caption"):
-                story.append(P(dt["caption"], "caption"))
+                # 画面操作の案内（タップ）は紙には出さない
+                story.append(P(re.sub(r"（[^（）]*タップ[^（）]*）", "", dt["caption"]), "caption"))
             ncols = max(len(dt["headers"]), 1)
             cw = [BODY_W / ncols] * ncols
             t_rows = [[P(h, "tbl_head") for h in dt["headers"]]]
@@ -594,8 +657,8 @@ def build_mock_questions_pdf(path: Path, exam: dict) -> int:
                 t_rows.append([P(cell, "tbl_cell") for cell in r])
             tbl = Table(t_rows, colWidths=cw)
             tbl.setStyle(TableStyle([
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f1f5f9")),
-                ("GRID", (0, 0), (-1, -1), 0.45, colors.HexColor("#475569")),
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f4f4f4")),
+                ("GRID", (0, 0), (-1, -1), 0.45, colors.HexColor("#1d1d1d")),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 5),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 5),
@@ -613,9 +676,9 @@ def build_mock_questions_pdf(path: Path, exam: dict) -> int:
                 ])
             dlg_tbl = Table(dlg_rows, colWidths=[58, BODY_W - 58])
             dlg_tbl.setStyle(TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f8fafc")),
-                ("BOX", (0, 0), (-1, -1), 0.55, colors.HexColor("#334155")),
-                ("INNERGRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#cbd5e1")),
+                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fafafa")),
+                ("BOX", (0, 0), (-1, -1), 0.55, colors.HexColor("#161616")),
+                ("INNERGRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#d4d4d4")),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 6),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 6),
@@ -666,18 +729,18 @@ def build_mock_questions_pdf(path: Path, exam: dict) -> int:
         memo_tbl = Table(
             [[Paragraph(
                 '<font name="ChemSansBold">【計算・構造式メモ余白】</font>　化学反応式の係数・mol収支・選択肢消去（① ② ③ ④）のメモ欄',
-                ParagraphStyle("memo_p", fontName="ChemSerif", fontSize=7.8, leading=11.5, textColor=colors.HexColor("#64748b")),
+                ParagraphStyle("memo_p", fontName="ChemSerif", fontSize=7.8, leading=11.5, textColor=colors.HexColor("#282828")),
             )]],
             colWidths=[BODY_W],
             rowHeights=[42],
         )
         memo_tbl.setStyle(TableStyle([
-            ("BOX", (0, 0), (-1, -1), 0.45, colors.HexColor("#94a3b8")),
+            ("BOX", (0, 0), (-1, -1), 0.45, colors.HexColor("#a1a1a1")),
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 6),
             ("TOPPADDING", (0, 0), (-1, -1), 4),
         ]))
-        story.append(memo_tbl)
+        story.append(IfRoom(memo_tbl))
 
     def draw_booklet_chrome(c: canvas.Canvas, doc) -> None:
         c.saveState()
@@ -686,7 +749,7 @@ def build_mock_questions_pdf(path: Path, exam: dict) -> int:
         c.line(LEFT_M, H - 34, W - RIGHT_M, H - 34)
         c.line(LEFT_M, 34, W - RIGHT_M, 34)
         c.setFont("ChemSansBold", 8.2)
-        c.drawString(LEFT_M, H - 26, f"まなとび共通テスト実戦模試｜{exam['title']}")
+        c.drawString(LEFT_M, H - 26, f"まなとび｜{exam['title']}")
         c.drawRightString(W - RIGHT_M, H - 26, "【問題冊子】")
         c.setFont("ChemSerif", 8.2)
         c.drawCentredString(W / 2, 21, f"— {doc.page + 1} —")
@@ -715,7 +778,7 @@ def build_mock_marksheet_pdf(path: Path, exam: dict) -> int:
     c = canvas.Canvas(str(path), pagesize=(lw, lh), pageCompression=1, invariant=1)
 
     # Outer frame + timing alignment marks on left/right edges (authentic DNC OMR sheet feel)
-    c.setStrokeColor(colors.HexColor("#0f766e"))
+    c.setStrokeColor(colors.HexColor("#212121"))
     c.setLineWidth(1.4)
     c.rect(28, 26, lw - 56, lh - 52, stroke=1, fill=0)
 
@@ -727,7 +790,7 @@ def build_mock_marksheet_pdf(path: Path, exam: dict) -> int:
             c.rect(lw - 22, ty, 8, 4.5, stroke=0, fill=1)
 
     # Header band
-    c.setFillColor(colors.HexColor("#0f766e"))
+    c.setFillColor(colors.HexColor("#212121"))
     c.rect(40, lh - 74, 118, 34, stroke=0, fill=1)
     c.setFillColor(colors.white)
     c.setFont("ChemSansBold", 13)
@@ -745,7 +808,7 @@ def build_mock_marksheet_pdf(path: Path, exam: dict) -> int:
     )
 
     # Candidate / Score box top-right
-    c.setStrokeColor(colors.HexColor("#0f766e"))
+    c.setStrokeColor(colors.HexColor("#212121"))
     c.setLineWidth(0.8)
     c.rect(lw - 236, lh - 78, 196, 40, stroke=1, fill=0)
     c.setFont("ChemSerif", 8.6)
@@ -773,11 +836,11 @@ def build_mock_marksheet_pdf(path: Path, exam: dict) -> int:
             continue
         cx = col_xs[col_no]
         # Column header
-        c.setFillColor(colors.HexColor("#e6f4f1"))
-        c.setStrokeColor(colors.HexColor("#0f766e"))
+        c.setFillColor(colors.HexColor("#f1f1f1"))
+        c.setStrokeColor(colors.HexColor("#212121"))
         c.setLineWidth(0.8)
         c.rect(cx, top_y - 22, col_w, 22, stroke=1, fill=1)
-        c.setFillColor(colors.HexColor("#064e3b"))
+        c.setFillColor(colors.HexColor("#151515"))
         c.setFont("ChemSansBold", 8.6)
         c.drawString(cx + 8, top_y - 15, "大問・設問")
         c.drawCentredString(cx + 86, top_y - 15, "解答番号")
@@ -787,9 +850,9 @@ def build_mock_marksheet_pdf(path: Path, exam: dict) -> int:
         for r_i, (d_lbl, q_lbl, slot, pts, n_ch) in enumerate(chunk):
             ry = top_y - 22 - (r_i + 1) * row_h
             if r_i % 2 == 1:
-                c.setFillColor(colors.HexColor("#f8fafc"))
+                c.setFillColor(colors.HexColor("#fafafa"))
                 c.rect(cx, ry, col_w, row_h, stroke=0, fill=1)
-            c.setStrokeColor(colors.HexColor("#0f766e"))
+            c.setStrokeColor(colors.HexColor("#212121"))
             c.setLineWidth(0.55)
             c.rect(cx, ry, col_w, row_h, stroke=1, fill=0)
 
@@ -798,36 +861,36 @@ def build_mock_marksheet_pdf(path: Path, exam: dict) -> int:
             c.drawString(cx + 7, ry + 13, f"{d_lbl} {q_lbl}")
 
             # Bold katakana slot box
-            c.setFillColor(colors.HexColor("#ecfdf5"))
+            c.setFillColor(colors.HexColor("#f9f9f9"))
             c.rect(cx + 68, ry + 6, 36, 22, stroke=1, fill=1)
-            c.setFillColor(colors.HexColor("#064e3b"))
+            c.setFillColor(colors.HexColor("#151515"))
             c.setFont("ChemSansBold", 10.5)
             c.drawCentredString(cx + 86, ry + 13, slot)
 
             # 4 Optical Mark Ovals
             for opt_i in range(n_ch):
-                ox = cx + 116 + opt_i * 21
+                ox = cx + 118 + opt_i * 19.5  # 6 ovals must stay clear of the 配点 column
                 oy = ry + 17
-                c.setStrokeColor(colors.HexColor("#0f766e"))
+                c.setStrokeColor(colors.HexColor("#212121"))
                 c.setFillColor(colors.white)
                 c.setLineWidth(0.85)
                 c.roundRect(ox - 8.5, oy - 9.5, 17, 19, 7.5, stroke=1, fill=1)
-                c.setFillColor(colors.HexColor("#0f766e"))
+                c.setFillColor(colors.HexColor("#212121"))
                 c.setFont("ChemSansBold", 8.5)
                 c.drawCentredString(ox, oy - 3.2, str(opt_i + 1))
 
-            c.setFillColor(colors.HexColor("#334155"))
+            c.setFillColor(colors.HexColor("#161616"))
             c.setFont("ChemSerif", 8.2)
             c.drawRightString(cx + col_w - 6, ry + 13, f"{pts}点")
 
     # Right Panel: Daimon Breakdown + Good/Bad Mark Example + Time Check
     rx = 574
     rw = lw - rx - 42
-    c.setFillColor(colors.HexColor("#f0fdfa"))
-    c.setStrokeColor(colors.HexColor("#0f766e"))
+    c.setFillColor(colors.HexColor("#fafafa"))
+    c.setStrokeColor(colors.HexColor("#212121"))
     c.setLineWidth(0.8)
     c.rect(rx, lh - 270, rw, 168, stroke=1, fill=1)
-    c.setFillColor(colors.HexColor("#064e3b"))
+    c.setFillColor(colors.HexColor("#151515"))
     c.setFont("ChemSansBold", 9.6)
     c.drawString(rx + 10, lh - 118, "■ 大問別 得点・経過時間チェック欄")
 
@@ -845,11 +908,11 @@ def build_mock_marksheet_pdf(path: Path, exam: dict) -> int:
         cy -= 22
 
     # Strategy checklist box bottom-right
-    c.setFillColor(colors.HexColor("#fffbeb"))
-    c.setStrokeColor(colors.HexColor("#b45309"))
+    c.setFillColor(colors.HexColor("#fbfbfb"))
+    c.setStrokeColor(colors.HexColor("#222222"))
     c.setLineWidth(0.75)
     c.rect(rx, 52, rw, lh - 336, stroke=1, fill=1)
-    c.setFillColor(colors.HexColor("#78350f"))
+    c.setFillColor(colors.HexColor("#171717"))
     c.setFont("ChemSansBold", 9.2)
     c.drawString(rx + 10, lh - 300, "■ 共通テスト満点 最終見直し5項目")
     checks = [
@@ -866,7 +929,7 @@ def build_mock_marksheet_pdf(path: Path, exam: dict) -> int:
     _, ch_h = p_chk.wrap(rw - 20, 180)
     p_chk.drawOn(c, rx + 10, lh - 308 - ch_h)
 
-    c.setFillColor(colors.HexColor("#475569"))
+    c.setFillColor(colors.HexColor("#1d1d1d"))
     c.setFont("ChemSerif", 7.8)
     c.drawString(44, 34, "※印刷設定：「A4横・実際のサイズ（100%）」で出力すると本番マークシートに近い実寸で演習できます。")
     c.showPage()
@@ -879,22 +942,18 @@ def build_mock_explanations_pdf(path: Path, exam: dict) -> int:
     story: list = []
 
     # Top Title Banner
-    head_tbl = Table(
-        [[
-            Paragraph(f"{escape(exam['title'])}　【解答・詳解冊子】", STYLES["sum_title"]),
-            Paragraph(f"{exam['totalPoints']}点満点 ／ 全問ステップ解法つき", STYLES["daimon_right"]),
-        ]],
-        colWidths=[BODY_W * 0.68, BODY_W * 0.32],
-    )
-    head_tbl.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f1f5f9")),
+    head_tbl = title_band(
+        Paragraph(f"{escape(exam['title'])}<br/>【解答・詳解冊子】", STYLES["sum_title"]),
+        f"{exam['totalPoints']}点満点 ／ 全問ステップ解法つき",
+        [
+        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f4f4f4")),
         ("BOX", (0, 0), (-1, -1), 0.9, colors.black),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("LEFTPADDING", (0, 0), (-1, -1), 8),
         ("RIGHTPADDING", (0, 0), (-1, -1), 8),
         ("TOPPADDING", (0, 0), (-1, -1), 6),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-    ]))
+    ])
     story.append(head_tbl)
     story.append(Spacer(1, 8))
 
@@ -924,8 +983,8 @@ def build_mock_explanations_pdf(path: Path, exam: dict) -> int:
 
     ans_tbl = Table(ans_rows, colWidths=[50, 62, 34, 34, 58, BODY_W - 238], repeatRows=1)
     ans_tbl.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e2e8f0")),
-        ("GRID", (0, 0), (-1, -1), 0.45, colors.HexColor("#475569")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e7e7e7")),
+        ("GRID", (0, 0), (-1, -1), 0.45, colors.HexColor("#1d1d1d")),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("LEFTPADDING", (0, 0), (-1, -1), 4),
         ("RIGHTPADDING", (0, 0), (-1, -1), 4),
@@ -943,14 +1002,13 @@ def build_mock_explanations_pdf(path: Path, exam: dict) -> int:
             colWidths=[BODY_W],
         )
         sec_bar.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#e2e8f0")),
+            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#e7e7e7")),
             ("BOX", (0, 0), (-1, -1), 0.65, colors.black),
             ("LEFTPADDING", (0, 0), (-1, -1), 7),
             ("TOPPADDING", (0, 0), (-1, -1), 4),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
         ]))
-        story.append(sec_bar)
-        story.append(Spacer(1, 6))
+        lead = [sec_bar, Spacer(1, 6)]
 
         for it in sec["items"]:
             slot = it.get("markSlot") or KATAKANA_SLOTS[min(s_idx, len(KATAKANA_SLOTS) - 1)]
@@ -975,7 +1033,8 @@ def build_mock_explanations_pdf(path: Path, exam: dict) -> int:
                     STYLES["exp_reason"],
                 ))
             block.append(Spacer(1, 8))
-            story.append(KeepTogether(block))
+            story.append(KeepTogether(lead + block))
+            lead = []
 
     def draw_exp_chrome(c: canvas.Canvas, doc) -> None:
         c.saveState()
@@ -984,7 +1043,7 @@ def build_mock_explanations_pdf(path: Path, exam: dict) -> int:
         c.line(LEFT_M, H - 34, W - RIGHT_M, H - 34)
         c.line(LEFT_M, 34, W - RIGHT_M, 34)
         c.setFont("ChemSansBold", 8.2)
-        c.drawString(LEFT_M, H - 26, f"まなとび共通テスト実戦模試｜{exam['title']}｜解答・解説冊子")
+        c.drawString(LEFT_M, H - 26, f"まなとび｜{exam['title']}｜解答・解説冊子")
         c.drawRightString(W - RIGHT_M, 21, f"解説 {doc.page}")
         c.restoreState()
 
@@ -1017,7 +1076,7 @@ def build_course_summary_pdf(path: Path, course: dict, chapters: list[dict]) -> 
         unit_bar = Table(
             [[
                 Paragraph(
-                    f'<font size="8.5" color="#0f766e">{escape(course["label"])} ｜ {escape(ch["tabTitle"])}</font><br/>'
+                    f'<font size="8.5" color="#212121">{escape(course["label"])} ｜ {escape(ch["tabTitle"])}</font><br/>'
                     f'{chem_markup(ch["unitTitle"])}',
                     STYLES["sum_title"],
                 ),
@@ -1029,9 +1088,9 @@ def build_course_summary_pdf(path: Path, course: dict, chapters: list[dict]) -> 
             colWidths=[BODY_W * 0.76, BODY_W * 0.24],
         )
         unit_bar.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f0fdfa")),
-            ("BOX", (0, 0), (-1, -1), 0.85, colors.HexColor("#0f766e")),
-            ("LINEBEFORE", (0, 0), (0, 0), 4.5, colors.HexColor("#0f766e")),
+            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fafafa")),
+            ("BOX", (0, 0), (-1, -1), 0.85, colors.HexColor("#212121")),
+            ("LINEBEFORE", (0, 0), (0, 0), 4.5, colors.HexColor("#212121")),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
             ("LEFTPADDING", (0, 0), (-1, -1), 9),
             ("RIGHTPADDING", (0, 0), (-1, -1), 8),
@@ -1047,8 +1106,8 @@ def build_course_summary_pdf(path: Path, course: dict, chapters: list[dict]) -> 
             colWidths=[BODY_W],
         )
         sub_box.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#eff6ff")),
-            ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#93c5fd")),
+            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f5f5f5")),
+            ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#bebebe")),
             ("LEFTPADDING", (0, 0), (-1, -1), 8),
             ("RIGHTPADDING", (0, 0), (-1, -1), 8),
             ("TOPPADDING", (0, 0), (-1, -1), 5),
@@ -1062,16 +1121,16 @@ def build_course_summary_pdf(path: Path, course: dict, chapters: list[dict]) -> 
         story.append(Spacer(1, 3))
         f_rows = []
         for f in sheet.get("formulas", []):
-            note_part = f'　<font size="8" color="#475569">（{chem_markup(f["note"])}）</font>' if f.get("note") else ""
+            note_part = f'　<font size="8" color="#1d1d1d">（{chem_markup(f["note"])}）</font>' if f.get("note") else ""
             f_rows.append([
-                Paragraph(f'<font name="ChemSansBold" color="#0f766e">{chem_markup(f["label"])}</font>', STYLES["tbl_cell"]),
+                Paragraph(f'<font name="ChemSansBold" color="#212121">{chem_markup(f["label"])}</font>', STYLES["tbl_cell"]),
                 Paragraph(f'<font name="ChemSansBold">{chem_markup(f["expr"])}</font>{note_part}', STYLES["tbl_cell"]),
             ])
         if f_rows:
             f_tbl = Table(f_rows, colWidths=[132, BODY_W - 132])
             f_tbl.setStyle(TableStyle([
-                ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#f0fdfa")),
-                ("GRID", (0, 0), (-1, -1), 0.45, colors.HexColor("#5eead4")),
+                ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#fafafa")),
+                ("GRID", (0, 0), (-1, -1), 0.45, colors.HexColor("#cbcbcb")),
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 6),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 6),
@@ -1099,8 +1158,8 @@ def build_course_summary_pdf(path: Path, course: dict, chapters: list[dict]) -> 
             t_rows.append([P(cell, "tbl_cell") for cell in r])
         c_tbl = Table(t_rows, colWidths=cw)
         c_tbl.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e2e8f0")),
-            ("GRID", (0, 0), (-1, -1), 0.45, colors.HexColor("#475569")),
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e7e7e7")),
+            ("GRID", (0, 0), (-1, -1), 0.45, colors.HexColor("#1d1d1d")),
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 5),
             ("RIGHTPADDING", (0, 0), (-1, -1), 5),
@@ -1116,15 +1175,15 @@ def build_course_summary_pdf(path: Path, course: dict, chapters: list[dict]) -> 
         trap_rows = []
         for t_i, trap in enumerate(sheet.get("traps", []), 1):
             trap_rows.append([
-                Paragraph(f'<font name="ChemSansBold" color="#92400e">急所 {t_i}</font>', STYLES["tbl_cell"]),
+                Paragraph(f'<font name="ChemSansBold" color="#1b1b1b">急所 {t_i}</font>', STYLES["tbl_cell"]),
                 P(trap, "tbl_cell"),
             ])
         if trap_rows:
             trap_tbl = Table(trap_rows, colWidths=[48, BODY_W - 48])
             trap_tbl.setStyle(TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fffbeb")),
-                ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#f59e0b")),
-                ("INNERGRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#fcd34d")),
+                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fbfbfb")),
+                ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#a6a6a6")),
+                ("INNERGRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#d2d2d2")),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 6),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 6),
@@ -1135,14 +1194,14 @@ def build_course_summary_pdf(path: Path, course: dict, chapters: list[dict]) -> 
 
     def draw_sum_chrome(c: canvas.Canvas, doc) -> None:
         c.saveState()
-        c.setStrokeColor(colors.HexColor("#0f766e"))
+        c.setStrokeColor(colors.HexColor("#212121"))
         c.setLineWidth(0.5)
         c.line(LEFT_M, H - 32, W - RIGHT_M, H - 32)
         c.line(LEFT_M, 32, W - RIGHT_M, 32)
         c.setFont("ChemSansBold", 8.0)
         c.drawString(LEFT_M, H - 24, f"まなとび化学基礎・化学｜要点まとめプリント総集編｜{course['label']}")
         c.drawRightString(W - RIGHT_M, 20, f"{doc.page} / {len(chapters)}")
-        c.drawString(LEFT_M, 20, "赤シート・直前見直し対応（A4実寸印刷推奨）")
+        c.drawString(LEFT_M, 20, "白黒印刷対応（A4実寸印刷推奨）")
         c.restoreState()
 
     SimpleDocTemplate(
@@ -1169,14 +1228,14 @@ def build_past_exam_bible_pdf(path: Path, analysis: dict) -> int:
                 "センター試験(1990-2020)〜共通テスト(2021-2026)<br/>37年過去問徹底分析＆満点突破バイブル",
                 STYLES["sum_title"],
             ),
-            Paragraph("全37年トレンド・正答率30%台の壁<br/>頻出ひっかけ18選 完全収録", STYLES["daimon_right"]),
+            Paragraph(f"全37年トレンド・正答率30%台の壁<br/>頻出ひっかけ{len(analysis['traps'])}選 完全収録", STYLES["daimon_right"]),
         ]],
         colWidths=[BODY_W * 0.68, BODY_W * 0.32],
     )
     banner.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fef3c7")),
-        ("BOX", (0, 0), (-1, -1), 1.0, colors.HexColor("#92400e")),
-        ("LINEBEFORE", (0, 0), (0, 0), 5.0, colors.HexColor("#b45309")),
+        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f2f2f2")),
+        ("BOX", (0, 0), (-1, -1), 1.0, colors.HexColor("#1b1b1b")),
+        ("LINEBEFORE", (0, 0), (0, 0), 5.0, colors.HexColor("#222222")),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("LEFTPADDING", (0, 0), (-1, -1), 9),
         ("RIGHTPADDING", (0, 0), (-1, -1), 8),
@@ -1193,16 +1252,16 @@ def build_past_exam_bible_pdf(path: Path, analysis: dict) -> int:
         bullets = "<br/>".join(f"・{chem_markup(b)}" for b in tac["bulletPoints"])
         t_box = Table(
             [
-                [Paragraph(f'<font name="ChemSansBold" color="#92400e">【{escape(tac["stepNo"])}】 {chem_markup(tac["title"])}</font>', STYLES["tbl_cell"])],
+                [Paragraph(f'<font name="ChemSansBold" color="#1b1b1b">【{escape(tac["stepNo"])}】 {chem_markup(tac["title"])}</font>', STYLES["tbl_cell"])],
                 [Paragraph(f'{chem_markup(tac["summary"])}<br/>{bullets}', STYLES["tbl_cell"])],
             ],
             colWidths=[BODY_W],
         )
         t_box.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (0, 0), colors.HexColor("#fef3c7")),
-            ("BACKGROUND", (0, 1), (0, 1), colors.HexColor("#fffbeb")),
-            ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#d97706")),
-            ("LINEBELOW", (0, 0), (0, 0), 0.4, colors.HexColor("#d97706")),
+            ("BACKGROUND", (0, 0), (0, 0), colors.HexColor("#f2f2f2")),
+            ("BACKGROUND", (0, 1), (0, 1), colors.HexColor("#fbfbfb")),
+            ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#2e2e2e")),
+            ("LINEBELOW", (0, 0), (0, 0), 0.4, colors.HexColor("#2e2e2e")),
             ("LEFTPADDING", (0, 0), (-1, -1), 7),
             ("RIGHTPADDING", (0, 0), (-1, -1), 7),
             ("TOPPADDING", (0, 0), (-1, -1), 4),
@@ -1233,8 +1292,8 @@ def build_past_exam_bible_pdf(path: Path, analysis: dict) -> int:
         ])
     yr_tbl = Table(yr_rows, colWidths=[92, 58, 86, BODY_W - 236], repeatRows=1)
     yr_tbl.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e2e8f0")),
-        ("GRID", (0, 0), (-1, -1), 0.45, colors.HexColor("#475569")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e7e7e7")),
+        ("GRID", (0, 0), (-1, -1), 0.45, colors.HexColor("#1d1d1d")),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LEFTPADDING", (0, 0), (-1, -1), 5),
         ("RIGHTPADDING", (0, 0), (-1, -1), 5),
@@ -1244,7 +1303,7 @@ def build_past_exam_bible_pdf(path: Path, analysis: dict) -> int:
     story.append(yr_tbl)
 
     story.append(PageBreak())
-    story.append(Paragraph("■ 第3部　センター31年＋共通テスト6年「歴代ひっかけ誤文＆秒殺ルール18選」", STYLES["exp_head"]))
+    story.append(Paragraph(f"■ 第3部　センター31年＋共通テスト6年「歴代ひっかけ誤文＆秒殺ルール{len(analysis['traps'])}選」", STYLES["exp_head"]))
     story.append(Spacer(1, 5))
 
     for tr in analysis["traps"]:
@@ -1262,8 +1321,8 @@ def build_past_exam_bible_pdf(path: Path, analysis: dict) -> int:
                 ],
                 [
                     Paragraph(
-                        f'<font name="ChemSansBold" color="#991b1b">【典型誤文・罠】</font> {chem_markup(tr["wrongStatementExample"])}<br/>'
-                        f'<font name="ChemSansBold" color="#065f46">【秒殺ルール】</font> {chem_markup(tr["instantKillRule"])}',
+                        f'<font name="ChemSansBold" color="#131313">【典型誤文・罠】</font> {chem_markup(tr["wrongStatementExample"])}<br/>'
+                        f'<font name="ChemSansBold" color="#1a1a1a">【秒殺ルール】</font> {chem_markup(tr["instantKillRule"])}',
                         STYLES["tbl_cell"],
                     ),
                     "",
@@ -1273,9 +1332,9 @@ def build_past_exam_bible_pdf(path: Path, analysis: dict) -> int:
         )
         tr_tbl.setStyle(TableStyle([
             ("SPAN", (0, 1), (1, 1)),
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f1f5f9")),
-            ("BOX", (0, 0), (-1, -1), 0.55, colors.HexColor("#334155")),
-            ("LINEBELOW", (0, 0), (-1, 0), 0.4, colors.HexColor("#64748b")),
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f4f4f4")),
+            ("BOX", (0, 0), (-1, -1), 0.55, colors.HexColor("#161616")),
+            ("LINEBELOW", (0, 0), (-1, 0), 0.4, colors.HexColor("#282828")),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
             ("LEFTPADDING", (0, 0), (-1, -1), 6),
             ("RIGHTPADDING", (0, 0), (-1, -1), 6),
@@ -1286,7 +1345,7 @@ def build_past_exam_bible_pdf(path: Path, analysis: dict) -> int:
 
     def draw_bible_chrome(c: canvas.Canvas, doc) -> None:
         c.saveState()
-        c.setStrokeColor(colors.HexColor("#92400e"))
+        c.setStrokeColor(colors.HexColor("#1b1b1b"))
         c.setLineWidth(0.5)
         c.line(LEFT_M, H - 32, W - RIGHT_M, H - 32)
         c.line(LEFT_M, 32, W - RIGHT_M, 32)
@@ -1324,7 +1383,7 @@ def main() -> None:
         "id": bible_id,
         "kind": "bible",
         "title": "センター(1990-2020)〜共通テスト(2021-2026) 37年過去問分析＆満点バイブル",
-        "subtitle": "年度別平均点・A/B/Cマーク比率・正答率30%台の壁・歴代ひっかけ誤文18選と秒殺ルール",
+        "subtitle": f"年度別平均点・A/B/Cマーク比率・正答率30%台の壁・歴代ひっかけ誤文{len(data['pastAnalysis']['traps'])}選と秒殺ルール",
         "badge": "37年分析バイブル",
         "file": f"/prints/{bible_id}.pdf",
         "thumb": f"/prints/thumbs/{bible_id}.webp",
@@ -1333,13 +1392,7 @@ def main() -> None:
     })
     print(f"[chem-pdf] Built {bible_id}.pdf ({bible_pages}p, {bible_kb}KB)")
 
-    # Also write print_level_chem_howto.pdf so growthItems reward link resolves cleanly to chemistry guide
-    howto_pdf = PRINTS_DIR / "print_level_chem_howto.pdf"
-    howto_thumb = THUMBS_DIR / "print_level_chem_howto.webp"
-    howto_pdf.write_bytes(bible_pdf.read_bytes())
-    howto_thumb.write_bytes(bible_thumb.read_bytes())
-
-    # 2. 8 Common Test Full Mock Exam Booklet Packs
+    # 2. Common Test Full Mock Exam Booklet Packs
     for exam in data["mockExams"]:
         base_id = f"print_{exam['id']}"
         q_pdf = PRINTS_DIR / f"{base_id}_questions.pdf"
@@ -1394,7 +1447,7 @@ def main() -> None:
         })
         print(f"[chem-pdf] Built {base_id}: Q={q_pages}p, A={a_pages}p, E={e_pages}p, Full={full_pages}p")
 
-    # 3. 6 Course Summary Sheet Compendium PDFs (全114単元のまとめプリント完全収録)
+    # 3. 6 Course Summary Sheet Compendium PDFs (全単元のまとめプリント完全収録)
     for course in data["courses"]:
         cid = course["id"]
         c_chaps = [ch for ch in data["chapters"] if ch["course"] == cid]

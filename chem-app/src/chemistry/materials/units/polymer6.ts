@@ -101,7 +101,7 @@ export const POLYMER_UNITS_6: readonly ChemChapterSpec[] = [
         format: 'experiment_inquiry',
         stem: `グリシン H₂N−CH₂−COOH は水溶液中で pH に応じて次の二段階の電離平衡にある。\n第1段：H₃N⁺−CH₂−COOH（陽イオン G⁺） ⇄ H₃N⁺−CH₂−COO⁻（双性イオン G±） + H⁺　（電離定数 K₁ ＝ 5.0×10⁻³ mol/L）\n第2段：H₃N⁺−CH₂−COO⁻（双性イオン G±） ⇄ H₂N−CH₂−COO⁻（陰イオン G⁻） + H⁺　（電離定数 K₂ ＝ 2.0×10⁻¹⁰ mol/L）\nいま、陽イオン G⁺ のみを含むとみなせるグリシン塩酸塩水溶液（グリシンとして 1.0 mol 分）に水酸化ナトリウム NaOH 水溶液を少しずつ滴下したときの pH 変化を測定したところ、図のような二段階滴定曲線が得られた（log₁₀ 2 ＝ 0.30, log₁₀ 5 ＝ 0.70）。`,
         imageUrl: FIG_GLYCINE_TITRATION,
-        imageCaption: '陽イオン型グリシン 1 mol に対する NaOH 滴下モル数と pH・緩衝領域・等電点の関係',
+        imageCaption: '陽イオン型グリシンの水溶液に NaOH を滴下したときの pH 変化',
         subItems: [
           {
             id: 'chem_polymer_ch16_p2_q1',

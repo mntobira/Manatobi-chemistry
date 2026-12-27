@@ -1,7 +1,7 @@
 /**
  * 化学・化学基礎 PDF 教材ビルダー用 JSON エクスポータ
- * - 共通テスト実戦模試 全8回（CHEM_MOCK_EXAMS）
- * - 全6コース・114単元のまとめプリント（ALL_CHEM_CHAPTER_SPECS）
+ * - 共通テスト実戦模試 全20回（CHEM_MOCK_EXAMS）
+ * - 全6コース・全単元のまとめプリント（ALL_CHEM_CHAPTER_SPECS）
  * - センター試験(1990-2020)〜共通テスト(2021-2026) 37年過去問分析（pastExamAnalysis）
  */
 import { mkdirSync, writeFileSync } from 'node:fs';

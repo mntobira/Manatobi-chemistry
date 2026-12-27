@@ -479,7 +479,7 @@ export const BASIC_CHANGE_UNITS_3: readonly ChemChapterSpec[] = [
         format: 'experiment_inquiry',
         stem: `図1は、素焼き板で仕切った容器の左側に硫酸亜鉛 ZnSO₄ 水溶液と亜鉛板、右側に硫酸銅(II) CuSO₄ 水溶液と銅板を入れて導線でつないだダニエル電池の模式図である。`,
         imageUrl: FIG_DANIELL_CELL,
-        imageCaption: '図1 ダニエル電池の構造と電子の移動',
+        imageCaption: '図1 ダニエル電池の装置図',
         subItems: [
           {
             id: 'chem_basic_change_ch14_p1_q1',

@@ -53,7 +53,7 @@ export const BASIC_MATTER_UNITS_4: readonly ChemChapterSpec[] = [
         title: 'ジクロロメタンと臭素の質量スペクトル解析',
         format: 'experiment_inquiry',
         imageUrl: FIG_SPECTROPHOTOMETRY_MS,
-        imageCaption: 'ジクロロメタン CH₂Cl₂ の1価分子イオンピーク（右図）と検量線（左図）',
+        imageCaption: '吸光度の検量線（左図）と塩素の同位体の存在比（右図）',
         stem: `気体試料に電子を衝突させて 1 価の陽イオン（分子イオン $\\text{M}^+$）にし、質量数（電荷 $+1$ のとき質量電荷比 $m/z$ に一致）ごとのイオンの個数比を測る手法を質量分析法という。いま炭素と水素はそれぞれ $^{12}\\text{C}$、$^1\\text{H}$ のみからなり、塩素には $^{35}\\text{Cl}$（存在比 $75\\%$）と $^{37}\\text{Cl}$（存在比 $25\\%$）、臭素には $^{79}\\text{Br}$（存在比 $50\\%$）と $^{81}\\text{Br}$（存在比 $50\\%$）が存在するものとして、次の問いに答えよ。`,
         subItems: [
           {

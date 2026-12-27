@@ -17,6 +17,8 @@ import { createPortal } from 'react-dom';
 import { asErrorLike } from '../utils/errorLike';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Send, Star, CheckCircle2, AlertTriangle, Mail, MessageSquareHeart, Loader2 } from 'lucide-react';
+import { HelpLines } from '../features/safety/HelpLines';
+import { needsHelpLines } from '../features/safety/crisisWords';
 import {
   submitFeedback,
   validateFeedback,
@@ -172,6 +174,7 @@ export function FeedbackModal({
           {result ? (
             /* ============ 送信完了 ============ */
             <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+              {needsHelpLines(message) && <div className="mb-4"><HelpLines title="このフォームはすぐに返事ができません。今つらいときは、こちらへ" /></div>}
               {result.ok ? (
                 <div className="text-center">
                   <div className="w-14 h-14 mx-auto rounded-full bg-[#E8F8EE] text-[#27AE60] flex items-center justify-center mb-3">
@@ -312,6 +315,8 @@ export function FeedbackModal({
                   </span>
                 </div>
               </div>
+
+              {needsHelpLines(message) && <HelpLines title="ひとりで抱えないで。すぐに話せる窓口があります" />}
 
               {/* 返信用メール（任意） */}
               <div>

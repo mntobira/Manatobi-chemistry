@@ -1,5 +1,5 @@
 import type { ChemChapterSpec } from '../../types';
-import { FIG_HEATING_CURVE } from '../../figures';
+import { FIG_HEATING_CURVE_WATER } from '../../figures';
 
 export const BASIC_MATTER_UNITS_3: readonly ChemChapterSpec[] = [
   {
@@ -35,8 +35,8 @@ export const BASIC_MATTER_UNITS_3: readonly ChemChapterSpec[] = [
         title: '結晶質（水晶）と非晶質［アモルファス］（ガラス）の識別と加熱挙動',
         format: 'statement_judge',
         stem: `固体には、構成粒子が規則正しく並んだ「結晶（結晶質）」と、構成粒子が不規則に並んだ「非晶質（アモルファス）」がある。二酸化ケイ素 SiO₂ を主成分とする天然の水晶（石英）とガラスの性質を比較しよう。`,
-        imageUrl: FIG_HEATING_CURVE,
-        imageCaption: '純物質の結晶を加熱したときの温度変化（融点・沸点の水平区間と融解熱・蒸発熱）',
+        imageUrl: FIG_HEATING_CURVE_WATER,
+        imageCaption: '参考図　結晶（氷）を加熱したときの温度変化',
         subItems: [
           {
             id: 'chem_basic_matter_ch12_p1_q1',

@@ -1,6 +1,6 @@
 import type { ChemMockExamSpec } from '../types';
 import {
-  FIG_BEER_LAMBERT_CALIBRATION,
+  FIG_BEER_LAMBERT_PRINCIPLE,
   FIG_BUFFER_SPECIES_FRACTION,
   FIG_CATION_SEPARATION,
   FIG_FIRST_ORDER_ARRHENIUS,
@@ -55,12 +55,12 @@ export const CHEM_MOCK_EXAMS_WAVE4: readonly ChemMockExamSpec[] = [
           {
             url: FIG_PETROLEUM_FRACTIONATION,
             label: '図1 分留塔モデル',
-            caption: '図1：原油の常圧分留塔における沸点と留分の対応',
+            caption: '図1：原油の常圧分留塔',
           },
           {
             url: FIG_SPECTROPHOTOMETRY_MS,
-            label: '図2 質量スペクトル',
-            caption: '図2：同位体をもつ二原子分子の質量スペクトル模式図',
+            label: '図2 同位体の存在比',
+            caption: '図2：吸光度の検量線と塩素の同位体の存在比',
           },
         ],
         items: [
@@ -219,9 +219,9 @@ export const CHEM_MOCK_EXAMS_WAVE4: readonly ChemMockExamSpec[] = [
         },
         figures: [
           {
-            url: FIG_BEER_LAMBERT_CALIBRATION,
+            url: FIG_BEER_LAMBERT_PRINCIPLE,
             label: '図3 吸光度検量線',
-            caption: '図3：ランベルト・ベールの法則（A ＝ εcl）に基づく検量線の原理',
+            caption: '図3：吸光度の測定と検量線の例',
           },
           {
             url: FIG_WARDER_DOUBLE_TITRATION,
@@ -343,7 +343,7 @@ export const CHEM_MOCK_EXAMS_WAVE4: readonly ChemMockExamSpec[] = [
             label: '問5',
             difficulty: 'kyotsu_standard',
             points: 5,
-            stem: '0.10 mol/L のアンモニア水（電離度 $\\alpha = 0.010$）10 mL を純水で薄めて 1000 mL（1.0 L）にした…のではなく、まず「元の 0.10 mol/L アンモニア水（$25\\,\\text{℃},\\,K_w = 1.0\\times 10^{-14}\\,(\\text{mol/L})^2$）」の pH と、これを同じモル濃度・同体積の塩酸 10 mL でちょうど中和した点の水溶液の液性の組合せとして正しいものを①〜④から1つ選べ。',
+            stem: '0.10 mol/L のアンモニア水（電離度 $\\alpha = 0.010$、$25\\,\\text{℃},\\,K_w = 1.0\\times 10^{-14}\\,(\\text{mol/L})^2$）の pH と、このアンモニア水 10 mL を同じモル濃度の塩酸 10 mL でちょうど中和した点の水溶液の液性の組合せとして正しいものを①〜④から1つ選べ。',
             choices: [
               '元のアンモニア水の pH ＝ 11　／　中和点の液性：弱酸性',
               '元のアンモニア水の pH ＝ 11　／　中和点の液性：中性',
@@ -510,13 +510,13 @@ export const CHEM_MOCK_EXAMS_WAVE4: readonly ChemMockExamSpec[] = [
           },
           {
             url: FIG_FIRST_ORDER_ARRHENIUS,
-            label: '図3 一次反応とアレニウス',
-            caption: '図3：一次反応の半減期一定性とアレニウスプロット（ln k vs 1/T）',
+            label: '図3 反応速度',
+            caption: '図3：反応物の濃度の時間変化とアレニウスプロット',
           },
           {
             url: FIG_LEAD_ACID_BATTERY,
             label: '図4 鉛蓄電池モデル',
-            caption: '図4：鉛蓄電池の放電反応モデル',
+            caption: '図4：鉛蓄電池の構造',
           },
         ],
         items: [
@@ -623,13 +623,13 @@ export const CHEM_MOCK_EXAMS_WAVE4: readonly ChemMockExamSpec[] = [
         figures: [
           {
             url: FIG_CHROMATE_PERMANGANATE,
-            label: '図5 クロム酸と沈殿',
-            caption: '図5：クロム酸イオン・二クロム酸イオンの液性平衡、Ag₂CrO₄・BaCrO₄・PbCrO₄ の沈殿、MnO₄⁻ の還元生成物',
+            label: '図5 Cr・Mn を含むイオン',
+            caption: '図5：クロムとマンガンを含むイオンの反応',
           },
           {
             url: FIG_CATION_SEPARATION,
             label: '図6 陽イオン系統分離',
-            caption: '図6：第1属〜第6属陽イオンの系統分離フロー',
+            caption: '図6：金属陽イオンの系統分離フロー（操作③まで）',
           },
         ],
         items: [
@@ -721,7 +721,7 @@ export const CHEM_MOCK_EXAMS_WAVE4: readonly ChemMockExamSpec[] = [
         daimonLabel: '第4問',
         title: '芳香族医薬品の多段階合成収率・逆滴定・分液系統分離（配点 20点）',
         recommendedMinutes: 12,
-        leadText: '芳香族化合物の試薬反応まとめ（表4）およびサリチル酸誘導体マップ（図7）・分液フロー（図8）を参照し、問1〜問3に答えよ。',
+        leadText: '芳香族化合物の試薬反応まとめ（表4）およびサリチル酸を原料とする反応（図7）・分液フロー（図8）を参照し、問1〜問3に答えよ。',
         dataTable: {
           caption: '表4　代表的な芳香族化合物の分子量と試薬反応・熱 NaOH 最大消費モル比',
           headers: ['化合物', '分子量 M', 'FeCl₃ aq', 'NaHCO₃ aq', '1 mol あたり熱 NaOH 消費量'],
@@ -736,7 +736,7 @@ export const CHEM_MOCK_EXAMS_WAVE4: readonly ChemMockExamSpec[] = [
           {
             url: FIG_SALICYLIC_REACTION_MAP,
             label: '図7 サリチル酸反応系',
-            caption: '図7：サリチル酸のアセチル化・エステル化と熱 NaOH 消費モル',
+            caption: '図7：サリチル酸を原料とする反応',
           },
           {
             url: FIG_ORGANIC_EXTRACTION,
@@ -846,8 +846,8 @@ export const CHEM_MOCK_EXAMS_WAVE4: readonly ChemMockExamSpec[] = [
         figures: [
           {
             url: FIG_MICHAELIS_INHIBITION,
-            label: '図9 酵素阻害曲線',
-            caption: '図9：阻害剤なし・競争的阻害・非競争的阻害における反応速度曲線',
+            label: '図9 酵素反応の速度',
+            caption: '図9：基質濃度と反応速度（曲線ア〜ウ）',
           },
           {
             url: FIG_ENZYME_TEMP_PH,

@@ -33,6 +33,8 @@
 export function maskNickname(name: string): string {
   const trimmed = (name || '').trim();
   if (!trimmed) return '＊＊＊';
+  // アプリが付ける定型の名前は伏せない（「対＊＊＊」のようにしない）
+  if (['対戦相手', '退会したユーザー', '名前なし', '（表示できない名前）'].includes(trimmed)) return trimmed;
   const chars = [...trimmed];
   const first = chars[0];
   // 残り文字数ぶんの「＊」。ただし最低1個・最大3個（長さ情報を漏らさない）

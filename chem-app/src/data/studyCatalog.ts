@@ -9,6 +9,7 @@ import { CHEM_MOCK_EXAMS } from '../chemistry/materials/mockExams';
 import { CHEM_LAB_TASKS } from '../chemistry/materials/labTasks';
 import { isSubjectEnabled } from '../config/features';
 import { VOCABULARY_COUNT } from './chemTermMeta.generated';
+import { CHEM_PDF_BOOK_COUNT } from '../chemistry/pdfCounts';
 
 /** コンテンツを押したときに開く既存の画面。App 側で1か所にまとめて解釈する */
 export type StudyAction =
@@ -101,8 +102,8 @@ export const STUDY_CATALOG: readonly StudySubject[] = [{
       icon: 'book',
       badge: '1990-2026',
       section: 'spotlight',
-      description: 'センター〜共テ急所24選＆全39冊PDF印刷',
-      meta: '全39冊PDF',
+      description: `センター〜共テ急所24選＆全${CHEM_PDF_BOOK_COUNT}冊PDF印刷`,
+      meta: `全${CHEM_PDF_BOOK_COUNT}冊PDF`,
       action: { kind: 'pastAnalysis', initialTab: 'pdfs' },
     },
     {
@@ -110,10 +111,10 @@ export const STUDY_CATALOG: readonly StudySubject[] = [{
       title: 'センター〜共テ37年 過去問徹底分析＆本番形式PDF冊子スタジオ',
       shortTitle: '過去問分析＆PDF',
       icon: 'book',
-      badge: '満点バイブル＋39冊PDF',
+      badge: `満点バイブル＋${CHEM_PDF_BOOK_COUNT}冊PDF`,
       section: 'memorize',
-      description: 'センター(1990-2020)〜共通テスト(2021-2026)の平均点・正答率30%台の壁・歴代ひっかけ誤文24選（赤シート＆単元直結）と、模試3分冊・A4横マークシート・全114単元まとめPDFを完備',
-      meta: '37年分析・39冊PDF',
+      description: 'センター(1990-2020)〜共通テスト(2021-2026)の平均点・正答率30%台の壁・歴代ひっかけ誤文24選（赤シート＆単元直結）と、模試3分冊・A4横マークシート・全単元まとめPDFを完備',
+      meta: `37年分析・${CHEM_PDF_BOOK_COUNT}冊PDF`,
       action: { kind: 'pastAnalysis', initialTab: 'pdfs' },
     },
     {

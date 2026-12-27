@@ -18,7 +18,8 @@ import type { StudentSummary } from './studySummaryTypes';
  */
 export function escapeCsvCell(value: unknown): string {
   const text = value === null || value === undefined ? '' : String(value);
-  const neutralized = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  // 日本語版の Excel は全角の ＝＋－＠ で始まるセルも数式とみなすことがある
+  const neutralized = /^[=+\-@\t\r\n＝＋－＠]/.test(text) ? `'${text}` : text;
   if (/[",\r\n]/.test(neutralized)) {
     return `"${neutralized.replace(/"/g, '""')}"`;
   }

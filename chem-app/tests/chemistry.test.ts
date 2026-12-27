@@ -11,6 +11,7 @@ import { derivePrintRule } from '../src/chemistry/printMethod';
 import { CHEM_MOCK_EXAMS } from '../src/chemistry/materials/mockExams';
 import { CHEM_LAB_TASKS } from '../src/chemistry/materials/labTasks';
 import { CHEM_PDF_CATALOG } from '../src/chemistry/chemistryPdfCatalog.generated';
+import { CHEM_PDF_BOOK_COUNT } from '../src/chemistry/pdfCounts';
 import {
   CENTER_KYOTSU_TRAPS,
   EXAM_TIMELINE_RECORDS,
@@ -163,7 +164,7 @@ describe('Manatobi Chemistry Common Test Curriculum & Isolation', () => {
     expect(STUDY_CATALOG[0].contents.length).toBe(12);
   });
 
-  it('validates 37-year Center & Common Test analysis records, 24 trap chapter links, and all 39 generated PDF booklets', () => {
+  it('validates 37-year Center & Common Test analysis records, 24 trap chapter links, and every generated PDF booklet', () => {
     expect(EXAM_TIMELINE_RECORDS.length).toBeGreaterThanOrEqual(8);
     expect(EXAM_TIMELINE_RECORDS.some(r => r.era === 'center')).toBe(true);
     expect(EXAM_TIMELINE_RECORDS.some(r => r.era === 'kyotsu' && r.year === 2026)).toBe(true);
@@ -177,13 +178,15 @@ describe('Manatobi Chemistry Common Test Curriculum & Isolation', () => {
       expect(trap.instantKillRule.length).toBeGreaterThan(20);
     }
 
-    expect(CHEM_PDF_CATALOG).toHaveLength(15);
+    expect(CHEM_PDF_CATALOG).toHaveLength(27);
     const bible = CHEM_PDF_CATALOG.find(e => e.kind === 'bible');
     expect(bible).toBeDefined();
-    expect(CHEM_PDF_CATALOG.filter(e => e.kind === 'mock')).toHaveLength(8);
+    expect(CHEM_PDF_CATALOG.filter(e => e.kind === 'mock')).toHaveLength(20);
+    expect(CHEM_MOCK_EXAMS).toHaveLength(20);
+    expect(CHEM_PDF_BOOK_COUNT).toBe(87);
     expect(CHEM_PDF_CATALOG.filter(e => e.kind === 'summary')).toHaveLength(6);
 
-    let mappedUnitCount = 0;
+    const mappedUnitIds: string[] = [];
     for (const entry of CHEM_PDF_CATALOG) {
       const mainPath = `public${entry.file}`;
       const thumbPath = `public${entry.thumb}`;
@@ -201,13 +204,14 @@ describe('Manatobi Chemistry Common Test Curriculum & Isolation', () => {
       }
       if (entry.kind === 'summary') {
         const keys = Object.keys(entry.unitPageMap ?? {});
-        mappedUnitCount += keys.length;
+        mappedUnitIds.push(...keys);
         for (const uid of keys) {
           expect(allChapterIds.has(uid)).toBe(true);
         }
       }
     }
-    expect(mappedUnitCount).toBe(114);
+    // 総集編には、いまある全単元がちょうど1回ずつ入っている（単元を足したらPDFも作り直す）
+    expect([...mappedUnitIds].sort()).toEqual([...allChapterIds].sort());
   });
 
   it('loads 4-choice battle pools for all 6 chemistry courses and renders KaTeX mhchem formulas', async () => {

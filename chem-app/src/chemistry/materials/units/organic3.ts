@@ -338,7 +338,7 @@ export const ORGANIC_UNITS_3: readonly ChemChapterSpec[] = [
         format: 'statement_judge',
         stem: `コールタールや石油から得られるベンゼン・フェノール・アニリンを出発原料として、人類は19世紀後半以降に合成染料（アニリンブラック・アゾ染料）や合成医薬品（アセトアニリド・アスピリン・アセトアミノフェン・サルファ剤など）を次々と創製してきた。`,
         imageUrl: FIG_ORGANIC_EXTRACTION,
-        imageCaption: '芳香族化合物の酸性度・塩基性度差（−COOH・フェノール性−OH・中性・塩基性−NH₂）に基づく反応性整理',
+        imageCaption: '芳香族化合物の分液操作',
         subItems: [
           {
             id: 'chem_organic_ch15_p1_q1',

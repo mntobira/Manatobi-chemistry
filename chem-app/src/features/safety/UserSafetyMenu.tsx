@@ -13,6 +13,10 @@ import {
   blockUser, isBlocked, reportUser, unblockUser,
   REPORT_REASON_LABELS, type ReportReason, type ReportTarget,
 } from './userSafety';
+import { severConnection } from '../../utils/friends';
+import { reportError } from '../../utils/reportError';
+import { HelpLines } from './HelpLines';
+import { displaySafeNickname } from './nicknameFilter';
 
 const REASONS = Object.keys(REPORT_REASON_LABELS) as ReportReason[];
 
@@ -51,7 +55,11 @@ export function UserSafetyMenu({ target, className = '', onProfile }: { target: 
     } else {
       blockUser(target.uid, target.nickname);
       setBlocked(true);
-      setResult('ブロックしました。この人はランキングやマッチングに表示されなくなります（相手には通知されません）。');
+      setResult('ブロックしました。フレンドだった場合は解除します。この人はランキングやマッチングに表示されなくなります（相手には通知されません）。');
+      void severConnection(target.uid).catch((e) => {
+        reportError('safety.block.sever', e);
+        setResult('画面からは非表示にしましたが、通信できずフレンドを解除できませんでした。通信が戻ったら「ブロックを解除」してもう一度ブロックしてください。');
+      });
     }
     setMode('done');
   };
@@ -72,7 +80,7 @@ export function UserSafetyMenu({ target, className = '', onProfile }: { target: 
         type="button"
         onClick={open}
         className={`user-safety-trigger ${onProfile ? 'is-detail' : ''} ${className}`}
-        aria-label={onProfile ? `${target.nickname} さんの詳細` : `${target.nickname} さんを通報・ブロック`}
+        aria-label={`${displaySafeNickname(target.nickname)} さん${onProfile ? 'の詳細' : 'を通報・ブロック'}`}
         title={onProfile ? '詳細' : '通報・ブロック'}
         data-user-detail={onProfile ? '' : undefined}
       >
@@ -119,6 +127,7 @@ export function UserSafetyMenu({ target, className = '', onProfile }: { target: 
           {mode === 'done' && (
             <div className="user-safety-done" role="status">
               <p><Check size={16} aria-hidden="true" />{result}</p>
+              <HelpLines />
               <button type="button" onClick={close} data-primary>閉じる</button>
             </div>
           )}

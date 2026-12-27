@@ -55,8 +55,8 @@ export const CHEM_MOCK_EXAMS_WAVE5: readonly ChemMockExamSpec[] = [
         figures: [
           {
             url: FIG_CRYSTAL_LATTICES,
-            label: '図1 結晶格子と結合比較',
-            caption: '図1：共有結合結晶・分子結晶・イオン結晶・金属結晶の構造比較',
+            label: '図1 結晶格子',
+            caption: '図1：金属結晶の単位格子（体心立方・面心立方）',
           },
           {
             url: FIG_IONIZATION_ENERGY,
@@ -182,7 +182,7 @@ export const CHEM_MOCK_EXAMS_WAVE5: readonly ChemMockExamSpec[] = [
             label: '問5',
             difficulty: 'kyotsu_2ji',
             points: 5,
-            stem: '図1の結晶分類に関連して、次の物質 (a)〜(d) を「融解状態では電気をよく通すが、固体状態では電気を通さない結晶」に該当するものだけをすべて選んだ組合せとして正しいものを①〜④から1つ選べ。\n(a) 塩化ナトリウム NaCl　　(b) 黒鉛 C　　(c) 二酸化ケイ素 SiO₂　　(d) 水酸化カリウム KOH',
+            stem: '結晶の分類に関連して、次の物質 (a)〜(d) を「融解状態では電気をよく通すが、固体状態では電気を通さない結晶」に該当するものだけをすべて選んだ組合せとして正しいものを①〜④から1つ選べ。\n(a) 塩化ナトリウム NaCl　　(b) 黒鉛 C　　(c) 二酸化ケイ素 SiO₂　　(d) 水酸化カリウム KOH',
             choices: [
               '(a) のみ',
               '(a) と (d)',
@@ -225,12 +225,12 @@ export const CHEM_MOCK_EXAMS_WAVE5: readonly ChemMockExamSpec[] = [
           {
             url: FIG_BAOH2_H2SO4_CONDUCTIVITY,
             label: '図1 電気伝導度と沈殿量の変化',
-            caption: '図1：Ba(OH)₂ への H₂SO₄ 滴下に伴う電気伝導度（V字型）・BaSO₄ 沈殿量・主なイオン',
+            caption: '図1：Ba(OH)₂ 水溶液に H₂SO₄ 水溶液を滴下したときの電気伝導度と沈殿量',
           },
           {
             url: FIG_LI_ION_BATTERY,
             label: '図2 リチウムイオン二次電池',
-            caption: '図2：リチウムイオン電池の放電・充電における Li⁺ と電子の移動',
+            caption: '図2：リチウムイオン二次電池の模式図',
           },
         ],
         items: [
@@ -406,13 +406,13 @@ export const CHEM_MOCK_EXAMS_WAVE5: readonly ChemMockExamSpec[] = [
         figures: [
           {
             url: FIG_CALORIMETRY_ENTHALPY,
-            label: '図1 冷却曲線のt₀外挿法',
-            caption: '図1：一定速度で放熱する冷却直線を投入時刻 t₀ へ外挿して真の最高温度 T₂* を求める操作',
+            label: '図1 液温の時間変化',
+            caption: '図1：液温の時間変化',
           },
           {
             url: FIG_VAPOR_BOILING_ELEVATION,
             label: '図2 蒸気圧降下と沸点上昇',
-            caption: '図2：溶質粒子数に比例する蒸気圧降下と沸点上昇 ΔTb',
+            caption: '図2：蒸気圧曲線と沸点',
           },
         ],
         items: [
@@ -518,18 +518,18 @@ export const CHEM_MOCK_EXAMS_WAVE5: readonly ChemMockExamSpec[] = [
         figures: [
           {
             url: FIG_LEAD_ACID_BATTERY,
-            label: '図1 鉛蓄電池の質量収支',
-            caption: '図1：鉛蓄電池の放電における両極の PbSO₄ 化と希硫酸濃度低下',
+            label: '図1 鉛蓄電池',
+            caption: '図1：鉛蓄電池の構造',
           },
           {
             url: FIG_LI_ION_BATTERY,
             label: '図2 リチウムイオン電池',
-            caption: '図2：リチウムイオン電池の放電における Li⁺ の移動',
+            caption: '図2：リチウムイオン二次電池の模式図',
           },
           {
             url: FIG_MICHAELIS_INHIBITION,
-            label: '図3 酵素の競争・非競争阻害',
-            caption: '図3：基質濃度 [S] と反応速度 v における競争阻害・非競争阻害の比較',
+            label: '図3 酵素反応の速度',
+            caption: '図3：基質濃度と反応速度（曲線ア〜ウ）',
           },
         ],
         items: [
@@ -623,7 +623,7 @@ export const CHEM_MOCK_EXAMS_WAVE5: readonly ChemMockExamSpec[] = [
         daimonLabel: '第3問',
         title: '実験室での気体発生・洗気乾燥と銅の硝酸酸化・気体捕集（配点 20点）',
         recommendedMinutes: 12,
-        leadText: '気体の発生・精製・乾燥装置（図1）と無機物質の反応色調関係（図2・表3）を参照し、問1〜問3に答えよ。',
+        leadText: '無機物質の気体の発生・精製装置（図1）、気体の捕集装置（図2）および表3の性質データを参照し、問1〜問3に答えよ。',
         dataTable: {
           caption: '表3　実験室で発生させる気体 A〜D の製法と性質',
           headers: ['気体', '発生に用いる試薬と条件', '色・におい', '水への溶解性'],
@@ -637,13 +637,13 @@ export const CHEM_MOCK_EXAMS_WAVE5: readonly ChemMockExamSpec[] = [
         figures: [
           {
             url: FIG_GAS_COLLECTION_DRYING,
-            label: '図1 気体の洗気精製と乾燥剤',
-            caption: '図1：塩素発生時の洗気びん順序（水→濃硫酸）と気体×乾燥剤の可否表',
+            label: '図1 Cl₂ の発生と精製',
+            caption: '図1：塩素の発生と捕集の装置',
           },
           {
             url: FIG_GAS_PRECIPITATE_COLORS,
-            label: '図2 気体・沈殿の色のまとめ',
-            caption: '図2：代表的な気体の色・におい・発生法・捕集法と、主な沈殿の色（白・黄・黒・赤褐など）のまとめ',
+            label: '図2 気体の捕集装置',
+            caption: '図2：気体の捕集装置',
           },
         ],
         items: [
@@ -737,7 +737,7 @@ export const CHEM_MOCK_EXAMS_WAVE5: readonly ChemMockExamSpec[] = [
         daimonLabel: '第4問',
         title: '芳香族化合物の抽出分離・ジアゾ化カップリングと構造決定（配点 20点）',
         recommendedMinutes: 12,
-        leadText: '芳香族化合物 4 種（安息香酸・フェノール・アニリン・ニトロベンゼン）を含むジエチルエーテル溶液の分液抽出フロー（図1）と、分離したアニリンからの誘導体合成マップ（図2・表4）を参照し、問1〜問3に答えよ（H = 1.0, C = 12, N = 14, O = 16, Br = 80）。',
+        leadText: '芳香族化合物 4 種（安息香酸・フェノール・アニリン・ニトロベンゼン）を含むジエチルエーテル溶液の分液抽出フロー（図1）と、分離したアニリンを出発物質とする反応（図2・表4）を参照し、問1〜問3に答えよ（H = 1.0, C = 12, N = 14, O = 16, Br = 80）。',
         dataTable: {
           caption: '表4　分液操作の各段階で水層へ移動して回収される芳香族化合物の整理',
           headers: ['分液ステップ（加える水溶液）', '水層へ塩として溶け出す成分', '水層から元の有機物を遊離させる操作'],
@@ -756,8 +756,8 @@ export const CHEM_MOCK_EXAMS_WAVE5: readonly ChemMockExamSpec[] = [
           },
           {
             url: FIG_DIAZO_COUPLING_MAP,
-            label: '図2 アニリンのジアゾ化・カップリング',
-            caption: '図2：氷冷ジアゾ化（0〜5℃）とフェノールへの熱分解・アゾカップリング',
+            label: '図2 アニリンからの反応',
+            caption: '図2：アニリンを出発物質とする反応',
           },
         ],
         items: [
@@ -867,12 +867,12 @@ export const CHEM_MOCK_EXAMS_WAVE5: readonly ChemMockExamSpec[] = [
           {
             url: FIG_CHROMATOGRAPHY_ION_EXCHANGE,
             label: '図1 強酸性陽イオン交換樹脂',
-            caption: '図1：R−SO₃H 型カラムによる Na⁺（1価）・Cu²⁺（2価）と H⁺ の電荷等量交換',
+            caption: '図1：薄層クロマトグラフィーと陽イオン交換樹脂カラム',
           },
           {
             url: FIG_DNA_DOUBLE_HELIX,
             label: '図2 DNA の二重らせんと塩基対',
-            caption: '図2：DNA の二重らせん構造と塩基対（A＝T 2本・G≡C 3本の水素結合）、シャルガフの規則',
+            caption: '図2：DNA の二重らせんと塩基',
           },
         ],
         items: [

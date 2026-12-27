@@ -41,7 +41,7 @@ export const BASIC_CHANGE_UNITS_7: readonly ChemChapterSpec[] = [
         format: 'experiment_inquiry',
         stem: `濃度未知の希塩酸 X のモル濃度 c [mol/L] を調べるため、4つのコニカルビーカー（実験1〜4）にそれぞれ希塩酸 X を正確に 10.0 mL ずつ取り、純粋な炭酸カルシウム CaCO₃（式量 100）の粉末を表に示す質量だけ加えて十分に反応させ、発生した二酸化炭素 CO₂ の標準状態（0 ℃, 1.013×10⁵ Pa、モル体積 22.4 L/mol）における体積を測定した。\n反応式：CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑\n\n| 実験番号 | 加えた CaCO₃ の質量 [g] | 発生した CO₂ の体積 [mL] |\n|---|---|---|\n| 実験 1 | 0.20 | 44.8 |\n| 実験 2 | 0.40 | 89.6 |\n| 実験 3 | 0.60 | 112.0 |\n| 実験 4 | 0.80 | 112.0 |`,
         imageUrl: FIG_EXCESS_LIMITING_GRAPH,
-        imageCaption: '一定量の塩酸に固体を段階的に加えたときの気体発生量と折れ曲がり点（当量点）',
+        imageCaption: '一定量の塩酸に固体を加えたときの気体発生量',
         subItems: [
           {
             id: 'chem_basic_change_ch21_p1_q1',

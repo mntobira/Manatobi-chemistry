@@ -26,7 +26,7 @@ export const KYOTSU_NEW_A: Readonly<Record<string, readonly ChemProblemSpec[]>> 
         '1.93 A の一定電流を 1000 秒間流した。ファラデー定数は 9.65×10⁴ C/mol、原子量は Cu＝64、Ag＝108、' +
         '標準状態の気体 1 mol の体積は 22.4 L とする。電解液は十分な量があり、水の蒸発は無視してよい。',
       imageUrl: FIG_SERIES_ELECTROLYSIS,
-      imageCaption: '直列接続ではどの槽にも同じ電気量 Q＝I×t が流れる',
+      imageCaption: '電解槽Ⅰ・Ⅱを直列に接続した装置',
       items: [
         {
           label: '問1',
@@ -156,7 +156,7 @@ export const KYOTSU_NEW_A: Readonly<Record<string, readonly ChemProblemSpec[]>> 
         '図の左は [N₂O₅] の時間変化、右は触媒の有無による ln k と 1/T の関係（アレニウスプロット）を表す。' +
         'ln 2＝0.693 とする。',
       imageUrl: FIG_FIRST_ORDER_ARRHENIUS,
-      imageCaption: '左：一定間隔ごとに濃度が 1/2 になる（一次反応）／右：触媒ありは直線の傾きが緩い',
+      imageCaption: '左：反応物の濃度の時間変化／右：ln k と 1/T の関係',
       items: [
         {
           label: '問1',
@@ -253,7 +253,7 @@ export const KYOTSU_NEW_A: Readonly<Record<string, readonly ChemProblemSpec[]>> 
         '一価の弱酸 HA（pKₐ＝4.76）の水溶液では、pH によって分子形 HA とイオン形 A⁻ の存在割合が図のように変わる。' +
         'pH と pKₐ の間には pH＝pKₐ＋log₁₀([A⁻]/[HA]) の関係がある。log₁₀2＝0.30、log₁₀3＝0.48 とする。',
       imageUrl: FIG_BUFFER_SPECIES_FRACTION,
-      imageCaption: '2 曲線の交点（[HA]＝[A⁻]）が pH＝pKₐ',
+      imageCaption: 'pH と分子形 HA・イオン形 A⁻ の存在割合',
       items: [
         {
           label: '問1',
@@ -438,7 +438,7 @@ export const KYOTSU_NEW_A: Readonly<Record<string, readonly ChemProblemSpec[]>> 
         '原油は常圧の分留塔で加熱され、沸点の違いによって石油ガス・ナフサ・灯油・軽油・重油（残渣）などに分けられる。' +
         '図は分留塔の模式図であり、塔の上部ほど低温である。',
       imageUrl: FIG_PETROLEUM_FRACTIONATION,
-      imageCaption: '上ほど低沸点・低炭素数（灯油より軽油の方が高沸点）',
+      imageCaption: '原油の常圧分留塔',
       items: [
         {
           label: '問1',
@@ -458,7 +458,7 @@ export const KYOTSU_NEW_A: Readonly<Record<string, readonly ChemProblemSpec[]>> 
           explanation:
             '分留塔の上ほど低温で、低沸点（炭素数が少ない）成分が取り出される。ナフサ（C₅〜C₁₀程度）＜灯油（C₁₀〜C₁₅程度）＜軽油（C₁₅〜C₂₀程度）の順に沸点が高くなる。' +
             '「軽油」という名前が軽そうに見えても灯油より高沸点である点が定番のひっかけ。',
-          steps: ['図の塔の上から順に石油ガス・ナフサ・灯油・軽油・重油', '沸点の低い順＝塔の上の順：ナフサ → 灯油 → 軽油'],
+          steps: ['塔の上から順に石油ガス・ナフサ・灯油・軽油・重油', '沸点の低い順＝塔の上の順：ナフサ → 灯油 → 軽油'],
           points: 3,
         },
         {
@@ -479,7 +479,7 @@ export const KYOTSU_NEW_A: Readonly<Record<string, readonly ChemProblemSpec[]>> 
           printRule: 'ナフサ→石油化学原料・ガソリン／灯油→ジェット燃料・暖房／軽油→ディーゼル／重油→船舶・発電',
           explanation:
             'ナフサは熱分解（クラッキング）してエチレンやプロピレンを得る石油化学の原料、灯油はジェット燃料・暖房用、軽油はディーゼル機関の燃料になる。' +
-            '用途と留分の対応は暗記項目なので、図の右側の用途欄と合わせて覚える。',
+            '用途と留分の対応は暗記項目なので、各留分の沸点の順と合わせて覚える。',
           steps: ['A（ジェット・暖房）＝灯油', 'B（ディーゼル）＝軽油', 'C（石油化学原料）＝ナフサ → 組合せを選ぶ'],
           points: 3,
         },

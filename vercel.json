@@ -5,9 +5,32 @@
   "buildCommand": "npm --prefix chem-app run build:vercel",
   "outputDirectory": "chem-app/dist",
   "routes": [
-    { "handle": "filesystem" },
-    { "src": "/(assets|brand|mascots|icons|sfx|audio|bgm|cinematics|data|fonts|read_along)/.*", "status": 404 },
-    { "src": "/(sw\\.js|manifest\\.json|tanjou\\.mp3)", "status": 404 },
-    { "src": "/.*", "dest": "/index.html" }
+    {
+      "src": "/(.*)",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": "frame-ancestors 'self'",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Strict-Transport-Security": "max-age=63072000",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+      },
+      "continue": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(assets|brand|mascots|icons|sfx|audio|bgm|cinematics|data|fonts|read_along)/.*",
+      "status": 404
+    },
+    {
+      "src": "/(sw\\.js|manifest\\.json|tanjou\\.mp3)",
+      "status": 404
+    },
+    {
+      "src": "/.*",
+      "dest": "/index.html"
+    }
   ]
 }

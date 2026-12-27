@@ -63,7 +63,13 @@ function buildCells(): Cell[] {
 const CELLS = buildCells();
 
 /** 600×259 の図と同じ寸法・位置で描く（吹き出しの位置がそのまま合う） */
-export function PeriodicTableSvg({ width, height, fill }: { width: number | string; height: number | string; fill?: (group: number, z: number) => string }) {
+export function PeriodicTableSvg({ width, height, fill, outlines }: {
+  width: number | string;
+  height: number | string;
+  fill?: (group: number, z: number) => string;
+  /** 太枠で囲む範囲。頂点は［左から何マス目, 上から何周期ぶん］ */
+  outlines?: [number, number][][];
+}) {
   const X0 = 30;
   const CW = (600 - X0 - 2) / 18;
   const HH = 20;
@@ -111,7 +117,7 @@ export function PeriodicTableSvg({ width, height, fill }: { width: number | stri
     const y = HH + (p - 1) * RH;
     els.push(
       <g key={`d${p}`}>
-        <rect x={x} y={y} width={CW} height={RH} fill="#fff" stroke={line} strokeWidth="0.8" />
+        <rect x={x} y={y} width={CW} height={RH} fill={fill ? fill(3, p === 6 ? 57 : 89) : '#fff'} stroke={line} strokeWidth="0.8" />
         <text x={x + CW / 2} y={y + RH / 2 + 2} textAnchor="middle" fontSize="12" fill="#444">
           …
         </text>
@@ -129,6 +135,9 @@ export function PeriodicTableSvg({ width, height, fill }: { width: number | stri
       style={{ position: 'absolute', left: 0, top: 0 }}
     >
       {els}
+      {outlines?.map((pts, i) => (
+        <polygon key={`o${i}`} points={pts.map(([g, p]) => `${X0 + g * CW},${HH + p * RH}`).join(' ')} fill="none" stroke="#000" strokeWidth="3.2" />
+      ))}
     </svg>
   );
 }

@@ -53,12 +53,21 @@ const BP_LABEL: Record<string, [number, number, 'start' | 'middle' | 'end']> = {
   'CH_(4)': [-3, -8, 'end'],
 };
 
+type BoilingStyle = { dash: string | undefined; mark: 'circle' | 'square' | 'triangle' | 'diamond' };
+function BoilingMark({ x, y, mark }: { x: number; y: number; mark: BoilingStyle['mark'] }) {
+  if (mark === 'circle') return <circle cx={x} cy={y} r={3.4} fill={C.ink} />;
+  if (mark === 'square') return <rect x={x - 3.2} y={y - 3.2} width={6.4} height={6.4} fill="#fff" stroke={C.ink} strokeWidth={1.4} />;
+  if (mark === 'triangle') return <path d={`M${x} ${y - 4.4}L${x + 4.2} ${y + 3.2}H${x - 4.2}Z`} fill={C.ink} />;
+  return <path d={`M${x} ${y - 4.6}L${x + 4} ${y}L${x} ${y + 4.6}L${x - 4} ${y}Z`} fill="#fff" stroke={C.ink} strokeWidth={1.4} />;
+}
+
 export function GraphBoiling() {
-  const series: [string, string, [string, number][]][] = [
-    ['16族', '#DC2626', [['H_(2)O', 100], ['H_(2)S', -61], ['H_(2)Se', -41], ['H_(2)Te', -2]]],
-    ['17族', '#059669', [['HF', 20], ['HCl', -85], ['HBr', -67], ['HI', -35]]],
-    ['15族', '#2563EB', [['NH_(3)', -33], ['PH_(3)', -88], ['AsH_(3)', -62], ['SbH_(3)', -17]]],
-    ['14族', '#6B7280', [['CH_(4)', -161], ['SiH_(4)', -112], ['GeH_(4)', -88], ['SnH_(4)', -52]]],
+  /* 白黒で印刷しても見分けられるよう、色ではなく線の種類と点の形で族を分ける */
+  const series: [string, BoilingStyle, [string, number][]][] = [
+    ['16族', { dash: undefined, mark: 'circle' }, [['H_(2)O', 100], ['H_(2)S', -61], ['H_(2)Se', -41], ['H_(2)Te', -2]]],
+    ['17族', { dash: '8 4', mark: 'square' }, [['HF', 20], ['HCl', -85], ['HBr', -67], ['HI', -35]]],
+    ['15族', { dash: '2 3', mark: 'triangle' }, [['NH_(3)', -33], ['PH_(3)', -88], ['AsH_(3)', -62], ['SbH_(3)', -17]]],
+    ['14族', { dash: '10 3 2 3', mark: 'diamond' }, [['CH_(4)', -161], ['SiH_(4)', -112], ['GeH_(4)', -88], ['SnH_(4)', -52]]],
   ];
   const px = (i: number) => 70 + i * 76;
   const py = (v: number) => 24 + (120 - v) * 1.1;
@@ -72,22 +81,23 @@ export function GraphBoiling() {
           </g>
         ))}
         <path d={`M38 16V${py(-175)}H340`} fill="none" stroke={C.ink} />
-        {series.map(([name, color, pts], k) => (
+        {series.map(([name, st, pts], k) => (
           <g key={name}>
-            <polyline points={pts.map(([, v], i) => `${px(i)},${py(v)}`).join(' ')} fill="none" stroke={color} strokeWidth={1.8} />
-            <line x1={70 + k * 68} x2={86 + k * 68} y1={8} y2={8} stroke={color} strokeWidth={2.4} />
-            <T x={90 + k * 68} y={12} a="start" s={10} color={color} b>{name}</T>
+            <polyline points={pts.map(([, v], i) => `${px(i)},${py(v)}`).join(' ')} fill="none" stroke={C.ink} strokeWidth={1.6} strokeDasharray={st.dash} />
+            <line x1={52 + k * 78} x2={82 + k * 78} y1={8} y2={8} stroke={C.ink} strokeWidth={1.8} strokeDasharray={st.dash} />
+            <BoilingMark x={67 + k * 78} y={8} mark={st.mark} />
+            <T x={86 + k * 78} y={12} a="start" s={10} b>{name}</T>
           </g>
         ))}
         {/* 名前は、すべての線を引いたあとに重ねる */}
-        {series.map(([name, color, pts]) => (
+        {series.map(([name, st, pts]) => (
           <g key={name}>
             {pts.map(([s, v], i) => {
               const [dx, dy, a] = BP_LABEL[s] ?? [0, -8, 'middle'];
               return (
                 <g key={s}>
-                  <circle cx={px(i)} cy={py(v)} r={3} fill={color} />
-                  <T x={px(i) + dx} y={py(v) + dy} a={a} s={10} color={color} halo>{s}</T>
+                  <BoilingMark x={px(i)} y={py(v)} mark={st.mark} />
+                  <T x={px(i) + dx} y={py(v) + dy} a={a} s={10} halo>{s}</T>
                 </g>
               );
             })}
@@ -326,39 +336,38 @@ export function TrendArrow() {
 }
 
 const NONMETAL = new Set([1, 2, 5, 6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 33, 34, 35, 36, 52, 53, 54, 85, 86]);
-const KIND = {
-  alkali: ['#FBCFE8', '{アルカリ金属}', '1族（Hを除く）'],
-  earth: ['#FED7AA', '{アルカリ土類金属}', '2族'],
-  transition: ['#FEF08A', '{遷移元素}', '3〜12族'],
-  metal: ['#E2E8F0', 'その他の金属', ''],
-  halogen: ['#BBF7D0', '{ハロゲン}', '17族'],
-  noble: ['#BFDBFE', '{貴ガス}', '18族'],
-  nonmetal: ['#FFFFFF', 'その他の非金属', ''],
-} as const;
-function kindOf(group: number, z: number): keyof typeof KIND {
-  if (group === 18) return 'noble';
-  if (group === 17) return 'halogen';
-  if (NONMETAL.has(z)) return 'nonmetal';
-  if (group === 1) return 'alkali';
-  if (group === 2) return 'earth';
-  return group <= 12 ? 'transition' : 'metal';
-}
+/* 本番の問題冊子は白黒。色に頼らず、金属＝灰色／非金属＝白、まとまり＝太枠で示す */
+const METAL_GRAY = '#D4D4D4';
+const GROUP_NAMES: [string, string][] = [
+  ['{アルカリ金属}', '1族（Hを除く）'],
+  ['{アルカリ土類金属}', '2族'],
+  ['{遷移元素}', '3〜12族'],
+  ['{ハロゲン}', '17族'],
+  ['{貴ガス}', '18族'],
+];
+const GROUP_OUTLINES: [number, number][][] = [
+  [[0, 1], [1, 1], [1, 7], [0, 7]],
+  [[1, 1], [2, 1], [2, 7], [1, 7]],
+  [[2, 3], [12, 3], [12, 6], [3, 6], [3, 7], [2, 7]],
+  [[16, 1], [17, 1], [17, 6], [16, 6]],
+  [[17, 0], [18, 0], [18, 6], [17, 6]],
+];
 
 export function PeriodicGroups() {
   return (
     <Card zoom label="周期表の分類">
       <div style={{ position: 'relative', width: '100%', aspectRatio: '600 / 259' }}>
-        <PeriodicTableSvg width="100%" height="100%" fill={(g, z) => KIND[kindOf(g, z)][0]} />
+        <PeriodicTableSvg width="100%" height="100%" fill={(_, z) => (NONMETAL.has(z) ? '#FFFFFF' : METAL_GRAY)} outlines={GROUP_OUTLINES} />
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 8px' }}>
-        {Object.entries(KIND).map(([key, [color, name, range]]) => (
-          <div key={key} style={{ display: 'flex', alignItems: 'center', gap: 5, minWidth: 0 }}>
-            <span style={{ width: 14, height: 14, flex: 'none', borderRadius: 3, background: color, border: `1px solid ${C.ink}` }} />
-            <Note tone="bare" lines={[range ? `${name}　${range}` : name]} />
+        {[[METAL_GRAY, '{金属元素}'], ['#FFFFFF', '{非金属元素}']].map(([fill, name]) => (
+          <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 5, minWidth: 0 }}>
+            <span style={{ width: 14, height: 14, flex: 'none', background: fill, border: `1px solid ${C.ink}` }} />
+            <Note tone="bare" lines={[`${fill === METAL_GRAY ? '灰色' : '白'}＝${name}`]} />
           </div>
         ))}
       </div>
-      <Note center lines={['桃・橙・黄・灰＝{金属元素}', '白・緑・青＝{非金属元素}']} />
+      <Note center lines={['太枠で囲んだまとまり', ...GROUP_NAMES.map(([name, range]) => `${name}　${range}`)]} />
     </Card>
   );
 }

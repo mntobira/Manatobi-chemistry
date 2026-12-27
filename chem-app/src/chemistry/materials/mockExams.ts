@@ -25,6 +25,7 @@ import {
   FIG_FIRST_ORDER_ARRHENIUS,
   FIG_CHROMATOGRAPHY_ION_EXCHANGE,
   FIG_HEATING_CURVE,
+  FIG_HEATING_CURVE_WATER,
   FIG_IONIZATION_ENERGY,
   FIG_NACL_CSCL_UNITCELLS,
   FIG_WARDER_DOUBLE_TITRATION,
@@ -54,7 +55,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 14,
         leadText: '物質の分類・分離操作、原子の構造と周期表、化学結合、および気体燃焼と pH に関する次の問い（問1〜6）に答えよ。必要であれば図1の加熱曲線および表1の代表的な物質の性質を参照せよ。',
         imageUrl: FIG_HEATING_CURVE,
-        imageCaption: '図1 純物質A（エタノールまたは水）と液体混合物Bの加熱時間と温度変化の比較',
+        imageCaption: '図1 2種類の液体の加熱時間と温度変化',
         dataTable: {
           caption: '表1 代表的な物質の結合様式・結晶分類と電気伝導性',
           headers: ['物質（化学式）', '結晶の種類', '固体の電気伝導性', '融解液・水溶液の電気伝導性'],
@@ -518,7 +519,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
           { speaker: '先生', text: 'はい。そこでフェノールフタレインとメチルオレンジを段階的に使う「ワルダー法」で滴定すると、第2段階の追加滴下量から Na₂CO₃ の量が分かり、引き算で残存 NaOH 濃度も正確に求まります。' },
         ],
         imageUrl: FIG_DANIELL_CELL,
-        imageCaption: '図2 化学電池における負極（酸化）・正極（還元）の電子移動モデル',
+        imageCaption: '図2 化学電池の装置図',
         items: [
           {
             id: 'chem_mock_basic_02_q5',
@@ -647,7 +648,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 12,
         leadText: '気体の燃焼反応と状態方程式、高分子水溶液の浸透圧、およびイオン結晶の限界イオン半径比に関する次の問い（問1〜3）に答えよ。必要であれば図1の代表的な結晶格子モデルを参照せよ。',
         imageUrl: FIG_NACL_CSCL_UNITCELLS,
-        imageCaption: '図1 イオン結晶（NaCl型6配位・CsCl型8配位）の単位格子モデルと配位数・半径比',
+        imageCaption: '図1 イオン結晶（NaCl型・CsCl型）の単位格子',
         items: [
           {
             id: 'chem_mock_adv_01_q1',
@@ -1003,7 +1004,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 12,
         leadText: '多糖類（デンプン）の加水分解とアルコール発酵、ポリエステル（PET）の平均重合度とエステル結合数、および図5の強酸性陽イオン交換樹脂カラムによるイオン定量に関する次の問い（問1〜3）に答えよ。',
         imageUrl: FIG_CHROMATOGRAPHY_ION_EXCHANGE,
-        imageCaption: '図5 クロマトグラフィーと強酸性陽イオン交換樹脂カラム（右）の反応モデル',
+        imageCaption: '図5 クロマトグラフィー（左）と陽イオン交換樹脂カラム（右）',
         items: [
           {
             id: 'chem_mock_adv_01_q9',
@@ -1204,7 +1205,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
           ],
         },
         imageUrl: FIG_LEAD_ACID_BATTERY,
-        imageCaption: '図2 鉛蓄電池の放電時における電極変化とイオン移動',
+        imageCaption: '図2 鉛蓄電池の構造',
         items: [
           {
             id: 'chem_mock_adv_02_q3',
@@ -1294,7 +1295,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 11,
         leadText: '図3に整理した無機4大工業製法（ソルベー法・接触法・オストワルト法・ホール・エルー法）、遷移金属錯イオンの立体構造と呈色、および溶解度積 Ksp に基づく金属硫化物の選択沈殿に関する次の問い（問1〜3）に答えよ。',
         imageUrl: FIG_INDUSTRIAL_INORGANIC_FLOW,
-        imageCaption: '図3 無機4大工業製法の触媒・中間体・回収ループ総整理',
+        imageCaption: '図3 無機工業製法の原料と製品',
         items: [
           {
             id: 'chem_mock_adv_02_q5',
@@ -1383,7 +1384,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 12,
         leadText: '図4のサリチル酸誘導体の反応関係、不飽和油脂への臭素付加による脂肪酸決定、および分子式 C₈H₁₀ の芳香族異性体における環一臭素化物数に関する次の問い（問1〜3）に答えよ。',
         imageUrl: FIG_SALICYLIC_REACTION_MAP,
-        imageCaption: '図4 サリチル酸誘導体の官能基・FeCl₃呈色・熱NaOH消費モル比較',
+        imageCaption: '図4 サリチル酸を原料とする反応',
         items: [
           {
             id: 'chem_mock_adv_02_q7',
@@ -1574,8 +1575,8 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         title: '物質の構成・状態変化（新課程）・試薬保存・結合と多段抽出（配点 25点）',
         recommendedMinutes: 14,
         leadText: '物質の分類（結晶質と非晶質）・状態変化の熱運動と新課程用語・実験室における危険試薬の保存法・化学結合の様式および有機溶媒による多段抽出の分配計算に関する次の問い（問1〜5）に答えよ。',
-        imageUrl: FIG_HEATING_CURVE,
-        imageCaption: '図1　純物質の加熱曲線（融解熱＜蒸発熱）と結晶質・非晶質および三態変化の概念整理',
+        imageUrl: FIG_HEATING_CURVE_WATER,
+        imageCaption: '図1　氷を一定の強さで加熱したときの温度変化',
         dataTable: {
           caption: '表1　代表的な固体の構成粒子配列と試薬保存の注意点',
           headers: ['対象物質', '分類・特徴', '実験室での保存・取扱いの要点'],
@@ -2068,7 +2069,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 11,
         leadText: '金属陽イオンの沈殿・錯イオン形成による分離、火力発電所の排煙脱硫プロセス、および溶鉱炉による銑鉄製造の物質収支に関する次の問い（問1〜3）に答えよ。',
         imageUrl: FIG_INORGANIC_COLOR_MAP,
-        imageCaption: '図3 金属陽イオンの塩基による沈殿色と過剰 NaOH / 過剰 NH₃ 水による錯イオン溶解マップ',
+        imageCaption: '図3 金属イオンの水溶液に塩基を加える実験',
         items: [
           {
             id: 'chem_mock_adv_03_q5',
@@ -2084,7 +2085,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             answer: 2,
             points: 6,
             skill: 'Al³⁺（過剰NH₃不溶！）vs Zn²⁺（過剰NH₃溶解）・第1属熱水分離・NH₄NO₂窒素製法・Ba塩識別',
-            explanation: '図3の最上段と2段目の対比そのものである！\nAl³⁺ と Zn²⁺ はどちらも過剰の『NaOH 水溶液』には [Al(OH)₄]⁻・[Zn(OH)₄]²⁻ となって溶けるが、過剰の『アンモニア水 NH₃』に対しては、『Zn(OH)₂ は [Zn(NH₃)₄]²⁺ となって溶けるのに対し、Al(OH)₃ はアンミン錯イオンをつくらず白色沈殿のまま溶けずに残る』！',
+            explanation: 'Al³⁺ と Zn²⁺ の対比がポイントである！\nAl³⁺ と Zn²⁺ はどちらも過剰の『NaOH 水溶液』には [Al(OH)₄]⁻・[Zn(OH)₄]²⁻ となって溶けるが、過剰の『アンモニア水 NH₃』に対しては、『Zn(OH)₂ は [Zn(NH₃)₄]²⁺ となって溶けるのに対し、Al(OH)₃ はアンミン錯イオンをつくらず白色沈殿のまま溶けずに残る』！',
             reasons: [
               '正しい。第1属の AgCl と PbCl₂ の熱湯分離＋PbCrO₄ 黄色確認の定石である。',
               '正しい。実験室の N₂ 製法（NH₄NO₂ 加熱）と、アルカリ金属炭酸塩 Na₂CO₃ が熱分解しない性質の組み合わせである。',
@@ -2158,7 +2159,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 12,
         leadText: '脂肪族・芳香族化合物の官能基識別反応、アルケンのオゾン分解による炭素骨格決定、および不飽和度 2 の環状エステル（ラクトン）の構造決定に関する次の問い（問1〜3）に答えよ。',
         imageUrl: FIG_ORGANIC_STRUCTURE_PUZZLE,
-        imageCaption: '図4 有機構造決定の3大定石（不飽和度 U・オゾン分解の逆結合・ラクトンの加水分解閉環）',
+        imageCaption: '図4 有機化合物の構造を決める流れ',
         items: [
           {
             id: 'chem_mock_adv_03_q7',
@@ -2253,7 +2254,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             id: 'chem_mock_adv_03_q9',
             label: '問1',
             difficulty: 'kyotsu_standard',
-            stem: '図4の酵素反応および天然・合成高分子化合物に関する記述として最も適当なものを、①〜④のうちから一つ選べ。',
+            stem: '図5の酵素反応および天然・合成高分子化合物に関する記述として最も適当なものを、①〜④のうちから一つ選べ。',
             choices: [
               '酵素反応に競争的阻害剤を加えると、基質濃度 [S] をどれほど大きくしても最大反応速度 Vmax は阻害剤がないときの半分以下に低下したまま戻らない。',
               'DNA を構成する糖である 2-デオキシリボースの分子式は C₅H₁₀O₄ であり、1位と2位の結合ではなく2位炭素の −OH が −H に置き換わった構造をもつ。',
@@ -2263,7 +2264,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             answer: 1,
             points: 6,
             skill: '競争的阻害のVmax不変・デオキシリボースC₅H₁₀O₄・グリプタル熱硬化vsPC熱可塑・多糖類の非還元性',
-            explanation: '①競争的阻害では基質濃度 [S] を十分高くすれば阻害剤に打ち勝って同じ Vmax に漸近する（図4左参照）。\n②正しい！リボース C₅H₁₀O₅ の 2位の酸素が1個少ない 2-デオキシリボース『C₅H₁₀O₄』が DNA の糖である。\n③逆！3価グリセリンで架橋するグリプタル樹脂が『熱硬化性』、直鎖のポリカーボネートが『熱可塑性』である。\n④多糖類は分子量が巨大で末端1個の割合が無視できるほど小さいため還元性を示さない。',
+            explanation: '①競争的阻害では基質濃度 [S] を十分高くすれば阻害剤に打ち勝って同じ Vmax に漸近する（図5左参照）。\n②正しい！リボース C₅H₁₀O₅ の 2位の酸素が1個少ない 2-デオキシリボース『C₅H₁₀O₄』が DNA の糖である。\n③逆！3価グリセリンで架橋するグリプタル樹脂が『熱硬化性』、直鎖のポリカーボネートが『熱可塑性』である。\n④多糖類は分子量が巨大で末端1個の割合が無視できるほど小さいため還元性を示さない。',
             reasons: [
               '競争的阻害では高基質濃度で阻害剤がないときと同じ Vmax に到達する。',
               '正しい！2-デオキシリボースは C₅H₁₀O₄（2位の −OH が −H）である。',
@@ -2271,7 +2272,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
               'デンプンやセルロースなどの多糖類は還元性を示さない。',
             ],
             steps: [
-              '① 図4から①（Vmax低下のまま）が誤り、グリプタル＝熱硬化で③が誤り、多糖＝非還元で④が誤りと切る。',
+              '① 図5から①（Vmax低下のまま）が誤り、グリプタル＝熱硬化で③が誤り、多糖＝非還元で④が誤りと切る。',
               '② 2-デオキシリボース C₅H₁₀O₄ を正確に述べた②が正解！',
             ],
           },
@@ -2348,9 +2349,9 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         daimonLabel: '第1問',
         title: '物質の構成・機器分析グラフと過不足反応による濃度範囲の決定（配点 26点）',
         recommendedMinutes: 14,
-        leadText: '日常生活や実験室で扱う物質の識別・機器分析データ（吸光度と質量スペクトル）・過不足のある反応実験に関する次の問い（問1〜5）に答えよ。',
+        leadText: '日常生活や実験室で扱う物質の識別・機器分析データ（吸光度と同位体の存在比）・過不足のある反応実験に関する次の問い（問1〜5）に答えよ。',
         imageUrl: FIG_SPECTROPHOTOMETRY_MS,
-        imageCaption: '図1　着色成分の吸光度検量線（左：セル長 1.0 cm）とジクロロメタン CH₂Cl₂⁺ の質量スペクトル（右）',
+        imageCaption: '図1　着色成分の吸光度検量線（左：セル長 1.0 cm）と塩素の同位体の存在比（右）',
         dataTable: {
           caption: '表1　問4におけるマグネシウム Mg と未知濃度の希塩酸 HCl（c [mol/L]）の反応実験結果',
           headers: ['実験番号', '加えた Mg の質量 [g]', '加えた希塩酸の体積 [mL]', '気体発生終了後の観察結果'],
@@ -2500,7 +2501,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 16,
         leadText: '植物の生育に欠かせない化学肥料（硫酸アンモニウム (NH₄)₂SO₄ など）と、農機具・屋根材に用いられるめっき鋼板の腐食に関する次の問い（問1〜4）に答えよ。',
         imageUrl: FIG_CORROSION_GALVANIC,
-        imageCaption: '図2　傷がついたトタン（Zn めっき）とブリキ（Sn めっき）の雨水接触部における局部電池と電子移動',
+        imageCaption: '図2　傷がついたトタン（Zn めっき）とブリキ（Sn めっき）に雨水が接触した部分の断面',
         items: [
           {
             id: 'chem_mock_basic_04_q6',
@@ -2629,7 +2630,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 12,
         leadText: '気体・希薄溶液の性質と海水淡水化・密閉容器反応に関する次の問い（問1〜3）に答えよ（R ＝ 8.3×10³ Pa・L/(K・mol)）。',
         imageUrl: FIG_REVERSE_OSMOSIS_VAPOR,
-        imageCaption: '図1　半透膜を用いた逆浸透セル（左）と純水・電解質水溶液の蒸気圧曲線（右）',
+        imageCaption: '図1　半透膜で仕切った容器（左）と純水・水溶液の蒸気圧曲線（右）',
         items: [
           {
             id: 'chem_mock_adv_04_q1',
@@ -2718,7 +2719,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 13,
         leadText: '化学エネルギーと光・電気エネルギーの変換および電離平衡・気体平衡に関する次の問い（問1〜3）に答えよ（H＝1.0, O＝16, Cd＝112, log₁₀2 ＝ 0.30）。',
         imageUrl: FIG_WEAK_ACID_DILUTION_EQUIL,
-        imageCaption: '図2　強酸・弱酸の希釈倍率と pH 変化（左）および発熱可逆反応の温度変更曲線（右）',
+        imageCaption: '図2　酸の希釈と pH（左）・生成量の時間変化（右）',
         items: [
           {
             id: 'chem_mock_adv_04_q4',
@@ -2776,7 +2777,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             id: 'chem_mock_adv_04_q6',
             label: '問3',
             difficulty: 'kyotsu_2ji',
-            stem: '接触法の主反応 2SO₂(気) ＋ O₂(気) ⇄ 2SO₃(気)（ΔH ＝ −198 kJ）において、温度 T [K]・気体定数 R のもとでの圧平衡定数 Kp を濃度平衡定数 Kc で表した式、および温度を高くしたときの図2右のような生成物量の時間変化の特徴として正しいものを①〜④から1つ選べ。',
+            stem: '接触法の主反応 2SO₂(気) ＋ O₂(気) ⇄ 2SO₃(気)（ΔH ＝ −198 kJ）において、温度 T [K]・気体定数 R のもとでの圧平衡定数 Kp を濃度平衡定数 Kc で表した式、および温度を高くしたときの SO₃ の生成量の時間変化の特徴として正しいものを①〜④から1つ選べ。',
             choices: [
               'Kp ＝ Kc / (RT)　／　立ち上がりは急になり、平衡時の SO₃ 量は減少する',
               'Kp ＝ Kc × RT　／　立ち上がりは急になり、平衡時の SO₃ 量は減少する',
@@ -2807,7 +2808,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 11,
         leadText: 'ケイ素化合物（水ガラスとシリカゲル）・遷移金属イオンの錯塩形成と沈殿呈色反応、および天然かん水（ヨウ化物イオン含有水）からのヨウ素単体製造プロセスにおける化学量計算に関する次の問い（問1〜3）に答えよ（原子量：I ＝ 127）。',
         imageUrl: FIG_INORGANIC_COLOR_MAP,
-        imageCaption: '図3　金属イオンの水酸化物沈殿色と過剰 NaOH / NH₃ 水による錯イオン再溶解整理',
+        imageCaption: '図3　金属イオンの水溶液に塩基を加える実験',
         items: [
           {
             id: 'chem_mock_adv_04_q7',
@@ -2896,7 +2897,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         recommendedMinutes: 12,
         leadText: '有機化合物の反応性・生体内トリペプチド（グルタチオン）・PVA のアセタール化に関する次の問い（問1〜3）に答えよ（H＝1.0, C＝12, N＝14, O＝16, S＝32）。',
         imageUrl: FIG_SALICYLIC_REACTION_MAP,
-        imageCaption: '図4　サリチル酸誘導体の官能基変換（アセチル化・エステル化）と呈色・酸塩基反応マップ',
+        imageCaption: '図4　サリチル酸を原料とする反応',
         dialogue: [
           { speaker: '生徒', text: 'PVA のアセタール化では、1ユニット（式量 44）ごとにアルデヒド 1分子が反応すると計算してしまいがちです。' },
           { speaker: '先生', text: 'そこが最大の急所です。環状アセタールは「隣り合う2個の −OH（＝PVA 2ユニット1組：式量 88）」に対してアルデヒド 1分子が縮合して水 1分子（18）が抜けるので、ペア単位で質量増減を追跡しましょう。' },

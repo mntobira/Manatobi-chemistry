@@ -3,12 +3,14 @@ import { Check, Copy, RefreshCw, Send, Share2, UserPlus, X } from 'lucide-react'
 import {
   acceptFriendRequest,
   cancelFriendRequest,
+  acknowledgeCodeRenewal,
   ensureFriendProfile,
   fetchFriendRequests,
   fetchFriends,
   fetchSentFriendRequests,
   rejectFriendRequest,
   removeFriend,
+  severConnection,
   sendFriendRequest,
   type FriendProfile,
   type FriendRequest,
@@ -20,7 +22,6 @@ import { FriendCodeInput, friendCodeFromRaw } from './FriendCodeInput';
 import { UserSafetyMenu } from '../features/safety/UserSafetyMenu';
 import { isBlocked } from '../features/safety/userSafety';
 import { useBlockedTick } from '../features/safety/useBlockedFilter';
-import { safeAvatarUrl } from '../features/safety/avatarUrl';
 import { displaySafeNickname, displaySafePublicText } from '../features/safety/nicknameFilter';
 import { watchPublicStudyProfiles, type PublicStudyProfile } from '../utils/publicStudyProfile';
 import { UserProfileDialog, type ProfileTarget } from '../features/profile/UserProfileDialog';
@@ -36,7 +37,8 @@ export function FriendPanel() {
   // ブロックした人からの申請は表示しない（App Store 1.2）
   const blockedTick = useBlockedTick();
   const visibleRequests = useMemo(() => requests.filter((r) => !isBlocked(r.fromUid)), [requests, blockedTick]);
-  const [friends, setFriends] = useState<Array<{ uid: string; nickname: string; photoURL?: string }>>([]);
+  const [allFriends, setFriends] = useState<Array<{ uid: string; nickname: string; photoURL?: string }>>([]);
+  const friends = useMemo(() => allFriends.filter((f) => !isBlocked(f.uid)), [allFriends, blockedTick]);
   /** フレンドの公開プロフィール（本人が公開にしている人だけ。志望校・志・達成ステージ・Lv） */
   const [publicProfiles, setPublicProfiles] = useState<Record<string, PublicStudyProfile>>({});
   const [openProfile, setOpenProfile] = useState<ProfileTarget | null>(null);
@@ -61,7 +63,15 @@ export function FriendPanel() {
     // 空配列を返すため、ここで権限エラーのメッセージが常時表示されることはない。
     try {
       // 自分のコードの用意と、一覧の読み込みは並べて走らせる（片方が遅くても、もう片方は先に出す）
-      void ensureFriendProfile().then(setProfile).catch((e) => console.error('フレンドコードの用意に失敗しました:', e));
+      void ensureFriendProfile().then((next) => {
+        setProfile(next);
+        if (next?.renewed) setMessage('安全のためフレンドコードを新しくしました。前のコードは使えません（今のフレンドはそのままです）。');
+        if (next?.renewed) acknowledgeCodeRenewal();
+      }).catch((e) => {
+        console.error('フレンドコードの用意に失敗しました:', e);
+        setIsError(true);
+        setMessage(e instanceof Error && e.message ? e.message : 'フレンドコードを読み込めませんでした。');
+      });
       const [reqs, sent, list] = await Promise.all([
         fetchFriendRequests(),
         fetchSentFriendRequests(),
@@ -70,6 +80,10 @@ export function FriendPanel() {
       setRequests(reqs);
       setSentRequests(sent);
       setFriends(list);
+      // 以前ブロックした相手がフレンドに残っていたら、ここで関係を切る
+      for (const f of list.filter((x) => isBlocked(x.uid))) {
+        void severConnection(f.uid).catch((e) => console.error('ブロック中の相手の解除に失敗しました:', e));
+      }
     } catch (e: unknown) {
       // ここに到達するのは想定外の例外のみ。
       console.error('フレンド情報の取得に失敗しました:', e);
@@ -216,7 +230,7 @@ export function FriendPanel() {
             const name = displaySafeNickname(req.fromNickname);
             return (
               <div key={req.id} className="flex items-center gap-2.5 bg-[#F9E79F]/15 border border-[#F9E79F]/50 rounded-2xl px-2.5 py-2" data-friend-request>
-                <Avatar name={req.fromNickname} url={req.fromPhotoURL} />
+                <Avatar name={displaySafeNickname(req.fromNickname)} />
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-bold text-[#1B2631] truncate">{name}</span>
                   {pp ? <>
@@ -230,8 +244,8 @@ export function FriendPanel() {
                   onClick={() => setOpenProfile({ uid: req.fromUid, nickname: req.fromNickname, where: 'friend' })}
                   aria-label={`${name} さんのプロフィールを表示`} data-friend-request-profile>プロフィール</button>
                 <UserSafetyMenu target={{ uid: req.fromUid, nickname: req.fromNickname, where: 'friend' }} />
-                <button disabled={loading} aria-label={`${req.fromNickname}さんを承認`} onClick={() => runAction(() => acceptFriendRequest(req), `${req.fromNickname} さんとフレンドになりました。`)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 disabled:opacity-40"><Check size={16} /></button>
-                <button disabled={loading} aria-label={`${req.fromNickname}さんを拒否`} onClick={() => runAction(() => rejectFriendRequest(req), '申請を拒否しました。')} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-red-50 text-red-600 border border-red-100 disabled:opacity-40"><X size={16} /></button>
+                <button disabled={loading} aria-label={`${name}さんを承認`} onClick={() => runAction(() => acceptFriendRequest(req), `${name} さんとフレンドになりました。`)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 disabled:opacity-40"><Check size={16} /></button>
+                <button disabled={loading} aria-label={`${name}さんを拒否`} onClick={() => runAction(() => rejectFriendRequest(req), '申請を拒否しました。')} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-red-50 text-red-600 border border-red-100 disabled:opacity-40"><X size={16} /></button>
               </div>
             );
           })}
@@ -275,7 +289,7 @@ export function FriendPanel() {
         ) : (
           friends.map((f) => (
             <div key={f.uid} className="flex items-center gap-2.5 bg-gray-50 border border-gray-150 rounded-2xl px-2.5 py-1.5">
-              <Avatar name={f.nickname} url={f.photoURL} />
+              <Avatar name={displaySafeNickname(f.nickname)} />
               <span className="min-w-0 flex-1">
                 {publicProfiles[f.uid]
                   ? <button type="button" className="pp-open" onClick={() => setOpenProfile({ uid: f.uid, nickname: f.nickname, where: 'friend' })} aria-label={`${displaySafeNickname(f.nickname)} さんのプロフィールを見る`}><span className="block text-sm font-bold text-[#1B2631] truncate underline decoration-dotted underline-offset-2">{displaySafeNickname(f.nickname)}</span></button>
@@ -288,7 +302,7 @@ export function FriendPanel() {
                 </>; })()}
               </span>
               <UserSafetyMenu target={{ uid: f.uid, nickname: f.nickname, where: 'friend' }} />
-              <button disabled={loading} onClick={() => { if (confirmAction(`${f.nickname} さんとのフレンド関係を解除しますか？`)) runAction(() => removeFriend(f.uid), 'フレンドを解除しました。'); }} className="min-h-11 shrink-0 px-1.5 text-xs font-bold text-red-600 hover:underline disabled:opacity-40">解除</button>
+              <button disabled={loading} onClick={() => { if (confirmAction(`${displaySafeNickname(f.nickname)} さんとのフレンド関係を解除しますか？`)) runAction(() => removeFriend(f.uid), 'フレンドを解除しました。'); }} className="min-h-11 shrink-0 px-1.5 text-xs font-bold text-red-600 hover:underline disabled:opacity-40">解除</button>
             </div>
           ))
         )}
@@ -298,10 +312,11 @@ export function FriendPanel() {
   );
 }
 
-function Avatar({ name, url }: { name: string; url?: string }) {
+/** 他の利用者の顔写真は出さず、頭文字で表す */
+function Avatar({ name }: { name: string }) {
   return (
     <div className="w-9 h-9 rounded-full bg-white border border-gray-150 overflow-hidden flex items-center justify-center text-xs font-bold text-gray-500 shrink-0">
-      {safeAvatarUrl(url) ? <img src={safeAvatarUrl(url)} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" /> : name.slice(0, 1)}
+      {name.slice(0, 1)}
     </div>
   );
 }

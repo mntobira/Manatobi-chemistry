@@ -168,7 +168,7 @@ export const INORGANIC_UNITS_3: readonly ChemChapterSpec[] = [
         caption: '試験直前に1画面で総点検！「水溶液の色・沈殿の色・ハロゲン有機溶媒色」完全マトリックス',
         headers: ['カテゴリ', '色と該当する化学種（★は最頻出！）', '見分けの急所・ひっかけ注意点'],
         rows: [
-          ['水和金属イオン・オキソ酸イオンの色', 'Cu²⁺＝青、Ni²⁺＝緑、Co²⁺＝桃(赤)、★Fe²⁺＝淡緑、★Fe³⁺＝黄褐、Cr³⁺＝暗緑(紫)、★CrO₄²⁻＝黄、★Cr₂O₇²⁻＝赤橙、★MnO₄⁻＝赤紫', '★典型金属イオン（Na⁺, Ca²⁺, Al³⁺, Zn²⁺, Pb²⁺, Ag⁺）の水溶液は『すべて無色』！'],
+          ['水和金属イオン・オキソ酸イオンの色', 'Cu²⁺＝青、Ni²⁺＝緑、Co²⁺＝桃(赤)、★Fe²⁺＝淡緑、★Fe³⁺＝黄褐、Cr³⁺＝暗緑(紫)、★CrO₄²⁻＝黄、★Cr₂O₇²⁻＝赤橙、★MnO₄⁻＝赤紫', '★Na⁺, Ca²⁺, Al³⁺, Zn²⁺, Pb²⁺, Ag⁺ の水溶液は『すべて無色』！'],
           ['黄色系の重要沈殿', '★AgBr（淡黄色）、★AgI（黄色）、★PbCrO₄・BaCrO₄（黄色）、★CdS（黄色）、PbI₂（黄色）、S単体（淡黄色コロイド白濁）', '★同じクロム酸塩でも『Ag₂CrO₄ だけは赤褐色沈殿』（モール法の終点色！）！'],
           ['黒色・褐色・赤色系の沈殿', '黒色＝CuS, PbS, Ag₂S, FeS, NiS, CuO, MnO₂, Fe₃O₄ ／ ★褐色＝Ag₂O ／ ★赤褐色＝Fe(OH)₃, Ag₂CrO₄, Cu₂O(フェーリング)', '★硫化物の例外色：『ZnS＝白色（唯一の白い硫化物！）』『CdS＝黄色』『MnS＝淡桃色（肉色）』以外はほぼすべて黒色！'],
           ['ハロゲン単体の状態・色と抽出色', 'F₂＝淡黄(気)、Cl₂＝黄緑(気)、★Br₂＝赤褐(唯一の非金属常温液体！)［抽出：橙〜赤褐色］、★I₂＝黒紫(固・昇華性)［抽出：赤紫色／KIaq：褐色／デンプン：青紫色］', '★無極性の Br₂・I₂ は極性溶媒の水から無極性有機溶媒（ヘキサン上層 or CCl₄下層）へ移って鮮やかに発色する！'],
@@ -184,9 +184,9 @@ export const INORGANIC_UNITS_3: readonly ChemChapterSpec[] = [
         id: 'chem_inorganic_ch14_p1',
         title: '金属イオンの水溶液色・沈殿色・過剰塩基（NaOH vs NH₃）による錯イオン溶解識別',
         format: 'experiment_inquiry',
-        stem: `金属陽イオンを含む水溶液に少量の水酸化ナトリウム水溶液またはアンモニア水を加えると特徴的な色の沈殿が生じ、さらに過剰に加えると錯イオンを形成して再溶解するものがある。図のマトリックスを手がかりに整理しよう。`,
+        stem: `金属陽イオンを含む水溶液に少量の水酸化ナトリウム水溶液またはアンモニア水を加えると特徴的な色の沈殿が生じ、さらに過剰に加えると錯イオンを形成して再溶解するものがある。図の実験を思い浮かべながら整理しよう。`,
         imageUrl: FIG_INORGANIC_COLOR_MAP,
-        imageCaption: '主要金属陽イオンの塩基沈殿色と「過剰 NaOH 水溶液 vs 過剰 NH₃ 水」に対する再溶解性一覧',
+        imageCaption: '金属イオンの水溶液に塩基を加える実験',
         subItems: [
           {
             id: 'chem_inorganic_ch14_p1_q1',
@@ -338,7 +338,7 @@ export const INORGANIC_UNITS_3: readonly ChemChapterSpec[] = [
         format: 'experiment_inquiry',
         stem: `Ag⁺, Pb²⁺, Cu²⁺, Fe³⁺, Zn²⁺, Ca²⁺, Na⁺ を含む混合水溶液から、試薬を順番に加えて各陽イオンを1種類ずつ分離・確認する系統分離実験を行った。`,
         imageUrl: FIG_CATION_SEPARATION,
-        imageCaption: '金属陽イオン系統分離（第1属 HCl → 第2属 酸性H₂S → 第3属 HNO₃酸化＋NH₃ → 第4属 塩基性H₂S → 第5属 (NH₄)₂CO₃）',
+        imageCaption: '金属陽イオンの系統分離フロー（操作③まで）',
         subItems: [
           {
             id: 'chem_inorganic_ch15_p1_q1',

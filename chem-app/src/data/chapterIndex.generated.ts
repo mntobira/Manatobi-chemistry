@@ -678,8 +678,8 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
       },
       {
         "id": "chem_inorganic_ch07",
-        "title": "第2章 典型金属元素｜2族元素（Mg vs アルカリ土類金属・石灰サイクル・セッコウ・硬水と軟水）",
-        "abstractTitle": "2族元素（Mg vs アルカリ土類金属・石灰サイクル・セッコウ・硬水と軟水）",
+        "title": "第2章 典型金属元素｜2族元素（Mg と Ca・Ba の違い・石灰サイクル・セッコウ・硬水と軟水）",
+        "abstractTitle": "2族元素（Mg と Ca・Ba の違い・石灰サイクル・セッコウ・硬水と軟水）",
         "realTitle": "第2章 典型金属元素",
         "problemCount": 12
       },

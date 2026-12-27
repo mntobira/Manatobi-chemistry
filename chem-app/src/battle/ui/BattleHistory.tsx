@@ -32,6 +32,7 @@ import {
   LINE,
   WRONG,
 } from './BattleParts';
+import { displaySafeNickname } from '../../features/safety/nicknameFilter';
 
 interface OutcomeConf {
   label: string;
@@ -158,7 +159,7 @@ export function BattleHistory({ onBack, onRetryWrong, onStartAi }: { onBack: () 
                       {labelOfSubject(item.subject)}
                     </span>
                     <span className="truncate text-xs font-bold" style={{ color: INK }}>
-                      vs {item.opponentNickname || '対戦相手'}
+                      vs {displaySafeNickname(item.opponentNickname || '対戦相手')}
                     </span>
                   </span>
                   <span

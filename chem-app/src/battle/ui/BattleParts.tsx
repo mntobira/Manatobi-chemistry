@@ -176,6 +176,8 @@ export function PlayerBadge({
   const shown = mask && !isMe ? maskNickname(displaySafeNickname(nickname)) : isMe ? nickname : displaySafeNickname(nickname);
   const title = ratingTitle(rating);
   const right = align === 'right';
+  // 写真は自分の分だけ。他の利用者の顔写真は画面に出さない
+  const avatar = isMe ? safeAvatarUrl(photoURL) : '';
 
   if (compact) return (
     <div className={`flex min-h-[32px] min-w-0 flex-1 items-center gap-2 ${right ? 'flex-row-reverse text-right' : ''}`}>
@@ -190,9 +192,9 @@ export function PlayerBadge({
       className={`flex min-w-0 flex-1 items-center gap-2 ${right ? 'flex-row-reverse text-right' : ''}`}
     >
       <div className="relative shrink-0">
-        {safeAvatarUrl(photoURL) ? (
+        {avatar ? (
           <img
-            src={safeAvatarUrl(photoURL)}
+            src={avatar}
             referrerPolicy="no-referrer"
             alt=""
             className="h-9 w-9 rounded-full border-2 object-cover"

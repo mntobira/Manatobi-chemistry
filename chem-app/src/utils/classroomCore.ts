@@ -47,6 +47,7 @@
 // import type なのでコンパイル時に消え、実行時の依存は増えない。
 import { isSubjectKey } from '../data/subjects';
 import type { SubjectKey } from '../data/allChapters';
+import { displaySafeNickname } from '../features/safety/nicknameFilter';
 
 /**
  * 参加コードに使う文字集合。
@@ -170,7 +171,8 @@ export function resolveRosterName(member: Pick<ClassMemberDoc, 'displayName' | '
   const roster = (member.rosterName || '').trim();
   if (roster) return roster;
   const display = (member.displayName || '').trim();
-  if (display) return display;
+  // 生徒が自分で決めた名前なので、先生の画面に出す前に検査する
+  if (display) return displaySafeNickname(display);
   return '（名前未設定）';
 }
 

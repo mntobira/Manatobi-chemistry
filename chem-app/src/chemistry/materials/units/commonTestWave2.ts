@@ -4,7 +4,7 @@ import {
   FIG_REAL_GAS_Z,
   FIG_OSTWALD_HABER_FLOW,
   FIG_ICE_HBOND_NETWORK,
-  FIG_TWO_STEP_TITRATION,
+  FIG_BACK_TITRATION_STEPS,
   FIG_SOAP_SAPONIFICATION_MICELLE,
 } from '../../figures';
 
@@ -110,7 +110,7 @@ export const WAVE2_BASIC_MATTER_UNITS: readonly ChemChapterSpec[] = [
         format: 'dialogue_inquiry',
         stem: `水 H₂O の特異な性質について、生徒と先生が議論している。\n生徒：「一般的な物質は液体が凍って固体になると体積が縮んで密度が大きくなり、固体は同じ物質の液体中に沈みますよね。でも氷は水に浮きます。なぜ水だけは凍ると体積が約 9 % も膨張するのですか？」\n先生：「氷の結晶の中で、1個の水分子が周囲の何個の水分子とどのような立体配置で水素結合しているかを考えると理由がわかりますよ。」`,
         imageUrl: FIG_ICE_HBOND_NETWORK,
-        imageCaption: '図1：氷の水素結合ネットワーク（正四面体4配位・六員環の隙間構造）と液体の水の比較',
+        imageCaption: '図1：氷の結晶と液体の水の模式図',
         subItems: [
           {
             id: 'chem_basic_matter_ch21_p2_q1',
@@ -183,8 +183,8 @@ export const WAVE2_BASIC_CHANGE_UNITS: readonly ChemChapterSpec[] = [
         title: '胃腸薬に含まれる水酸化マグネシウム Mg(OH)₂ の逆滴定による含有量決定',
         format: 'calculation',
         stem: `水酸化マグネシウム Mg(OH)₂（式量 58）を有効成分とする市販の制酸剤（胃腸薬）の錠剤 1錠（質量 0.500 g、他の賦形剤成分は酸とも塩基とも反応しないものとする）を乳鉢ですりつぶしてコニカルビーカーに移した。Mg(OH)₂ は水に難溶なため、ここに濃度既知の 0.500 mol/L 希塩酸をホールピペットで 20.0 mL 加えて穏やかに温め、Mg(OH)₂ をすべて完全に反応させて溶かした。冷却後、残っている過剰の塩酸を 0.200 mol/L 水酸化ナトリウム標準液で滴定したところ、終点までに 15.0 mL を要した。`,
-        imageUrl: FIG_TWO_STEP_TITRATION,
-        imageCaption: '難溶性塩基・気体などを過剰の標準酸に溶かしきってから残余酸を滴定する定量設計',
+        imageUrl: FIG_BACK_TITRATION_STEPS,
+        imageCaption: '参考図：逆滴定の操作の流れ',
         subItems: [
           {
             id: 'chem_basic_change_ch24_p1_q1',
@@ -342,7 +342,7 @@ export const WAVE2_THEORY_UNITS: readonly ChemChapterSpec[] = [
         format: 'experiment_inquiry',
         stem: `純水 100 g に非電解質のグルコース（分子量 180）9.0 g を溶かした水溶液を穏やかに冷却しながら温度変化を記録したところ、図の破線のような冷却曲線が得られた。水のモル凝固点降下を Kf ＝ 1.85 K·kg/mol とする。`,
         imageUrl: FIG_COOLING_CURVE,
-        imageCaption: '純水とグルコース水溶液の冷却曲線（過冷却と凝固開始後の温度低下）',
+        imageCaption: '純水とグルコース水溶液の冷却曲線',
         subItems: [
           {
             id: 'chem_theory_ch28_p2_q1',
@@ -417,7 +417,7 @@ export const WAVE2_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
         format: 'calculation',
         stem: `工業的な無機化合物の製造における原料と製品の量的関係を考える（原子量：H = 1.0, N = 14, O = 16, S = 32, Fe = 56）。\n【プロセスⅠ】純粋な硫黄 S 64 kg をすべて燃焼させて二酸化硫黄 SO₂ とし、接触法により 100 % の反応率で三酸化硫黄 SO₃ へ酸化して吸収・希釈し、「質量パーセント濃度 98 % の濃硫酸」を製造する。\n【プロセスⅡ】アンモニア NH₃ のみを窒素原料として用い、その一部をオストワルト法（副生する NO はすべて回収・再利用して反応率 100 % とする）で硝酸 HNO₃ に変え、残りのアンモニアと過不足なく中和させて硝酸アンモニウム NH₄NO₃（式量 80）を製造する。`,
         imageUrl: FIG_OSTWALD_HABER_FLOW,
-        imageCaption: '接触法・オストワルト法・ハーバー・ボッシュ法の工業的製造フロー',
+        imageCaption: 'オストワルト法（上）と接触法（下）の工程',
         subItems: [
           {
             id: 'chem_inorganic_ch24_p1_q1',
@@ -518,7 +518,7 @@ export const WAVE2_ORGANIC_UNITS: readonly ChemChapterSpec[] = [
         format: 'calculation',
         stem: `ある単一構造の油脂 X は、グリセリン 1分子に対してパルミチン酸 C₁₅H₃₁COOH（飽和）、オレイン酸 C₁₇H₃₃COOH（鎖中に C=C 二重結合を1個もつ）、リノール酸 C₁₇H₃₁COOH（鎖中に C=C 二重結合を2個もつ）が 1分子ずつエステル結合したトリグリセリドである（原子量：H = 1.0, C = 12, O = 16, Na = 23、グリセリン C₃H₈O₃ = 92）。`,
         imageUrl: FIG_SOAP_SAPONIFICATION_MICELLE,
-        imageCaption: '図1：油脂のけん化（グリセリン＋高級脂肪酸ナトリウム）とセッケンの性質',
+        imageCaption: '図1：油脂からセッケンをつくる実験',
         subItems: [
           {
             id: 'chem_organic_ch22_p1_q1',

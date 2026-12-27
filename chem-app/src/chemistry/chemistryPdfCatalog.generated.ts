@@ -30,12 +30,12 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "id": "print_chem_past37_bible",
     "kind": "bible",
     "title": "センター(1990-2020)〜共通テスト(2021-2026) 37年過去問分析＆満点バイブル",
-    "subtitle": "年度別平均点・A/B/Cマーク比率・正答率30%台の壁・歴代ひっかけ誤文18選と秒殺ルール",
+    "subtitle": "年度別平均点・A/B/Cマーク比率・正答率30%台の壁・歴代ひっかけ誤文24選と秒殺ルール",
     "badge": "37年分析バイブル",
     "file": "/prints/print_chem_past37_bible.pdf",
     "thumb": "/prints/thumbs/print_chem_past37_bible.webp",
-    "pages": 5,
-    "kb": 269
+    "pages": 6,
+    "kb": 288
   },
   {
     "id": "print_chem_mock_basic_01",
@@ -49,29 +49,29 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "badge": "30分・50点",
     "file": "/prints/print_chem_mock_basic_01.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_basic_01.webp",
-    "pages": 9,
-    "kb": 659,
+    "pages": 10,
+    "kb": 583,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_basic_01_questions.pdf",
-        "pages": 5,
-        "kb": 441
+        "pages": 6,
+        "kb": 356
       },
       {
         "part": "answers",
         "label": "マークシート解答用紙（A4横）",
         "file": "/prints/print_chem_mock_basic_01_answers.pdf",
         "pages": 1,
-        "kb": 68
+        "kb": 67
       },
       {
         "part": "explanations",
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_basic_01_explanations.pdf",
         "pages": 3,
-        "kb": 152
+        "kb": 162
       }
     ]
   },
@@ -88,28 +88,28 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_basic_02.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_basic_02.webp",
     "pages": 9,
-    "kb": 616,
+    "kb": 577,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_basic_02_questions.pdf",
         "pages": 5,
-        "kb": 416
+        "kb": 368
       },
       {
         "part": "answers",
         "label": "マークシート解答用紙（A4横）",
         "file": "/prints/print_chem_mock_basic_02_answers.pdf",
         "pages": 1,
-        "kb": 68
+        "kb": 67
       },
       {
         "part": "explanations",
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_basic_02_explanations.pdf",
         "pages": 3,
-        "kb": 134
+        "kb": 144
       }
     ]
   },
@@ -125,29 +125,29 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "badge": "60分・100点",
     "file": "/prints/print_chem_mock_adv_01.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_adv_01.webp",
-    "pages": 14,
-    "kb": 1020,
+    "pages": 17,
+    "kb": 787,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_adv_01_questions.pdf",
-        "pages": 7,
-        "kb": 756
+        "pages": 10,
+        "kb": 516
       },
       {
         "part": "answers",
         "label": "マークシート解答用紙（A4横）",
         "file": "/prints/print_chem_mock_adv_01_answers.pdf",
         "pages": 1,
-        "kb": 70
+        "kb": 69
       },
       {
         "part": "explanations",
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_adv_01_explanations.pdf",
         "pages": 6,
-        "kb": 196
+        "kb": 205
       }
     ]
   },
@@ -163,29 +163,29 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "badge": "60分・100点",
     "file": "/prints/print_chem_mock_adv_02.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_adv_02.webp",
-    "pages": 16,
-    "kb": 1147,
+    "pages": 17,
+    "kb": 769,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_adv_02_questions.pdf",
-        "pages": 9,
-        "kb": 872
+        "pages": 10,
+        "kb": 487
       },
       {
         "part": "answers",
         "label": "マークシート解答用紙（A4横）",
         "file": "/prints/print_chem_mock_adv_02_answers.pdf",
         "pages": 1,
-        "kb": 70
+        "kb": 69
       },
       {
         "part": "explanations",
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_adv_02_explanations.pdf",
         "pages": 6,
-        "kb": 207
+        "kb": 216
       }
     ]
   },
@@ -202,28 +202,28 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_basic_03.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_basic_03.webp",
     "pages": 10,
-    "kb": 715,
+    "kb": 623,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_basic_03_questions.pdf",
         "pages": 5,
-        "kb": 468
+        "kb": 366
       },
       {
         "part": "answers",
         "label": "マークシート解答用紙（A4横）",
         "file": "/prints/print_chem_mock_basic_03_answers.pdf",
         "pages": 1,
-        "kb": 68
+        "kb": 67
       },
       {
         "part": "explanations",
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_basic_03_explanations.pdf",
         "pages": 4,
-        "kb": 181
+        "kb": 192
       }
     ]
   },
@@ -239,29 +239,29 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "badge": "60分・100点",
     "file": "/prints/print_chem_mock_adv_03.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_adv_03.webp",
-    "pages": 18,
-    "kb": 1350,
+    "pages": 19,
+    "kb": 851,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_adv_03_questions.pdf",
         "pages": 11,
-        "kb": 1053
+        "kb": 547
       },
       {
         "part": "answers",
         "label": "マークシート解答用紙（A4横）",
         "file": "/prints/print_chem_mock_adv_03_answers.pdf",
         "pages": 1,
-        "kb": 70
+        "kb": 69
       },
       {
         "part": "explanations",
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_adv_03_explanations.pdf",
-        "pages": 6,
-        "kb": 230
+        "pages": 7,
+        "kb": 238
       }
     ]
   },
@@ -278,28 +278,28 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_basic_04.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_basic_04.webp",
     "pages": 10,
-    "kb": 755,
+    "kb": 622,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_basic_04_questions.pdf",
         "pages": 5,
-        "kb": 513
+        "kb": 368
       },
       {
         "part": "answers",
         "label": "マークシート解答用紙（A4横）",
         "file": "/prints/print_chem_mock_basic_04_answers.pdf",
         "pages": 1,
-        "kb": 68
+        "kb": 67
       },
       {
         "part": "explanations",
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_basic_04_explanations.pdf",
         "pages": 4,
-        "kb": 176
+        "kb": 189
       }
     ]
   },
@@ -316,28 +316,484 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_adv_04.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_adv_04.webp",
     "pages": 18,
-    "kb": 1189,
+    "kb": 793,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_adv_04_questions.pdf",
         "pages": 11,
-        "kb": 898
+        "kb": 495
       },
       {
         "part": "answers",
         "label": "マークシート解答用紙（A4横）",
         "file": "/prints/print_chem_mock_adv_04_answers.pdf",
         "pages": 1,
-        "kb": 70
+        "kb": 69
       },
       {
         "part": "explanations",
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_adv_04_explanations.pdf",
         "pages": 6,
-        "kb": 224
+        "kb": 232
+      }
+    ]
+  },
+  {
+    "id": "print_chem_mock_basic_05",
+    "kind": "mock",
+    "examId": "chem_mock_basic_05",
+    "examCategory": "basic",
+    "round": 5,
+    "course": "chem_basic_matter",
+    "title": "共通テスト実戦模試『化学基礎』第5回（2025・2026新課程本試準拠）（本番形式冊子＋A4横マークシート＋詳解）",
+    "subtitle": "第1問（複数条件ベン図・同位体確率・結晶と非晶質・環境化学）＋ 第2問（過不足テーブル濃度範囲・検量線純度・酸化還元複合）",
+    "badge": "30分・50点",
+    "file": "/prints/print_chem_mock_basic_05.pdf",
+    "thumb": "/prints/thumbs/print_chem_mock_basic_05.webp",
+    "pages": 10,
+    "kb": 599,
+    "variants": [
+      {
+        "part": "questions",
+        "label": "問題冊子（表紙＋図表問題）",
+        "file": "/prints/print_chem_mock_basic_05_questions.pdf",
+        "pages": 5,
+        "kb": 358
+      },
+      {
+        "part": "answers",
+        "label": "マークシート解答用紙（A4横）",
+        "file": "/prints/print_chem_mock_basic_05_answers.pdf",
+        "pages": 1,
+        "kb": 67
+      },
+      {
+        "part": "explanations",
+        "label": "正答一覧・ステップ詳解冊子",
+        "file": "/prints/print_chem_mock_basic_05_explanations.pdf",
+        "pages": 4,
+        "kb": 176
+      }
+    ]
+  },
+  {
+    "id": "print_chem_mock_adv_05",
+    "kind": "mock",
+    "examId": "chem_mock_adv_05",
+    "examCategory": "advanced",
+    "round": 5,
+    "course": "chem_theory",
+    "title": "共通テスト実戦模試『化学』第5回（2025・2026新課程本試準拠フルセット）（本番形式冊子＋A4横マークシート＋詳解）",
+    "subtitle": "第1問（HCP結晶・逆浸透・気体燃焼）〜 第2問（速度定数・二次電池・平衡移動）〜 第3問（ヨウ素製法・Ksp分離・バナジウム）〜 第4問（エステル平衡・分留・付加反応）〜 第5問（グルタチオン・ポリイミド・グリシン滴定）",
+    "badge": "60分・100点",
+    "file": "/prints/print_chem_mock_adv_05.pdf",
+    "thumb": "/prints/thumbs/print_chem_mock_adv_05.webp",
+    "pages": 20,
+    "kb": 821,
+    "variants": [
+      {
+        "part": "questions",
+        "label": "問題冊子（表紙＋図表問題）",
+        "file": "/prints/print_chem_mock_adv_05_questions.pdf",
+        "pages": 11,
+        "kb": 507
+      },
+      {
+        "part": "answers",
+        "label": "マークシート解答用紙（A4横）",
+        "file": "/prints/print_chem_mock_adv_05_answers.pdf",
+        "pages": 1,
+        "kb": 69
+      },
+      {
+        "part": "explanations",
+        "label": "正答一覧・ステップ詳解冊子",
+        "file": "/prints/print_chem_mock_adv_05_explanations.pdf",
+        "pages": 8,
+        "kb": 248
+      }
+    ]
+  },
+  {
+    "id": "print_chem_mock_basic_06",
+    "kind": "mock",
+    "examId": "chem_mock_basic_06",
+    "examCategory": "basic",
+    "round": 6,
+    "course": "chem_basic_change",
+    "title": "共通テスト実戦模試『化学基礎』第6回（総合完成・思考探究セット）（本番形式冊子＋A4横マークシート＋詳解）",
+    "subtitle": "第1問（水素化合物沸点・等電子イオン半径・同位体半減期・結合複合）＋ 第2問（ワルダー二段階滴定・制酸剤逆滴定・塩基性燃料電池・金属置換Δw）",
+    "badge": "30分・50点",
+    "file": "/prints/print_chem_mock_basic_06.pdf",
+    "thumb": "/prints/thumbs/print_chem_mock_basic_06.webp",
+    "pages": 11,
+    "kb": 622,
+    "variants": [
+      {
+        "part": "questions",
+        "label": "問題冊子（表紙＋図表問題）",
+        "file": "/prints/print_chem_mock_basic_06_questions.pdf",
+        "pages": 5,
+        "kb": 363
+      },
+      {
+        "part": "answers",
+        "label": "マークシート解答用紙（A4横）",
+        "file": "/prints/print_chem_mock_basic_06_answers.pdf",
+        "pages": 1,
+        "kb": 67
+      },
+      {
+        "part": "explanations",
+        "label": "正答一覧・ステップ詳解冊子",
+        "file": "/prints/print_chem_mock_basic_06_explanations.pdf",
+        "pages": 5,
+        "kb": 194
+      }
+    ]
+  },
+  {
+    "id": "print_chem_mock_adv_06",
+    "kind": "mock",
+    "examId": "chem_mock_adv_06",
+    "examCategory": "advanced",
+    "round": 6,
+    "course": "chem_theory",
+    "title": "共通テスト実戦模試『化学』第6回（全5大問・新課程完全網羅100点）（本番形式冊子＋A4横マークシート＋詳解）",
+    "subtitle": "第1問（2温度連結球・冷却曲線氷析出・Fe(OH)₃コロイド） 第2問（エントロピーΔS・直列電解・平衡） 第3問（工業原子保存・Al溶融塩電解・Cr平衡） 第4問（油脂硬化・キシレン対称性・オゾン分解） 第5問（デンプン発酵・DNA水素結合・高吸水性樹脂）",
+    "badge": "60分・100点",
+    "file": "/prints/print_chem_mock_adv_06.pdf",
+    "thumb": "/prints/thumbs/print_chem_mock_adv_06.webp",
+    "pages": 19,
+    "kb": 810,
+    "variants": [
+      {
+        "part": "questions",
+        "label": "問題冊子（表紙＋図表問題）",
+        "file": "/prints/print_chem_mock_adv_06_questions.pdf",
+        "pages": 11,
+        "kb": 509
+      },
+      {
+        "part": "answers",
+        "label": "マークシート解答用紙（A4横）",
+        "file": "/prints/print_chem_mock_adv_06_answers.pdf",
+        "pages": 1,
+        "kb": 69
+      },
+      {
+        "part": "explanations",
+        "label": "正答一覧・ステップ詳解冊子",
+        "file": "/prints/print_chem_mock_adv_06_explanations.pdf",
+        "pages": 7,
+        "kb": 235
+      }
+    ]
+  },
+  {
+    "id": "print_chem_mock_basic_07",
+    "kind": "mock",
+    "examId": "chem_mock_basic_07",
+    "examCategory": "basic",
+    "round": 7,
+    "course": "chem_basic_change",
+    "title": "共通テスト実戦模試『化学基礎』第7回（多資料・複数グラフ横断特訓）（本番形式冊子＋A4横マークシート＋詳解）",
+    "subtitle": "第1問：結晶物性マトリックスと構造・周期律（25点）／ 第2問：電気伝導率×pH滴定曲線と酸化還元・電池定量（25点）",
+    "badge": "30分・50点",
+    "file": "/prints/print_chem_mock_basic_07.pdf",
+    "thumb": "/prints/thumbs/print_chem_mock_basic_07.webp",
+    "pages": 10,
+    "kb": 727,
+    "variants": [
+      {
+        "part": "questions",
+        "label": "問題冊子（表紙＋図表問題）",
+        "file": "/prints/print_chem_mock_basic_07_questions.pdf",
+        "pages": 5,
+        "kb": 466
+      },
+      {
+        "part": "answers",
+        "label": "マークシート解答用紙（A4横）",
+        "file": "/prints/print_chem_mock_basic_07_answers.pdf",
+        "pages": 1,
+        "kb": 67
+      },
+      {
+        "part": "explanations",
+        "label": "正答一覧・ステップ詳解冊子",
+        "file": "/prints/print_chem_mock_basic_07_explanations.pdf",
+        "pages": 4,
+        "kb": 195
+      }
+    ]
+  },
+  {
+    "id": "print_chem_mock_adv_07",
+    "kind": "mock",
+    "examId": "chem_mock_adv_07",
+    "examCategory": "advanced",
+    "round": 7,
+    "course": "chem_theory",
+    "title": "共通テスト実戦模試『化学』第7回（多資料・複数グラフ総合演習）（本番形式冊子＋A4横マークシート＋詳解）",
+    "subtitle": "第1問：実在気体Zと冷却曲線（20点）／ 第2問：反応速度・平衡グラフ（20点）／ 第3問：無機沈殿曲線と電解精錬（20点）／ 第4問：芳香族マトリックス構造決定（20点）／ 第5問：アミノ酸溶出曲線と合成高分子計算（20点）",
+    "badge": "60分・100点",
+    "file": "/prints/print_chem_mock_adv_07.pdf",
+    "thumb": "/prints/thumbs/print_chem_mock_adv_07.webp",
+    "pages": 18,
+    "kb": 927,
+    "variants": [
+      {
+        "part": "questions",
+        "label": "問題冊子（表紙＋図表問題）",
+        "file": "/prints/print_chem_mock_adv_07_questions.pdf",
+        "pages": 11,
+        "kb": 620
+      },
+      {
+        "part": "answers",
+        "label": "マークシート解答用紙（A4横）",
+        "file": "/prints/print_chem_mock_adv_07_answers.pdf",
+        "pages": 1,
+        "kb": 69
+      },
+      {
+        "part": "explanations",
+        "label": "正答一覧・ステップ詳解冊子",
+        "file": "/prints/print_chem_mock_adv_07_explanations.pdf",
+        "pages": 6,
+        "kb": 241
+      }
+    ]
+  },
+  {
+    "id": "print_chem_mock_basic_08",
+    "kind": "mock",
+    "examId": "chem_mock_basic_08",
+    "examCategory": "basic",
+    "round": 8,
+    "course": "chem_basic_change",
+    "title": "共通テスト実戦模試『化学基礎』第8回（検量線・多資料統合・総仕上げ編）（本番形式冊子＋A4横マークシート＋詳解）",
+    "subtitle": "第1問：再結晶×分留×同位体スペクトル（25点）／ 第2問：吸光度検量線×ワルダー法二段滴定×燃料電池（25点）",
+    "badge": "30分・50点",
+    "file": "/prints/print_chem_mock_basic_08.pdf",
+    "thumb": "/prints/thumbs/print_chem_mock_basic_08.webp",
+    "pages": 10,
+    "kb": 640,
+    "variants": [
+      {
+        "part": "questions",
+        "label": "問題冊子（表紙＋図表問題）",
+        "file": "/prints/print_chem_mock_basic_08_questions.pdf",
+        "pages": 5,
+        "kb": 393
+      },
+      {
+        "part": "answers",
+        "label": "マークシート解答用紙（A4横）",
+        "file": "/prints/print_chem_mock_basic_08_answers.pdf",
+        "pages": 1,
+        "kb": 67
+      },
+      {
+        "part": "explanations",
+        "label": "正答一覧・ステップ詳解冊子",
+        "file": "/prints/print_chem_mock_basic_08_explanations.pdf",
+        "pages": 4,
+        "kb": 183
+      }
+    ]
+  },
+  {
+    "id": "print_chem_mock_adv_08",
+    "kind": "mock",
+    "examId": "chem_mock_adv_08",
+    "examCategory": "advanced",
+    "round": 8,
+    "course": "chem_theory",
+    "title": "共通テスト実戦模試『化学』第8回（多資料・2次接続フラッグシップ総合編）（本番形式冊子＋A4横マークシート＋詳解）",
+    "subtitle": "第1問 気液平衡×沸点上昇 ／ 第2問 弱酸分率×アレニウス×二次電池 ／ 第3問 モール法Ksp×系統分離 ／ 第4問 医薬品多段収率×分液 ／ 第5問 酵素阻害速度論×生分解高分子",
+    "badge": "60分・100点",
+    "file": "/prints/print_chem_mock_adv_08.pdf",
+    "thumb": "/prints/thumbs/print_chem_mock_adv_08.webp",
+    "pages": 20,
+    "kb": 1053,
+    "variants": [
+      {
+        "part": "questions",
+        "label": "問題冊子（表紙＋図表問題）",
+        "file": "/prints/print_chem_mock_adv_08_questions.pdf",
+        "pages": 12,
+        "kb": 709
+      },
+      {
+        "part": "answers",
+        "label": "マークシート解答用紙（A4横）",
+        "file": "/prints/print_chem_mock_adv_08_answers.pdf",
+        "pages": 1,
+        "kb": 69
+      },
+      {
+        "part": "explanations",
+        "label": "正答一覧・ステップ詳解冊子",
+        "file": "/prints/print_chem_mock_adv_08_explanations.pdf",
+        "pages": 7,
+        "kb": 277
+      }
+    ]
+  },
+  {
+    "id": "print_chem_mock_basic_09",
+    "kind": "mock",
+    "examId": "chem_mock_basic_09",
+    "examCategory": "basic",
+    "round": 9,
+    "course": "chem_basic_change",
+    "title": "共通テスト実戦模試『化学基礎』第9回（電気伝導度滴定・同素体・二次電池完成編）（本番形式冊子＋A4横マークシート＋詳解）",
+    "subtitle": "第1問：同素体SCOP×フラーレンC₆₀×等電子イオン半径（25点）／ 第2問：Ba(OH)₂電気伝導度滴定×リチウムイオン電池×酸化数（25点）",
+    "badge": "30分・50点",
+    "file": "/prints/print_chem_mock_basic_09.pdf",
+    "thumb": "/prints/thumbs/print_chem_mock_basic_09.webp",
+    "pages": 11,
+    "kb": 624,
+    "variants": [
+      {
+        "part": "questions",
+        "label": "問題冊子（表紙＋図表問題）",
+        "file": "/prints/print_chem_mock_basic_09_questions.pdf",
+        "pages": 6,
+        "kb": 409
+      },
+      {
+        "part": "answers",
+        "label": "マークシート解答用紙（A4横）",
+        "file": "/prints/print_chem_mock_basic_09_answers.pdf",
+        "pages": 1,
+        "kb": 68
+      },
+      {
+        "part": "explanations",
+        "label": "正答一覧・ステップ詳解冊子",
+        "file": "/prints/print_chem_mock_basic_09_explanations.pdf",
+        "pages": 4,
+        "kb": 149
+      }
+    ]
+  },
+  {
+    "id": "print_chem_mock_adv_09",
+    "kind": "mock",
+    "examId": "chem_mock_adv_09",
+    "examCategory": "advanced",
+    "round": 9,
+    "course": "chem_theory",
+    "title": "共通テスト実戦模試『化学』第9回（熱量外挿・気体精製・ジアゾ化・イオン交換＆DNA総合編）（本番形式冊子＋A4横マークシート＋詳解）",
+    "subtitle": "第1問：熱量計外挿と沸点上昇(20点) ／ 第2問：二次電池比較と酵素阻害(20点) ／ 第3問：気体精製と硝酸酸化(20点) ／ 第4問：ジアゾ化カップリング(20点) ／ 第5問：イオン交換連立とDNA(20点)",
+    "badge": "60分・100点",
+    "file": "/prints/print_chem_mock_adv_09.pdf",
+    "thumb": "/prints/thumbs/print_chem_mock_adv_09.webp",
+    "pages": 19,
+    "kb": 1011,
+    "variants": [
+      {
+        "part": "questions",
+        "label": "問題冊子（表紙＋図表問題）",
+        "file": "/prints/print_chem_mock_adv_09_questions.pdf",
+        "pages": 12,
+        "kb": 729
+      },
+      {
+        "part": "answers",
+        "label": "マークシート解答用紙（A4横）",
+        "file": "/prints/print_chem_mock_adv_09_answers.pdf",
+        "pages": 1,
+        "kb": 69
+      },
+      {
+        "part": "explanations",
+        "label": "正答一覧・ステップ詳解冊子",
+        "file": "/prints/print_chem_mock_adv_09_explanations.pdf",
+        "pages": 6,
+        "kb": 216
+      }
+    ]
+  },
+  {
+    "id": "print_chem_mock_basic_10",
+    "kind": "mock",
+    "examId": "chem_mock_basic_10",
+    "examCategory": "basic",
+    "round": 10,
+    "course": "chem_basic_matter",
+    "title": "共通テスト実戦模試『化学基礎』第10回（全単元総決算・満点到達ファイナル編）（本番形式冊子＋A4横マークシート＋詳解）",
+    "subtitle": "第1問：結晶4種マトリックス×配位結合×面心立方密度（25点）／ 第2問：混合気体燃焼×KMnO₄滴定×ダニエル電池探究会話（25点）",
+    "badge": "30分・50点",
+    "file": "/prints/print_chem_mock_basic_10.pdf",
+    "thumb": "/prints/thumbs/print_chem_mock_basic_10.webp",
+    "pages": 12,
+    "kb": 726,
+    "variants": [
+      {
+        "part": "questions",
+        "label": "問題冊子（表紙＋図表問題）",
+        "file": "/prints/print_chem_mock_basic_10_questions.pdf",
+        "pages": 7,
+        "kb": 468
+      },
+      {
+        "part": "answers",
+        "label": "マークシート解答用紙（A4横）",
+        "file": "/prints/print_chem_mock_basic_10_answers.pdf",
+        "pages": 1,
+        "kb": 68
+      },
+      {
+        "part": "explanations",
+        "label": "正答一覧・ステップ詳解冊子",
+        "file": "/prints/print_chem_mock_basic_10_explanations.pdf",
+        "pages": 4,
+        "kb": 193
+      }
+    ]
+  },
+  {
+    "id": "print_chem_mock_adv_10",
+    "kind": "mock",
+    "examId": "chem_mock_adv_10",
+    "examCategory": "advanced",
+    "round": 10,
+    "course": "chem_theory",
+    "title": "共通テスト実戦模試『化学』第10回（全5大問完全網羅・100点満点ファイナル編）（本番形式冊子＋A4横マークシート＋詳解）",
+    "subtitle": "第1問：気液平衡P–V＆五水和物(20点) ／ 第2問：緩衝液＆直列電解(20点) ／ 第3問：工業化学収支(20点) ／ 第4問：油脂＆エステル平衡(20点) ／ 第5問：ビニロン＋12則＆ペプチド(20点)",
+    "badge": "60分・100点",
+    "file": "/prints/print_chem_mock_adv_10.pdf",
+    "thumb": "/prints/thumbs/print_chem_mock_adv_10.webp",
+    "pages": 19,
+    "kb": 955,
+    "variants": [
+      {
+        "part": "questions",
+        "label": "問題冊子（表紙＋図表問題）",
+        "file": "/prints/print_chem_mock_adv_10_questions.pdf",
+        "pages": 11,
+        "kb": 654
+      },
+      {
+        "part": "answers",
+        "label": "マークシート解答用紙（A4横）",
+        "file": "/prints/print_chem_mock_adv_10_answers.pdf",
+        "pages": 1,
+        "kb": 69
+      },
+      {
+        "part": "explanations",
+        "label": "正答一覧・ステップ詳解冊子",
+        "file": "/prints/print_chem_mock_adv_10_explanations.pdf",
+        "pages": 7,
+        "kb": 235
       }
     ]
   },
@@ -345,13 +801,13 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "id": "print_summary_chem_basic_matter",
     "kind": "summary",
     "course": "chem_basic_matter",
-    "title": "化学基礎① 物質の構成と結合｜全17単元 要点まとめプリント総集編",
+    "title": "化学基礎① 物質の構成と結合｜全25単元 要点まとめプリント総集編",
     "subtitle": "純物質・分離・原子構造・周期表・化学結合・分子の極性（1単元1ページ完結・公式＋比較整理表＋共通テストの急所）",
-    "badge": "全17単元収録",
+    "badge": "全25単元収録",
     "file": "/prints/print_summary_chem_basic_matter.pdf",
     "thumb": "/prints/thumbs/print_summary_chem_basic_matter.webp",
-    "pages": 17,
-    "kb": 365,
+    "pages": 25,
+    "kb": 423,
     "unitPageMap": {
       "chem_basic_matter_ch01": 1,
       "chem_basic_matter_ch02": 2,
@@ -369,20 +825,28 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
       "chem_basic_matter_ch14": 14,
       "chem_basic_matter_ch15": 15,
       "chem_basic_matter_ch16": 16,
-      "chem_basic_matter_ch17": 17
+      "chem_basic_matter_ch17": 17,
+      "chem_basic_matter_ch18": 18,
+      "chem_basic_matter_ch19": 19,
+      "chem_basic_matter_ch20": 20,
+      "chem_basic_matter_ch21": 21,
+      "chem_basic_matter_ch22": 22,
+      "chem_basic_matter_ch23": 23,
+      "chem_basic_matter_ch24": 24,
+      "chem_basic_matter_ch25": 25
     }
   },
   {
     "id": "print_summary_chem_basic_change",
     "kind": "summary",
     "course": "chem_basic_change",
-    "title": "化学基礎② 物質の変化｜全20単元 要点まとめプリント総集編",
+    "title": "化学基礎② 物質の変化｜全28単元 要点まとめプリント総集編",
     "subtitle": "mol計算・濃度・酸塩基とpH・中和滴定・酸化還元・電池（1単元1ページ完結・公式＋比較整理表＋共通テストの急所）",
-    "badge": "全20単元収録",
+    "badge": "全28単元収録",
     "file": "/prints/print_summary_chem_basic_change.pdf",
     "thumb": "/prints/thumbs/print_summary_chem_basic_change.webp",
-    "pages": 20,
-    "kb": 364,
+    "pages": 28,
+    "kb": 417,
     "unitPageMap": {
       "chem_basic_change_ch01": 1,
       "chem_basic_change_ch02": 2,
@@ -403,20 +867,28 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
       "chem_basic_change_ch17": 17,
       "chem_basic_change_ch18": 18,
       "chem_basic_change_ch19": 19,
-      "chem_basic_change_ch20": 20
+      "chem_basic_change_ch20": 20,
+      "chem_basic_change_ch21": 21,
+      "chem_basic_change_ch22": 22,
+      "chem_basic_change_ch23": 23,
+      "chem_basic_change_ch24": 24,
+      "chem_basic_change_ch25": 25,
+      "chem_basic_change_ch26": 26,
+      "chem_basic_change_ch27": 27,
+      "chem_basic_change_ch28": 28
     }
   },
   {
     "id": "print_summary_chem_theory",
     "kind": "summary",
     "course": "chem_theory",
-    "title": "化学① 理論化学｜全23単元 要点まとめプリント総集編",
+    "title": "化学① 理論化学｜全32単元 要点まとめプリント総集編",
     "subtitle": "気体の法則・結晶格子・希薄溶液・反応エンタルピー・化学平衡・電気分解（1単元1ページ完結・公式＋比較整理表＋共通テストの急所）",
-    "badge": "全23単元収録",
+    "badge": "全32単元収録",
     "file": "/prints/print_summary_chem_theory.pdf",
     "thumb": "/prints/thumbs/print_summary_chem_theory.webp",
-    "pages": 23,
-    "kb": 415,
+    "pages": 32,
+    "kb": 470,
     "unitPageMap": {
       "chem_theory_ch01": 1,
       "chem_theory_ch02": 2,
@@ -440,20 +912,29 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
       "chem_theory_ch20": 20,
       "chem_theory_ch21": 21,
       "chem_theory_ch22": 22,
-      "chem_theory_ch23": 23
+      "chem_theory_ch23": 23,
+      "chem_theory_ch24": 24,
+      "chem_theory_ch25": 25,
+      "chem_theory_ch26": 26,
+      "chem_theory_ch27": 27,
+      "chem_theory_ch28": 28,
+      "chem_theory_ch29": 29,
+      "chem_theory_ch30": 30,
+      "chem_theory_ch31": 31,
+      "chem_theory_ch32": 32
     }
   },
   {
     "id": "print_summary_chem_inorganic",
     "kind": "summary",
     "course": "chem_inorganic",
-    "title": "化学② 無機物質｜全20単元 要点まとめプリント総集編",
+    "title": "化学② 無機物質｜全28単元 要点まとめプリント総集編",
     "subtitle": "気体の製法・工業化学・典型金属・遷移元素と系統分離（1単元1ページ完結・公式＋比較整理表＋共通テストの急所）",
-    "badge": "全20単元収録",
+    "badge": "全28単元収録",
     "file": "/prints/print_summary_chem_inorganic.pdf",
     "thumb": "/prints/thumbs/print_summary_chem_inorganic.webp",
-    "pages": 20,
-    "kb": 416,
+    "pages": 28,
+    "kb": 463,
     "unitPageMap": {
       "chem_inorganic_ch01": 1,
       "chem_inorganic_ch02": 2,
@@ -474,20 +955,28 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
       "chem_inorganic_ch17": 17,
       "chem_inorganic_ch18": 18,
       "chem_inorganic_ch19": 19,
-      "chem_inorganic_ch20": 20
+      "chem_inorganic_ch20": 20,
+      "chem_inorganic_ch21": 21,
+      "chem_inorganic_ch22": 22,
+      "chem_inorganic_ch23": 23,
+      "chem_inorganic_ch24": 24,
+      "chem_inorganic_ch25": 25,
+      "chem_inorganic_ch26": 26,
+      "chem_inorganic_ch27": 27,
+      "chem_inorganic_ch28": 28
     }
   },
   {
     "id": "print_summary_chem_organic",
     "kind": "summary",
     "course": "chem_organic",
-    "title": "化学③ 有機化合物｜全19単元 要点まとめプリント総集編",
+    "title": "化学③ 有機化合物｜全26単元 要点まとめプリント総集編",
     "subtitle": "脂肪族・アルコール酸化・エステル・油脂・芳香族分離・構造決定（1単元1ページ完結・公式＋比較整理表＋共通テストの急所）",
-    "badge": "全19単元収録",
+    "badge": "全26単元収録",
     "file": "/prints/print_summary_chem_organic.pdf",
     "thumb": "/prints/thumbs/print_summary_chem_organic.webp",
-    "pages": 19,
-    "kb": 393,
+    "pages": 26,
+    "kb": 418,
     "unitPageMap": {
       "chem_organic_ch01": 1,
       "chem_organic_ch02": 2,
@@ -507,20 +996,27 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
       "chem_organic_ch16": 16,
       "chem_organic_ch17": 17,
       "chem_organic_ch18": 18,
-      "chem_organic_ch19": 19
+      "chem_organic_ch19": 19,
+      "chem_organic_ch20": 20,
+      "chem_organic_ch21": 21,
+      "chem_organic_ch22": 22,
+      "chem_organic_ch23": 23,
+      "chem_organic_ch24": 24,
+      "chem_organic_ch25": 25,
+      "chem_organic_ch26": 26
     }
   },
   {
     "id": "print_summary_chem_polymer",
     "kind": "summary",
     "course": "chem_polymer",
-    "title": "化学④ 高分子化合物｜全15単元 要点まとめプリント総集編",
+    "title": "化学④ 高分子化合物｜全22単元 要点まとめプリント総集編",
     "subtitle": "糖類・アミノ酸と電気泳動・核酸・合成繊維・イオン交換樹脂（1単元1ページ完結・公式＋比較整理表＋共通テストの急所）",
-    "badge": "全15単元収録",
+    "badge": "全22単元収録",
     "file": "/prints/print_summary_chem_polymer.pdf",
     "thumb": "/prints/thumbs/print_summary_chem_polymer.webp",
-    "pages": 15,
-    "kb": 376,
+    "pages": 22,
+    "kb": 427,
     "unitPageMap": {
       "chem_polymer_ch01": 1,
       "chem_polymer_ch02": 2,
@@ -536,7 +1032,14 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
       "chem_polymer_ch12": 12,
       "chem_polymer_ch13": 13,
       "chem_polymer_ch14": 14,
-      "chem_polymer_ch15": 15
+      "chem_polymer_ch15": 15,
+      "chem_polymer_ch16": 16,
+      "chem_polymer_ch17": 17,
+      "chem_polymer_ch18": 18,
+      "chem_polymer_ch19": 19,
+      "chem_polymer_ch20": 20,
+      "chem_polymer_ch21": 21,
+      "chem_polymer_ch22": 22
     }
   }
 ];

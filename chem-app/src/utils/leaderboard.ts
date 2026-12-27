@@ -159,7 +159,7 @@ export async function syncRankingNickname(): Promise<void> {
   try {
     const ref = doc(db, 'battle_ranking', user.uid);
     if (!(await getDoc(ref)).exists()) return;
-    await setDoc(ref, { nickname: resolveNickname(), photoURL: user.photoURL || '' }, { merge: true });
+    await setDoc(ref, { nickname: resolveNickname(), photoURL: '' }, { merge: true });
   } catch (e) {
     reportError('[Leaderboard] nickname sync failed', e);
   }
