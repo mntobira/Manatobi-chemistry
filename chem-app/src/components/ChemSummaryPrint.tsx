@@ -187,7 +187,8 @@ function ChemSummarySheetLegacy({
       </header>
 
       {/* 本体：PC は左右2段組（左：公式＋急所 / 右：整理表）、スマホは高密度3段カードで 1 画面に収める */}
-      <main data-chem-summary-sheet className="grayscale flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-2 md:px-6 md:py-3.5">
+      <main data-chem-summary-sheet data-chem-redsheet-on={redSheetMode || undefined}
+      className={`${redSheetMode ? '' : 'grayscale '}flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-2 md:px-6 md:py-3.5`}>
         <div className="mx-auto flex h-full max-w-5xl flex-col justify-between gap-2 md:gap-3">
           {/* 単元の核心1行バナー */}
           <div className="flex-none rounded-xl border border-[#DCE7F2] bg-[#F3F8FC] px-3 py-1.5 md:px-4 md:py-2">

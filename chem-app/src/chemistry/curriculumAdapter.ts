@@ -176,6 +176,8 @@ function toSubQuestion(
     detailedExplanation: {
       theme: sub.skill,
       printRule,
+      // 元データに書かれた要点だけ（推定で当てたルールは解き方の図の「急所」に使わない）
+      authoredRule: sub.printRule?.trim() || undefined,
       steps: deriveStructuredSteps(sub, printRule),
       difficulty: difficultyLevelToScore(level),
     },

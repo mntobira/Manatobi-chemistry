@@ -2,13 +2,24 @@
  * 組合せの選択肢の見せ方（2026-12-26 ご指摘）
  * 「／」で横に並べない。共通テストのように表にするか、項目ごとに改行する。中身の文は変えない。
  */
-const SEP = /[ \u3000]+／[ \u3000]+|(?:\u3000+|、)(?=[B-HⅡ-Ⅴイ-オ][ \u3000]*[：:])/;
+const SEP = /[ \u3000]+／[ \u3000]+|(?:\u3000+|、)(?=(?:[B-HⅡ-Ⅴイ-オ]|[b-e])(?:[（(][^（）()]{0,14}[）)])?[ \u3000]*[：:])/;
+// 全角空白で並べた組合せ。次の部分が「②」「(イ)」「項目：」「F は」で始まるとき、または「, b = …」の形だけ分ける
+const WIDE = /[,，]?[ \u3000]*\u3000(?:・\u3000)?(?=[②-⑨]|[(（][b-eイ-オ][)）]|[^\u3000。、：:]{1,22}[：:]|[A-HX-Z] は)|[,，][ \u3000]*\u3000(?=[^\u3000。、]{1,12}=|[0-9])|\u3000・\u3000/;
 const LAB = /^([^：:。、]{1,16}?)[ \u3000]*[：:][ \u3000]*(.+)$/;
+const PAREN = /^([(（][a-eア-オ][)）])[ \u3000]*(.+)$/;
 const KEYS = ['あ', 'い', 'う', 'え', 'お', 'か', 'き', 'く'];
 
 export const textWidth = (s: string) => [...s.replace(/<[^>]+>|\*\*|\$/g, '')].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e7f ? 2 : 1), 0);
 
-export const splitOption = (text: string): string[] => text.split(SEP).map(s => s.trim()).filter(Boolean);
+/** 「反応式　ΔH = …」のような文は分けない。「A の [H⁺] = …　B の [OH⁻] = …」は両方に = があるときだけ分ける */
+const bothEquations = (s: string) => {
+  const p = s.split('\u3000').filter(Boolean);
+  return p.length === 2 && p.every(x => x.includes('=') && !/[→⇄。]/.test(x)) ? p : [s];
+};
+export const splitOption = (text: string): string[] => text.split(SEP)
+  .flatMap(s => (/。|のように/.test(s) ? [s] : s.split(WIDE)))
+  .flatMap(bothEquations)
+  .map(s => s.trim()).filter(Boolean);
 
 /** 末尾の反応式・長い補足（…）は次の行に置く（「（」だけが行末に残らないように） */
 export function splitNote(text: string): [string, string] {
@@ -50,7 +61,7 @@ export function optionLayout(texts: readonly string[]): OptionLayout | null {
   const heads: string[] = [];
   const cols: string[][] = [];
   for (let j = 0; j < k; j++) {
-    const found = segs.map(s => LAB.exec(s[j]!));
+    const found = segs.map(s => LAB.exec(s[j]!) ?? PAREN.exec(s[j]!));
     const head = found[0]?.[1] ?? '';
     if (head && found.every(m => m?.[1] === head)) {
       heads.push(head);
@@ -87,9 +98,18 @@ const ITEM_HEAD = /(^|。|[ \u3000]+)((?:[A-HⅠ-Ⅴア-オ][ \u3000]*[：:])|[(
 const SECOND = /^(?:[BⅡイ][ \u3000]*[：:]|[(（][bイ][)）])/;
 const FIRST = /^(?:[AⅠア][ \u3000]*[：:]|[(（][aア][)）])/;
 
+/** 式や項目を全角空白2つ以上で横に並べた行は改行する（表・$数式$ の行はそのまま） */
+export const breakWide = (text: string) => text.split('\n').map(line => (/[|｜$<]/.test(line)
+  ? line : line.replace(/(?<=\S)[ ]*\u3000{2,}[ ]*(?=\S)/g, '\n'))).join('\n');
+
+/** 問題文の「= 値」と「値 単位」は行をまたがないように固定の空白にする */
+export const keepValues = (text: string) => text
+  .replace(/([=＝≒]) (?=[−\-+]?[0-9])/g, '$1\u00a0')
+  .replace(/(?<=[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]) (?=(?:mol|kJ|Pa|mL|L|g|kg)(?![A-Za-z]))/g, '\u00a0');
+
 /** 文の途中に続けて書かれた「A：…B：…」は、項目ごとに改行する */
 export function breakItems(text: string): string {
-  return text.split('\n').map(line => {
+  return keepValues(breakWide(text)).split('\n').map(line => {
     const marks = [...line.matchAll(ITEM_HEAD)].map(m => m[2]!);
     if (!marks.some(m => FIRST.test(m)) || !marks.some(m => SECOND.test(m))) return line;
     return line.replace(ITEM_HEAD, (all, before: string, mark: string, at: number) =>
@@ -100,6 +120,6 @@ export function breakItems(text: string): string {
 const SLASH = /[ \u3000]+／[ \u3000]*|[ \u3000]*／[ \u3000]+/g;
 /** 解説などの「A　／　B」は改行にする。「」の引用の中は読点でつなぐ。表の行はそのまま */
 export const breakSlashes = (text: string) =>
-  text.split('\n').map((line) => (/[|｜]/.test(line) ? line : line
+  breakWide(text).split('\n').map((line) => (/[|｜]/.test(line) ? line : line
     .replace(/「[^「」]*／[^「」]*」/g, (q) => q.replace(SLASH, '、'))
     .replace(SLASH, '\n'))).join('\n');

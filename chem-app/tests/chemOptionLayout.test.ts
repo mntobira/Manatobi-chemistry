@@ -23,3 +23,24 @@ describe('選択肢は区切り記号で並べない', () => {
     expect(splitNote('硝酸が生じる（2NO₂ + H₂O → HNO₃ + HNO₂）')).toEqual(['硝酸が生じる', '（2NO₂ + H₂O → HNO₃ + HNO₂）']);
   });
 });
+
+describe('全角空白で横に並べた組合せ・式の改行（2026-12-27）', () => {
+  it('かっこ付きの記号でも項目ごとに分かれる', () => {
+    expect(splitOption('A（陽極側）：グルタミン酸\u3000B（原点）：アラニン\u3000C（陰極側）：リシン'))
+      .toEqual(['A（陽極側）：グルタミン酸', 'B（原点）：アラニン', 'C（陰極側）：リシン']);
+  });
+  it('項目名つき・丸数字・(ア) の組合せを分ける', () => {
+    expect(splitOption('亜鉛板：6.5 g 減少\u3000銅板：6.4 g 増加')).toEqual(['亜鉛板：6.5 g 減少', '銅板：6.4 g 増加']);
+    expect(splitOption('① pH = 2.54\u3000② pH = 4.56')).toEqual(['① pH = 2.54', '② pH = 4.56']);
+    expect(splitOption('(ア) 12.3\u3000(イ) 12.0\u3000(ウ) 5.0')).toEqual(['(ア) 12.3', '(イ) 12.0', '(ウ) 5.0']);
+    expect(splitOption('b = 4,\u3000e = 2')).toEqual(['b = 4', 'e = 2']);
+  });
+  it('説明の文は分けない', () => {
+    const s = 'H₂O(液) → H₂O(気)\u3000ΔH = +44 kJ のように蒸発は吸熱変化である';
+    expect(splitOption(s)).toEqual([s]);
+  });
+  it('式の後ろの定数は次の行にし、「= 値 単位」は切らない', () => {
+    expect(breakItems('第1段階：G⁺ ⇄ G± + H⁺\u3000\u3000K₁ = 4.0×10⁻³ mol/L'))
+      .toBe('第1段階：G⁺ ⇄ G± + H⁺\nK₁ =\u00a04.0×10⁻³\u00a0mol/L');
+  });
+});

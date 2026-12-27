@@ -23,6 +23,7 @@ export interface DetailedExplanation {
   theme?: string;
   /** 対策プリントの鉄則・型（例：'【中和の鉄則】酸チーム H⁺ mol ＝ 塩基チーム OH⁻ mol'） */
   printRule?: string;
+  authoredRule?: string;
   /** 解き方の型（例：'言い換え型'） */
   type?: string;
   /** 難しさ（1〜5） */

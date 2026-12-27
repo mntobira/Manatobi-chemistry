@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|brand/|mascots/|icons/|sfx/|audio/|bgm/|cinematics/|data/|fonts/|read_along/|sw[.]js$|manifest[.]json$|tanjou[.]mp3$).*)",
+      "source": "/((?!assets/|brand/|mascots/|icons/|sfx/|audio/|bgm/|cinematics/|data/|fonts/|read_along/|chemistry/|sw[.]js$|manifest[.]json$|tanjou[.]mp3$).*)",
       "destination": "/index.html"
     }
   ],

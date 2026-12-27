@@ -21,7 +21,7 @@
       "handle": "filesystem"
     },
     {
-      "src": "/(assets|brand|mascots|icons|sfx|audio|bgm|cinematics|data|fonts|read_along)/.*",
+      "src": "/(assets|brand|mascots|icons|sfx|audio|bgm|cinematics|data|fonts|read_along|chemistry)/.*",
       "status": 404
     },
     {

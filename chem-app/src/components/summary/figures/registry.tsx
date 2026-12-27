@@ -12,6 +12,8 @@ import * as oxygen from './oxygen';
 import * as plant from './plant';
 import * as polymer from './polymer';
 import * as tables from './tables';
+import * as theoryChange from './theoryChange';
+import * as theoryMatter from './theoryMatter';
 import { Arrow, Card, Svg } from './kit';
 
 const DownArrow = () => (
@@ -20,7 +22,7 @@ const DownArrow = () => (
   </Card>
 );
 
-const modules = [atoms, charts, ions, lab, misc, maps, plant, tables, aromatic, biomol, organic, oxygen, polymer];
+const modules = [atoms, charts, ions, lab, misc, maps, plant, tables, aromatic, biomol, organic, oxygen, polymer, theoryMatter, theoryChange];
 const all = Object.assign({ DownArrow }, ...modules) as Record<string, ComponentType>;
 
 /** テスト用：画面に出せる図の名前 */

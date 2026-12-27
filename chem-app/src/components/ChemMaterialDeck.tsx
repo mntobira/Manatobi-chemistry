@@ -102,6 +102,11 @@ export function ChemFitFigure({
   const [pts, setPts] = useState<StampPoint[]>([]);
   const [zoomed, setZoomed] = useState(false);
   const [zoomScale, setZoomScale] = useState(1);
+  // 読み込みに失敗したら、URL を変えて取り直す（古いキャッシュを避ける）。2回失敗したら押して再読み込み
+  const [tries, setTries] = useState(0);
+  const [failed, setFailed] = useState('');
+  useEffect(() => setTries(0), [src]);
+  const shown = tries ? `${src}${src.includes('?') ? '&' : '?'}retry=${tries}` : src;
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -158,6 +163,11 @@ export function ChemFitFigure({
         data-fig-frame
       >
         {badge}
+        {failed === shown && (
+          <button type="button" data-fig-retry onClick={() => setTries(t => t + 1)} className="absolute inset-x-3 top-1/2 z-10 -translate-y-1/2 rounded-xl border border-slate-300 bg-white px-3 py-3 text-[15px] font-extrabold text-slate-700">
+            図を読み込めませんでした。ここを押して再読み込み
+          </button>
+        )}
         <div
           onClick={placeStamp}
           style={fitted ? { width: fitted.w, height: fitted.h } : undefined}
@@ -165,7 +175,8 @@ export function ChemFitFigure({
           title="図をタップすると ○ → × → 消去 の印を付けられます"
         >
           <img
-            src={src}
+            src={shown}
+            onError={() => { if (tries < 1) setTries(1); else setFailed(shown); }}
             alt={caption || '実験図・グラフ'}
             onLoad={e => {
               const im = e.currentTarget;
@@ -281,7 +292,7 @@ export function ChemFitFigure({
               style={{ touchAction: 'pan-x pan-y pinch-zoom' }}
             >
               <img
-                src={src}
+                src={shown}
                 alt={caption || '拡大図'}
                 style={zoomScale <= 1 ? undefined : { width: `${zoomScale * 100}%`, maxWidth: 'none', maxHeight: 'none' }}
                 className={`rounded-lg bg-[#FCFBF8] p-2 object-contain ${zoomScale <= 1 ? 'max-h-full max-w-full' : 'shrink-0'}`}

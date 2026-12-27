@@ -11,7 +11,7 @@
  *   - Range リクエスト（音声のシーク）はキャッシュしない（206 を保存すると壊れる）。
  */
 // デプロイ済みアセットを確実に取り直すため、UI更新時は世代を上げる。
-const VERSION = 'manatobi-chemistry-20261121a';
+const VERSION = 'manatobi-chemistry-20261227a';
 /** 画面（HTML）の取得をこれ以上待たない（電波が弱いとき白い画面のまま待ち続けないため） */
 const NAV_TIMEOUT_MS = 8000;
 const SHELL = `manatobi-chemistry-shell-${VERSION}`;
@@ -53,6 +53,11 @@ function cacheable(res) {
   return res && res.ok && res.status === 200 && res.type === 'basic';
 }
 
+/** 画像などの URL に画面（HTML）が返ることがある（デプロイの切り替え中など）。保存すると図が出ないままになる */
+function cacheableAsset(res) {
+  return cacheable(res) && !(res.headers.get('content-type') || '').includes('text/html');
+}
+
 function fetchWithTimeout(request, ms) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
@@ -81,7 +86,7 @@ async function cacheFirst(request) {
   const cached = await (await caches.open(RUNTIME)).match(request);
   if (cached) return cached;
   const res = await fetch(request);
-  if (cacheable(res)) {
+  if (cacheableAsset(res)) {
     const copy = res.clone();
     caches.open(RUNTIME).then((c) => c.put(request, copy)).then(() => trim(RUNTIME, RUNTIME_MAX_ENTRIES)).catch(() => undefined);
   }
@@ -92,7 +97,7 @@ async function staleWhileRevalidate(request) {
   const cached = await (await caches.open(RUNTIME)).match(request);
   const network = fetch(request)
     .then((res) => {
-      if (cacheable(res)) {
+      if (cacheableAsset(res)) {
         const copy = res.clone();
         caches.open(RUNTIME).then((c) => c.put(request, copy)).then(() => trim(RUNTIME, RUNTIME_MAX_ENTRIES)).catch(() => undefined);
       }

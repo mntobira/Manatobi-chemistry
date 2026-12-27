@@ -1,8 +1,8 @@
 /**
- * まとめプリント（化学基礎の定期テスト対策と、化学の無機化学・有機化学・高分子化合物）の単元と、アプリの演習単元の対応表。
+ * まとめプリント（化学基礎の定期テスト対策と、化学の理論化学・無機化学・有機化学・高分子化合物）の単元と、アプリの演習単元の対応表。
  * 値の順に連結して、まとめプリントの「ページ」として左右ボタンで行き来できる。
  * 本文は src/chemistry/summaryPrint/units/*.json を単元ごとに遅延読み込みする。
- * 化学基礎・無機は docx の文字起こし、有機・高分子は scripts/summary-print/content/*.txt から生成する。
+ * 化学基礎・無機は docx の文字起こし、理論・有機・高分子は scripts/summary-print/content/*.txt から生成する。
  */
 import type { SummaryPrintUnit, SummaryUnitData } from './summaryPrint.types';
 
@@ -36,6 +36,28 @@ const UNIT_LIST: readonly SummaryPrintUnit[] = [
   { id: 'c3-4', part: '酸化還元反応', title: '酸化力と還元力としての強さ' },
   { id: 'c3-5', part: '酸化還元反応', title: '電池' },
   { id: 'c3-6', part: '酸化還元反応', title: '金属との反応' },
+  // 化学 理論化学
+  { id: 't1-1', part: '理論・気体', title: '気体の法則と状態方程式' },
+  { id: 't1-2', part: '理論・気体', title: '分圧・水上置換・燃焼の圧力' },
+  { id: 't1-3', part: '理論・気体', title: '蒸気圧・気液平衡・状態図' },
+  { id: 't1-4', part: '理論・気体', title: '実在気体と理想気体' },
+  { id: 't2-1', part: '理論・結晶', title: '金属結晶' },
+  { id: 't2-2', part: '理論・結晶', title: 'イオン結晶とダイヤモンド型' },
+  { id: 't3-1', part: '理論・溶液', title: '固体と気体の溶解度' },
+  { id: 't3-2', part: '理論・溶液', title: '蒸気圧降下・沸点上昇・凝固点降下' },
+  { id: 't3-3', part: '理論・溶液', title: '浸透圧と逆浸透' },
+  { id: 't3-4', part: '理論・溶液', title: 'コロイド' },
+  { id: 't4-1', part: '理論・反応と熱と速さ', title: '反応エンタルピーと結合エネルギー' },
+  { id: 't4-2', part: '理論・反応と熱と速さ', title: 'エントロピーと自発変化' },
+  { id: 't4-3', part: '理論・反応と熱と速さ', title: '反応速度と活性化エネルギー' },
+  { id: 't4-4', part: '理論・反応と熱と速さ', title: '一次反応と半減期・アレニウスの式' },
+  { id: 't5-1', part: '理論・化学平衡', title: '平衡定数と平衡の移動' },
+  { id: 't5-2', part: '理論・化学平衡', title: '電離平衡・緩衝液・塩' },
+  { id: 't5-3', part: '理論・化学平衡', title: '半中和点・多段階電離・希釈' },
+  { id: 't5-4', part: '理論・化学平衡', title: '溶解度積' },
+  { id: 't6-1', part: '理論・電気化学', title: '電池' },
+  { id: 't6-2', part: '理論・電気化学', title: '電気分解とファラデーの法則' },
+  { id: 't6-3', part: '理論・電気化学', title: '工業的な電解（膜法・銅の精錬）' },
   // 無機化学（２年生 ２学期 期末テストの完全対策プリント）
   { id: 'n1-1', part: '無機・非金属元素', title: '水素と貴ガス' },
   { id: 'n1-2', part: '無機・非金属元素', title: 'ハロゲン' },
@@ -90,6 +112,7 @@ export const SUMMARY_PRINT_UNITS: readonly SummaryPrintUnit[] = UNIT_LIST;
 
 const MATTER = 'chem_basic_matter_ch';
 const CHANGE = 'chem_basic_change_ch';
+const THEORY = 'chem_theory_ch';
 const INORGANIC = 'chem_inorganic_ch';
 const ORGANIC = 'chem_organic_ch';
 const POLYMER = 'chem_polymer_ch';
@@ -150,6 +173,39 @@ const RAW: Record<string, readonly string[]> = {
   [`${CHANGE}26`]: ['c1-3'],
   [`${CHANGE}27`]: ['c3-5'],
   [`${CHANGE}28`]: ['c3-3'],
+  // ── 化学 理論化学 ──
+  [`${THEORY}01`]: ['t1-1'],
+  [`${THEORY}02`]: ['t1-2'],
+  [`${THEORY}03`]: ['t1-3'],
+  [`${THEORY}04`]: ['t1-4'],
+  [`${THEORY}05`]: ['t2-1'],
+  [`${THEORY}06`]: ['t2-2'],
+  [`${THEORY}07`]: ['t3-1'],
+  [`${THEORY}08`]: ['t3-2', 't3-3'],
+  [`${THEORY}09`]: ['t3-4'],
+  [`${THEORY}10`]: ['t4-1'],
+  [`${THEORY}11`]: ['t4-3'],
+  [`${THEORY}12`]: ['t5-1'],
+  [`${THEORY}13`]: ['t5-2'],
+  [`${THEORY}14`]: ['t5-4'],
+  [`${THEORY}15`]: ['t6-1'],
+  [`${THEORY}16`]: ['t6-2', 't6-3'],
+  [`${THEORY}17`]: ['t4-3', 't3-2'],
+  [`${THEORY}18`]: ['t4-2'],
+  [`${THEORY}19`]: ['t5-3'],
+  [`${THEORY}20`]: ['t3-3', 't3-2', 't3-1'],
+  [`${THEORY}21`]: ['t5-3', 't1-2'],
+  [`${THEORY}22`]: ['t4-4'],
+  [`${THEORY}23`]: ['t6-2'],
+  [`${THEORY}24`]: ['t2-1', 't1-2'],
+  [`${THEORY}25`]: ['t3-3'],
+  [`${THEORY}26`]: ['t4-4', 't5-1'],
+  [`${THEORY}27`]: ['t6-1'],
+  [`${THEORY}28`]: ['t1-3', 't1-4'],
+  [`${THEORY}29`]: ['t1-4', 't3-1'],
+  [`${THEORY}30`]: ['t1-3', 't5-3'],
+  [`${THEORY}31`]: ['t4-1'],
+  [`${THEORY}32`]: ['t1-3', 't3-1'],
   // ── 化学 無機化学 ──
   [`${INORGANIC}01`]: ['n1-1', 'n1-2'],
   [`${INORGANIC}02`]: ['n1-3'],

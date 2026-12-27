@@ -68,6 +68,7 @@ export function Note({ lines, tone = 'plain', center }: { lines: string[]; tone?
 export function Card({ children, label, zoom, plain }: { children: ReactNode; label?: string; zoom?: boolean; plain?: boolean }) {
   const [open, setOpen] = useState(false);
   const px = useTextPx();
+  const { redSheet } = useEnv();
   const body = <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>{children}</div>;
   return (
     <figure
@@ -95,7 +96,7 @@ export function Card({ children, label, zoom, plain }: { children: ReactNode; la
             role="dialog"
             aria-modal="true"
             aria-label="図の拡大表示"
-            style={{ filter: 'grayscale(1)', position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(31,27,36,.72)', display: 'flex', flexDirection: 'column', padding: 10 }}
+            style={{ filter: redSheet ? 'none' : 'grayscale(1)', position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(31,27,36,.72)', display: 'flex', flexDirection: 'column', padding: 10 }}
           >
             <button type="button" onClick={() => setOpen(false)} style={{ alignSelf: 'flex-end', background: '#fff', borderRadius: 999, padding: '5px 14px', fontSize: 13, fontWeight: 700, color: C.ink, marginBottom: 8 }}>
               閉じる
@@ -124,10 +125,15 @@ export function Svg({ w = 340, h, maxW, maxH, children, title }: { w?: number; h
 }
 
 const charW = (ch: string) => {
-  if (ch === '′') return 0.3;
+  if (ch === '′') return 0.22;
+  if (ch === '*') return 0.48;
   if (ch === '″') return 0.45;
   if (ch === '−') return 0.6;
-  return ch.charCodeAt(0) > 0x2000 ? 1 : /[A-Z]/.test(ch) ? 0.68 : /[il1.,:()・ ]/.test(ch) ? 0.35 : 0.58;
+  // 上付き・下付き（⁺⁻₂ など）や縦矢印・√ は全角ではない。全角扱いだと横に引き伸ばされる
+  if (ch >= '\u2070' && ch <= '\u209F') return 0.4;
+  if (ch === '↑' || ch === '↓') return 0.58;
+  if (ch === '√') return 0.65;
+  return ch.charCodeAt(0) > 0x2000 ? 1 : /[A-Z]/.test(ch) ? 0.68 : /[il1.,:()\[\]・ ]/.test(ch) ? 0.35 : 0.58;
 };
 
 function SvgHide({ x, y, w, h, children }: { x: number; y: number; w: number; h: number; children: ReactNode }) {
@@ -142,6 +148,9 @@ function SvgHide({ x, y, w, h, children }: { x: number; y: number; w: number; h:
     </g>
   );
 }
+
+/** 端の空白が削られると、残りの字が textLength まで引き伸ばされるので保つ */
+const PRE = { whiteSpace: 'pre' } as const;
 
 /** SVG の文字。{語} は赤シートで隠せる */
 export function T({ x, y, children, s = 13, a = 'middle', b, color = C.ink, strike, halo }: {
@@ -167,6 +176,7 @@ export function T({ x, y, children, s = 13, a = 'middle', b, color = C.ink, stri
           strokeWidth={3}
           textLength={g.w}
           lengthAdjust="spacingAndGlyphs"
+          style={PRE}
         >
           {g.t}
         </text>
@@ -183,6 +193,7 @@ export function T({ x, y, children, s = 13, a = 'middle', b, color = C.ink, stri
             fill={color}
             textLength={g.w}
             lengthAdjust="spacingAndGlyphs"
+            style={PRE}
           >
             {g.t}
           </text>

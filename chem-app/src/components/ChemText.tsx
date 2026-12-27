@@ -22,7 +22,7 @@ export function OptionBody({ text, differs }: { text: string; differs?: readonly
   return (
     <span className="ct-segs">
       {segs.map((s, i) => {
-        const m = /^((?:[A-HⅠ-Ⅴア-オ]|[(（][a-eア-オ][)）]))[ \u3000]*([：:]?)[ \u3000]*(.+)$/.exec(s);
+        const m = /^((?:[A-HⅠ-Ⅴア-オ](?:（[^（）]{1,14}）)?|[(（][a-eア-オ][)）]))[ \u3000]*([：:]?)[ \u3000]*(.+)$/.exec(s);
         return m && (m[2] || /^[(（]/.test(m[1]!))
           ? <span className="ct-seg" key={i} data-diff={differs?.includes(i) || undefined}><b>{m[1]}{m[2]}</b><span>{withNote(m[3]!)}</span></span>
           : <span className="ct-seg" key={i} data-diff={differs?.includes(i) || undefined}><span>{withNote(s)}</span></span>;

@@ -1,7 +1,7 @@
 /**
  * まとめプリント一覧・検索（演習を始めずに読む画面）のデータ部分。
- *  - 化学基礎・無機・有機・高分子は、先生のプリントの単元ごとに1件
- *  - 対応するプリントがない理論化学は、演習単元の1画面プリントを1件
+ *  - まとめプリントは単元ごとに1件
+ *  - 対応する単元がない演習単元だけは、その単元の1画面プリントを1件
  */
 import { SUBJECT_INDEX } from '../data/chapterIndex.generated';
 import { isSubjectEnabled } from '../config/features';
@@ -22,7 +22,7 @@ export interface LibraryEntry {
   course: ChemCourseId;
   part: string;
   title: string;
-  /** 先生のプリントの単元。1画面プリント（理論化学）は undefined */
+  /** まとめプリントの単元。1画面プリントは undefined */
   unit?: SummaryPrintUnit;
   /** このプリントで解ける演習単元（1つ以上） */
   chapters: readonly LibraryChapter[];

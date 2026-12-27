@@ -47,16 +47,18 @@ interface Props {
   chapterId?: string;
   query: ExcerptQuery;
   onOpenFull?: () => void;
+  /** 該当する箇所が無いときに出すもの */
+  empty?: React.ReactNode;
 }
 
-export function PrintExcerpt({ chapterId, query, onOpenFull }: Props) {
-  const [blocks, setBlocks] = useState<SummaryBlock[] | null>(null);
+export function PrintExcerpt({ chapterId, query, onOpenFull, empty }: Props) {
+  const [blocks, setBlocks] = useState<SummaryBlock[] | null | undefined>(undefined);
   const [width, setWidth] = useState(0);
   const boxRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let alive = true;
-    setBlocks(null);
+    setBlocks(undefined);
     const units = chapterId ? getSummaryPrintUnits(chapterId) : SUMMARY_PRINT_UNITS;
     Promise.all(units.map(u => unitBlocks(u.id)))
       .then(rows => alive && setBlocks(pickExcerpt(rows, query)))
@@ -81,7 +83,8 @@ export function PrintExcerpt({ chapterId, query, onOpenFull }: Props) {
     return { ...DEFAULT_ENV, ratio, kf: Math.max(1.2, Math.min(1.42, ratio * 1.7)), availPt: PAGE_PT };
   }, [width]);
 
-  if (!blocks) return null;
+  if (blocks === undefined) return empty ? <p role="status">まとめプリントを読み込んでいます…</p> : null;
+  if (!blocks) return <>{empty}</>;
   return (
     <section data-print-excerpt className="my-2 rounded-2xl border border-[#E6DEC8] bg-[#FFFEFA] px-2.5 py-2 text-left text-[#2E2A33]">
       <div className="mb-1 flex items-center justify-between gap-2">

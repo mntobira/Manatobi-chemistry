@@ -534,7 +534,8 @@ export function ChemSummaryDocPrint({
               data-chem-summary-sheet
               data-chem-summary-native
               className="font-modern mx-auto rounded-[20px] bg-[#FFFEFA] text-[#2E2A33] ring-1 ring-[#E6DEC8]"
-              style={{ filter: 'grayscale(1)' /* 本番と同じ白黒 */, width: sheetW / zoom, zoom, padding: PAD, boxShadow: '0 1px 0 #fff inset, 0 6px 0 -1px #E9DFC9, 0 10px 22px -8px rgba(80,60,30,.22)', marginBottom: 10 }}
+              data-chem-redsheet-on={redSheet || undefined}
+              style={{ filter: redSheet ? 'none' : 'grayscale(1)' /* 本番と同じ白黒。赤シート中は赤を出す */, width: sheetW / zoom, zoom, padding: PAD, boxShadow: '0 1px 0 #fff inset, 0 6px 0 -1px #E9DFC9, 0 10px 22px -8px rgba(80,60,30,.22)', marginBottom: 10 }}
             >
               {cur.blocks.map(bi => (
                 <TopBlock key={bi} b={curBlocks[bi]} />
