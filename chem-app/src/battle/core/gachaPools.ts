@@ -46,7 +46,7 @@ export const GACHA_POOLS: readonly GachaPoolDef[] = [
     short: 'とびらコレクション',
     subject: '化学基礎',
     lrName: `化学基礎の通し模試PDF（全${CHEM_MOCK_PDF_ROUNDS.basic}回）`,
-    lrNote: `共通テスト『化学基礎』（物質の構成・化学結合・物質量・酸塩基・酸化還元・電池）の学習を彩る実験ゴーグル・白衣風フレーム・着せ替え装飾を収録。通し模試の問題冊子・マークシート・詳解PDF（全${CHEM_MOCK_PDF_ROUNDS.basic}回）はこのガチャの大当たりです。演習問題・模試のWeb受験・暗記帳は学習画面から無料で利用できます。`,
+    lrNote: `共通テスト『化学基礎』（物質の構成・化学結合・物質量・酸塩基・酸化還元・電池）の学習を彩る実験ゴーグル・白衣風フレーム・着せ替え装飾を収録。通し模試の問題冊子・マークシート・詳解PDF（全${CHEM_MOCK_PDF_ROUNDS.basic}回）はこのガチャの大当たりです。演習問題・模試のWeb受験・用語帳は学習画面から無料で利用できます。`,
     preferSubjects: ['chem_basic_matter', 'chem_basic_change'],
   },
   {
@@ -55,7 +55,7 @@ export const GACHA_POOLS: readonly GachaPoolDef[] = [
     short: 'がんばる実験室',
     subject: '化学',
     lrName: `化学の通し模試PDF（全${CHEM_MOCK_PDF_ROUNDS.advanced}回）`,
-    lrNote: `共通テスト〜国公立2次を見据えた『化学』（理論・無機・有機・高分子）向けの限定装備・お供・自習室ステージ背景を収録。通し模試の問題冊子・マークシート・詳解PDF（全${CHEM_MOCK_PDF_ROUNDS.advanced}回）はこのガチャの大当たりです。演習問題・模試のWeb受験・構造決定ラボは学習画面から無料で利用できます。`,
+    lrNote: `共通テスト〜国公立2次を見据えた『化学』（理論・無機・有機・高分子）向けの限定装備・お供・自習室ステージ背景を収録。通し模試の問題冊子・マークシート・詳解PDF（全${CHEM_MOCK_PDF_ROUNDS.advanced}回）はこのガチャの大当たりです。演習問題・模試のWeb受験・用語帳は学習画面から無料で利用できます。`,
     preferSubjects: ['chem_theory', 'chem_inorganic', 'chem_organic', 'chem_polymer'],
   },
 ];
@@ -94,6 +94,8 @@ export const NIJI_ONLY_IDS: ReadonlySet<string> = new Set([...NIJI_NEW_ITEM_IDS,
 
 /** がんばる自習室ガチャでも出る共通の装備（ポーズ・枠・帽子・メガネ・ほっぺ・オーラ・壁紙・ステージ・お供をバランスよく収録） */
 export const NIJI_SHARED_IDS: readonly string[] = [
+  // 37年過去問分析＆満点バイブル（PDF）
+  'print_level_listening_howto',
   // ポーズ・フレーム
   'pose_studying', 'pose_thinking', 'pose_listening', 'pose_trophy', 'pose_good',
   'frame_prism', 'frame_galaxy', 'frame_midnight', 'frame_constellation', 'frame_graph', 'frame_n_slate', 'frame_n_moss',

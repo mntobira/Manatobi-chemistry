@@ -27,6 +27,7 @@ import './review-note.css';
 import './review-record.css';
 import { loadReviewDone, summarizeReviewDone, type ReviewDone } from '../utils/reviewProgress';
 import { stripHtmlToText } from '../utils/sanitizeHtml';
+import { formatText } from '../utils/textFormatter';
 import { KineticText } from '../motion';
 import {
   ALL_SUBJECTS,
@@ -164,8 +165,9 @@ const ReviewCard: React.FC<ReviewCardProps> = ({ item, now, onCorrect, onWrong, 
               {item.correctAnswer && <div data-kind="right"><dt>正答</dt><dd className="font-math">{item.correctAnswer}</dd></div>}
             </dl>
           )}
-          {item.questionText && stripHtml(item.questionText) !== summary && (
-            <p className="rn-item-full">{stripHtml(item.questionText)}</p>
+          {/* 全文は下線（下線部）と改行を残して組む。下線がある問題は、短くて見出しと同じ文でも出す */}
+          {item.questionText && (/<u>/.test(item.questionText) || stripHtml(item.questionText) !== summary) && (
+            <p className="rn-item-full">{formatText(item.questionText.replace(/<\/?[a-z]*$/i, ''))}</p>
           )}
           <p className="rn-item-stats"><Clock size={13} aria-hidden="true" />{formatDue(item.dueAt, now)} ・ 間違い {item.wrongCount}回 ・ 復習正解 {item.correctCount}回</p>
           <div className="rn-item-actions" role="group" aria-label="答えを確認したあとの自己評価">

@@ -131,9 +131,9 @@ export const MISSION_POOL: readonly MissionDef[] = [
  * ミッションを押したときの行き先（2026-10-05 ご要望「各ミッションから該当ページに飛べるように」）。
  *   battle … 対戦メニュー／battle_listening・battle_grammar … 対戦メニュー（その教科を選ぶ）
  *   study … 演習する（教科選び）／review … 復習ノート／rush … マナラッシュ
- *   gacha … ガチャ／outfit … きせかえ（持ちもの）／vocab_quiz … 英単語の4択／wordbook … 英単語帳
+ *   gacha … ガチャ／outfit … きせかえ（持ちもの）／wordbook … 用語帳
  */
-export type MissionDestination = 'battle' | 'study' | 'review' | 'rush' | 'gacha' | 'outfit' | 'vocab_quiz' | 'wordbook';
+export type MissionDestination = 'battle' | 'study' | 'review' | 'rush' | 'gacha' | 'outfit' | 'wordbook';
 export function missionDestination(kind: MissionKind): MissionDestination {
   switch (kind) {
     case 'holes': return 'review';
@@ -141,13 +141,13 @@ export function missionDestination(kind: MissionKind): MissionDestination {
     case 'rush_play': case 'rush_score': case 'rush_combo': return 'rush';
     case 'gacha': return 'gacha';
     case 'equip': return 'outfit';
-    case 'vocab_quiz': case 'vocab_perfect': return 'vocab_quiz';
-    case 'vocab_learn': return 'wordbook';
+    // 4択スピード確認は廃止。古い保存データに残る 4択ミッションも用語帳へ送る
+    case 'vocab_quiz': case 'vocab_perfect': case 'vocab_learn': return 'wordbook';
     default: return 'battle';
   }
 }
 export const MISSION_DESTINATION_LABEL: Record<MissionDestination, string> = {
-  battle: '対戦へ', study: '演習へ', review: '復習へ', rush: 'ラッシュへ', gacha: 'ガチャへ', outfit: '着がえる', vocab_quiz: '4択へ', wordbook: '単語帳へ',
+  battle: '対戦へ', study: '演習へ', review: '復習へ', rush: 'ラッシュへ', gacha: 'ガチャへ', outfit: '着がえる', wordbook: '用語帳へ',
 };
 
 export const MISSIONS_PER_DAY = 3;
@@ -212,8 +212,8 @@ export const BONUS_MISSION_POOL: readonly MissionDef[] = [
   { id: 'x_vocab1', kind: 'vocab_quiz', label: '英単語の4択を1セット解く', goal: 1, rewardXp: 30, rewardCoins: 15, countMatch: () => 0 },
   { id: 'x_vocab3', kind: 'vocab_quiz', label: '英単語の4択を3セット解く', goal: 3, rewardXp: 70, rewardCoins: 30, countMatch: () => 0 },
   { id: 'x_vocab_perfect', kind: 'vocab_perfect', label: '英単語の4択で満点をとる', goal: 1, rewardXp: 60, rewardCoins: 30, countMatch: () => 0 },
-  { id: 'x_learn10', kind: 'vocab_learn', label: '単語帳で10語「覚えた」にする', goal: 10, rewardXp: 40, rewardCoins: 20, countMatch: () => 0 },
-  { id: 'x_learn30', kind: 'vocab_learn', label: '単語帳で30語「覚えた」にする', goal: 30, rewardXp: 90, rewardCoins: 40, countMatch: () => 0 },
+  { id: 'x_learn10', kind: 'vocab_learn', label: '用語帳で10項目「覚えた」にする', goal: 10, rewardXp: 40, rewardCoins: 20, countMatch: () => 0 },
+  { id: 'x_learn30', kind: 'vocab_learn', label: '用語帳で30項目「覚えた」にする', goal: 30, rewardXp: 90, rewardCoins: 40, countMatch: () => 0 },
   // ── 2026-10-01 D 追加：演習・おたのしみ ──
   { id: 'x_study1', kind: 'study', label: '演習で大問を1問とく', goal: 1, rewardXp: 20, rewardCoins: 10, countMatch: () => 0 },
   { id: 'x_streak_study5', kind: 'study_streak', label: '演習で5問れんぞく正解', goal: 1, rewardXp: 70, rewardCoins: 30, countMatch: () => 0 },
@@ -227,11 +227,11 @@ export const BONUS_MISSION_POOL: readonly MissionDef[] = [
   { id: 'x_streak_study8', kind: 'study_streak', label: '演習で8問れんぞく正解', goal: 1, rewardXp: 100, rewardCoins: 45, countMatch: () => 0 },
   { id: 'x_vocab5', kind: 'vocab_quiz', label: '英単語の4択を5セット解く', goal: 5, rewardXp: 110, rewardCoins: 50, countMatch: () => 0 },
   { id: 'x_vocab_perfect2', kind: 'vocab_perfect', label: '英単語の4択で2回満点をとる', goal: 2, rewardXp: 110, rewardCoins: 50, countMatch: () => 0 },
-  { id: 'x_learn50', kind: 'vocab_learn', label: '単語帳で50語「覚えた」にする', goal: 50, rewardXp: 130, rewardCoins: 55, countMatch: () => 0 },
-  { id: 'x_learn20', kind: 'vocab_learn', label: '単語帳で20語「覚えた」にする', goal: 20, rewardXp: 65, rewardCoins: 30, countMatch: () => 0 },
+  { id: 'x_learn50', kind: 'vocab_learn', label: '用語帳で50項目「覚えた」にする', goal: 50, rewardXp: 130, rewardCoins: 55, countMatch: () => 0 },
+  { id: 'x_learn20', kind: 'vocab_learn', label: '用語帳で20項目「覚えた」にする', goal: 20, rewardXp: 65, rewardCoins: 30, countMatch: () => 0 },
 ];
 
-/** 2026-10-01 D：3 → 5（演習・ラッシュ・おたのしみ・英単語×2） */
+/** 2026-10-01 D：3 → 5（演習・ラッシュ・おたのしみ・連続正解・用語帳） */
 export const BONUS_MISSIONS_PER_DAY = 5;
 /** マナラッシュのスコア系ミッションの基準（ミッションIDごと） */
 export const RUSH_SCORE_GOALS: Record<string, number> = { x_rush1500: 1500, x_rush2500: 2500, x_rush4000: 4000 };
@@ -239,16 +239,17 @@ export const RUSH_COMBO_GOALS: Record<string, number> = { x_combo5: 5, x_combo10
 /** 演習の「n問れんぞく正解」ミッションの n */
 export const STUDY_STREAK_GOALS: Record<string, number> = { x_streak_study3: 3, x_streak_study5: 5, x_streak_study8: 8 };
 
-/** その日のボーナスミッション（演習1＋マナラッシュ1＋おたのしみ1＋英単語の4択1＋単語帳1）。日付だけで決まる */
+/** その日のボーナスミッション（演習1＋マナラッシュ1＋おたのしみ1＋連続正解1＋用語帳1）。日付だけで決まる。
+ *  4択スピード確認を廃止したので、4択ミッション（定義は保存データ用に残す）は選ばない */
 export function bonusMissionsForDate(date: string): MissionDef[] {
   const seed = hashOf(`bonus:${date}`);
   const study = BONUS_MISSION_POOL.filter((m) => m.kind === 'study');
   const rush = BONUS_MISSION_POOL.filter((m) => m.kind.startsWith('rush_'));
-  const fun = BONUS_MISSION_POOL.filter((m) => m.kind === 'gacha' || m.kind === 'equip' || m.kind === 'study_streak');
-  const vocabQuiz = BONUS_MISSION_POOL.filter((m) => m.kind === 'vocab_quiz' || m.kind === 'vocab_perfect');
+  const fun = BONUS_MISSION_POOL.filter((m) => m.kind === 'gacha' || m.kind === 'equip');
+  const streak = BONUS_MISSION_POOL.filter((m) => m.kind === 'study_streak');
   const vocabLearn = BONUS_MISSION_POOL.filter((m) => m.kind === 'vocab_learn');
   return [study[seed % study.length]!, rush[Math.floor(seed / 5) % rush.length]!, fun[Math.floor(seed / 37) % fun.length]!,
-    vocabQuiz[Math.floor(seed / 101) % vocabQuiz.length]!, vocabLearn[Math.floor(seed / 211) % vocabLearn.length]!];
+    streak[Math.floor(seed / 101) % streak.length]!, vocabLearn[Math.floor(seed / 211) % vocabLearn.length]!];
 }
 
 /** 対戦3つ＋ボーナス2つ（画面に並べる全部） */

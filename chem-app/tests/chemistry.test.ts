@@ -161,7 +161,7 @@ describe('Manatobi Chemistry Common Test Curriculum & Isolation', () => {
 
     expect(STUDY_CATALOG).toHaveLength(1);
     expect(STUDY_CATALOG[0].id).toBe('chemistry');
-    expect(STUDY_CATALOG[0].contents.length).toBe(12);
+    expect(STUDY_CATALOG[0].contents.length).toBe(8);
   });
 
   it('validates 37-year Center & Common Test analysis records, 24 trap chapter links, and every generated PDF booklet', () => {

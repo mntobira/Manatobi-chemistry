@@ -35,7 +35,6 @@ export function GrowthHub({ page, onPage, onBack, onBattle, onReview, onRanking,
     else if (to === 'outfit') { setOutfitKind('all'); onPage('outfit'); }
     else if (to === 'review') onReview();
     else if (to === 'study') (onStudy ?? onBack)();
-    else if (to === 'vocab_quiz') onWordbook ? onWordbook('quiz') : onBack();
     else if (to === 'wordbook') onWordbook ? onWordbook('words') : onBack();
     else (onBattle ?? onBack)();
   };

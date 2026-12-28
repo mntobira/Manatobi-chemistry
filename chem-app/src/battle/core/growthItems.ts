@@ -68,12 +68,12 @@ export interface ItemDef {
  * gacha: true を付けたものはガチャの抽選対象にも入る（レベル解放と併用可）。
  */
 /**
- * レベル報酬の学習プリント（UR）。ガチャからは出ない。レベルに届いたら自動で手に入る。
+ * レベル報酬の学習プリント（UR）。レベルに届いたら自動で手に入り、ガチャ（両方のシリーズ）からも出る。
  * 中身は化学の「過去問分析＆満点バイブル」PDF。解放レベル・報酬IDは保存データのため変えない。
  */
 const LEVEL_GUIDE = CHEM_PDF_CATALOG.find((e) => e.kind === 'bible')!;
 export const LEVEL_PRINTS: readonly GachaPrintDef[] = [
-  { id: 'print_level_listening_howto', label: '共通テスト化学基礎・化学 得点アップ学習ガイド', subject: 'chem_basic_matter', category: '出題傾向', file: LEVEL_GUIDE.file, thumb: LEVEL_GUIDE.thumb, pages: LEVEL_GUIDE.pages, kb: LEVEL_GUIDE.kb },
+  { id: 'print_level_listening_howto', label: '37年過去問分析＆満点バイブル', subject: 'chem_basic_matter', category: '出題傾向', file: LEVEL_GUIDE.file, thumb: LEVEL_GUIDE.thumb, pages: LEVEL_GUIDE.pages, kb: LEVEL_GUIDE.kb },
 ];
 
 /** 学習プリントのレア度：完全版の本・筆記1回分の冊子セットは UR（大当たり）、その他は SR */
@@ -86,7 +86,7 @@ export const LEVEL_REWARD_ITEMS: readonly ItemDef[] = [
   { id: 'lv_cheek_star', kind: 'cheek', rarity: 'R', label: 'ほしのペイント（Lv.3）', value: 'star:#FFD43B', unlock: { level: 3 } },
   { id: 'lv_glasses_round', kind: 'glasses', rarity: 'R', label: '学者のまるメガネ（Lv.7）', value: 'round:#8B5E34', unlock: { level: 7 } },
   { id: 'lv_aura_notes', kind: 'aura', rarity: 'SR', label: 'リスニングのおんぷ（Lv.12）', value: 'notes:#2F9E8F', unlock: { level: 12 } },
-  { id: 'print_level_listening_howto', kind: 'print', rarity: 'UR', label: LEVEL_PRINTS[0].label, value: LEVEL_PRINTS[0].file, unlock: { level: 15 } },
+  { id: 'print_level_listening_howto', kind: 'print', gacha: true, rarity: 'UR', label: LEVEL_PRINTS[0].label, value: LEVEL_PRINTS[0].file, unlock: { level: 15 } },
   { id: 'lv_wall_gold', kind: 'wallpaper', rarity: 'SR', label: '壁紙：黄金の書斎（Lv.25）', value: 'gold', unlock: { level: 25 } },
   { id: 'lv_frame_aurora', kind: 'frame', rarity: 'UR', label: 'マスターのオーロラフレーム（Lv.30）', value: '#8657c5', pattern: 'aurora', unlock: { level: 30 } },
 ];

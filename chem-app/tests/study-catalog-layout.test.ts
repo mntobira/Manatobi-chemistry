@@ -1,20 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { STUDY_CATALOG } from '../src/data/studyCatalog';
 
 const css = readFileSync(new URL('../src/components/study-catalog.css', import.meta.url), 'utf8');
 
-function spanThreeRules() {
-  return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
-    .filter(([, selector, body]) => selector?.includes('.sc-chem-list') && body?.includes('grid-column: span 3'))
-    .map(([, selector]) => selector ?? '');
-}
+describe('教材カタログの下段カード', () => {
+  const lower = STUDY_CATALOG[0]!.contents.filter(c => c.section === 'memorize');
 
-describe('教材カタログの化学カードレイアウト', () => {
-  it('過去問分析カードをPC・スマホ両方で他の下段カードと同じ幅にする', () => {
-    const rules = spanThreeRules();
-    const analysisRules = rules.filter(selector => selector.includes('[data-content-kind="pastAnalysis"]'));
+  it('下段は通し模試と用語・反応式帳の2つだけ', () => {
+    expect(lower.map(c => c.id)).toEqual(['chem_mock', 'chem_wordbook']);
+    expect(STUDY_CATALOG[0]!.contents.some(c => ['pastAnalysis', 'writing', 'vocabQuiz'].includes(c.action.kind))).toBe(false);
+  });
 
-    expect(analysisRules).toHaveLength(2);
-    expect(analysisRules.every(selector => selector.includes('[data-content-kind="mock"]'))).toBe(true);
+  it('2枚はスマホで全幅・PCで半分ずつ', () => {
+    const tail = css.slice(css.lastIndexOf('/* 下段は'));
+    expect(tail).toContain('grid-column: 1 / -1');
+    expect(tail).toContain('grid-column-end: span 6');
   });
 });

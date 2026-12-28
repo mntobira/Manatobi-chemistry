@@ -49,6 +49,12 @@ export interface SplitLabel {
 }
 
 /**
+ * 丸数字の直後に助詞や「〜」が空白なしで続くとき（「②と③の順を…」「①の呈色…」）は、
+ * 本文中の番号なので枝番として切り出さない。
+ */
+const CIRCLED_IN_SENTENCE = /^[①-⑳❶-❿](?:[のとを〜～]|から|まで)/u;
+
+/**
  * 設問文本体の先頭に残っている「枝番」を切り出す。
  *
  * 枝番として認めるのは次の形だけに限定する。
@@ -65,7 +71,7 @@ function splitSubMarker(body: string): { subMarker: string; rest: string } {
 
   // ① ② …（丸数字はそれ自体が枝番。後ろの区切り記号は読み捨てる）
   const circled = raw.match(/^([①-⑳❶-❿])\s*[.．、)）:：]?\s*(.*)$/su);
-  if (circled) {
+  if (circled && !CIRCLED_IN_SENTENCE.test(raw)) {
     return { subMarker: circled[1], rest: circled[2].trim() };
   }
 
@@ -133,7 +139,7 @@ export function splitQuestionLabel(label: string, fallbackMarker = ''): SplitLab
   // 大問マーカーが無く、丸数字だけで始まるラベル（例: "① 空欄に入る語句を答えよ。"）。
   // この丸数字は「その問題内での通し番号」なので、マーカーとして扱う。
   const leadCircled = raw.match(/^([①-⑳❶-❿])\s*[.．、)）:：]?\s*(.*)$/su);
-  if (leadCircled && leadCircled[2].trim()) {
+  if (leadCircled && leadCircled[2].trim() && !CIRCLED_IN_SENTENCE.test(raw)) {
     return { marker: leadCircled[1], body: leadCircled[2].trim(), subMarker: '' };
   }
 

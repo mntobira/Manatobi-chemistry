@@ -1,4 +1,4 @@
-export const VOCABULARY_URL = '/data/chemTerms.json?v=chemistry-wordbook-20261121';
+export const VOCABULARY_URL = '/data/chemTerms.json?v=chemistry-wordbook-20261227';
 import { perUserKey } from '../utils/userStorageKeys';
 export interface WordQuestion { id: string; prompt: string; label: string; options: string[]; answerIndex: number }
 export interface ChemExample { chapterId: string; chapterTitle: string; problemId: string; problemIndex: number; script: string; audioUrl: string; translation: string }

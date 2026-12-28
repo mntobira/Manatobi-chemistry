@@ -15,6 +15,7 @@
 .ct-item > b { flex: none; width: 1.55em; height: 1.55em; display: inline-grid; place-items: center; border-radius: 7px; background: #e7eef8; color: #14315f; font-size: .82em; font-weight: 800; line-height: 1; }
 .ct-item > span { min-width: 0; }
 :is(.crq, .cex) u { text-decoration-line: underline; text-decoration-color: #d9940a; text-decoration-thickness: 2.5px; text-underline-offset: 4px; font-weight: 800; }
+:is(.crq, .cex) u:has(.katex) { text-decoration-line: none; border-bottom: 2.5px solid #d9940a; }
 
 /* 順位の図 */
 .ct-ranks { display: flex; flex-direction: column; gap: 14px; }
