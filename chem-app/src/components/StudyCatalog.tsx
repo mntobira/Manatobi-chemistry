@@ -144,7 +144,7 @@ export function StudyCatalog({ subjectId, onSubject, onContent, onBack, progress
                   onClick={() => onContent(c)} />
               </div>)}
               {subject.contents.some(c => c.section === 'memorize') && <>
-                <h2 className="sc-section" role="presentation" data-study-section="memorize">模試・過去問分析・ラボ・暗記</h2>
+                <h2 className="sc-section" role="presentation" data-study-section="memorize">模試・用語帳</h2>
                 {[...subject.contents.filter(c => c.section === 'memorize')].sort((a, b) => memorizeRank(a) - memorizeRank(b)).map(c => <div role="listitem" key={c.id} data-content-kind={c.action.kind}>
                   <StudyCard dataId={c.id} icon={c.icon} {...splitCourseTitle(c)} description={c.description} meta={c.meta}
                     badge={lastContentId === c.id ? '前回' : c.badge} onClick={() => onContent(c)} />
@@ -159,7 +159,7 @@ export function StudyCatalog({ subjectId, onSubject, onContent, onBack, progress
                   progress={c.progressSubject ? progressOf?.(c.progressSubject) : undefined}
                   onClick={() => onContent(c)} />
               </div>)}
-              {/* ★模試・考察ラボ・暗記帳は下段セクションに整列させる★ */}
+              {/* ★模試・用語帳は下段セクションに整列させる★ */}
               {subject.contents.some(c => c.section === 'memorize') && <>
                 <h2 className="sc-section" role="presentation" data-study-section="memorize">覚える</h2>
                 {subject.contents.filter(c => c.section === 'memorize').map(c => <div role="listitem" key={c.id} data-content-kind={c.action.kind}>

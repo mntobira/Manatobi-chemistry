@@ -8,7 +8,10 @@ const rows = readFileSync('src/chemistry/materials/wordbook.tsv', 'utf8')
   .split('\n')
   .map(l => l.trim())
   .filter(line => line && !line.startsWith('#'))
-  .map(line => line.split('|'));
+  // 表の中の「\n」は改行
+  .map(line => line.split('|').map(cell => cell.replace(/\\n/g, '\n')));
+// 「x!」で始まる行は統合して廃止した項目。行は残して番号を保つ（覚えた印は番号を含むIDで保存しているため）
+const isRetired = (row: string[]) => row[0]!.startsWith('x!');
 
 const chapters = CHEM_COURSES.filter(course => course.available).flatMap(course =>
   partsForCourse(course.id).flatMap(part => part.chapters),
@@ -16,7 +19,7 @@ const chapters = CHEM_COURSES.filter(course => course.available).flatMap(course 
 
 const rowsByLevel = new Map<string, string[][]>();
 const rowsByTier = new Map<string, string[][]>();
-for (const row of rows) {
+for (const row of rows.filter(r => !isRetired(r))) {
   const lv = row[0];
   const [, rawTier = 'a'] = lv.split(':');
   const arr = rowsByLevel.get(lv);
@@ -32,7 +35,9 @@ for (const course of CHEM_COURSES) {
   chaptersByCourse.set(course.id, chapters.filter(ch => ch.id.startsWith(course.id + '_')));
 }
 
-const words: ChemWord[] = rows.map(([rawLevel, word, meaning, exampleSentence, exampleTranslation], index) => {
+const words: ChemWord[] = rows.flatMap((row, index): ChemWord[] => {
+  if (isRetired(row)) return [];
+  const [rawLevel, word, meaning, exampleSentence, exampleTranslation] = row as [string, string, string, string, string];
   if (![rawLevel, word, meaning, exampleSentence, exampleTranslation].every(Boolean)) {
     throw new Error(`Incomplete row ${index + 1}: ${rawLevel}|${word}`);
   }
@@ -43,7 +48,7 @@ const words: ChemWord[] = rows.map(([rawLevel, word, meaning, exampleSentence, e
   const id = `chem-term-${course.id}-${rawTier}-${String(index + 1).padStart(3, '0')}`;
 
   const sameLevel = rowsByLevel.get(rawLevel) ?? [];
-  const sameTier = rowsByTier.get(rawTier) ?? rows;
+  const sameTier = rowsByTier.get(rawTier) ?? [];
   const candidatePool = sameLevel.length >= 4 ? sameLevel : [...sameLevel, ...sameTier];
   const selfIdx = Math.max(0, candidatePool.findIndex(r => r[1] === word));
   const position = index % 4;
@@ -69,9 +74,10 @@ const words: ChemWord[] = rows.map(([rawLevel, word, meaning, exampleSentence, e
   // Match term or core headword against practiceProblems in the same course
   const searchTerms = word
     .replace(/（[^）]*）/g, '')
-    .split(/[・／\s]+/)
+    .split(/[・／]+/)
     .map(s => s.trim())
-    .filter(s => s.length >= 2);
+    // 「NaOH」「pH」のような記号だけの語は関係のない問題に結びつくので使わない
+    .filter(s => s.length >= 2 && /[ぁ-んァ-ヶ一-龠]/.test(s));
   const courseChapters = chaptersByCourse.get(course.id) ?? [];
   const chapterIdsSet = new Set<string>();
   const examples: ChemWord['examples'] = [];
@@ -96,7 +102,7 @@ const words: ChemWord[] = rows.map(([rawLevel, word, meaning, exampleSentence, e
     }
   }
 
-  return {
+  return [{
     id,
     word,
     meaning,
@@ -122,7 +128,7 @@ const words: ChemWord[] = rows.map(([rawLevel, word, meaning, exampleSentence, e
         answerIndex: position,
       },
     ],
-  };
+  }];
 });
 
 if (new Set(words.map(word => word.id)).size !== words.length) throw new Error('Duplicate word ID');

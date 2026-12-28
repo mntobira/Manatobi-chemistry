@@ -6,10 +6,8 @@
 import { getSubjectStats } from './chapterIndex.generated';
 import { CHEM_COURSES } from '../chemistry/config';
 import { CHEM_MOCK_EXAMS } from '../chemistry/materials/mockExams';
-import { CHEM_LAB_TASKS } from '../chemistry/materials/labTasks';
 import { isSubjectEnabled } from '../config/features';
 import { VOCABULARY_COUNT } from './chemTermMeta.generated';
-import { CHEM_PDF_BOOK_COUNT } from '../chemistry/pdfCounts';
 
 /** コンテンツを押したときに開く既存の画面。App 側で1か所にまとめて解釈する */
 export type StudyAction =
@@ -79,7 +77,7 @@ const ICON_BY_COURSE: Record<string, StudyIcon> = {
 export const STUDY_CATALOG: readonly StudySubject[] = [{
   id: 'chemistry',
   label: 'まなとび化学基礎・化学',
-  description: '共通テスト対策（正誤・量的計算・実験グラフ・探究会話・構造決定）＋通し模試・考察ラボ・暗記帳',
+  description: '共通テスト対策（正誤・量的計算・実験グラフ・探究会話・構造決定）＋通し模試・用語帳',
   icon: 'flask',
   contents: [
     ...CHEM_COURSES.filter(course => isSubjectEnabled(course.id)).map((course): StudyContent => {
@@ -96,28 +94,6 @@ export const STUDY_CATALOG: readonly StudySubject[] = [{
       };
     }),
     {
-      id: 'chem_past_spotlight',
-      title: '37年過去問分析＆PDF冊子',
-      shortTitle: '過去問分析＆PDF',
-      icon: 'book',
-      badge: '1990-2026',
-      section: 'spotlight',
-      description: `センター〜共テ急所24選＆全${CHEM_PDF_BOOK_COUNT}冊PDF印刷`,
-      meta: `全${CHEM_PDF_BOOK_COUNT}冊PDF`,
-      action: { kind: 'pastAnalysis', initialTab: 'pdfs' },
-    },
-    {
-      id: 'chem_past_bible',
-      title: 'センター〜共テ37年 過去問徹底分析＆本番形式PDF冊子スタジオ',
-      shortTitle: '過去問分析＆PDF',
-      icon: 'book',
-      badge: `満点バイブル＋${CHEM_PDF_BOOK_COUNT}冊PDF`,
-      section: 'memorize',
-      description: 'センター(1990-2020)〜共通テスト(2021-2026)の平均点・正答率30%台の壁・歴代ひっかけ誤文24選（赤シート＆単元直結）と、模試3分冊・A4横マークシート・全単元まとめPDFを完備',
-      meta: `37年分析・${CHEM_PDF_BOOK_COUNT}冊PDF`,
-      action: { kind: 'pastAnalysis', initialTab: 'pdfs' },
-    },
-    {
       id: 'chem_mock',
       title: '共通テスト実戦 通し模試',
       shortTitle: '共通テスト実戦 通し模試',
@@ -129,16 +105,6 @@ export const STUDY_CATALOG: readonly StudySubject[] = [{
       action: { kind: 'mock' },
     },
     {
-      id: 'chem_lab',
-      title: '実験考察・構造決定ラボ',
-      shortTitle: '実験考察ラボ',
-      icon: 'pen',
-      section: 'memorize',
-      description: '気液平衡P–V境界・五水和物再結晶・熱量計t₀外挿・オストワルトNO循環・油脂けん化価/ヨウ素価・ビニロン＋12則まで全40題を記述整理＆自己採点',
-      meta: `全${CHEM_LAB_TASKS.length}テーマ`,
-      action: { kind: 'writing' },
-    },
-    {
       id: 'chem_wordbook',
       title: '重要用語・化学式・反応式帳',
       shortTitle: '用語・反応式帳',
@@ -147,16 +113,6 @@ export const STUDY_CATALOG: readonly StudySubject[] = [{
       description: '化学基礎〜高分子の必須用語・半反応式・工業製法・検出反応を分野×重要度別に赤シート感覚で確認',
       meta: `${VOCABULARY_COUNT.toLocaleString()}項目`,
       action: { kind: 'foundation', tab: 'words' },
-    },
-    {
-      id: 'chem_vocab_quiz',
-      title: '用語・化学式の4択スピード確認',
-      shortTitle: '4択スピード確認',
-      icon: 'flask',
-      section: 'memorize',
-      description: '定義→用語・用語→定義の双方向4択で共通テスト第1問の知識抜けを素早くチェック',
-      meta: `${(VOCABULARY_COUNT * 2).toLocaleString()}問`,
-      action: { kind: 'vocabQuiz' },
     },
   ],
 }];

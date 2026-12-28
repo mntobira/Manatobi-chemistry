@@ -13,7 +13,6 @@ import {
   FlaskConical,
   Gauge,
   Gift,
-  History,
 
   LayoutGrid,
   NotebookPen,
@@ -75,7 +74,6 @@ export function ChemMockExam({
   onGrade,
   onBack,
   onRunningChange,
-  onOpenPastAnalysis,
   onOpenGacha,
   backLabel = '学習へ',
 }: {
@@ -84,7 +82,6 @@ export function ChemMockExam({
   onGrade: (grade: ChemCourseId) => void;
   onBack: () => void;
   onRunningChange?: (running: boolean) => void;
-  onOpenPastAnalysis?: (tab?: 'pdfs' | 'traps' | 'timeline' | 'tactics' | 'coverage') => void;
   initialExamKind?: MockExamKind;
   onOpenGacha?: () => void;
   backLabel?: string;
@@ -325,17 +322,6 @@ export function ChemMockExam({
             <h2 style={{ color: theme.accent }}>実戦通し模試</h2>
             <p>共通テスト形式・マーク解答</p>
           </div>
-          {onOpenPastAnalysis && (
-            <button
-              type="button"
-              onClick={() => onOpenPastAnalysis('traps')}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-indigo-300 bg-indigo-50 px-3 py-1.5 text-xs font-extrabold text-indigo-950 shadow-2xs transition hover:bg-indigo-100 cursor-pointer"
-              data-mock-open-past-bible
-            >
-              <History size={13} aria-hidden="true" />
-              <span>過去問分析</span>
-            </button>
-          )}
           <DoorMascot subject={initialGrade} showSpeech={false} size="mini" className="unit-head-mascot w-auto" />
         </header>
 

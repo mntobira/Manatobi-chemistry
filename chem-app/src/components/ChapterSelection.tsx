@@ -1,8 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { type SubjectKey } from '../data/allChapters';
-import { ArrowLeft, FlaskConical, History, PenLine, Printer } from 'lucide-react';
-import { CHEM_PDF_CATALOG } from '../chemistry/chemistryPdfCatalog.generated';
-import { openPdf } from '../utils/pdfViewer';
+import { ArrowLeft } from 'lucide-react';
 import { DoorMascot } from './DoorMascot';
 import { subjectTheme } from '../data/subjectTheme';
 import type { Chapter, Problem } from '../types/curriculum';
@@ -37,12 +35,6 @@ interface ChapterSelectionProps {
   onGroupChange?: (group: string) => void;
   backLabel?: string;
   subject?: SubjectKey;
-  /** 分野画面から「共通テスト実戦 通し模試」を直接開く */
-  onOpenMock?: (examKind?: 'written' | 'listening') => void;
-  /** 分野画面から「実験考察・構造決定ラボ」を直接開く */
-  onOpenWriting?: (taskKey: string) => void;
-  /** 分野画面から「37年過去問分析＆PDF冊子スタジオ」を直接開く */
-  onOpenPastAnalysis?: (tab?: 'pdfs' | 'traps' | 'timeline' | 'tactics' | 'coverage') => void;
 }
 
 export function ChapterSelection({
@@ -53,15 +45,8 @@ export function ChapterSelection({
   rememberedGroup,
   onGroupChange,
   backLabel = '戻る',
-  onOpenMock,
-  onOpenWriting,
-  onOpenPastAnalysis,
 }: ChapterSelectionProps) {
   const theme = subjectTheme(subject);
-  const courseSummaryPdf = useMemo(
-    () => CHEM_PDF_CATALOG.find(e => e.kind === 'summary' && e.course === subject),
-    [subject],
-  );
   const groups = useMemo(() => getChapterGroups(subject), [subject]);
 
   const [expandedChapterId, setExpandedChapterId] = useState<string | null>(null);
@@ -152,45 +137,6 @@ export function ChapterSelection({
         </div>
         <DoorMascot subject={subject} showSpeech={false} size="mini" className="unit-head-mascot w-auto" />
       </header>
-
-      <nav className="unit-tools" aria-label="まとめ・分析・模試">
-        {courseSummaryPdf && (
-          <button
-            type="button"
-            data-tool="pdf"
-            onClick={() =>
-              openPdf(courseSummaryPdf.file, courseSummaryPdf.title, {
-                fileName: courseSummaryPdf.file.split('/').pop(),
-                subtitle: courseSummaryPdf.subtitle,
-                badge: courseSummaryPdf.badge,
-              })
-            }
-            title="この分野の全単元A4まとめプリント集PDFを開く"
-            data-chapter-open-summary-pdf
-          >
-            <Printer size={18} aria-hidden="true" />
-            <span>まとめPDF</span>
-          </button>
-        )}
-        {onOpenPastAnalysis && (
-          <button type="button" data-tool="past" onClick={() => onOpenPastAnalysis('traps')} data-chapter-open-past-analysis>
-            <History size={18} aria-hidden="true" />
-            <span>過去問分析</span>
-          </button>
-        )}
-        {onOpenMock && (
-          <button type="button" data-tool="mock" onClick={() => onOpenMock('written')} data-chapter-open-mock>
-            <FlaskConical size={18} aria-hidden="true" />
-            <span>通し模試</span>
-          </button>
-        )}
-        {onOpenWriting && (
-          <button type="button" data-tool="lab" onClick={() => onOpenWriting('')} data-chapter-open-lab>
-            <PenLine size={18} aria-hidden="true" />
-            <span>考察ラボ</span>
-          </button>
-        )}
-      </nav>
 
       <div className="chapter-workspace flex min-h-0 flex-1 flex-col font-handwriting lg:!flex-col lg:!gap-2.5">
         {groups.length > 0 && (

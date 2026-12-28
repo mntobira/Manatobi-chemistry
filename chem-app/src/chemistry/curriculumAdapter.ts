@@ -11,6 +11,7 @@ import { THEORY_CHAPTERS } from './materials/theory';
 import { INORGANIC_CHAPTERS } from './materials/inorganic';
 import { ORGANIC_CHAPTERS } from './materials/organic';
 import { POLYMER_CHAPTERS } from './materials/polymer';
+import { labProblemsOf } from './materials/units/labAll';
 
 const FORMAT_LABELS: Record<ChemProblemSpec['format'], string> = {
   statement_judge: '正誤判定',
@@ -28,7 +29,7 @@ export const ALL_CHEM_CHAPTER_SPECS: readonly ChemChapterSpec[] = [
   ...INORGANIC_CHAPTERS,
   ...ORGANIC_CHAPTERS,
   ...POLYMER_CHAPTERS,
-].map(ch => ({ ...ch, problems: ch.problems.map(convertProblemToKyotsu) }));
+].map(ch => ({ ...ch, problems: [...ch.problems, ...labProblemsOf(ch.id)].map(convertProblemToKyotsu) }));
 
 const CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥'] as const;
 
@@ -296,8 +297,8 @@ export const FLAT_CHEM_QUESTIONS: readonly FlatBattleItem[] = ALL_CHEM_CHAPTER_S
     prob.subItems.filter(sub => !isMultiSelectItem(sub) && (sub.baseChoiceCount ?? sub.choices.length) === 4).map((sub, idx): FlatBattleItem => {
       const compactStem = prob.stem.split('\n')[0] ?? '';
       const fullStem = prob.stem.replace(/\n+/g, '　');
-      // 図や前提条件がないと解けない問題（図読解・追補）は、問題の前提文も一緒に出す
-      const needsStem = /_[fgh]\d+$/.test(prob.id);
+      // 図や前提条件がないと解けない問題（図読解・追補・実験考察）は、問題の前提文も一緒に出す
+      const needsStem = /_(?:[fgh]|lab)\d+$/.test(prob.id);
       const instruction = sub.prompt
         ? `${needsStem ? `${fullStem}\n` : ''}${sub.prompt.replace(/①〜⑥/g, '①〜④')}`
         : `${compactStem}\n${sub.label}`;

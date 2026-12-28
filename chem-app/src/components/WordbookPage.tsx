@@ -3,7 +3,6 @@ import { ChevronLeft, Info, X } from 'lucide-react';
 import { VOCABULARY_COUNT } from '../data/chemTermMeta.generated';
 import { useSupportProgress } from './wordbookShared';
 import { WordbookList } from './WordbookList';
-import { VocabQuiz } from './VocabQuiz';
 // 大学入試用の英文解釈は英検版に同梱しない。旧 reading タブは単語帳へ戻す。
 import './wordbook.css';
 import { pauseAllAudio } from '../utils/audioElements';
@@ -40,44 +39,33 @@ export interface WordbookPageProps {
 }
 
 export function WordbookPage({ tab: rawTab, onTab, uid, onBack, backLabel = 'ホーム', onGrammarUnits, onPractice, onBattle, onReview, onChem }: WordbookPageProps) {
-  // ★2026-10-01 夜：暗記帳（単語帳）と問題（4択）は1ページの中のタブで分けず、別々のページにする★
-  //   「演習する」で 問題＝他の単元と同じ列、暗記帳＝「覚える」の別枠 から入る。'more'（その他）は廃止して暗記帳へ。
-  const tab = rawTab === 'quiz' ? 'quiz' : 'words';
+  // 4択スピード確認は廃止（2026-12-27）。古い呼び出し・保存値の tab='quiz' も用語帳を出す
+  void rawTab; void onTab;
   void onGrammarUnits; void onBattle; void onReview; void onChem;
   const { progress, error, mark } = useSupportProgress(uid);
   const [infoOpen, setInfoOpen] = useState(false);
   const known = useMemo(() => new Set(progress.words), [progress.words]);
 
   useEffect(() => () => { pauseAllAudio(null, document.querySelector('.fd-page')); }, []);
-  useEffect(() => { setInfoOpen(false); }, [tab]);
 
-
-  return <main className="fd-page" data-foundation data-tab={tab}>
+  return <main className="fd-page" data-foundation data-tab="words">
     <header className="fd-head">
       <button type="button" className="fd-back" onClick={onBack} aria-label={`${backLabel}へ戻る`}><ChevronLeft size={18} aria-hidden="true" /><span>{backLabel}</span></button>
-      <div className="fd-head-title">{tab === 'quiz'
-        ? <><h1>化学 用語・化学式の4択</h1><p>定義と用語を双方向4択で素早く確かめる。</p></>
-        : <><h1>重要用語・化学式・反応式帳</h1><p>分野・重要度別に要点と反応式を覚える。</p></>}</div>
+      <div className="fd-head-title"><h1>重要用語・化学式・反応式帳</h1><p>分野・重要度別に要点と反応式を覚える。</p></div>
       <div className="fd-info">
         <button type="button" className="fd-info-btn" aria-expanded={infoOpen} aria-controls="fd-info-pop" aria-label="保存と収録についての説明" onClick={() => setInfoOpen(v => !v)}><Info size={18} aria-hidden="true" /></button>
         {infoOpen && <div id="fd-info-pop" role="dialog" aria-label="保存と収録について" className="fd-info-pop">
           <button type="button" aria-label="説明を閉じる" onClick={() => setInfoOpen(false)}><X size={16} aria-hidden="true" /></button>
           <p>覚えた印はこの端末・アカウントに保存します（クラウド同期・コイン加算なし）。</p>
-          <p>6分野（化学基礎①②・理論・無機・有機・高分子）×3段階レベル（最頻出A・重要B・反応式/法則）＝全18ステージ、計{VOCABULARY_COUNT.toLocaleString()}項目を収録。各項目に化学式・ひっかけポイント・双方向4択があります。</p>
+          <p>6分野（化学基礎①②・理論・無機・有機・高分子）×3段階レベル（最頻出A・重要B・反応式/法則）＝全18ステージ、計{VOCABULARY_COUNT.toLocaleString()}項目を収録。各項目に化学式とひっかけポイントがあります。</p>
           <p>共通テスト対策の独自編成です。問題に登場する項目からは、対応する単元の演習問題へ直接進めます。</p>
         </div>}
       </div>
     </header>
 
-    <nav className="fd-goal-seg" aria-label="暗記帳の学び方">
-      <button type="button" aria-pressed={tab === 'words'} onClick={() => onTab('words')}>暗記帳で覚える</button>
-      <button type="button" aria-pressed={tab === 'quiz'} onClick={() => onTab('quiz')}>4択・間違えた項目の復習</button>
-    </nav>
     {error && <p role="alert" className="fd-error">{error}</p>}
 
-    {tab === 'words' && <WordbookList known={known} onMark={(id, done) => mark('words', id, done)} onPractice={onPractice} />}
-
-    {tab === 'quiz' && <VocabQuiz uid={uid} known={known} onMark={(id, done) => mark('words', id, done)} onWordbook={() => onTab('words')} />}
+    <WordbookList known={known} onMark={(id, done) => mark('words', id, done)} onPractice={onPractice} />
 
   </main>;
 }

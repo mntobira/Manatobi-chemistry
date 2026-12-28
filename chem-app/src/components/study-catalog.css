@@ -378,3 +378,11 @@
   .sc-head > .sc-library { padding: 0 8px; }
   .sc-head > .sc-library svg { display: none; }
 }
+
+/* 下段は「通し模試」「用語・反応式帳」の2枚。スマホは縦に全幅、PCは横に半分ずつ（端数を出さない） */
+.sc-chem-list.sc-chem-list > [data-content-kind="mock"],
+.sc-chem-list.sc-chem-list > [data-content-kind="foundation"] { grid-column: 1 / -1; }
+@media (min-width: 760px) {
+  .sc-chem-list.sc-chem-list > [data-content-kind="mock"],
+  .sc-chem-list.sc-chem-list > [data-content-kind="foundation"] { grid-column: auto; grid-column-end: span 6; }
+}

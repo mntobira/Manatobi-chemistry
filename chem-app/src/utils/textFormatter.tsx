@@ -231,6 +231,8 @@ export type FormatTextOptions = {
    * 英語リスニング・英文法の英文（と、その訳・解説）で使う。
    */
   prose?: boolean;
+  /** 単独の英字（S・N・C などの元素記号）を斜体にせず立体で出す。用語帳のように元素記号が地の文に並ぶ画面で使う */
+  uprightLetters?: boolean;
   /**
    * true のとき数学の問題として数式を判定する（splitMathPieces の context:'math'）。
    * 既定の判定では (2x + 3)^2・2/7・(a+b)/(2c) が素のテキストのまま残り、
@@ -261,6 +263,9 @@ export function formatText(
   options: FormatTextOptions = {}
 ) {
   if (!text) return null;
+  // <u>Cr</u>₂ のようにタグで元素記号と添字が分かれると、添字だけが数式組版されて大きな数字になる
+  text = text.replace(/(<\/(?:u|b|strong|em|hl)>)([₀-₉]+)/g, (_, tag: string, sub: string) =>
+    `${tag}<sub class="${SUBSCRIPT_CLASS}">${[...sub].map((c) => c.charCodeAt(0) - 0x2080).join('')}</sub>`);
   const prose = options.prose === true;
   const mathContext = !prose && (options.math ?? mathContextDefault);
 
@@ -538,7 +543,7 @@ export function formatText(
           (startsFormula && touchesTokenTail) ||
           gluedToPrevPart ||
           gluedToNextPart;
-        const fontClass = isSingleLetter && !isPartOfFormula ? 'font-serif italic' : 'font-serif';
+        const fontClass = isSingleLetter && !isPartOfFormula && !options.uprightLetters ? 'font-serif italic' : 'font-serif';
 
         return `<span class="${fontClass} text-[1.05em] tracking-wide mx-[1px]" style="font-family: 'Cambria Math', 'Times New Roman', serif;">${elements}</span>`;
       }

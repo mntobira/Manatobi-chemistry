@@ -341,7 +341,7 @@ export default function App() {
       if (isSubjectId(content.action.subject)) openSubjectUnits(content.action.subject, 'study');
       return;
     }
-    setWordbookTab(content.action.kind === 'vocabQuiz' ? 'quiz' : content.action.kind === 'reading' ? 'reading' : content.action.tab);
+    setWordbookTab(content.action.kind === 'vocabQuiz' ? 'words' : content.action.kind === 'reading' ? 'reading' : content.action.tab);
     setWordbookBackTo('study');
     setAppState('foundation');
   };
@@ -697,13 +697,6 @@ export default function App() {
                   mode={appMode as 'mini_test' | 'practice'}
                   onChangeSubject={handleChangeStudySubject}
                   onSelectChapter={handleSelectChapter}
-                  onOpenMock={(kind) => {
-                    setMockInitialKind(kind ?? 'written');
-                    setMockBackTo('chapters');
-                    setAppState('mock');
-                  }}
-                  onOpenWriting={(taskKey) => { setWritingInitialTaskKey(taskKey); setWritingBackTo('chapters'); setAppState('writing'); }}
-                  onOpenPastAnalysis={(tab) => { setPastAnalysisTab(tab ?? 'traps'); setPastAnalysisBackTo('chapters'); setAppState('past_analysis'); }}
                   onBack={() => setAppState(chaptersBackTo === 'study' || chaptersBackTo === 'summary_library' || chaptersBackTo === 'foundation' ? chaptersBackTo : studyEntry(selectedSubject) === 'chapters' ? 'home' : 'mode_selection')}
                   backLabel={chaptersBackTo === 'study' ? '演習' : chaptersBackTo === 'summary_library' ? 'まとめ一覧' : chaptersBackTo === 'foundation' ? '固める' : studyEntry(selectedSubject) === 'chapters' ? 'ホーム' : '学習モード'}
                   rememberedGroup={chapterGroups[selectedSubject]}
@@ -773,7 +766,7 @@ export default function App() {
               />
             </React.Suspense>}
             {appState === 'writing' && <React.Suspense fallback={<ScreenLoading />}><ChemLabWriting key={auth.currentUser?.uid || 'guest'} uid={auth.currentUser?.uid || 'guest'} grade={selectedSubject as import('./chemistry/config').ChemCourseId} onGrade={setSelectedSubject} initialTaskKey={writingInitialTaskKey} onBack={() => setAppState(writingBackTo)} /></React.Suspense>}
-            {appState === 'mock' && <React.Suspense fallback={<ScreenLoading />}><ChemMockExam key={auth.currentUser?.uid || 'guest'} uid={auth.currentUser?.uid || 'guest'} grade={selectedSubject as import('./chemistry/config').ChemCourseId} onGrade={setSelectedSubject} initialExamKind={mockInitialKind} backLabel={mockBackTo === 'chapters' ? '単元一覧へ' : '学習へ'} onBack={() => setAppState(mockBackTo)} onRunningChange={setMockRunning} onOpenGacha={() => { setGrowthPage('gacha'); navigateMain('growth'); }} onOpenPastAnalysis={(tab) => { setPastAnalysisTab(tab ?? 'pdfs'); setPastAnalysisBackTo('mock'); setAppState('past_analysis'); }} /></React.Suspense>}
+            {appState === 'mock' && <React.Suspense fallback={<ScreenLoading />}><ChemMockExam key={auth.currentUser?.uid || 'guest'} uid={auth.currentUser?.uid || 'guest'} grade={selectedSubject as import('./chemistry/config').ChemCourseId} onGrade={setSelectedSubject} initialExamKind={mockInitialKind} backLabel={mockBackTo === 'chapters' ? '単元一覧へ' : '学習へ'} onBack={() => setAppState(mockBackTo)} onRunningChange={setMockRunning} onOpenGacha={() => { setGrowthPage('gacha'); navigateMain('growth'); }} /></React.Suspense>}
             {appState === 'past_analysis' && (
               <React.Suspense fallback={<ScreenLoading />}>
                 <ChemPastAnalysisStudio

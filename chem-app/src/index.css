@@ -580,3 +580,6 @@ button[aria-pressed="true"] > span.flex > span.shrink-0.text-white {
   }
 }
 
+
+/* 化学式（KaTeX）は inline-block のため text-decoration の下線が中まで届かない。下線部が式のときは枠線で引く */
+u:has(.katex) { text-decoration: none; border-bottom: 2.5px solid currentColor; padding-bottom: 2px; }

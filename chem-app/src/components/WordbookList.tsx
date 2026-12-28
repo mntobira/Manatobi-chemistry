@@ -8,6 +8,9 @@ import { GOAL_OPTIONS, VOCAB_PREF_KEY } from '../utils/vocabGoal';
 import { wordNumbers } from '../data/vocabQuiz';
 import { formatText } from '../utils/textFormatter';
 
+/** 用語帳の本文は元素記号が多いので、単独の英字を斜体にしない */
+const wordText = (text: string) => formatText(text, [], { uprightLetters: true });
+
 /**
  * 単語・熟語タブ（A4・A19）。
  *   - 目標（プリセット）4つ＋検索＋「リスニングに出る語」だけを常に見せる。残りの絞り込みは畳む。
@@ -22,7 +25,7 @@ import { formatText } from '../utils/textFormatter';
  *   志望校別         … 志望校の出題に合わせてレベルを自分で選ぶ
  */
 export const PRESETS = GOAL_OPTIONS.map(goal => ({ ...goal,
-  full: goal.id === 'custom' ? '全6分野・全18レベルから選ぶ' : `${goal.label}（最頻出A・重要B・反応式/法則）`,
+  full: goal.id === 'custom' ? '全6分野・全18レベルから選ぶ' : goal.label,
   levels: goal.id === 'custom' ? null : levelsOfGrade(goal.id),
 }));
 export type PresetId = typeof PRESETS[number]['id'];
@@ -48,15 +51,15 @@ export function readPrefs(): { preset: PresetId; custom: string[] } {
 function WordDetail({ word, onPractice }: { word: ChemWord; onPractice: (chapter: string, index: number) => void }) {
   // 2026-10-01 D：辞書としての役割に絞る（4択の確認は「4択で解く」タブへ移した）
   return <div className="fd-word-detail">
-    <p className="fd-definition">{formatText(word.fullMeaning)}</p>
+    <p className="fd-definition">{wordText(word.fullMeaning)}</p>
     {word.exampleSentence && <section className="fd-example-sentence" aria-label="重要式・補足">
-      <p><b>式・具体例：</b>{formatText(word.exampleSentence)}</p><p><b>共通テストの急所：</b>{formatText(word.exampleTranslation)}</p>
+      <p><b>式・具体例：</b>{wordText(word.exampleSentence)}</p><p><b>共通テストの急所：</b>{wordText(word.exampleTranslation)}</p>
     </section>}
     {word.examples.length > 0 && <details className="fd-examples">
       <summary><Headphones size={15} aria-hidden="true" />共通テスト演習での出題箇所（{word.examples.length}問）<ChevronDown size={15} aria-hidden="true" /></summary>
       {word.examples.map(ex => <section key={ex.chapterId}>
-        <h4>{formatText(ex.chapterTitle)}・大問{ex.problemIndex + 1}</h4>
-        <p>{formatText(ex.script.length > 220 ? ex.script.slice(0, 220) + '…' : ex.script)}</p>
+        <h4>{wordText(ex.chapterTitle)}・大問{ex.problemIndex + 1}</h4>
+        <p>{wordText(ex.script.length > 220 ? ex.script.slice(0, 220) + '…' : ex.script)}</p>
         <div className="fd-example-actions">
           <button type="button" onClick={() => onPractice(ex.chapterId, ex.problemIndex)}>この単元の問題を解く</button>
         </div>
@@ -180,11 +183,14 @@ export function WordbookList({ known, onMark, onPractice }: WordbookListProps) {
             : <ul className="fd-level-list" aria-label="押すと覚え始める" data-fd-levels>
               {levelList.map(l => {
                 const pct = Math.round(l.learned / l.ids.length * 100);
-                const [kind, name] = l.label.split('・');
-                const kindKey = kind === '反応式・法則' ? 'idiom' : kind === '最頻出A' ? 'tier-a' : kind === '重要B' ? 'tier-b' : 'tier-c';
+                // 段の名前は「最頻出A・化学基礎① 純物質・分離…」の形。分野より前が段の種類、後ろが内容（中の「・」で切らない）
+                const at = l.label.indexOf('化学');
+                const kindKey = l.id.endsWith('_a') ? 'tier-a' : l.id.endsWith('_b') ? 'tier-b' : 'idiom';
+                const kind = kindKey === 'tier-a' ? '最頻出A' : kindKey === 'tier-b' ? '重要B' : '反応式';
+                const name = prefs.preset === 'custom' ? l.label.slice(at) : l.label.slice(at).replace(/^化学(基礎)?[①②③④] /, '');
                 return <li key={l.id}><button type="button" className="fd-level-go" data-fd-start={l.id} data-current={curLevel?.id === l.id || undefined} onClick={() => go(l.id)}>
                   <span className="fd-level-kind" data-kind={kindKey}>{kind}</span>
-                  <span className="fd-level-body"><strong>{name ?? l.label}</strong>
+                  <span className="fd-level-body"><strong>{name}</strong>
                     <small>{l.ids.length.toLocaleString()}項目・覚えた {pct}%</small>
                     <i aria-hidden="true"><b style={{ width: `${pct}%` }} /></i></span>
                   <Play size={18} aria-hidden="true" />
@@ -212,7 +218,7 @@ export function WordbookList({ known, onMark, onPractice }: WordbookListProps) {
     <div className="fd-book-head">
       <button type="button" className="fd-range-back" onClick={() => { setStage('range'); }} data-fd-range-back><ChevronLeft size={15} aria-hidden="true" />えらび直す</button>
       <span className="fd-book-title"><strong>{searching ? '検索結果' : curLevel?.label ?? presetNow.full}</strong>
-        <small>{condTags.length ? condTags.join('・') : presetNow.full}</small></span>
+        <small>{condTags.length ? condTags.join('・') : presetNow.label}</small></span>
       <span className="fd-book-count" data-fd-chapter>{searching || !curChapter ? `${filtered.length.toLocaleString()}項目` : <>覚えた <b>{curChapter.learned}</b>/{curChapter.ids.length}</>}</span>
     </div>
     <div className="fd-hide" role="radiogroup" aria-label="赤シート隠す" data-fd-hide>
@@ -240,8 +246,8 @@ export function WordbookList({ known, onMark, onPractice }: WordbookListProps) {
                 setOpenWord(open ? null : w.id);
               }}>
                 <span className="fd-word-no" aria-label={`No.${numbers.get(w.id)}`}>{numbers.get(w.id)}</span>
-                <span className="fd-word-en" data-hidden={(hide === 'en' && !open && !peek.has(w.id)) || undefined}>{formatText(w.word)}</span>
-                <span className="fd-word-ja" data-hidden={(hide === 'ja' && !open && !peek.has(w.id)) || undefined}>{formatText(w.meaning)}</span>
+                <span className="fd-word-en" data-hidden={(hide === 'en' && !open && !peek.has(w.id)) || undefined}>{wordText(w.word)}</span>
+                <span className="fd-word-ja" data-hidden={(hide === 'ja' && !open && !peek.has(w.id)) || undefined}>{wordText(w.meaning)}</span>
                 {(searching || w.examples.length > 0) && <span className="fd-word-tags">{searching && <i>{VOCAB_LEVELS[w.level]}</i>}{w.examples.length > 0 && <i className="fd-tag-listen">演習あり</i>}</span>}
               </button>
               <button type="button" className="fd-icon fd-mark" aria-pressed={isKnown} aria-label={isKnown ? `${w.word} の覚えた印を外す` : `${w.word} を覚えた項目にする`} onClick={() => onMark(w.id, !isKnown)}><Check size={18} aria-hidden="true" /></button>
