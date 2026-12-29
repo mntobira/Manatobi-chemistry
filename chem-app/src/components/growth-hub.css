@@ -507,3 +507,19 @@
 .my-collection .collection-shelves button small { margin-left: 5px; font-size: 12px; font-weight: 700; opacity: .7; }
 /* 低い画面（iPhone SE など）で棚が出ている間は、下の保存の注意書きを畳んで一覧の場所を空ける */
 @media (max-height: 600px) { .my-collection:has([data-print-shelves]) .collection-storage { display: none; } }
+
+/* 2026-12-29 320px 幅：5つのタブの文字が枠にくっつかないようにする（字の大きさは変えない） */
+@media (max-width: 360px) {
+  .mypage-tabs { padding-left: 4px; padding-right: 4px; gap: 2px; }
+  .mypage-tabs button { letter-spacing: -.04em; border-radius: 9px; }
+}
+
+/* 2026-12-29 幅のせまいスマホ：案内ボタンは1行に収め、ミッション名の場所を確保する */
+@media (max-width: 360px) {
+  .mana-hub-gacha.compact-gacha .gacha-banner-links { gap: 4px; justify-content: center; }
+  .mana-hub-gacha.compact-gacha .gacha-banner-links .gacha-chip { padding: 0 6px; }
+  .mana-hub-gacha.compact-gacha .gacha-banner-links .gacha-chip svg { display: none; }
+  [data-mission-state] > span:first-child { display: none; }
+}
+/* 低い画面でもマナラッシュの「スタート」が常に押せる位置に残る */
+.mana-rush-menu .mana-rush-start { position: sticky; bottom: 0; z-index: 2; }

@@ -62,3 +62,9 @@
   padding-top: calc(var(--app-safe-top, 0px) + var(--ad-top-h, 0px) + 16px) !important;
 }
 
+
+/* 2026-12-29 下ナビの無い科目選択では、広告の枠より上だけを縦に動かし、カードが枠の下に隠れないようにする */
+:root[data-ad-banner="true"] .chem-home.ls-subjects {
+  height: calc(100% - 71.4px - env(safe-area-inset-bottom, 0px) - var(--ad-bottom-h, 50px));
+  padding-bottom: 16px;
+}

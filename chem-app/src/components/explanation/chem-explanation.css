@@ -196,5 +196,10 @@
 
 /* 「補足・解き方」は高さをそろえる（タブを変えても位置が動かない） */
 .cex-sheet[data-tall] { height: 86dvh; }
+/* 背の低い端末（小型スマホ）は、シートを画面いっぱいに使う。字は小さくしない */
+@media (max-height: 700px) {
+  .cex-sheet { max-height: 97dvh; }
+  .cex-sheet[data-tall] { height: 97dvh; }
+}
 .sm-answer { display: flex; gap: 6px; align-items: baseline; }
 .cex-rule, .cex-know { white-space: pre-line; }

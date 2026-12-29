@@ -302,7 +302,7 @@ export function FriendPanel() {
                 </>; })()}
               </span>
               <UserSafetyMenu target={{ uid: f.uid, nickname: f.nickname, where: 'friend' }} />
-              <button disabled={loading} onClick={() => { if (confirmAction(`${displaySafeNickname(f.nickname)} さんとのフレンド関係を解除しますか？`)) runAction(() => removeFriend(f.uid), 'フレンドを解除しました。'); }} className="min-h-11 shrink-0 px-1.5 text-xs font-bold text-red-600 hover:underline disabled:opacity-40">解除</button>
+              <button disabled={loading} onClick={() => { void confirmAction(`${displaySafeNickname(f.nickname)} さんとのフレンド関係を解除しますか？`, { title: 'フレンド解除', ok: '解除する', danger: true }).then((ok) => { if (ok) runAction(() => removeFriend(f.uid), 'フレンドを解除しました。'); }); }} className="min-h-11 shrink-0 px-1.5 text-xs font-bold text-red-600 hover:underline disabled:opacity-40">解除</button>
             </div>
           ))
         )}

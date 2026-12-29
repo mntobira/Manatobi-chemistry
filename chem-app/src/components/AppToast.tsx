@@ -8,8 +8,7 @@ import { setDialogHandlers } from '../utils/dialog';
  * ブラウザ標準の alert から画面下の小さな帯に切り替える。
  *   ・alert は画面を止め、ネイティブ版では「localhost says…」の見出しまで出ていた
  *   ・お知らせは閉じる操作が要らない情報なので、数秒で自動的に消えるトーストで足りる
- * 確認（confirmAction：フレンド解除・削除など）は、はい／いいえを決めるまで止めるべきなので
- * これまでどおりの確認ダイアログのまま（ここでは差し替えない）。
+ * 確認（confirmAction：フレンド解除・削除など）は components/AppDialog.tsx が受け持つ。
  *
  * 表示は components/ui の Toast と同じ見た目（.mt-toast）。下のナビの上に出る。
  * 読み上げは role="status"（aria-live=polite）で、操作の邪魔をしない。

@@ -98,6 +98,7 @@ import { STORAGE_KEYS } from './utils/storageKeysCatalog';
 import { useAppPersistence, isScreenshotLaunch } from './hooks/useAppPersistence';
 import { trackScreen } from './utils/analytics';
 import { AppToast } from './components/AppToast';
+import { AppDialog } from './components/AppDialog';
 import { useAppBackgroundSync } from './hooks/useAppBackgroundSync';
 import { useBattleReturn } from './hooks/useBattleReturn';
 import { useScreenPrefetch } from './hooks/useScreenPrefetch';
@@ -215,11 +216,14 @@ export default function App() {
   // 対戦 → 演習 → 対戦に戻る導線とスクロール位置は hooks/useBattleReturn.ts
   const { battleReturnActive, setBattleReturnActive, battleScrollRef, returnToBattle, rememberBattleScroll } = useBattleReturn(appState, setAppState);
   const navigateMain = (next: AppState) => {
-    if (appState === 'battle' && next !== 'battle' && battleActive &&
-      !confirmAction('進行中の対戦・待機を終了して移動しますか？オンライン対戦では途中退出扱いになります。')) return;
-    if (next === 'settings') setPrevAppState(appState === 'battle' && battleActive ? 'home' : appState);
-    setBattleReturnActive(false);
-    setAppState(next);
+    const go = () => {
+      if (next === 'settings') setPrevAppState(appState === 'battle' && battleActive ? 'home' : appState);
+      setBattleReturnActive(false);
+      setAppState(next);
+    };
+    if (appState !== 'battle' || next === 'battle' || !battleActive) { go(); return; }
+    void confirmAction('進行中の対戦・待機を終了して移動しますか？\nオンライン対戦では途中退出扱いになります。',
+      { title: '対戦中です', ok: '移動する', cancel: '対戦を続ける', danger: true }).then((ok) => { if (ok) go(); });
   };
   // 学習時間の計測（演習・解説の画面にいる間だけ）。中身は hooks/useStudyTimeTracker.ts
   useStudyTimeTracker(appState === 'quiz' || appState === 'explanation' || (appState === 'mock' && mockRunning), appState);
@@ -477,6 +481,8 @@ export default function App() {
    */
 
   // 画面検証（スクリーンショット・E2E）用の操作を window に公開する（最新の操作を ref 経由で呼ぶ）
+  // ランキングは非公開（features.ts）。保存された画面などから来ても、白い画面にせずホームへ戻す
+  useEffect(() => { if (appState === 'leaderboard' && !FEATURES.ranking) setAppState('home'); }, [appState, setAppState]);
   const enterForAutomation = () => { setHasInteracted(true); setHasEntered(true); };
   useAutomationHooks({
     enterApp: enterForAutomation,
@@ -515,9 +521,10 @@ export default function App() {
         <LaunchScreen onStart={enter} bgmEnabled={isBgmEnabled} onBgmToggle={handleToggleBgm}
           finishingBgm={hasEntered} onBgmFinished={finishLaunchBgm} />
       )}
-      {hasEntered && <>
-      {/* お知らせ（notify）はアプリ内のトーストで出す（components/AppToast.tsx） */}
+      {/* お知らせ（notify）と確認（confirmAction）はアプリ内で出す。ブラウザ標準の窓は使わない */}
       <AppToast />
+      <AppDialog />
+      {hasEntered && <>
       <>
         {/*
           ===== アプリの外枠の高さについて =====
@@ -639,14 +646,14 @@ export default function App() {
                 onBattle={FEATURES.battle ? () => setAppState('battle') : undefined}
               />
             )}
-            {appState === 'home' && <Home onPractice={() => { setWordbookBackTo('home'); setAppState('study'); }} onChemStart={(chapter,index)=>{setAppMode('practice');handleSelectChapter(chapter,index,false,{startIndex:index,endIndex:index},'practice');}} onPickSubject={value => { if (isSubjectId(value) && isSubjectEnabled(value)) setSelectedSubject(value); }} onStudyMode={handleSelectMode} onGrowth={page => { setGrowthPage(page); navigateMain('growth'); }} onStart={handleStart} onIntro={handleIntro} onNoteList={() => setAppState('study_hub')} onLeaderboard={() => setAppState('leaderboard')} onBattle={FEATURES.battle ? () => setAppState('battle') : undefined} onChangeSubject={() => { setSubjectPickerReturnTo('home'); setSubjectPickerOrigin('start'); setAppState('subject_selection'); }} onWordbook={() => { setWordbookBackTo('home'); setAppState('foundation'); }} subjectLabel={getSubjectLabel(selectedSubject)} subject={selectedSubject} isGuest={isGuest} isBgmEnabled={isBgmEnabled} isBgmFadedOut={isBgmFadedOut} onToggleBgm={handleToggleBgm} />}
+            {appState === 'home' && <Home onPractice={() => { setWordbookBackTo('home'); setAppState('study'); }} onChemStart={(chapter,index)=>{setAppMode('practice');handleSelectChapter(chapter,index,false,{startIndex:index,endIndex:index},'practice');}} onPickSubject={value => { if (isSubjectId(value) && isSubjectEnabled(value)) setSelectedSubject(value); }} onStudyMode={handleSelectMode} onGrowth={page => { setGrowthPage(page); navigateMain('growth'); }} onStart={handleStart} onIntro={handleIntro} onNoteList={() => setAppState('study_hub')} onLeaderboard={FEATURES.ranking ? () => setAppState('leaderboard') : undefined} onBattle={FEATURES.battle ? () => setAppState('battle') : undefined} onChangeSubject={() => { setSubjectPickerReturnTo('home'); setSubjectPickerOrigin('start'); setAppState('subject_selection'); }} onWordbook={() => { setWordbookBackTo('home'); setAppState('foundation'); }} subjectLabel={getSubjectLabel(selectedSubject)} subject={selectedSubject} isGuest={isGuest} isBgmEnabled={isBgmEnabled} isBgmFadedOut={isBgmFadedOut} onToggleBgm={handleToggleBgm} />}
             {/* ★ルーティング側の門（4箇所のうちの3番目）★
                 ナビのボタンを隠すだけでは、Home の「ランキングを見る」など
                 別の導線からこの状態になれてしまう。
                 描画の受け口でも同じフラグを見て、
                 「見えないのに入れる」状態を作らない。 */}
             {appState === 'growth' && <React.Suspense fallback={<ScreenLoading />}>
-              <GrowthHub onRanking={() => navigateMain('leaderboard')} page={growthPage} onPage={setGrowthPage} onBack={() => navigateMain('home')} defaultSubject={selectedSubject}
+              <GrowthHub onRanking={FEATURES.ranking ? () => navigateMain('leaderboard') : undefined} page={growthPage} onPage={setGrowthPage} onBack={() => navigateMain('home')} defaultSubject={selectedSubject}
                 onBattle={FEATURES.battle ? () => navigateMain('battle') : undefined}
                 onReview={() => { setStudyHubView({ tab: 'today', subjectTab: 'all' }); navigateMain('study_hub'); }}
                 onStudy={() => { setWordbookBackTo('home'); navigateMain('study'); }}
@@ -665,7 +672,7 @@ export default function App() {
                 className={appState === 'battle' ? `h-full min-h-0 overflow-y-auto overscroll-contain ${battleActive ? 'battle-no-nav' : 'pb-app-nav'}` : 'hidden'}>
               <BattleMode
                 onExit={() => setAppState('home')}
-                onRanking={() => setAppState('leaderboard')}
+                onRanking={FEATURES.ranking ? () => setAppState('leaderboard') : undefined}
                 /* ★フレンド対戦はフレンドどうしだけ★ 対戦画面の「フレンドを追加」から設定のフレンドを開く */
                 onOpenFriends={() => { setSettingsTab('friends'); navigateMain('settings'); }}
                 onRequireLogin={() => setAppState('onboarding')}
@@ -859,7 +866,7 @@ export default function App() {
 
       {/* バナー広告の場所（今は OFF なので何も描かない。src/ads/adConfig.ts で有効にする） */}
       {/* PDF を開いている間は 'pdf'（広告を出さない画面）として扱う */}
-      <AdBannerSlot screen={pdfOpen ? 'pdf' : bannerAdSuppressed ? 'philosophy' : appState === 'battle' && battleActive ? 'battle_live' : appState} />
+      <AdBannerSlot screen={pdfOpen ? 'pdf' : bannerAdSuppressed ? 'philosophy' : appState === 'battle' && battleActive ? 'battle_live' : appState === 'mock' && mockRunning ? 'quiz' : appState} />
       {/* アプリ内の PDF ビュー（どの画面からでも openPdf() で開く。戻るボタン・Esc で閉じる） */}
       <PdfViewerHost />
 

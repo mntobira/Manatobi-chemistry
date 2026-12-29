@@ -42,6 +42,19 @@ function headOf(text: string, max = 24): [string, string] {
   return head && body && head.length <= max && !/[。！→]/.test(head) ? [head, body] : ['', text];
 }
 
+/** 割り算の「／」（ln2／k など）は区切りにしない。\u0003 に置きかえて、表示の前に戻す */
+export function guardDivision(text: string): string {
+  return text.replace(/／/g, (_, at: number) => {
+    const before = text.slice(0, at);
+    const after = text.slice(at + 1);
+    const math = /[)\]）］]\s*$/.test(before) && /^\s*[(\[（［]/.test(after);
+    const formula = /[=＝≒≈][^ぁ-んァ-ヶ一-龥、。／]*$/.test(before) && /^\s*[A-Za-z0-9(\[（]/.test(after);
+    const ratio = /\d\.\d+\s*$/.test(before) && /^\s*(?:[A-Za-z]|\d)(?![A-Za-z])/.test(after);
+    return math || formula || ratio ? '\u0003' : '／';
+  });
+}
+export const restoreDivision = (s: string) => s.replace(/\u0003/g, '／');
+
 const unquote = (s: string) => {
   const m = /^「([^「」]*)」([！!。]?)$/.exec(s);
   return m ? m[1]! : s;
@@ -100,7 +113,7 @@ export function parseRule(text: string): Rule {
     title = boxed[1]!;
     rest = rest.slice(boxed[0].length);
   }
-  const parts = splitTop(rest, '／');
+  const parts = splitTop(guardDivision(rest), '／').map(restoreDivision);
   if (!title && parts.length > 1) {
     const [head, body] = headOf(parts[0]!, 16);
     if (head) {

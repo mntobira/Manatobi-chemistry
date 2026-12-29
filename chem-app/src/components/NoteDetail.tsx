@@ -67,7 +67,7 @@ export function NoteDetail({ note, onBack, onReview }: NoteDetailProps) {
   };
 
   const handleDelete = async () => {
-    if (!confirmAction('本当に削除しますか？')) return;
+    if (!(await confirmAction('本当に削除しますか？', { title: 'ノートの削除', ok: '削除する', danger: true }))) return;
     try {
       const localNotes = readJsonArray<StudyNote>(notesKey);
       const updatedNotes = localNotes.filter((n) => n.id !== note.id);

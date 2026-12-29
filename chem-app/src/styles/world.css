@@ -279,3 +279,9 @@
 .game-home .game-stage-say { z-index: 8; }
 .game-home .game-stage-say .tb-bubble { background: #fff; box-shadow: 0 0 0 2px var(--tb-line, #e2d3b5), 0 3px 0 var(--tb-line, #e2d3b5), 0 6px 14px rgba(40, 30, 10, .18); }
 .game-home .game-mascot-button .tobira-accessories { z-index: 0; }
+
+/* 2026-12-29 小さい画面で枠が縮んでも、アバターは枠に合わせ、レベル表示は切らない */
+.arena-vs-avatar { grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: visible; }
+.arena-vs-avatar > div { max-width: 100%; max-height: 100%; }
+/* レベル表示が下の名前に重ならないようにする */
+.arena-vs-me .arena-vs-avatar:has(span) { margin-bottom: 7px; }

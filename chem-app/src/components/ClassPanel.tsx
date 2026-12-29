@@ -122,8 +122,9 @@ export function ClassPanel({ defaultDisplayName = '', onStartChapter }: ClassPan
 
   const handleLeave = async (membership: MembershipDetail) => {
     // 退出は取り消せない操作なので必ず確認する（誤タップ防止）
-    const confirmed = confirmAction(
+    const confirmed = await confirmAction(
       `「${membership.className}」から抜けます。\n先生からあなたの学習状況は見えなくなります。よろしいですか？`,
+      { title: 'クラスから抜ける', ok: '抜ける', danger: true },
     );
     if (!confirmed) return;
 

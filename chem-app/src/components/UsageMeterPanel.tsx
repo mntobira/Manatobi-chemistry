@@ -144,7 +144,7 @@ export function UsageMeterPanel() {
 
           <div className="flex justify-end">
             <button
-              onClick={() => { if (confirmAction('この端末の使用量の記録を消しますか？')) { clearUsage(); reload(); } }}
+              onClick={() => { void confirmAction('この端末の使用量の記録を消しますか？', { title: '記録の削除', ok: '消す', danger: true }).then((ok) => { if (ok) { clearUsage(); reload(); } }); }}
               className="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-[#C0392B]"
             >
               <Trash2 size={12} /> 記録を消す

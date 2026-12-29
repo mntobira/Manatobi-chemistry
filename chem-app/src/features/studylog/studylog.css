@@ -368,3 +368,14 @@
   @keyframes mystudy-pop { from { scale: 0; opacity: 0; } }
 }
 html[data-perf=lite] .mystudy-bars .bar, html[data-perf=lite] .mystudy-row, html[data-perf=lite] .mystudy-bars small { animation: none; }
+
+/* 2026-12-29 小さい画面で枠が縮んでも、アバターは枠に合わせ、レベル表示は切らない */
+.mystudy-avatar { grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: visible; }
+.mystudy-avatar > div { max-width: 100%; max-height: 100%; }
+/* 2026-12-29 低い画面：7日のグラフがカードの外へはみ出さないよう、カードの中を縦に動かす */
+@media (max-height: 640px) {
+  .mystudy { overflow-y: auto; }
+  .mystudy > * { flex-shrink: 0; }
+  .mystudy .mystudy-week { flex: none; }
+  .mystudy .mystudy-table { overflow: visible; }
+}

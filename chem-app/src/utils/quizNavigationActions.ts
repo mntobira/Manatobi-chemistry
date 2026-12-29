@@ -201,7 +201,18 @@ export function createQuizStepActions({
       // 解答提出 → 採点して解説へ
       // 解説を見ると解答を変えられないので、解き残しがあれば先に確かめる。
       const rest = countUnanswered(submittingSubs, answers);
-      if (rest > 0 && !confirmAction(`未解答の小問が${rest}つあります。\nこのまま解答と解説を見ますか？（あとから解答は変えられません）`)) return;
+      if (rest === 0) { submitAnswers(); return; }
+      void confirmAction(
+        `未解答の小問が${rest}つあります。\nこのまま解答と解説を見ますか？\n（あとから解答は変えられません）`,
+        { title: '未解答があります', ok: '解説を見る', cancel: '解答に戻る' },
+      ).then((ok) => { if (ok) submitAnswers(); });
+    } else {
+      goNext();
+    }
+  };
+
+  /** 採点して解説へ進む */
+  const submitAnswers = () => {
       const scored = scoreCurrentQuestionIfNeeded();
       // 続きから用：解答して提出した問題だけを記録する（通しで解いているときだけ）
       const wholeRun = !questionRange || (rangeStart === 0 && rangeEnd === questions.length - 1);
@@ -226,7 +237,10 @@ export function createQuizStepActions({
       
       setShowingExplanation(true);
       if (onExplanationChange) onExplanationChange(true);
-    } else {
+  };
+
+  /** 解説から次へ */
+  const goNext = () => {
       // ★1問ずつモード：まず同じ回の次の問へ進む★
       // 問1の解説 →「次へ」→ 問2 → … と進み、その回の4問を終えてから
       // 次の回（または結果画面）へ移る。
@@ -272,7 +286,6 @@ export function createQuizStepActions({
         }
         if (onExplanationChange) onExplanationChange(false);
       }
-    }
   };
 
   const handlePrevious = () => {

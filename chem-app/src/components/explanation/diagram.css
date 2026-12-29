@@ -1,0 +1,63 @@
+/* 図解の部品（2026-12-28）。字は小さくしない：本文 15px 以上 */
+.dg, .dg ol, .dg-flow ol, .dg-rank ol { list-style: none; margin: 0; padding: 0; }
+.dg { display: flex; flex-direction: column; gap: 8px; color: #24313f; font: 500 15px/1.6 var(--mt-font-body, sans-serif); overflow-wrap: anywhere; }
+.dg-row { display: flex; gap: 8px; align-items: flex-start; }
+.dg-row > :not(.dg-num) { flex: 1; min-width: 0; }
+.dg-num { flex-shrink: 0; width: 24px; height: 24px; margin-top: 7px; border-radius: 50%; display: grid; place-items: center; background: #14416f; color: #fff; font: 800 12.5px/1 var(--mt-font-display, sans-serif); font-style: normal; }
+.dg-join { margin: 0 0 6px; display: flex; justify-content: center; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; color: #1f5aa6; }
+.dg-join i { font-style: normal; font-size: 18px; line-height: 1; }
+.dg-label { margin: 4px 0 0; justify-self: start; align-self: flex-start; padding: 1px 12px; border-radius: 99px; background: #14416f; color: #fff; font-weight: 800; font-size: 13px; line-height: 1.9; }
+.dg-row > .dg-label { flex: 0 1 auto; }
+.dg-label[data-tone=ok] { background: #15703f; }
+.dg-label[data-tone=ng] { background: #a01f36; }
+.dg-head { display: inline-block; align-self: flex-start; padding: 0 9px; margin-bottom: 4px; border-radius: 7px; background: #dceafa; color: #14416f; font-weight: 800; font-size: 14px; line-height: 1.7; }
+
+/* 流れ */
+.dg-flow, .dg-list, .dg-table, .dg-rank, .dg-formula { display: flex; flex-direction: column; min-width: 0; }
+.dg-flow li { display: flex; flex-direction: column; align-items: stretch; }
+.dg-box { display: block; padding: 7px 11px; border-radius: 11px; background: #fff; box-shadow: inset 0 0 0 1.5px #c5d6ec; }
+.dg-flow[data-single] .dg-box { box-shadow: inset 4px 0 0 #6f9bd1, inset 0 0 0 1.5px #d8d0bd; padding-left: 13px; }
+.dg-arrow { align-self: center; display: flex; align-items: center; gap: 6px; line-height: 1.2; color: #1f5aa6; font-weight: 900; }
+.dg-arrow i { font-style: normal; font-size: 18px; }
+.dg-arrow small { padding: 0 8px; border-radius: 99px; background: #e3eefb; font-size: 12.5px; font-weight: 800; }
+.dg-flow[data-row] ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.dg-flow[data-row] li { flex-direction: row; align-items: center; gap: 4px; }
+
+/* 左右に比べる */
+.dg-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 8px; align-items: start; min-width: 0; }
+.dg-compare > * { padding: 7px; border-radius: 13px; background: #eef5fd; }
+.dg-compare > * + * { background: #fdf3e4; }
+.dg-compare .dg-box { padding: 6px 8px; }
+
+.dg-list { gap: 5px; }
+/* 対応表 */
+.dg-table dl { display: grid; grid-template-columns: fit-content(42%) minmax(0, 1fr); margin: 0; border-radius: 11px; overflow: hidden; border: 1.5px solid #c5d6ec; background: #fff; }
+.dg-table dt, .dg-table dd { margin: 0; padding: 6px 10px; border-top: 1px solid #dbe6f5; }
+.dg-table dt { background: #e8f1fc; color: #14416f; font-weight: 800; }
+.dg-table dt:first-of-type, .dg-table dt:first-of-type + dd { border-top: 0; }
+/* 大小の順 */
+.dg-rank ol { display: flex; flex-direction: column; gap: 3px; }
+.dg-rank li { display: flex; gap: 8px; align-items: center; padding: 4px 9px; border-radius: 9px; background: #fff; box-shadow: inset 0 0 0 1.5px #9fd3b4; font-weight: 700; }
+.dg-rank li i { flex-shrink: 0; width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; background: #15703f; color: #fff; font-style: normal; font-size: 12px; }
+/* 式 */
+.dg-formula { align-items: stretch; text-align: center; }
+.dg-formula > div { padding: 8px 10px; border-radius: 11px; background: #f4f1fd; box-shadow: inset 0 0 0 1.5px #cfc4f0; font-weight: 700; }
+.dg-formula > i { font-style: normal; font-weight: 900; color: #5b45b0; line-height: 1.3; }
+/* 選択肢の○× */
+.dg-judge { display: flex; gap: 9px; align-items: flex-start; padding: 8px; border-radius: 13px; background: #eef9f2; box-shadow: inset 0 0 0 1.5px #5cb586; }
+.dg-judge[data-ok=false] { background: #fdf0f2; box-shadow: inset 0 0 0 1.5px #e0788b; }
+.dg-mark { flex-shrink: 0; width: 30px; display: flex; flex-direction: column; align-items: center; font-weight: 800; }
+.dg-mark b { font-size: 24px; line-height: 1.1; color: #15703f; }
+.dg-judge[data-ok=false] .dg-mark b { color: #a01f36; }
+.dg-judge > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+
+/* 「解説」タブ：図と文章。幅のある画面は左右に並べる */
+.dg-tab { display: flex; flex-direction: column; gap: 14px; }
+.dg-tab[data-wide] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.dg-tab h4 { margin: 0 0 8px; padding-bottom: 4px; border-bottom: 2px solid #e2d9c8; font: 800 15px/1.4 var(--mt-font-display, sans-serif); color: #0d2a57; }
+.dg-tab section { min-width: 0; }
+
+/* スマホの切り替え（図で見る／文章で読む）。スクロールしても上に残る */
+.dg-seg { position: sticky; top: -12px; z-index: 2; display: flex; gap: 4px; padding: 4px; border-radius: 13px; background: #f1ebdc; }
+.dg-seg button { flex: 1; min-height: 40px; border: 0; border-radius: 10px; background: transparent; color: #4a5566; font: 800 14px/1 var(--mt-font-body, sans-serif); }
+.dg-seg button[aria-pressed=true] { background: #14416f; color: #fff; }

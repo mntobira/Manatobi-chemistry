@@ -115,7 +115,7 @@ export function ManaClan({ onRequireLogin }: { onRequireLogin?: () => void; key?
         </details>
         <details><summary>脱退</summary>
           <p>脱退すると24時間は再参加できません。最後のメンバーが抜けるとクランは解散します。</p>
-          <button type="button" disabled={busy} onClick={() => { if (confirmAction('クランを脱退しますか？再参加には24時間待つ必要があります。最後のメンバーならクランは解散します。')) void run('leave', {}, 'クランを脱退しました。'); }}>脱退する</button>
+          <button type="button" disabled={busy} onClick={() => { void confirmAction('クランを脱退しますか？再参加には24時間待つ必要があります。最後のメンバーならクランは解散します。', { title: 'クランを脱退', ok: '脱退する', danger: true }).then((ok) => { if (ok) void run('leave', {}, 'クランを脱退しました。'); }); }}>脱退する</button>
         </details>
       </> : <>
         <p>まだクランに入っていません。1人が所属できるクランは1つです。初心者も歓迎。</p>

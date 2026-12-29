@@ -90,3 +90,26 @@
 .sm-zoom { position: fixed; inset: 0; z-index: 80; background: rgba(31, 27, 36, .72); display: flex; flex-direction: column; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
 .sm-zoom > button { align-self: flex-end; min-height: 40px; padding: 0 18px; border-radius: 99px; background: #fff; color: #24313f; font: 800 14px/1 var(--mt-font-body, sans-serif); }
 .sm-zoom > div { flex: 1; min-height: 0; overflow: auto; background: #fff; border-radius: 14px; padding: 10px; }
+
+/* 2026-12-28 道すじ・鍵・手順 */
+.sm-route { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px; border-radius: 14px; background: #eef4fc; }
+.sm-route span { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; background: #fff; box-shadow: inset 0 0 0 1.5px #9fbde0; font-weight: 800; font-size: 13.5px; color: #14416f; }
+.sm-route span[data-k='key'] { box-shadow: inset 0 0 0 1.5px #e2b64a; color: #6b4b00; }
+.sm-route span[data-k='goal'] { box-shadow: inset 0 0 0 1.5px #5cb586; color: #15703f; }
+.sm-route i { font-style: normal; font-weight: 900; color: #2458a6; }
+.sm-core > div > ul { gap: 8px; }
+.sm-core li[data-key='1'] .dg-box, .sm-core li[data-key='2'] .dg-box { box-shadow: inset 0 0 0 1.5px #e2c46c; }
+.sm-keyno { display: inline-flex; align-items: center; gap: 3px; margin-bottom: 3px; font-weight: 800; font-size: 12.5px; color: #6b4b00; }
+.sm-node[data-role='start'] { background: #eef4fc; box-shadow: inset 0 0 0 1.5px #9fbde0; }
+.sm-node[data-role='start'] .sm-badge svg { background: #fff; }
+.sm-node[data-role='start'] .sm-tag { align-self: flex-start; background: #14416f; }
+.sm-head em { display: inline-block; margin-right: 6px; padding: 0 7px; border-radius: 6px; background: #14416f; color: #fff; font-style: normal; font-size: 12px; }
+.sm-neg { align-self: flex-start; padding: 0 10px; border-radius: 8px; background: #fde8ec; color: #a01f36; font-weight: 800; }
+.sm-use { display: flex; flex-wrap: wrap; gap: 5px; }
+.sm-use span { display: inline-flex; align-items: center; gap: 3px; padding: 1px 9px; border-radius: 99px; background: #fff0bf; color: #6b4b00; font-weight: 800; font-size: 13px; }
+.sm ol.sm-opts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.sm-opts li { width: auto; min-width: 40px; display: flex; flex-direction: column; align-items: center; padding: 3px 7px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1.5px #d8d0bd; color: #6b7280; }
+.sm-opts li b { font-size: 18px; line-height: 1.3; }
+.sm-opts li small { font-size: 11px; font-weight: 800; }
+.sm-opts li[data-right] { background: #15703f; box-shadow: none; color: #fff; }
+.sm-opts li[data-mine] { box-shadow: inset 0 0 0 2px #e0788b; color: #a01f36; }

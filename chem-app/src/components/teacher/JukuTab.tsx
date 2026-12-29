@@ -128,7 +128,7 @@ export function JukuTab({ activeClass, theme }: { activeClass: ClassroomDoc | nu
   }
 
   const handleDelete = async (a: AssignmentDoc) => {
-    if (!confirmAction(`課題「${a.title}」を消します。生徒の画面からも消えます。よろしいですか？`)) return;
+    if (!(await confirmAction(`課題「${a.title}」を消します。生徒の画面からも消えます。よろしいですか？`, { title: '課題の削除', ok: '消す', danger: true }))) return;
     try {
       await deleteAssignment(a.id);
       setAssignments((prev) => prev.filter((r) => r.id !== a.id));

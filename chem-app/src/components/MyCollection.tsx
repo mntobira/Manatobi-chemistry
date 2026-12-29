@@ -73,7 +73,7 @@ export function MyCollection({ view = 'owned', onGacha, initialKind = 'all', gac
     if (busy) return;
     const owned = progress.owned.includes(item.id);
     const price = shopPriceOf(item);
-    if (!owned && price != null && !confirmAction(`${item.label}を${price}マナコインで購入しますか？`)) return;
+    if (!owned && price != null && !(await confirmAction(`${item.label}を${price}マナコインで購入しますか？`, { title: '購入の確認', ok: '購入する' }))) return;
     setBusy(true); setMessage('');
     try {
       if (owned) { const r = await equip(item.id); setMessage(r ? '装備しました。ホームと対戦に反映されます。' : '装備を保存できませんでした。'); }

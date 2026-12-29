@@ -51,7 +51,7 @@ export function WordbookPage({ tab: rawTab, onTab, uid, onBack, backLabel = 'ホ
   return <main className="fd-page" data-foundation data-tab="words">
     <header className="fd-head">
       <button type="button" className="fd-back" onClick={onBack} aria-label={`${backLabel}へ戻る`}><ChevronLeft size={18} aria-hidden="true" /><span>{backLabel}</span></button>
-      <div className="fd-head-title"><h1>重要用語・化学式・反応式帳</h1><p>分野・重要度別に要点と反応式を覚える。</p></div>
+      <div className="fd-head-title"><h1>重要用語・化学式・<wbr />反応式帳</h1><p>分野・重要度別に要点と反応式を覚える。</p></div>
       <div className="fd-info">
         <button type="button" className="fd-info-btn" aria-expanded={infoOpen} aria-controls="fd-info-pop" aria-label="保存と収録についての説明" onClick={() => setInfoOpen(v => !v)}><Info size={18} aria-hidden="true" /></button>
         {infoOpen && <div id="fd-info-pop" role="dialog" aria-label="保存と収録について" className="fd-info-pop">

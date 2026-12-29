@@ -207,7 +207,7 @@ export function useQuizLaunch({
         //   復習アイテムならその場で外せるようにする（ノートは本文が残っているので外さない）。
         const key = (note as { key?: unknown }).key;
         if (typeof key === 'string' && key) {
-          if (confirmAction('この問題は教材の入れ替えで今の教材から無くなりました（同じ内容の問題も見つかりません）。復習ノートから外しますか？')) {
+          if (await confirmAction('この問題は教材の入れ替えで今の教材から無くなりました（同じ内容の問題も見つかりません）。\n復習ノートから外しますか？', { title: '問題が見つかりません', ok: '外す', cancel: '残す' })) {
             const uid = auth.currentUser?.uid || 'guest';
             const { removeReviewItem } = await import('../utils/reviewList');
             removeReviewItem(uid, key);

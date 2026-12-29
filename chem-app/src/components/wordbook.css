@@ -602,3 +602,6 @@
 .fd-level-body strong, .fd-book-title strong, .fd-book-title small { white-space: normal; overflow: visible; }
 .fd-pager > button.fd-map-open { display: flex; flex: 1; width: auto; height: auto; }
 .fd-example-sentence p > b:first-child { display: block; }
+
+/* 2026-12-29 幅のせまいスマホ：見出しは「…」で切らずに2行にする */
+@media (max-width: 400px) { .fd-head-title h1 { white-space: normal; word-break: keep-all; overflow: visible; } }

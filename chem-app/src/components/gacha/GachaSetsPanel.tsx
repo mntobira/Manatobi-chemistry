@@ -27,7 +27,7 @@ export function GachaSetsPanel({ progress, tab }: { progress: GrowthProgress | n
     .sort((a, b) => shardCostOf(a) - shardCostOf(b));
 
   const exchange = async (item: ItemDef) => {
-    if (busy || !confirmAction(`とびらのかけら ${shardCostOf(item)} 個で「${item.label}」と交換しますか？`)) return;
+    if (busy || !(await confirmAction(`とびらのかけら ${shardCostOf(item)} 個で「${item.label}」と交換しますか？`, { title: 'かけらで交換', ok: '交換する' }))) return;
     setBusy(true); setMessage('');
     try {
       const r = await exchangeShardItem(item.id);

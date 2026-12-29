@@ -104,7 +104,7 @@ export function BattleMissions({ onBack, onBattle, onReview, onShop, onRush, sta
   if (!progress) {
     return (
       <BattleShell>
-        {standalone ? <h1 className="mb-4 text-center font-handwriting text-2xl font-black">きょうのミッション</h1> : <BattleTitle subtitle="きょうのミッション" />}
+        {standalone ? <h1 className="mb-4 text-center font-handwriting text-2xl font-black" style={{ wordBreak: 'keep-all' }}>きょうの<wbr />ミッション</h1> : <BattleTitle subtitle="きょうのミッション" />}
       <p className="mb-3 text-xs text-gray-600">この端末だけの成長記録です。AI対戦でも進みます。復習ミッションは「復習リスト」で「できた」にした問題を1問1日1回数えます。</p>
         <BattleLoading message="ミッションを読みこんでいます…" />
       </BattleShell>
@@ -140,7 +140,7 @@ export function BattleMissions({ onBack, onBattle, onReview, onShop, onRush, sta
     >
       <header className="missions-top" data-missions-top>
         <button type="button" className="missions-back" onClick={onBack} aria-label="もどる" data-missions-back><ArrowLeft size={20} aria-hidden="true" /></button>
-        {standalone ? <h1 className="font-handwriting text-2xl font-black">きょうのミッション</h1> : <BattleTitle subtitle="きょうのミッション" />}
+        {standalone ? <h1 className="font-handwriting text-2xl font-black" style={{ wordBreak: 'keep-all' }}>きょうの<wbr />ミッション</h1> : <BattleTitle subtitle="きょうのミッション" />}
       </header>
       <p className="missions-lead mb-3 text-xs text-gray-600">この端末だけの成長記録です。AI対戦でも進みます。復習ミッションは「復習リスト」で「できた」にした問題を1問1日1回数えます。</p>
 
@@ -182,7 +182,7 @@ export function BattleMissions({ onBack, onBattle, onReview, onShop, onRush, sta
             </div>
           </div>
         </div>
-        <div className="mt-3 flex items-center justify-between rounded-2xl px-3 py-2 text-xs font-bold" style={{ background: '#FAF8F3', border: `1px solid ${LINE}`, color: INK_SUB }}>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-2xl px-3 py-2 text-xs font-bold" style={{ background: '#FAF8F3', border: `1px solid ${LINE}`, color: INK_SUB }}>
           <span>きょう全部やると</span>
           <span className="flex items-center gap-2 tabular-nums" style={{ color: INK }}>
             <span className="inline-flex items-center gap-0.5"><Sparkles size={11} style={{ color: AMBER }} /> +{totalXp} XP</span>

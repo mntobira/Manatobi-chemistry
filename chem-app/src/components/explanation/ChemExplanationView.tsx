@@ -17,6 +17,8 @@ import { isAttempted } from './helpers';
 import { PrintExcerpt, excerptQuery } from './PrintExcerpt';
 import { ReasonBox } from './ReasonBox';
 import { SolveMap } from './SolveMap';
+import { DiagramView, ExplainPane } from './DiagramView';
+import { diagramOf } from './explainDiagram';
 import { pickFigure } from './solveFig';
 import { getSummaryPrintUnits } from '../../chemistry/summaryPrintMap';
 import { ReviewTopNav } from './ReviewTopNav';
@@ -263,6 +265,9 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
           key={sq.id}
           wide={wide}
           theme={dd?.theme ?? ''}
+          ask={ask || prompt}
+          negative={negative}
+          options={marks.map((m, i) => ({ mark: m, right: rights[i]!, mine: verdict !== 'none' && mine[i]! }))}
           rules={core}
           steps={flowSteps}
           why={essentials.length ? reasons : []}
@@ -278,10 +283,16 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
     },
     {
       id: 'text', label: '解説', node: (
-        <div className="cex-solve">
-          <RankChains text={[...steps, sqSlice].join('\n')} />
-          {sqSlice && <div className="cex-prose"><ExplanationBody text={breakSentences(breakSlashes(sqSlice))} tone="light" /></div>}
-        </div>
+        <ExplainPane
+          wide={wide}
+          figure={sqSlice ? <DiagramView blocks={diagramOf(sqSlice)} /> : null}
+          text={(
+            <>
+              <RankChains text={[...steps, sqSlice].join('\n')} />
+              {sqSlice && <div className="cex-prose"><ExplanationBody text={breakSentences(breakSlashes(sqSlice))} tone="light" /></div>}
+            </>
+          )}
+        />
       ),
     },
     ...(hasPrint ? [{

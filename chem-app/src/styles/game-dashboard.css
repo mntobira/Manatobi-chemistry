@@ -653,3 +653,10 @@
 /* カウントダウン画面の「点数とごほうび」札（2026-10-20：対戦画面のタグから移した） */
 .battle-ready-rules { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 6px; padding: 0; list-style: none; }
 .battle-ready-rules li { padding: 4px 11px; border: 1.5px solid #e6cf8f; border-radius: 999px; background: #fff8e6; color: #5a3d00; font-size: 13px; font-weight: 800; white-space: nowrap; }
+
+/* 2026-12-29 幅のせまいスマホ：見出しを全幅にして、単語の途中で折れないようにする */
+@media (max-width: 389px) {
+  .app-shell .mode-desk .mode-heading { padding-right: 0; }
+  .app-shell .mode-desk .mode-heading h1 { word-break: keep-all; overflow-wrap: anywhere; }
+  .app-shell .mode-desk .mode-battle-bridge { position: static; width: max-content; margin: 0 0 8px; }
+}
