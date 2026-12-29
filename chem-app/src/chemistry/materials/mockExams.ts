@@ -5,6 +5,7 @@ import { CHEM_MOCK_EXAMS_WAVE5 } from './mockExamsWave5';
 import { CHEM_MOCK_EXAMS_WAVE6 } from './mockExamsWave6';
 import type { ChemMockExamSpec } from '../types';
 import { convertMockItem } from '../kyotsuConvert';
+import { applyMockChoiceOrder } from '../mockChoiceOrder';
 import {
   FIG_TITRATION_CURVE,
   FIG_DANIELL_CELL,
@@ -553,7 +554,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             difficulty: 'foundation',
             stem: 'リン酸形燃料電池（酸性電解質を用いる水素−酸素燃料電池）および金属の製錬に関する記述として最も適当なものを①〜④から選べ。',
             choices: [
-              'リン酸形燃料電池では、負極に水素 H₂ を供給して H₂ → 2H⁺ + 2e⁻ の酸化反応が起こり、正極に酸素 O₂ を供給して O₂ + 4H⁺ + 4e⁻ → 2H₂O の還元反応が起こる。',
+              'リン酸形燃料電池では、負極で H₂ が酸化され、正極で O₂ が還元されて水が生じる。',
               '燃料電池は排出物が二酸化炭素のみであり、マンガン乾電池と同じく充電して使う二次電池に分類される。',
               'アルミニウムはイオン化傾向が小さいため、ボーキサイトにコークス（炭素）を加えて溶鉱炉で還元するだけで単体が得られる。',
               '鉄の製錬では、赤鉄鉱（主成分 Fe₂O₃）を水酸化ナトリウム水溶液に溶かしてから室温で電気分解して銑鉄を得ている。',
@@ -771,7 +772,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             difficulty: 'kyotsu_standard',
             stem: '鉛蓄電池 ( − ) Pb | H₂SO₄aq | PbO₂ ( ＋ ) を放電させたとき、外部回路に電子 e⁻ が 0.20 mol 流れた。このときの両極の質量変化および電解液（希硫酸）の濃度変化に関する記述として正しいものを①〜④から選べ（H=1.0, O=16, S=32, Pb=207）。',
             choices: [
-              '負極（Pb）と正極（PbO₂）はどちらも硫酸鉛(II) PbSO₄ に変化して質量が増加し、負極は 9.6 g 増加、正極は 6.4 g 増加し、電解液中の H₂SO₄ 濃度は低下する。',
+              '負極は 9.6 g、正極は 6.4 g 質量が増加し、電解液中の H₂SO₄ の濃度は低くなる。',
               '負極（Pb）は溶解して質量が減少し、正極（PbO₂）のみ質量が増加し、電解液の濃度は高くなる。',
               '負極は 4.8 g 増加、正極は 3.2 g 増加し、電解液中の水は減少する。',
               '鉛蓄電池を充電するときは、外部電源の正極を鉛（Pb）極に、負極を酸化鉛(IV)（PbO₂）極につなぐ。',
@@ -861,7 +862,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             stem: 'ハロゲンおよびその化合物の性質に関する記述として正しいものを、①〜④のうちから一つ選べ。',
             choices: [
               'ハロゲン化水素の沸点は HF ＞ HCl ＞ HBr ＞ HI の順に単調に低くなり、水溶液の酸の強さも HF が最強酸である。',
-              'ハロゲン化銀のうちフッ化銀 AgF だけは水によく溶け、AgCl（白）・AgBr（淡黄）・AgI（黄）はいずれも水に難溶で感光性をもつ。',
+              'AgF は水によく溶けるが、AgCl・AgBr・AgI は水に溶けにくく、感光性をもつ。',
               'さらし粉 CaCl(ClO)·H₂O に希塩酸を加えると、酸素 O₂ のみが発生し塩素 Cl₂ は発生しない。',
               '塩素 Cl₂ を水に溶かした塩素水は強塩基性を示し、漂白・殺菌作用はもたない。',
             ],
@@ -2509,7 +2510,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             difficulty: 'foundation',
             stem: '硫酸アンモニウム (NH₄)₂SO₄ 水溶液の液性、およびこの肥料に消石灰 Ca(OH)₂ を混ぜて施用してはいけない化学的理由の組合せとして正しいものを①〜④から1つ選べ。',
             choices: [
-              '液性：弱酸性 ／ 理由：強塩基の Ca(OH)₂ と反応して弱塩基のアンモニア NH₃ が気体として逃げてしまい窒素分が失われるから',
+              '液性：弱酸性 ／ 理由：Ca(OH)₂ と反応して NH₃ が逃げ、窒素分が失われるから',
               '液性：中性 ／ 理由：CaSO₄ の爆発性化合物が生じて危険だから',
               '液性：弱塩基性 ／ 理由：中和反応によって土壌が強酸性になってしまうから',
               '液性：弱酸性 ／ 理由：酸化還元反応によって有毒な二酸化硫黄 SO₂ が発生するから',
@@ -2587,7 +2588,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             difficulty: 'kyotsu_standard',
             stem: '鉄板の表面に亜鉛 Zn をめっきした「トタン」と、スズ Sn をめっきした「ブリキ」のめっき層にそれぞれ深い傷がつき、内部の鉄 Fe とめっき金属の両方が雨水（電解質水溶液）に同時に触れた状態になった。イオン化傾向（Zn ＞ Fe ＞ Sn）に基づき、傷口で起こる変化として正しいものを①〜④から1つ選べ。',
             choices: [
-              'トタンでは Fe よりイオン化傾向の大きい Zn が負極となって先に溶け出すため内部の Fe はさびにくく、ブリキでは Sn よりイオン化傾向の大きい Fe が負極となって急速にさびる',
+              'トタンでは Zn が負極となって先に溶けるが、ブリキでは Fe が負極となってさびやすい',
               'トタンでもブリキでも、表面積の大きいめっき金属（Zn や Sn）が先に溶けて内部の Fe を保護する',
               'トタンでは Fe が負極となって先にさび、ブリキでは Sn が負極となって先に溶け出す',
               'トタンでもブリキでも、イオン化傾向の小さい金属側から電子が流れ出して先に酸化される',
@@ -2996,7 +2997,7 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             id: 'chem_mock_adv_04_q13',
             label: '問1',
             difficulty: 'kyotsu_standard',
-            stem: '図4の原油の常圧分留および石油化学製品に関する記述として正しいものを①〜④から1つ選べ。',
+            stem: '図5の原油の常圧分留および石油化学製品に関する記述として正しいものを①〜④から1つ選べ。',
             choices: [
               '分留塔では沸点の低い成分ほど下段から取り出されるため、ナフサは重油より下から得られる',
               'ディーゼル燃料に用いられる「軽油」は、家庭用暖房燃料の「灯油」よりも沸点が高く、分留塔では灯油より下の段から取り出される',
@@ -3084,5 +3085,5 @@ const RAW_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
 /** 共通テスト本番の型（最も適当なもの／組合せ6択）へ非破壊変換した模試一式（図・表・配点はそのまま） */
 export const CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = RAW_CHEM_MOCK_EXAMS.map(exam => ({
   ...exam,
-  sections: exam.sections.map(sec => ({ ...sec, items: sec.items.map(convertMockItem) })),
+  sections: exam.sections.map(sec => ({ ...sec, items: sec.items.map(item => applyMockChoiceOrder(convertMockItem(item))) })),
 }));

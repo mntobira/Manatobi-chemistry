@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { askExcerpt, conditionExcerpt, emphasize, isNegativeAsk, keyRest, optionDiff, parseWhy, shortAsk } from '../src/components/explanation/chemExplain';
+import { askExcerpt, conditionExcerpt, emphasize, isNegativeAsk, keyRest, optionDiff, parseWhy, shortAsk, stripEcho } from '../src/components/explanation/chemExplain';
 
 describe('解説の文の整え方', () => {
   it('「誤りを含むもの」を選ぶ設問を見分ける', () => {
@@ -37,6 +37,13 @@ describe('解説の文の整え方', () => {
   it('組合せの理由は項目ごとに整理できる', () => {
     const why = parseWhy('誤り。Aは「上方置換」（A NH₃ は空気より軽いので上方置換。）であり、「下方置換」ではない。');
     expect(why.swaps).toEqual([{ head: 'A', text: 'NH₃ は空気より軽いので上方置換。' }]);
+  });
+
+  it('自動で足した「選択肢の文は条件に合わない」のくり返しは出さない', () => {
+    const option = '「酸化」されるため。';
+    expect(stripEcho(`還元される。（「${option}」は条件に合わない。次の順で調べる：）`, option)).toBe('還元される。');
+    const kept = '「白色」ではない（黒色）。（「白色」は条件に合わない理由を述べる。）';
+    expect(stripEcho(kept, option)).toBe(kept);
   });
 
   it('正解と違う項目だけを取り出す', () => {

@@ -170,7 +170,7 @@ export const KYOTSU_NEW_J: Readonly<Record<string, readonly ChemProblemSpec[]>> 
               '錯イオンをつくるものが多い。',
               'イオンや化合物には、有色のものが多い。',
               '単体の融点が高く、密度が大きいものが多い。',
-              '原子のとりうる酸化数は元素ごとに 1 種類に決まっており、複数の酸化数をとることはない。',
+              '酸化数は、元素ごとに 1 種類に決まっている。',
               'Cr や Mn には、酸化数が＋6 や＋7 の化合物が存在する。',
             ],
             answer: 3,
@@ -296,7 +296,7 @@ export const KYOTSU_NEW_J: Readonly<Record<string, readonly ChemProblemSpec[]>> 
           {
             choices: [
               'AgCl の溶解度積は、AgSCN の溶解度積より小さい。',
-              '加えた SCN⁻ が AgCl の Ag⁺ と結びつき AgSCN をつくったため、溶液中の SCN⁻ が減って赤色が消えた。AgSCN の溶解度積は AgCl より小さい。',
+              'SCN⁻ が AgSCN になって減ったためで、AgSCN の溶解度積は AgCl より小さい。',
               '赤色が消えたのは、Fe³⁺ が AgCl に吸着されて溶液中から失われたためである。',
               '沈殿が白色のままなので、AgCl は変化しておらず、SCN⁻ は反応していない。',
               '赤色が消えたことから、AgSCN は水に溶けやすく、AgCl より溶解度積が大きい。',
@@ -355,7 +355,7 @@ export const KYOTSU_NEW_J: Readonly<Record<string, readonly ChemProblemSpec[]>> 
           {
             choices: [
               'Ag⁺ は Cl⁻ とだけ沈殿をつくるので、順序に関係なくどの段階で加えてもよいが、慣例として最後に加える。',
-              'Ag⁺ は Cl⁻ のほかに SO₄²⁻ や [Fe(CN)₆]⁴⁻ とも沈殿をつくるので、先に加えると 3 種類の陰イオンが混ざって沈殿してしまうから。',
+              'Ag⁺ は SO₄²⁻ や [Fe(CN)₆]⁴⁻ とも沈殿をつくり、先に加えると分離できないから。',
               'Ag⁺ は酸化力が強く、先に加えると [Fe(CN)₆]⁴⁻ を酸化して沈殿が生じなくなるから。',
               'AgCl は他の 2 種類の沈殿より溶解度が大きく、先に加えると再び溶けてしまうから。',
               'AgNO₃ を加えると溶液が強い酸性になり、後の沈殿が生じなくなるから。',

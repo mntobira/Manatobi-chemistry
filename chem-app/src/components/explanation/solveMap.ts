@@ -34,10 +34,18 @@ export function splitTop(text: string, seps: string, keep = false): string[] {
   return out.map((s) => s.trim()).filter(Boolean);
 }
 
+/** 「2：1」「x：y＝2：5」のような比の「：」は、見出しの区切りにしない */
+export function isRatio(text: string, at: number): boolean {
+  const before = text[at - 1] ?? '';
+  const after = text[at + 1] ?? '';
+  if (/[0-9]/.test(before) && /[0-9]/.test(after)) return true;
+  return /[A-Za-z0-9₀-₉)）]/.test(before) && /[A-Za-z(（]/.test(after) && /[0-9]：[0-9]/.test(text);
+}
+
 /** 「見出し：中身」を分ける。長い前置きは見出しにしない */
 function headOf(text: string, max = 24): [string, string] {
   const [first, ...rest] = splitTop(text, '：', true);
-  const head = first?.endsWith('：') ? first.slice(0, -1).trim() : '';
+  const head = first?.endsWith('：') && !isRatio(text, first.length - 1) ? first.slice(0, -1).trim() : '';
   const body = rest.join('').trim();
   return head && body && head.length <= max && !/[。！→]/.test(head) ? [head, body] : ['', text];
 }

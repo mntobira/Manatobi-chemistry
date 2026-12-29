@@ -7,7 +7,7 @@ import {
   FIG_PETROLEUM_FRACTIONATION,
   FIG_SALICYLIC_REACTION_MAP,
   FIG_SPECTROPHOTOMETRY_MS,
-  FIG_TITRATION_CURVE,
+  FIG_GLASSWARE_RINSE,
   FIG_VAPOR_BOILING_ELEVATION,
   FIG_ENZYME_TEMP_PH,
   FIG_CHROMATE_PERMANGANATE,
@@ -68,7 +68,7 @@ export const WAVE4_BASIC_MATTER_UNITS: readonly ChemChapterSpec[] = [
         id: 'chem_basic_matter_ch23_p1',
         title: '混合物の分離操作（分留・再結晶・質量スペクトル）の多資料横断問題',
         format: 'experiment_inquiry',
-        stem: `硝酸カリウム $\\ce{KNO3}$ 90 g と塩化ナトリウム $\\ce{NaCl}$ 10 g からなる混合結晶 100 g を、80 ℃ の純水 100 g にすべて溶かしたのち 20 ℃ まで冷却して再結晶を行った。水 100 g に溶ける最大質量（溶解度）を表1に示す。また図1（原油の分留塔モデル）および図2（塩素 $\\ce{Cl2}$ の質量スペクトル）をあわせて参照し、問1〜問3に答えよ。`,
+        stem: `硝酸カリウム $\\ce{KNO3}$ 90 g と塩化ナトリウム $\\ce{NaCl}$ 10 g からなる混合結晶 100 g を、80 ℃ の純水 100 g にすべて溶かしたのち 20 ℃ まで冷却して再結晶を行った。水 100 g に溶ける最大質量（溶解度）を表1に示す。また図1（原油の分留塔モデル）および図2（塩素の同位体の存在比）をあわせて参照し、問1〜問3に答えよ。`,
         dataTable: {
           caption: '表1　水 100 g に対する KNO₃ および NaCl の溶解度 [g]',
           headers: ['物質', '0 ℃', '20 ℃', '60 ℃', '80 ℃'],
@@ -242,9 +242,9 @@ export const WAVE4_BASIC_CHANGE_UNITS: readonly ChemChapterSpec[] = [
             caption: '図1：光路長 l ＝ 1.0 cm における KMnO₄ 標準溶液の検量線',
           },
           {
-            url: FIG_TITRATION_CURVE,
-            label: '図2 滴定操作参考図',
-            caption: '図2：定量滴定における当量点判定のイメージ',
+            url: FIG_GLASSWARE_RINSE,
+            label: '図2 実験器具',
+            caption: '図2：実験で用いる主なガラス器具',
           },
         ],
         subItems: [
@@ -618,7 +618,7 @@ export const WAVE4_INORGANIC_UNITS: readonly ChemChapterSpec[] = [
             difficulty: 'kyotsu_standard',
             prompt: '問2のモール法を「強酸性」または「強塩基性」の水溶液中で行うと正しく終点を決定できなくなる。その理由の組合せとして最も適当なものを①〜④から1つ選べ。',
             choices: [
-              '強酸性では CrO₄²⁻ が Cr₂O₇²⁻（や HCrO₄⁻）へ変化して [CrO₄²⁻] が激減し、強塩基性では Ag⁺ が酸化銀 Ag₂O の褐色沈殿を生じてしまうため。',
+              '強酸性では CrO₄²⁻ が Cr₂O₇²⁻ に変わって減り、強塩基性では Ag₂O が沈殿するため。',
               '強酸性では AgCl の白色沈殿がすべて溶けてしまい、強塩基性では Cl⁻ が塩素ガス Cl₂ に変化するため。',
               '強酸性では CrO₄²⁻ が Cr³⁺ に還元され、強塩基性では AgCl が錯イオン [Ag(OH)₂]⁻ として完全に溶解するため。',
               '強酸性では Ag₂CrO₄ が当量点よりずっと手前で沈殿し、強塩基性では Ag₂CrO₄ がまったく沈殿しなくなるため。',

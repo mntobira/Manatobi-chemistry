@@ -21,6 +21,7 @@ import {
   } from './problemVersion';
 import { logRejection } from './reportError';
 import { requireLocalStorage, safeParseJson, setItemOrThrow } from './safeLocalStorage';
+import { currentNumbers } from '../chemistry/unitChoiceSaved';
 
 const STORAGE_PREFIX = 'review_list_';
 
@@ -113,7 +114,11 @@ function boxToDue(box: number, from: number = Date.now()): number {
 
 export function loadReviewList(uid: string | null | undefined): ReviewItem[] {
   try {
-    return safeParseJson<ReviewItem[]>(requireLocalStorage().getItem(storageKey(uid)), [], Array.isArray);
+    return safeParseJson<ReviewItem[]>(requireLocalStorage().getItem(storageKey(uid)), [], Array.isArray)
+      .map(item => {
+        const n = currentNumbers(item?.subQuestionId, item?.correctAnswer, item?.lastWrongAnswer);
+        return n ? { ...item, correctAnswer: n.correct, ...(n.picked === undefined ? {} : { lastWrongAnswer: n.picked }) } : item;
+      });
   } catch {
     return [];
   }

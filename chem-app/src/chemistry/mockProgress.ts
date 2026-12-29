@@ -1,4 +1,5 @@
 import { perUserKey } from '../utils/userStorageKeys';
+import { MOCK_CHOICE_REV, migrateMockAnswers } from './mockChoiceOrder';
 
 export const MOCK_STORAGE_KEY_PREFIX = 'chem_mock_v1_';
 export const mockStorageKey = (uid: string) => perUserKey(MOCK_STORAGE_KEY_PREFIX, uid);
@@ -36,12 +37,14 @@ export interface MockSubmittedRecord {
 
 export interface MockProgressState {
   version: 1;
+  /** 解答の番号がどの並びを指すか。無ければ選択肢を並び替える前に保存したもの */
+  choiceRev?: number;
   sessions: Record<string, MockInProgressSession>;
   history: Record<string, MockSubmittedRecord[]>;
 }
 
 export function emptyMockState(): MockProgressState {
-  return { version: 1, sessions: {}, history: {} };
+  return { version: 1, choiceRev: MOCK_CHOICE_REV, sessions: {}, history: {} };
 }
 
 export function parseMockState(raw: string | null): MockProgressState {
@@ -49,6 +52,8 @@ export function parseMockState(raw: string | null): MockProgressState {
   try {
     const parsed = JSON.parse(raw);
     if (!parsed || parsed.version !== 1 || typeof parsed !== 'object') return emptyMockState();
+    // 並び替え前の解答は、読み込んだときに一度だけ今の位置へ移す
+    const moved = (answers: Record<string, number>) => (parsed.choiceRev ? answers : migrateMockAnswers(answers));
     const sessions: Record<string, MockInProgressSession> = {};
     if (parsed.sessions && typeof parsed.sessions === 'object' && !Array.isArray(parsed.sessions)) {
       for (const [id, val] of Object.entries(parsed.sessions)) {
@@ -56,7 +61,7 @@ export function parseMockState(raw: string | null): MockProgressState {
         if (s && typeof s.examId === 'string' && s.answers && typeof s.answers === 'object') {
           sessions[id] = {
             examId: s.examId,
-            answers: s.answers,
+            answers: moved(s.answers),
             writing: s.writing && typeof s.writing === 'object' ? s.writing : {},
             flags: Array.isArray(s.flags) ? s.flags.map(String) : [],
             elapsedSec: Number.isFinite(s.elapsedSec) ? Math.max(0, Math.floor(s.elapsedSec)) : 0,
@@ -74,11 +79,12 @@ export function parseMockState(raw: string | null): MockProgressState {
         if (Array.isArray(list)) {
           history[id] = list
             .filter((r): r is MockSubmittedRecord => Boolean(r && typeof r === 'object' && typeof r.examId === 'string'))
-            .slice(0, 5);
+            .slice(0, 5)
+            .map(r => ({ ...r, answers: moved(r.answers ?? {}) }));
         }
       }
     }
-    return { version: 1, sessions, history };
+    return { version: 1, choiceRev: MOCK_CHOICE_REV, sessions, history };
   } catch {
     return emptyMockState();
   }

@@ -11,6 +11,7 @@ import {
   FIG_REVERSE_OSMOSIS_VAPOR,
   FIG_SOLUBILITY_HYDRATE_STEP,
   FIG_TITRATION_CURVE,
+  FIG_GLASSWARE_RINSE,
   FIG_VAPOR_PISTON_BOYLE,
   FIG_SOAP_SAPONIFICATION_MICELLE,
 } from '../figures';
@@ -101,7 +102,7 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
             choices: [
               'ブレンステッド・ローリーの定義では、この反応において水 H₂O は H⁺ を受け取っているので「酸」として働いている。',
               'H₃O⁺ が生じる際、H⁺ のもつ 2個の価電子が O 原子の空軌道へ供与されて配位結合がつくられる。',
-              'H₃O⁺ が生じる際、水分子の O 原子がもつ非共有電子対の1組が H⁺ に一方的に供与されて配位結合がつくられ、生じた H₃O⁺ 中の 3本の O−H 結合はすべて同等で区別できない。',
+              'H₂O の非共有電子対が H⁺ に与えられて配位結合ができ、3本の O−H 結合は区別できない。',
               'H₃O⁺ 全体としては電子の総数が陽子の総数より 1個多くなっている。',
             ],
             answer: 2,
@@ -207,7 +208,7 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
         daimonLabel: '第2問',
         title: '混合気体の完全燃焼、過マンガン酸滴定、ダニエル電池の探究考察（配点 25点）',
         recommendedMinutes: 16,
-        leadText: '化学反応の量的関係に関する実験データ（表2）、滴定曲線（図1）、およびダニエル電池の模式図（図2）を参照し、問1〜問5に答えよ。',
+        leadText: '化学反応の量的関係に関する実験データ（表2）、滴定に用いる器具（図1）、およびダニエル電池の模式図（図2）を参照し、問1〜問5に答えよ。',
         dataTable: {
           caption: '表2　一酸化炭素 CO とメタン CH₄ の混合気体（標準状態で合計 11.2 L）の完全燃焼結果',
           headers: ['測定項目', '反応前（標準状態）', '完全燃焼後の生成物'],
@@ -228,9 +229,9 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
         ],
         figures: [
           {
-            url: FIG_TITRATION_CURVE,
-            label: '図1 中和・酸化還元当量点',
-            caption: '図1：滴定における当量点での化学種変化のイメージ',
+            url: FIG_GLASSWARE_RINSE,
+            label: '図1 滴定に用いる器具',
+            caption: '図1：滴定で用いる主なガラス器具',
           },
           {
             url: FIG_DANIELL_CELL,
@@ -301,7 +302,7 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
             stem: '0.10 mol/L の酢酸 CH₃COOH 水溶液（25 ℃ における酢酸の電離度 α ＝ 0.010）を純水で薄めて 100 倍の体積（0.0010 mol/L）にした。希釈前の水溶液の pH と、100 倍希釈後の水溶液の pH（電離度 α ≪ 1 が成り立つ範囲として近似した場合）に関する記述として最も適当なものを①〜④から1つ選べ。',
             choices: [
               '希釈前の pH は 1.0 であり、100 倍希釈後の pH は 3.0 になる。',
-              '希釈前の pH は 3.0 であり、100 倍希釈すると電離度 α が約 10 倍（0.10）に大きくなるため、[H⁺] は 1/100 ではなく約 1/10 になり pH は約 4.0 になる。',
+              '希釈前の pH は 3.0 であり、100 倍に希釈すると電離度が大きくなって pH は約 4.0 になる。',
               '希釈前の pH は 3.0 であり、100 倍希釈すると [H⁺] もそのまま 1/100 になるため pH は 5.0 になる。',
               '希釈前の pH は 3.0 であり、さらに水で 10⁶ 倍に薄めると pH は 9.0（塩基性）になる。',
             ],
@@ -354,7 +355,7 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
             points: 5,
             stem: 'ダニエル電池の起電力をより高く（放電反応 Zn ＋ Cu²⁺ → Zn²⁺ ＋ Cu をより起こりやすく）するための濃度条件と、素焼き板を設ける本質的な理由の組合せとして正しいものを①〜④から1つ選べ。',
             choices: [
-              '負極側の ZnSO₄ 水溶液を薄く、正極側の CuSO₄ 水溶液を濃くする ／ Cu²⁺ が Zn 板と直接接触して外部回路を通らずに電子を受け渡すのを防ぎつつ、イオン移動で回路を閉じるため',
+              '負極側の ZnSO₄ 水溶液を薄く、正極側の CuSO₄ 水溶液を濃くする ／ Cu²⁺ が Zn 板に直接触れて反応するのを防ぐため',
               '負極側の ZnSO₄ 水溶液を濃く、正極側の CuSO₄ 水溶液を薄くする ／ 電子 e⁻ を水溶液中に直接泳がせて素焼き板を通過させるため',
               '両極とも純水のみにして電解質をゼロにする ／ 温度を絶対零度に下げるため',
               '負極側の ZnSO₄ 水溶液を濃く、正極側の CuSO₄ 水溶液を濃くする ／ 素焼き板でイオンの移動を完全に遮断して電流を止めるため',
@@ -519,13 +520,13 @@ export const CHEM_MOCK_EXAMS_WAVE6: readonly ChemMockExamSpec[] = [
         figures: [
           {
             url: FIG_BUFFER_SPECIES_FRACTION,
-            label: '図1 酢酸のpH別存在分率',
-            caption: '図1：pH と CH₃COOH・CH₃COO⁻ の存在割合',
+            label: '図1 弱酸のpH別存在分率',
+            caption: '図1：弱酸の分子形・イオン形の存在割合の例（pKa ＝ 4.76 の弱酸）',
           },
           {
             url: FIG_TITRATION_CURVE,
-            label: '図2 弱酸の中和滴定曲線',
-            caption: '図2：弱酸の中和滴定曲線',
+            label: '図2 中和滴定曲線',
+            caption: '図2：中和滴定曲線の例（曲線X：酢酸、曲線Y：塩酸）',
           },
         ],
         items: [

@@ -11,7 +11,7 @@ import { OptionBody, PromptText, RankChains, breakSentences } from '../ChemText'
 import { breakSlashes, splitOption, textWidth } from '../chemOptionLayout';
 import { LeadText, Visuals, leadProse, useChemParts } from '../ChemReadingView';
 import { optionSplits, overflows, resetFit, zoomToFit } from '../chemFit';
-import { askExcerpt, conditionExcerpt, emphasize, isNegativeAsk, isShortChoice, keyRest, optionDiff, parseWhy, shortAsk, type Why, type WhyPart } from './chemExplain';
+import { askExcerpt, conditionExcerpt, emphasize, isNegativeAsk, isShortChoice, keyRest, optionDiff, parseWhy, shortAsk, stripEcho, type Why, type WhyPart } from './chemExplain';
 import { buildExplanationSlices } from './explanationSlices';
 import { isAttempted } from './helpers';
 import { PrintExcerpt, excerptQuery } from './PrintExcerpt';
@@ -189,7 +189,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   const options = sq?.options ?? [];
   const texts = options.map((o, i) => sq?.optionTexts?.[i] ?? o);
   const marks = options.map((o, i) => optionCircledMark(o, i) || o);
-  const whys: Why[] = options.map((_, i) => parseWhy(sq?.distractors?.find((d) => d.no === i + 1)?.why ?? ''));
+  const whys: Why[] = options.map((_, i) => parseWhy(stripEcho(sq?.distractors?.find((d) => d.no === i + 1)?.why ?? '', texts[i]!)));
   const rights = options.map((o) => rightSet.has(o.trim()));
   const mine = options.map((o) => mineSet.has(o.trim()));
   const negative = isNegativeAsk(sq?.label ?? '');

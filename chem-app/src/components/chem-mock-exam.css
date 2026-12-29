@@ -1837,6 +1837,17 @@
     overflow: hidden;
     padding-bottom: 0;
   }
+  /* 模試中は下のナビを隠すが、広告の枠はナビの上の位置に残る。選択肢が枠の下に隠れないように空ける */
+  :root[data-ad-banner="true"] .em-kyotsu-runner {
+    padding-bottom: var(--app-nav-h, 131px);
+  }
+  /* 図のタブを開いている間は、低い画面でも図と「拡大」ボタンが切れない高さを上側に確保する */
+  [data-mock-mobile-split] > div:first-child:has([data-fig-frame]) {
+    min-height: min(270px, 72%);
+  }
+  [data-mock-mobile-split] [data-fig-frame] {
+    min-height: 64px;
+  }
   .em-kyotsu-topbar-inner {
     padding: 5px 10px;
     gap: 6px;
@@ -1946,7 +1957,7 @@
   max-width: 1320px;
   margin: 14px auto 0;
   padding: 0 12px;
-  display: grid;
+  /* display はここで指定しない。指定すると TSX の hidden md:grid に勝ち、スマホでもPC用の2ペインが出る */
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-items: start;

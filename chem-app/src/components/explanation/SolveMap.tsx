@@ -11,7 +11,7 @@ import {
   Hexagon, HelpCircle, KeyRound, Link2, Maximize2, Scale, Search, Split, Timer, Waypoints, Wind, Zap,
 } from 'lucide-react';
 import { formatText } from '../../utils/textFormatter';
-import { guardDivision, restoreDivision, roleOf, splitTop, topicOf, type Role } from './solveMap';
+import { guardDivision, isRatio, restoreDivision, roleOf, splitTop, topicOf, type Role } from './solveMap';
 import { diagramOf, type Block } from './explainDiagram';
 import { DBlock, Veil } from './DiagramView';
 import { Figure } from '../summary/figures/registry';
@@ -56,7 +56,7 @@ function toStep(text: string, rules: string[]): Step {
   const role = roleOf(body);
   let title = '';
   const at = splitTop(body, '：', true);
-  if (at.length > 1) {
+  if (at.length > 1 && !isRatio(body, at[0]!.length - 1)) {
     const head = at[0]!.slice(0, -1).trim();
     const rest = at.slice(1).join('').trim();
     if (head && rest && head.length <= 18 && !/[。！→]/.test(head)) { title = head; body = rest; }

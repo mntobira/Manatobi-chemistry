@@ -314,7 +314,7 @@ export function ChemMockExam({
     return (
       <div className="mtb-page chapter-route em-select-page flex h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom))] min-h-0 w-full flex-col overflow-hidden notebook-paper p-3 pb-[calc(5.75rem+env(safe-area-inset-bottom))] sm:p-5 sm:pb-[calc(5.75rem+env(safe-area-inset-bottom))] relative font-handwriting">
         <header className="chapter-route-heading unit-head shrink-0">
-          <button type="button" onClick={onBack} className="unit-head-back" aria-label={`${backLabel}へ戻る`}>
+          <button type="button" onClick={onBack} className="unit-head-back" aria-label={`${backLabel.replace(/へ$/, '')}へ戻る`}>
             <ArrowLeft size={18} aria-hidden="true" />
             <span>{backLabel}</span>
           </button>

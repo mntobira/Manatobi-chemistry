@@ -1,5 +1,6 @@
 import type { ChemProblemSpec } from '../../types';
 import { kProblem, type KItem } from './kyotsuKit';
+import { PRINT_STEPS } from './printSteps';
 import { q } from './qk';
 
 /**
@@ -78,11 +79,14 @@ export function K(question: string, rule: string, options: readonly string[], wh
   // 数値の選択肢は書いた順（昇順）のまま出す
   if (what !== '数値') pairs = rotate(pairs, question);
   const hit = pairs.find(([t]) => t.startsWith('*'))![1];
-  return q(
+  const item = q(
     `${question}${ask(pairs.length, what)}`,
     pairs, full(rule), `${full(rule)}\n`,
+    // 予備。実際の解き方は printSteps.ts に設問ごとに書く（P で差し替える）
     [`使う知識を決める：${rule}`, `条件に当てはめる：${hit}`],
   );
+  // 要点は解説の先頭にあるので、正解の根拠には重ねて書かない
+  return { ...item, explanation: item.explanation.replace(`（要点：${full(rule)}）`, '') };
 }
 
 export function P(chapter: string, suffix: string, title: string, items: Item[]): ChemProblemSpec {
@@ -92,6 +96,9 @@ export function P(chapter: string, suffix: string, title: string, items: Item[])
     title: `【共通テスト形式】${title}`,
     stem: `共通テスト形式：${title}`,
     format: 'statement_judge',
-    items: items.map((it, i) => ({ ...it, label: `問${i + 1}` })),
+    items: items.map((it, i) => {
+      const steps = PRINT_STEPS[`${chapter}_${suffix}_q${i + 1}`];
+      return { ...it, ...(steps ? { steps } : {}), label: `問${i + 1}` };
+    }),
   });
 }

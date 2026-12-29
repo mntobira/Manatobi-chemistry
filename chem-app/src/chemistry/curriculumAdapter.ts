@@ -4,6 +4,7 @@ import { SQ_BODY_MARK, SQ_MARK } from '../utils/explanationFormat';
 import { CHEM_COURSES, type ChemCourseId } from './config';
 import type { ChemChapterSpec, ChemDifficultyLevel, ChemProblemSpec, ChemSubItem } from './types';
 import { derivePrintRule } from './printMethod';
+import { applyUnitChoiceOrder } from './unitChoiceOrder';
 import { convertProblemToKyotsu } from './kyotsuConvert';
 import { BASIC_MATTER_CHAPTERS } from './materials/basicMatter';
 import { BASIC_CHANGE_CHAPTERS } from './materials/basicChange';
@@ -11,6 +12,7 @@ import { THEORY_CHAPTERS } from './materials/theory';
 import { INORGANIC_CHAPTERS } from './materials/inorganic';
 import { ORGANIC_CHAPTERS } from './materials/organic';
 import { POLYMER_CHAPTERS } from './materials/polymer';
+import { isNegativeAsk } from '../components/explanation/chemExplain';
 import { labProblemsOf } from './materials/units/labAll';
 
 const FORMAT_LABELS: Record<ChemProblemSpec['format'], string> = {
@@ -62,7 +64,10 @@ function deriveStructuredSteps(sub: ChemSubItem, printRule: string): string[] {
   if (sub.steps && sub.steps.length === 1) {
     return [
       sub.steps[0]!,
-      `検算と選択肢の確定：${correctCircle}（${correctReason}）が条件をすべて満たすことを確認し、他選択肢のひっかけを消去する。`,
+      // 「誤りを含むものを選べ」型は、正解の選択肢が誤った記述になる
+      isNegativeAsk(sub.prompt ?? '')
+        ? `検算と選択肢の確定：${correctCircle}（${correctReason}）が「誤っているもの」にあたることと、ほかの記述が正しいことを確認する。`
+        : `検算と選択肢の確定：${correctCircle}（${correctReason}）が条件をすべて満たすことを確認し、他選択肢のひっかけを消去する。`,
     ];
   }
   const lines = sub.explanation
@@ -193,8 +198,10 @@ export function chemProblemToCurriculum(
   spec: ChemProblemSpec,
   fallbackLevel: ChemDifficultyLevel = 'kyotsu_standard',
 ): Problem {
-  const subs = spec.subItems.map(s => toSubQuestion(s, fallbackLevel, spec.stem));
-  const explanationBlocks = spec.subItems.map((sub, idx) => {
+  // 学習画面では正解の番号が偏らないように並び替える（対戦と印刷は元の並び）
+  const items = spec.subItems.map(applyUnitChoiceOrder);
+  const subs = items.map(s => toSubQuestion(s, fallbackLevel, spec.stem));
+  const explanationBlocks = items.map((sub, idx) => {
     const sqId = subs[idx]!.id;
     return `${SQ_MARK(sqId)}${SQ_BODY_MARK}${sub.explanation}`;
   });
@@ -227,6 +234,17 @@ export function cleanChemUnitTitle(raw: string): string {
     .replace(/^第\d+回\s*/, '')
     .replace(/（大問\d+題・計\d+問）$/, '')
     .trim();
+}
+
+/** 対戦は元の並びで出題するので、その振り返り解説には並び替え前の小問を使う */
+export function chemOriginalSubQuestion(subId: string): SubQuestion | undefined {
+  for (const chapter of ALL_CHEM_CHAPTER_SPECS) {
+    for (const problem of chapter.problems) {
+      const item = problem.subItems.find(s => s.id === subId);
+      if (item) return toSubQuestion(item, inferChapterTargetLevel(chapter), problem.stem);
+    }
+  }
+  return undefined;
 }
 
 export function chemChapterToCurriculum(spec: ChemChapterSpec): Chapter {

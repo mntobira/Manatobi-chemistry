@@ -115,6 +115,16 @@ const POINT_SUFFIX = /（要点：(?:プリントの要点：)?((?:[^（）]|（
 const RULE_SUFFIX = /（「[^」]*」は条件・数値または反応則と不整合。(?:鉄則[：:])?([\s\S]*)）\s*$/;
 const LEAD_WORD = /^(?:正しい(?:記述|対応|組合せ|組み合わせ|手順)?(?:です)?|誤り(?:を含む記述)?|答えではない|正解(?:です)?|これが答え|適当)(?:[。！!、．]\s*|(?=（))/;
 
+/**
+ * 短い理由にデータ側が足す「（「選択肢の文」は条件に合わない。解説の1文目）」を外す。
+ * 選択肢の文のくり返しになり、1文目が途中で切れていたり、正しい記述に付くこともあるため
+ * （解説の全文は「補足・解き方」で読める）
+ */
+export function stripEcho(why: string, option: string): string {
+  const at = why.lastIndexOf(`（「${option}」は条件に合わない。`);
+  return at > 0 && why.trimEnd().endsWith('）') ? why.slice(0, at) : why;
+}
+
 export interface WhyPart { head?: string; text: string }
 export interface Why {
   parts: WhyPart[];

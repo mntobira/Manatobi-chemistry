@@ -11,6 +11,7 @@ import {
   parseMockState,
   type MockProgressState,
 } from '../../chemistry/mockProgress';
+import { MOCK_CHOICE_REV } from '../../chemistry/mockChoiceOrder';
 import { isAnswered as isItemAnswered, isPickedCorrect, nextPicked } from '../../chemistry/multiSelect';
 import { safeLocalStorage } from '../../utils/safeLocalStorage';
 
@@ -73,7 +74,7 @@ export function readMock(uid: string): MockProgressState {
 
 export function writeMock(uid: string, next: MockProgressState): void {
   try {
-    safeLocalStorage()?.setItem(mockStorageKey(uid), JSON.stringify(next));
+    safeLocalStorage()?.setItem(mockStorageKey(uid), JSON.stringify({ ...next, choiceRev: MOCK_CHOICE_REV }));
   } catch {
     /* ignore quota errors */
   }

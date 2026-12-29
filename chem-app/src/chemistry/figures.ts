@@ -10,7 +10,7 @@ export const FIG_HEATING_CURVE = '/chemistry/figures/heating-curve-q.png';
 export const FIG_IONIZATION_ENERGY = '/chemistry/figures/ionization-energy-bw.png';
 
 /** 中和滴定曲線（弱酸＋強塩基 vs 強酸＋強塩基） */
-export const FIG_TITRATION_CURVE = '/chemistry/figures/titration-curve-bw.png';
+export const FIG_TITRATION_CURVE = '/chemistry/figures/titration-curve-q.png';
 
 /** ダニエル電池の模式図（白黒テスト風リデザイン試作） */
 export const FIG_DANIELL_CELL = '/chemistry/figures/daniell-cell-q.png';
@@ -49,7 +49,7 @@ export const FIG_ION_EXCHANGE_ELECTROLYSIS = '/chemistry/figures/ion-exchange-el
 export const FIG_AMINO_ELECTROPHORESIS = '/chemistry/figures/amino-electrophoresis-q.png';
 
 /** 固体の溶解度曲線と水和物再結晶のイメージ */
-export const FIG_SOLUBILITY_CURVE = '/chemistry/figures/solubility-curve-bw.png';
+export const FIG_SOLUBILITY_CURVE = '/chemistry/figures/solubility-curve-q.png';
 
 /** 鉛蓄電池の放電模式図 */
 export const FIG_LEAD_ACID_BATTERY = '/chemistry/figures/lead-acid-battery-q.png';

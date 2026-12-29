@@ -10,6 +10,7 @@
  *   items には小問ごとの ○× と、間違えたときの正解を持つ。
  */
 import { requireLocalStorage, safeParseJson, setItemOrThrow } from './safeLocalStorage';
+import { currentNumbers } from '../chemistry/unitChoiceSaved';
 export const STUDY_LOG_DAYS = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_ENTRIES = 120;
@@ -49,7 +50,14 @@ export function loadStudyLog(uid: string | null | undefined, now = Date.now()): 
     const list = safeParseJson<StudyLogEntry[]>(requireLocalStorage().getItem(keyOf(uid)), [], Array.isArray);
     return list
       .filter(e => e && typeof e.at === 'number' && now - e.at < STUDY_LOG_DAYS * DAY_MS && Array.isArray(e.items))
-      .sort((a, b) => b.at - a.at);
+      .sort((a, b) => b.at - a.at)
+      .map(e => ({
+        ...e,
+        items: e.items.map(item => {
+          const n = currentNumbers(item?.id, item?.answer);
+          return n ? { ...item, answer: n.correct } : item;
+        }),
+      }));
   } catch { return []; }
 }
 

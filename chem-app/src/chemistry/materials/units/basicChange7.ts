@@ -200,7 +200,7 @@ export const BASIC_CHANGE_UNITS_7: readonly ChemChapterSpec[] = [
         format: 'experiment_inquiry',
         stem: `25 ℃ において、pH がともに「3.0」である2種類の酸の水溶液 ア（塩酸 HCl）と イ（酢酸 CH₃COOH 水溶液）がそれぞれ 10 mL ずつある。ただし塩酸の電離度は 1.0 とし、酢酸の電離度は 1 より十分小さいものとする（log₁₀ 2 = 0.30）。`,
         imageUrl: FIG_TITRATION_CURVE,
-        imageCaption: '強酸（HCl）と弱酸（CH₃COOH）の電離・滴定挙動の違い',
+        imageCaption: '参考：0.10 mol/L の強酸（HCl）と弱酸（CH₃COOH）の滴定曲線の違い',
         subItems: [
           {
             id: 'chem_basic_change_ch22_p1_q1',

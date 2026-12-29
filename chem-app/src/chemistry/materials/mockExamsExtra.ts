@@ -12,8 +12,8 @@ import {
   FIG_PETROLEUM_FRACTIONATION,
   FIG_RATE_YIELD_SHIFT,
   FIG_REVERSE_OSMOSIS_VAPOR,
-  FIG_SOLUBILITY_CURVE,
-  FIG_TWO_STEP_TITRATION,
+  FIG_COOLING_CURVE,
+  FIG_WARDER_DOUBLE_TITRATION,
 } from '../figures';
 
 export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
@@ -679,7 +679,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             label: '問1',
             stem: '糖類・アミノ酸・核酸の性質と構造に関する記述として最も適当なものを、①〜④のうちから一つ選べ。',
             choices: [
-              '二糖類のうちマルトース・セロビオース・ラクトースは水溶液中で一部が開環してアルデヒド基を生じるため還元性を示すが、スクロースとトレハロースは両方の単糖の還元性部位（アノマー炭素の −OH）どうしが結合しているため還元性を示さない。',
+              'マルトースやラクトースは還元性を示すが、スクロースやトレハロースは還元性を示さない。',
               '図5のような中性アミノ酸の滴定曲線において、双性イオンの割合が最大になる等電点（NaOH 1.0 mol 滴下点）ではグラフの傾きが緩やかであり、最も強い緩衝作用を示す。',
               'DNA の二重らせん構造では、アデニン（A）とグアニン（G）が水素結合 2本で対をつくり、チミン（T）とシトシン（C）が水素結合 3本で対をつくっている。',
               'すべての α-アミノ酸は分子内に少なくとも1個の不斉炭素原子をもち、鏡像異性体が存在する。',
@@ -879,7 +879,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             choices: [
               '白金線につけて外炎に入れたとき、コバルトガラスを通さなくても赤紫色の炎色反応を示したものは K₂CO₃ である。',
               '乾燥した固体を試験管に入れて口を少し下げて加熱したとき、二酸化炭素と水蒸気を発生して分解したものは NaHCO₃ である。',
-              'それぞれの水溶液にフェノールフタレイン溶液を滴下したとき、NaCl 水溶液は無色のままであり、NaHCO₃ 水溶液の方が同モル濃度の Na₂CO₃ 水溶液よりも濃い赤色（強い塩基性）を示す。',
+              'フェノールフタレインを加えると、NaHCO₃ 水溶液は同濃度の Na₂CO₃ 水溶液より濃い赤色になる。',
               '希硝酸で酸性にしてから硝酸銀水溶液を加えたとき、白色沈殿を生じたものは NaCl のみである。',
             ],
             answer: 2,
@@ -904,8 +904,8 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         title: '化学変化と量的関係・二段階＆逆滴定・電池と金属置換（テーマ総合）',
         recommendedMinutes: 17,
         leadText: '二段階中和滴定・制酸剤の逆滴定・金属イオンの置換反応と燃料電池に関する次の各問いに答えよ（H = 1.0, C = 12, O = 16, Na = 23, Mg = 24, Cu = 64, Zn = 65, Ag = 108）。',
-        imageUrl: FIG_TWO_STEP_TITRATION,
-        imageCaption: '図1　混合塩基水溶液の二段階中和滴定の概念図',
+        imageUrl: FIG_WARDER_DOUBLE_TITRATION,
+        imageCaption: '図1　参考：NaOH と Na₂CO₃ の混合水溶液の滴定曲線の例',
         items: [
           {
             id: 'chem_mock_basic_06_q6',
@@ -987,7 +987,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             label: '問4',
             stem: '過マンガン酸カリウム KMnO₄ 水溶液による酸化還元滴定において、溶液を酸性にする酸として「塩酸 HCl や硝酸 HNO₃ ではなく希硫酸 H₂SO₄ を用いなければならない理由」と、「終点で無色から淡桃色（赤紫色）に変わった瞬間を見極めるとき指示薬を新たに加える必要がない理由」の組合せとして正しいものを①〜④から選べ。',
             choices: [
-              '塩酸は Cl⁻ が還元剤としてはたらき硝酸は自身が酸化剤としてはたらいて妨害するため　／　MnO₄⁻ 自身が強い赤紫色をもち還元生成物の Mn²⁺ がほぼ無色であるため',
+              '塩酸の Cl⁻ は還元剤、硝酸は酸化剤としてはたらくため　／　MnO₄⁻ は赤紫色で、Mn²⁺ はほぼ無色であるため',
               '塩酸も硝酸も弱酸であり十分な H⁺ を供給できないため　／　KMnO₄ 水溶液にあらかじめデンプンが含まれているため',
               '希硫酸のみが還元剤としてはたらいて反応を促進するため　／　生成する Mn²⁺ が濃い赤紫色を示すため',
               '塩酸を使うと AgCl の白色沈殿が生じてしまうため　／　フェノールフタレインと同様の変色を示すため',
@@ -1054,8 +1054,8 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
         title: '物質の状態（2温度連結容器・凝固点降下の氷析出・コロイド凝析）［20点］',
         recommendedMinutes: 12,
         leadText: '2温度に保たれた連結球内の気体圧力、水溶液の冷却に伴う氷の析出量、および疎水コロイドの凝析に関する次の各問いに答えよ（気体定数 R = 8.3×10³ Pa·L/(K·mol)、水の Kf = 1.85 K·kg/mol）。',
-        imageUrl: FIG_SOLUBILITY_CURVE,
-        imageCaption: '図1　温度変化に伴う溶液の状態変化と析出平衡の模式図',
+        imageUrl: FIG_COOLING_CURVE,
+        imageCaption: '図1　純水とグルコース水溶液の冷却曲線',
         items: [
           {
             id: 'chem_mock_adv_06_q1',
@@ -1148,7 +1148,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             label: '問1',
             stem: '次の化学反応の反応エンタルピー ΔH と、系の乱雑さ（エントロピー）の変化 ΔS の符号に関する記述として最も適当なものを、①〜④のうちから一つ選べ。',
             choices: [
-              'N₂O₄(気) → 2NO₂(気)（ΔH ＝ +57.2 kJ）は、吸熱反応（ΔH ＞ 0）であるが気体分子数が 1 mol から 2 mol に増えて乱雑さが増大する（ΔS ＞ 0）ため、高温にするほど右向きの解離が自発的に進みやすくなる。',
+              'N₂O₄(気) → 2NO₂(気) は吸熱反応だが乱雑さが増大するため、高温ほど右向きに進みやすい。',
               '2H₂(気) + O₂(気) → 2H₂O(液)（ΔH ＝ −572 kJ）は、気体 3 mol から液体 2 mol になるため乱雑さが増大する（ΔS ＞ 0）変化である。',
               '氷の融解 H₂O(固) → H₂O(液) は、吸熱変化（ΔH ＞ 0）かつ乱雑さが減少する変化（ΔS ＜ 0）である。',
               '黒鉛 C(黒鉛) の完全燃焼エンタルピー ΔH は正の値（ΔH ＞ 0）で表される。',
@@ -1317,7 +1317,7 @@ export const EXTRA_CHEM_MOCK_EXAMS: readonly ChemMockExamSpec[] = [
             label: '問1',
             stem: 'グリセリン 1 分子にステアリン酸 C₁₇H₃₅COOH（飽和）、オレイン酸 C₁₇H₃₃COOH（C=C 1個）、リノレン酸 C₁₇H₂₉COOH（C=C 3個）が 1 分子ずつエステル結合した油脂 Y がある。油脂 Y「0.25 mol」に触媒を用いて水素 H₂ を完全に付加させて飽和油脂（硬化油）にしたとき、消費される水素 H₂ の標準状態における体積 [L] と、得られた硬化油を加水分解（けん化後に酸処理）して生じる脂肪酸の種類数の組合せとして正しいものを①〜④から選べ。',
             choices: [
-              '消費される H₂：22.4 L　／　硬化後の脂肪酸：1 種類のみ（すべてステアリン酸）',
+              '消費される H₂：22.4 L　／　硬化後の脂肪酸：1 種類のみ',
               '消費される H₂：22.4 L　／　硬化後の脂肪酸：3 種類',
               '消費される H₂：39.2 L　／　硬化後の脂肪酸：1 種類のみ',
               '消費される H₂：16.8 L　／　硬化後の脂肪酸：2 種類',

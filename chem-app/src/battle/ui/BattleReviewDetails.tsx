@@ -5,6 +5,9 @@ import { BattleText } from './BattleText';
 
 /** Only called after a result's explanation is opened. Never loads study data during a match. */
 export async function loadReviewExplanation(question: BattleQuestion): Promise<string> {
+  const { chemOriginalSubQuestion } = await import('../../chemistry/curriculumAdapter');
+  const original = chemOriginalSubQuestion(question.subQuestionId ?? '');
+  if (original) return subQuestionExplanation(original);
   const { getChaptersOfSubject, miniTestProblemsOf } = await import('../../data/allChapters');
   const chapter = getChaptersOfSubject(question.subject).find((c: Chapter) => c.id === question.chapterId);
   if (!chapter) return '';

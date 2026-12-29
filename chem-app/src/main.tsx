@@ -6,6 +6,7 @@ import './utils/storageGuard';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
+import { migrateUnitChoiceStorage } from './chemistry/unitChoiceSaved';
 import './index.css';
 // 低スペック端末の軽量化（html[data-perf=lite] のときだけ効く）。各画面の CSS より後に読む
 import './styles/perf-lite.css';
@@ -53,6 +54,9 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
     });
   }
 }
+
+// 単元問題の並び替え前に保存した解答を、画面が読む前に移す
+migrateUnitChoiceStorage();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -249,7 +249,7 @@ export const BASIC_CHANGE_UNITS_1: readonly ChemChapterSpec[] = [
             choices: [
               'メタン CH₄',
               'アンモニア NH₃',
-              '窒素 N₂（またはエチレン C₂H₄）',
+              '窒素 N₂',
               '二酸化炭素 CO₂',
             ],
             answer: 2,

@@ -3,7 +3,7 @@
  * 文は作らない・言い換えない。区切りと接続の言葉（ため・ので・すると・→・⇒・ほど・一方 など）の位置で並べ直すだけ。
  *   原因 → 結果の流れ／左右の比較／対応表／大小の順／式／選択肢の○×
  */
-import { guardDivision, restoreDivision, splitTop, toRow } from './solveMap';
+import { guardDivision, isRatio, restoreDivision, splitTop, toRow } from './solveMap';
 
 export type DNode = { text: string; link?: string };
 export type Flow = { kind: 'flow'; head?: string; nodes: DNode[]; join?: string; /** ページ送り用に分けた1段 */ part?: boolean };
@@ -95,7 +95,7 @@ function table(text: string): Block | null {
     /^([^はを。]{0,16}[①-⑳](?:[^はを。（(]|[（(][^）)]*[）)]){1,30}?)は(?!ず)(.{1,60})$/u,
     /^([^はがをにで。]{1,14}?)は(?!ず)(.{1,34})$/u, /^([^＝=]{1,18}?)[＝=](?![＝=])(.{1,34})$/u, /^([^：]{1,14}?)：(.{1,40})$/u]) {
     const rows = clauses.map((c) => re.exec(c));
-    if (rows.every(Boolean)) return { kind: 'table', rows: rows.map((m) => [m![1]!, m![2]!] as [string, string]) };
+    if (rows.every((m) => m && !(m[0][m[1]!.length] === '：' && isRatio(m[0], m[1]!.length)))) return { kind: 'table', rows: rows.map((m) => [m![1]!, m![2]!] as [string, string]) };
   }
   const first = /^([^はがを]{1,14}?)は(.{1,10}?)で(.{1,10})$/u.exec(clauses[0]!);
   const rest = clauses.slice(1).map((c) => /^([^はがを]{1,10}?)で(.{1,10})$/u.exec(c));
@@ -120,7 +120,7 @@ export function sentenceBlock(sentence: string): Block | null {
 
   let head: string | undefined;
   const parts = splitTop(text, '：', true);
-  if (parts.length > 1) {
+  if (parts.length > 1 && !isRatio(text, parts[0]!.length - 1)) {
     const h = parts[0]!.slice(0, -1).trim();
     const body = parts.slice(1).join('').trim();
     if (h && body && h.length <= 24 && !/[→。]/.test(h)) { head = h; text = body; }

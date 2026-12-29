@@ -335,27 +335,12 @@ def _(c):
     c.save()
 
 
-@figure('two-step-titration', 'B', 0)
-def _(c):
-    c.erase(243, 122, 465, 148)
-    c.erase(532, 245, 802, 272)
-    c.line([(705.3, 243), (705.3, 274)], w=1.3, dash=(9, 5))
-    c.save()
-
-
 @figure('daniell-cell', 'B', 1, src='daniell-cell-bw-sample.png')
 def _(c):
     c.erase(55, 628, 925, 664).text(491, 646, 'ダニエル電池の装置図', 28, bold=True)
     c.erase(456, 694, 524, 732).text(491, 713, 'M', 28, bold=True)
     c.erase(298, 953, 474, 988)
     c.erase(512, 953, 702, 988)
-    c.save()
-
-
-@figure('warder-double-titration', 'B', 0)
-def _(c):
-    c.erase(466, 146, 770, 175)
-    c.erase(190, 276, 410, 338)
     c.save()
 
 
@@ -1070,6 +1055,140 @@ def _(c):
         c.text((x0 + x1) / 2, 293, above, 21, bold=True).text((x0 + x1) / 2, 350, below, 21)
     for cx, label in ((135, '錠剤をすりつぶした粉末'), (500, '反応後の溶液'), (865, '終点を調べる')):
         c.text(cx, 445, label, 22, bold=True)
+    c.save()
+
+
+# ── 計算で描くグラフ ──
+
+def _ph(charge):
+    """電荷のつり合い charge(h) = 正電荷 − 負電荷 が 0 になる pH（二分法）。"""
+    lo, hi = -1.0, 15.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if charge(10 ** -mid) > 0:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def _volumes(vmax, eqs):
+    near = [e + s * 10 ** (-k / 4) for e in eqs for k in range(0, 17) for s in (-1, 1)]
+    return sorted(set([vmax * i / 300 for i in range(301)] + list(eqs) + [v for v in near if 0 <= v <= vmax]))
+
+
+def _ph_frame(c, title, vmax, width=620):
+    """pH の座標（0〜14）と指示薬の変色域。(体積→x, pH→y) を返す。"""
+    X0, Y1 = 95, 478
+    px = lambda v: X0 + v * width / vmax
+    py = lambda ph: Y1 - ph * 28.6
+    for lo, hi in ((8.0, 9.8), (3.1, 4.4)):
+        c.erase(X0, py(hi), px(vmax), py(lo), fill=222)
+    c.text(500, 30, title, 24, bold=True, maxw=940)
+    c.axes(X0, 58, px(vmax) + 20, Y1)
+    for ph in range(0, 15, 2):
+        c.line([(X0 - 7, py(ph)), (X0, py(ph))], w=2)
+        c.text(X0 - 14, py(ph), str(ph), 20, anchor='r')
+    c.text(40, 270, 'pH', 24, bold=True)
+    c.text(750, py(9.3), 'フェノールフタレイン', 20, anchor='l')
+    c.text(750, py(8.4), 'の変色域 8.0〜9.8', 20, anchor='l')
+    c.text(750, py(4.2), 'メチルオレンジの', 20, anchor='l')
+    c.text(750, py(3.3), '変色域 3.1〜4.4', 20, anchor='l')
+    return px, py
+
+
+@figure('titration-curve', 'N')
+def _(c):
+    px, py = _ph_frame(c, '0.10 mol/L の酸 10 mL に 0.10 mol/L NaOH 水溶液を滴下した滴定曲線', 20)
+    for v in (0, 5, 10, 15, 20):
+        c.line([(px(v), 478), (px(v), 485)], w=2)
+        c.text(px(v), 502, str(v), 20)
+    c.text(405, 534, 'NaOH 水溶液の滴下量 [mL]', 23, bold=True)
+
+    def curve(ka):
+        pts = []
+        for v in _volumes(20, [10]):
+            acid, na = 1.0 / (10 + v), 0.1 * v / (10 + v)
+            anion = (lambda h: acid) if ka is None else (lambda h: acid * ka / (ka + h))
+            pts.append((px(v), py(_ph(lambda h: h + na - 1e-14 / h - anion(h)))))
+        return pts
+
+    c.line(curve(None), w=3.5, dash=(12, 8))
+    c.line(curve(1.8e-5), w=4.5)
+    c.text(px(4.6), py(6.1), '曲線X（CH₃COOH）', 23, bold=True)
+    c.text(px(5.4), py(0.65), '曲線Y（HCl）', 23, bold=True)
+    c.save()
+
+
+def _carbonate_curve(c, title, vmax, naoh, eqs):
+    """Na₂CO₃ 0.10 mol/L と NaOH naoh mol/L の混合液 10 mL を 0.10 mol/L 塩酸で滴定する。"""
+    px, py = _ph_frame(c, title, vmax)
+    for v, name, point in zip(eqs, ('V₁', 'V₂'), ('（第1中和点）', '（第2中和点）')):
+        c.line([(px(v), 70), (px(v), 478)], w=1.6, dash=(9, 7))
+        c.text(px(v), 500, name, 22, bold=True).text(px(v), 524, point, 19)
+    c.text(405, 550, '塩酸 HCl の滴下量 [mL]', 21, bold=True)
+    k1, k2 = 4.3e-7, 5.6e-11
+    pts = []
+    for v in _volumes(vmax, eqs):
+        total, na, cl = 1.0 / (10 + v), (2.0 + 10 * naoh) / (10 + v), 0.1 * v / (10 + v)
+
+        def charge(h):
+            d = h * h + k1 * h + k1 * k2
+            return h + na - 1e-14 / h - cl - total * (k1 * h + 2 * k1 * k2) / d
+
+        pts.append((px(v), py(_ph(charge))))
+    c.line(pts, w=4.5)
+    c.save()
+
+
+@figure('two-step-titration', 'N')
+def _(c):
+    _carbonate_curve(c, 'Na₂CO₃ 水溶液に塩酸 HCl を滴下した二段階滴定曲線', 30, 0.0, [10, 20])
+
+
+@figure('warder-double-titration', 'N')
+def _(c):
+    _carbonate_curve(c, 'NaOH と Na₂CO₃ の混合水溶液に塩酸 HCl を滴下した滴定曲線', 40, 0.1, [20, 30])
+
+
+def _spline(points, step=1.0):
+    """測定値を通るなめらかな曲線（Catmull-Rom）。"""
+    P = [points[0]] + points + [points[-1]]
+    out = []
+    for p0, p1, p2, p3 in zip(P, P[1:], P[2:], P[3:]):
+        for i in range(int((p2[0] - p1[0]) / step)):
+            t = i * step / (p2[0] - p1[0])
+            y = 0.5 * (2 * p1[1] + (p2[1] - p0[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t ** 2
+                       + (3 * p1[1] - p0[1] - 3 * p2[1] + p3[1]) * t ** 3)
+            out.append((p1[0] + i * step, y))
+    return out + [points[-1]]
+
+
+@figure('solubility-curve', 'N')
+def _(c):
+    px = lambda t: 115 + t * 9.0
+    py = lambda g: 478 - g * 2.25
+    for g in range(20, 181, 20):
+        c.line([(px(0), py(g)), (px(80), py(g))], w=1, fill=190)
+    for t in range(10, 81, 10):
+        c.line([(px(t), py(0)), (px(t), py(180))], w=1, fill=190)
+    c.text(500, 30, '固体の溶解度曲線（水 100 g に溶ける無水物の最大質量）', 24, bold=True)
+    c.axes(px(0), 58, px(80) + 25, py(0))
+    for g in range(0, 181, 20):
+        c.text(px(0) - 12, py(g), str(g), 20, anchor='r')
+    for t in range(0, 81, 10):
+        c.text(px(t), 502, str(t), 20)
+    c.text(px(40), 536, '温度 [℃]', 23, bold=True)
+    c.vtext(48, 270, '溶解度 [g／水 100 g]', 23, bold=True)
+    data = (
+        ('KNO₃', None, [13.3, 22.0, 31.6, 45.6, 63.9, 85.2, 109, 138, 169]),
+        ('CuSO₄', (12, 8), [14.0, 17.0, 20.2, 24.1, 28.7, 33.9, 39.9, 47.2, 56.0]),
+        ('NaCl', (3, 6), [35.7, 35.7, 35.8, 36.1, 36.3, 36.7, 37.1, 37.5, 38.0]),
+    )
+    for name, dash, values in data:
+        pts = _spline([(10 * i, g) for i, g in enumerate(values)])
+        c.line([(px(t), py(g)) for t, g in pts], w=4, dash=dash)
+        c.text(px(80) + 14, py(values[-1]), name, 23, anchor='l', bold=True)
     c.save()
 
 

@@ -99,7 +99,11 @@ export function ChemFitFigure({
   const wrapRef = useRef<HTMLDivElement>(null);
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
   const [box, setBox] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
-  const [pts, setPts] = useState<StampPoint[]>([]);
+  // ◀▶の切り替えでは同じ部品が使い回されるので、○×の印は図（src）ごとに持つ
+  const [marks, setMarks] = useState<Record<string, StampPoint[]>>({});
+  const pts = marks[src] ?? [];
+  const setPts = (next: (prev: StampPoint[]) => StampPoint[]) =>
+    setMarks(all => ({ ...all, [src]: next(all[src] ?? []) }));
   const [zoomed, setZoomed] = useState(false);
   const [zoomScale, setZoomScale] = useState(1);
   // 読み込みに失敗したら、URL を変えて取り直す（古いキャッシュを避ける）。2回失敗したら押して再読み込み
@@ -203,7 +207,7 @@ export function ChemFitFigure({
           {pts.length > 0 && (
             <button
               type="button"
-              onClick={() => setPts([])}
+              onClick={() => setPts(() => [])}
               className="min-h-[36px] rounded-lg border border-slate-300 bg-white/95 px-2 text-[11px] font-extrabold text-slate-600 shadow-xs"
             >
               印クリア
@@ -484,11 +488,14 @@ export function ChemMaterialDeck({
     };
   }, [activeSubPrompt, hasTable, hasFigs, hasDialogue, slideFigures]);
 
-  // 問題が切り替わったら先頭タブ（「問題・条件」）へ戻す
+  // 問題が切り替わったら先頭タブ（「問題・条件」）へ戻す。
+  // 中身で比べる。模試は残り時間の更新で毎秒 figures を作り直すため、
+  // 配列そのもので比べると図・表のタブが1秒で閉じてしまう。
+  const materialKey = JSON.stringify([leadText, imageUrl, figures?.map(f => f.url), dataTable]);
   useEffect(() => {
     setActiveTab(firstTab());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [leadText, imageUrl, figures, dataTable]);
+  }, [materialKey]);
 
   // 資料が「問題文のみ（図も表も会話も無し）」のときは、本文だけを大きく見せる
   if (tabCount <= 1) {

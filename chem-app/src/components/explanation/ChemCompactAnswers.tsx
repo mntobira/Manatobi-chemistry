@@ -9,6 +9,7 @@ import { ExplanationBody } from '../ExplanationBody';
 import { OptionBody } from '../ChemText';
 import { breakSlashes } from '../chemOptionLayout';
 import { ChemEvidenceScript } from '../ChemAudioPlayer';
+import { stripEcho } from './chemExplain';
 import { isAttempted, pictureCellOf } from './helpers';
 import type { AudioTrack, Problem, SubQuestion } from '../../types/curriculum';
 
@@ -95,7 +96,8 @@ export function ChemCompactAnswers({
                           </span>
                         )}
                         {(() => {
-                          const dWhy = sq.distractors?.find((d) => d.no === oi + 1)?.why;
+                          const raw = sq.distractors?.find((d) => d.no === oi + 1)?.why;
+                          const dWhy = raw && question.isChemistryProblem ? stripEcho(raw, body ?? '') : raw;
                           if (!dWhy) return null;
                           return (
                             <span
