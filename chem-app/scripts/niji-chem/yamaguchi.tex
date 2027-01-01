@@ -1,0 +1,432 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{山口大学}
+\renewcommand{\daimonsu}{5}
+\renewcommand{\chuijikan}{解答時間は\nijijikan 分です（募集要項の理科1科目の時間）。配点は大問1題につき20点，合計\nijimanten 点です（過去の問題冊子の配点にならいました）。}
+% 本番は大問5題・各20点。句読点は「，。」、「答えなさい」、空欄ア・イ…、字数指定の説明、解答用紙は大問ごとに1枚
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{(#1)}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\saiten}[1]{\par\vspace{2mm}\noindent\hfill\ranu[9mm]{\shortstack{採点欄\\大問#1}}{46mm}{／20}\par}
+% 六員環の糖（ハース式）。#1=1位の上、#2=1位の下
+\newcommand{\haworth}[2]{%
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,font=\footnotesize\sffamily,line width=0.5pt]
+  \coordinate (c1) at (2.1,0); \coordinate (c2) at (1.25,-0.75); \coordinate (c3) at (-0.25,-0.75);
+  \coordinate (c4) at (-1.1,0); \coordinate (c5) at (-0.25,0.75); \coordinate (o) at (1.25,0.75);
+  \draw (c4)--(c5)--(o)--(c1);
+  \draw[line width=2pt] (c1)--(c2)--(c3)--(c4);
+  \node[fill=white,inner sep=1pt] at (o) {O};
+  \draw (c1)--++(0,0.42) node[above,inner sep=1pt]{#1}; \draw (c1)--++(0,-0.42) node[below,inner sep=1pt]{#2};
+  \draw (c2)--++(0,0.42) node[above,inner sep=1pt]{H}; \draw (c2)--++(0,-0.42) node[below,inner sep=1pt]{OH};
+  \draw (c3)--++(0,0.42) node[above,inner sep=1pt]{OH}; \draw (c3)--++(0,-0.42) node[below,inner sep=1pt]{H};
+  \draw (c4)--++(0,0.42) node[above,inner sep=1pt]{H}; \draw (c4)--++(0,-0.42) node[below,inner sep=1pt]{OH};
+  \draw (c5)--++(0,0.42) node[above,inner sep=1pt]{\ce{CH2OH}}; \draw (c5)--++(0,-0.42) node[below,inner sep=1pt]{H};
+\end{tikzpicture}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+4mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{90}{100}
+
+%================ 問題
+\mondaistart
+\noindent 必要であれば，次の値を用いなさい。字数の指定がある問いでは，句読点や記号も1字に数えなさい。\par
+\begin{suuchi}
+原子量：H = 1.0，C = 12.0，N = 14.0，O = 16.0，Na = 23.0，Al = 27.0，S = 32.0，\\
+\phantom{原子量：}Cl = 35.5，Cu = 63.5，Ag = 108，Pb = 207
+
+ファラデー定数：$F=9.65\times10^{4}$ C/mol
+
+0℃，$1.013\times10^{5}$ Paにおける気体のモル体積：22.4 L/mol
+\end{suuchi}
+
+\daimon{1}{次の文章AとBを読んで，後の問いに答えなさい。（配点20）}
+\begin{honbun}
+\noindent\hspace{-1.2em}{\sffamily A}\hspace{0.6em}鉛蓄電池は，負極に\kuran{ア}，正極に\kuran{イ}，電解液に希硫酸を用いた電池である。放電と逆向きに電流を流すと起電力を回復できる。このように充電できる電池を\kuran{ウ}電池という。放電するときの全体の反応は，次の式で表される。
+\[\ce{Pb + PbO2 + 2H2SO4 -> 2PbSO4 + 2H2O}\]
+\end{honbun}
+\begin{toi}
+\item 文中の\kuran{ア}～\kuran{ウ}に適切な語句または化学式を答えなさい。
+\item 放電するとき，負極と正極で起こる変化を，それぞれ電子\ce{e-}を含むイオン反応式で書きなさい。
+\item 質量パーセント濃度35.0\,\%の希硫酸500 gを用いた鉛蓄電池を放電させたところ，0.40 molの電子が流れた。次の(1)，(2)に有効数字2桁で答えなさい。(2)は計算過程も示しなさい。
+  \begin{sho}
+  \item 負極の質量は何g増加したか。
+  \item 放電後の希硫酸の質量パーセント濃度は何\%か。
+  \end{sho}
+\item 鉛蓄電池を充電するとき，鉛蓄電池の負極は，外部の直流電源の正極と負極のどちらにつなぐか。理由とともに40字以内で答えなさい。
+\end{toi}
+\clearpage
+\begin{honbun}
+\noindent\hspace{-1.2em}{\sffamily B}\hspace{0.6em}図1のように，硫酸銅(II)水溶液を入れた電解槽Iと，硝酸銀水溶液を入れた電解槽IIを直列につないだ。電極には，すべて白金を用いた。2.00 Aの一定の電流を1930秒間流して電気分解を行った。
+\end{honbun}
+\zu{\begin{tikzpicture}[font=\small,line width=0.6pt]
+  % 電解槽
+  \foreach \x/\lab/\sol in {0/電解槽I/{\ce{CuSO4}水溶液}, 5.4/電解槽II/{\ce{AgNO3}水溶液}} {
+    \draw (\x,0) -- (\x,1.8) (\x,0) -- (\x+3.6,0) (\x+3.6,0) -- (\x+3.6,1.8);
+    \draw[densely dashed] (\x,1.3) -- (\x+3.6,1.3);
+    \draw[line width=2pt] (\x+0.45,0.3) -- (\x+0.45,2.1);
+    \draw[line width=2pt] (\x+3.15,0.3) -- (\x+3.15,2.1);
+    \node at (\x+1.8,0.55) {\sol};
+    \node[below] at (\x+1.8,0) {\lab};
+  }
+  % 配線と電源
+  \draw (0.45,2.1) -- (0.45,3.1) -- (4.38,3.1);
+  \draw (4.38,2.75) -- (4.38,3.45);
+  \draw[line width=2pt] (4.62,2.9) -- (4.62,3.3);
+  \draw (4.62,3.1) -- (8.55,3.1) -- (8.55,2.1);
+  \draw (3.15,2.1) -- (3.15,2.5) -- (5.85,2.5) -- (5.85,2.1);
+  \node[above] at (4.15,3.35) {$+$}; \node[above] at (4.85,3.35) {$-$};
+  \node[above] at (2.4,3.1) {直流電源};
+\end{tikzpicture}\\[1mm] 図1}
+\begin{toi}[resume]
+\item 電解槽Iの陽極で起こる変化を，電子\ce{e-}を含むイオン反応式で書きなさい。
+\item 電解槽Iの陰極に析出した銅の質量は何gか。有効数字2桁で答えなさい。
+\item 電解槽IIの陽極で発生した気体の名称と，その体積（0℃，$1.013\times10^{5}$ Pa）は何Lか。体積は有効数字2桁で答えなさい。
+\end{toi}
+
+\daimon{2}{次の文章AとBを読んで，後の問いに答えなさい。（配点20）}
+\begin{honbun}
+\noindent\hspace{-1.2em}{\sffamily A}\hspace{0.6em}化学反応や物質の溶解にともなう熱の出入りは，定圧ではエンタルピー変化$\Delta H$で表される。次の実験を，発泡ポリスチレン製の容器を用いて行った。ただし，水溶液の比熱はすべて4.2 J/(g$\cdot$K)とし，容器の熱容量は無視できるものとする。
+
+{\sffamily 実験1}\quad 20.0℃の水96.0 gに，水酸化ナトリウムの固体4.0 gを加えてすばやく溶かし，温度を測定すると図1のようになった。
+
+{\sffamily 実験2}\quad 水のかわりに，20.0℃の塩酸96.0 gを用いて実験1と同じ操作をした。塩酸中の塩化水素の物質量は，加えた水酸化ナトリウムより多かった。実験1と同じようにグラフから求めた温度は，44.0℃であった。
+\end{honbun}
+\zu{\begin{tikzpicture}[x=1.25cm,y=0.34cm,font=\small,line width=0.6pt]
+  \draw[->] (0,18) -- (6.5,18) node[right]{時間〔分〕};
+  \draw[->] (0,18) -- (0,33) node[above]{温度〔℃〕};
+  \foreach \t in {1,2,3,4,5,6} {\draw (\t,18) -- (\t,18.25); \node[below] at (\t,18) {\t};}
+  \node[left] at (0,20) {20.0};
+  \node[left] at (0,30.6) {$T_{\rm A}=30.6$};
+  \node[left] at (0,29.0) {$T_{\rm B}=29.4$};
+  \draw[line width=1pt] (0,20) -- (1,20);
+  \draw[line width=1pt] plot[smooth] coordinates {(1,20) (1.25,25.2) (1.55,27.9) (1.9,29.1) (2.2,29.4) (2.55,29.35) (3,29.0)};
+  \draw[line width=1pt] (3,29.0) -- (6,26.6);
+  \draw[densely dashed] (1,30.6) -- (3,29.0);
+  \draw[densely dotted] (0,30.6) -- (1,30.6) -- (1,20);
+  \draw[densely dotted] (0,29.4) -- (2.2,29.4);
+  \fill (1,30.6) circle(1.6pt); \fill (2.2,29.4) circle(1.6pt);
+\end{tikzpicture}\\[1mm] 図1\quad 実験1の温度変化（時間1分で固体を加えた）}
+\begin{toi}
+\item 実験1で発生した熱量を求めるには，図1の$T_{\rm A}$と$T_{\rm B}$のどちらの温度を用いるのが適切か。記号で答え，その理由を40字以内で説明しなさい。
+\item 水酸化ナトリウム（固体）の水への溶解エンタルピーは何kJ/molか。有効数字2桁で，符号をつけて答えなさい。計算過程も示しなさい。
+\item 塩酸と水酸化ナトリウム水溶液の中和エンタルピーは何kJ/molか。実験1と実験2の結果から，ヘスの法則を用いて有効数字2桁で求めなさい。計算過程も示しなさい。
+\item 強酸と強塩基の薄い水溶液どうしの中和エンタルピーは，酸や塩基の種類によらず，ほぼ同じ値になる。その理由を40字以内で説明しなさい。
+\end{toi}
+\clearpage
+\begin{honbun}
+\noindent\hspace{-1.2em}{\sffamily B}\hspace{0.6em}物質1 molがその成分元素の単体からできるときのエンタルピー変化を，生成エンタルピーという。プロパン\ce{C3H8}（気），二酸化炭素（気），水（液）の生成エンタルピーは，それぞれ$-105$ kJ/mol，$-394$ kJ/mol，$-286$ kJ/molである。
+\end{honbun}
+\begin{toi}[resume]
+\item プロパンの燃焼エンタルピーは何kJ/molか。整数で，符号をつけて答えなさい。
+\item メタンとプロパンの混合気体11.2 L（0℃，$1.013\times10^{5}$ Pa）を完全燃焼させたところ，712 kJの熱が発生した。メタンの燃焼エンタルピーを$-891$ kJ/molとするとき，混合気体中のメタンの体積百分率は何\%か。有効数字2桁で答えなさい。計算過程も示しなさい。
+\end{toi}
+
+\daimon{3}{次の文章AとBを読んで，後の問いに答えなさい。（配点20）}
+\begin{honbun}
+\noindent\hspace{-1.2em}{\sffamily A}\hspace{0.6em}炭酸ナトリウムは，ガラスの原料などに用いられ，工業的にはアンモニアソーダ法（ソルベー法）でつくられる。まず，塩化ナトリウムの飽和水溶液に\kuran{ア}を十分に吸収させた後，二酸化炭素を通じると，\ks{a}{比較的水に溶けにくい\kuran{イ}が沈殿する}。\kuran{イ}を取り出して加熱すると，炭酸ナトリウムが得られる。二酸化炭素の一部は，\kuran{ウ}を熱分解して得る。このとき同時に生じる酸化カルシウムは，水と反応させた後，アンモニアの回収に用いる。
+\end{honbun}
+\begin{toi}
+\item 文中の\kuran{ア}～\kuran{ウ}に適切な物質名を答えなさい。
+\item 下線部(a)の変化を化学反応式で書きなさい。
+\item 塩化ナトリウムの飽和水溶液には，二酸化炭素よりも先に\kuran{ア}を吸収させる。その理由を40字以内で説明しなさい。
+\item この製法の全体の反応を，1つの化学反応式で書きなさい。
+\item この製法で炭酸ナトリウム53 kgを得るには，塩化ナトリウムは少なくとも何kg必要か。有効数字2桁で答えなさい。
+\end{toi}
+\clearpage
+\begin{honbun}
+\noindent\hspace{-1.2em}{\sffamily B}\hspace{0.6em}アルミニウムの原料鉱石はボーキサイトである。\ks{b}{ボーキサイトを濃い水酸化ナトリウム水溶液に溶かし}，不純物を除いてから，純粋な酸化アルミニウム（アルミナ）を得る。次に，\ks{c}{アルミナを氷晶石とともに融解し，炭素を電極として電気分解する}と，陰極にアルミニウムが得られる。
+\end{honbun}
+\begin{toi}[resume]
+\item 下線部(b)で，酸化アルミニウムが水酸化ナトリウム水溶液に溶ける変化を化学反応式で書きなさい。
+\item 下線部(c)で，氷晶石を加える理由を30字以内で説明しなさい。また，陰極で起こる変化を，電子\ce{e-}を含むイオン反応式で書きなさい。
+\item 下線部(c)の方法でアルミニウム5.4 kgを得るのに必要な電気量は何Cか。有効数字2桁で答えなさい。
+\end{toi}
+
+\daimon{4}{次の文章を読んで，後の問いに答えなさい。なお，構造式は下の例にならって書きなさい。（配点20）}
+\zu{（構造式の書き方の例）\quad\vc{\chemfig{CH_3-CH_2-C(=[2]O)-OH}}}
+\begin{honbun}
+エステルA，B，Cは互いに構造異性体であり，分子量はいずれも102である。
+
+\ks{a}{A 51.0 mgを完全燃焼させたところ，二酸化炭素110 mgと水45.0 mgが生じた}。
+
+A，B，Cをそれぞれ\ks{b}{水酸化ナトリウム水溶液と加熱して加水分解し}，反応液を酸性にすると，Aからはカルボン酸DとアルコールEが，Bからはカルボン酸FとアルコールGが，Cからはカルボン酸HとアルコールIが得られた。
+
+Dは銀鏡反応を示した。Eには不斉炭素原子があった。E，G，Iは，いずれもヨウ素と水酸化ナトリウム水溶液を加えて温めると，\ks{c}{黄色の沈殿}を生じた。Gを酸化するとケトンが得られた。Iは第一級アルコールであった。
+\end{honbun}
+\begin{toi}
+\item 下線部(a)の結果と分子量から，Aの組成式と分子式を求めなさい。計算過程も示しなさい。
+\item 下線部(b)のように，塩基を用いたエステルの加水分解を特に何というか。
+\item Dの名称と構造式を答えなさい。
+\item Eの構造式を書き，不斉炭素原子に＊印をつけなさい。
+\item Eに濃硫酸を加えて加熱し，分子内で脱水すると，数種類のアルケンが生じる。考えられるアルケンの構造式をすべて書きなさい。シス-トランス異性体は区別すること。
+\item エステルBとCの構造式を，それぞれ書きなさい。
+\item 下線部(c)の黄色の沈殿の化学式を書きなさい。
+\item Aと同じ分子式をもつエステルのうち，加水分解するとメタノールを生じるものの構造式をすべて書きなさい。
+\end{toi}
+
+\daimon{5}{次の文章を読んで，後の問いに答えなさい。（配点20）}
+\begin{honbun}
+グルコース\ce{C6H12O6}は，水溶液中では，$\alpha$-グルコース，鎖状構造の分子，$\beta$-グルコースが平衡状態にある。鎖状構造の分子は\kuran{ア}基をもつので，グルコースの水溶液は還元性を示す。
+
+$\alpha$-グルコースの1位のヒドロキシ基と，別のグルコースの4位のヒドロキシ基の間で脱水縮合してできる二糖が\kuran{イ}である。一方，\ks{a}{スクロースは還元性を示さない}。スクロースを加水分解して得られる，グルコースとフルクトースの等量混合物を\kuran{ウ}という。
+
+デンプンは多数の$\alpha$-グルコースが縮合重合した高分子で，直鎖状の\kuran{エ}と，枝分かれをもつ\kuran{オ}からなる。\ks{b}{デンプンの水溶液にヨウ素ヨウ化カリウム水溶液を加えると，青～赤紫色を示す}。セルロースは，多数の$\beta$-グルコースが縮合重合した高分子である。
+\end{honbun}
+\begin{toi}
+\item 文中の\kuran{ア}～\kuran{オ}に適切な語句を答えなさい。
+\item 図1は$\alpha$-グルコースの構造式である。これにならって，$\beta$-グルコースの構造式を書きなさい。
+  \zu{\haworth{H}{OH}\\[1mm] 図1\quad $\alpha$-グルコース}
+\item 下線部(a)の理由を50字以内で説明しなさい。
+\end{toi}
+\clearpage
+\begin{toi}[resume]
+\item 下線部(b)の呈色が起こる理由を，デンプンの分子の形に着目して40字以内で説明しなさい。
+\item デンプン\ce{(C6H10O5)_{$n$}} 16.2 gを完全に加水分解してグルコースとし，これをすべてアルコール発酵させた。次の(1)，(2)に有効数字2桁で答えなさい。
+  \[\ce{C6H12O6 -> 2C2H5OH + 2CO2}\]
+  \begin{sho}
+  \item 生じるエタノールの質量は何gか。
+  \item 生じる二酸化炭素の体積（0℃，$1.013\times10^{5}$ Pa）は何Lか。
+  \end{sho}
+\item 次の(ア)～(オ)のうち，水溶液が還元性を示すものをすべて選び，記号で答えなさい。
+  \par\vspace{1mm}(ア) グルコース\quad(イ) フルクトース\quad(ウ) マルトース\quad(エ) スクロース\quad(オ) トレハロース
+\item セルロース16.2 gに無水酢酸を作用させて，すべてのヒドロキシ基をアセチル化した。得られるトリアセチルセルロースは何gか。有効数字2桁で答えなさい。
+\end{toi}
+
+%================ 解答用紙
+\yoshistart{100}
+\setlength{\rantakasa}{12mm}
+\ranmidashi{\fbox{1}}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran[16mm]{問2 負極}{\linewidth}}
+\ranrow{\ran[16mm]{正極}{\linewidth}}
+\ranrow{\ranu{問3(1)}{\linewidth}{g}}
+\ranrow{\ranu[34mm]{\shortstack{(2)\\計算過程}}{\linewidth}{\%}}
+\masuran{問4}{40}
+\ranrow{\ran[16mm]{問5}{\linewidth}}
+\ranrow{\ranu{問6}{\linewidth}{g}}
+\ranrow{\ran{問7 名称}{.5\linewidth}\ranu{体積}{.5\linewidth}{L}}
+\saiten{1}
+
+\clearpage
+\ranmidashi{\fbox{2}}
+\ranrow{\ran{問1 記号}{\linewidth}}
+\masuran{理由}{40}
+\ranrow{\ranu[40mm]{\shortstack{問2\\計算過程}}{\linewidth}{kJ/mol}}
+\ranrow{\ranu[40mm]{\shortstack{問3\\計算過程}}{\linewidth}{kJ/mol}}
+\masuran{問4}{40}
+\ranrow{\ranu{問5}{\linewidth}{kJ/mol}}
+\ranrow{\ranu[45mm]{\shortstack{問6\\計算過程}}{\linewidth}{\%}}
+\saiten{2}
+
+\clearpage
+\ranmidashi{\fbox{3}}
+\ranrow{\ran{問1 ア}{.3\linewidth}\ran{イ}{.4\linewidth}\ran{ウ}{.3\linewidth}}
+\ranrow{\ran[17mm]{問2}{\linewidth}}
+\masuran{問3}{40}
+\ranrow{\ran[17mm]{問4}{\linewidth}}
+\ranrow{\ranu[24mm]{問5}{\linewidth}{kg}}
+\ranrow{\ran[17mm]{問6}{\linewidth}}
+\masuran{問7 理由}{30}
+\ranrow{\ran[17mm]{陰極}{\linewidth}}
+\ranrow{\ranu[24mm]{問8}{\linewidth}{C}}
+\saiten{3}
+
+\clearpage
+\ranmidashi{\fbox{4}}
+\ranrow{\ran[30mm]{\shortstack{問1\\計算過程}}{\linewidth}}
+\ranrow{\ran{組成式}{.5\linewidth}\ran{分子式}{.5\linewidth}}
+\ranrow{\ran{問2}{.5\linewidth}\ran{問7}{.5\linewidth}}
+\ranrow{\ran[22mm]{問3 名称}{.4\linewidth}\ran[22mm]{構造式}{.6\linewidth}}
+\ranrow{\ran[22mm]{問4}{\linewidth}}
+\ranrow{\ran[34mm]{問5}{\linewidth}}
+\ranrow{\ran[28mm]{問6 B}{.5\linewidth}\ran[28mm]{C}{.5\linewidth}}
+\ranrow{\ran[29mm]{問8}{\linewidth}}
+\saiten{4}
+
+\clearpage
+\ranmidashi{\fbox{5}}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{エ}{.5\linewidth}\ran{オ}{.5\linewidth}}
+\ranrow{\ran[42mm]{問2}{\linewidth}}
+\masuran{問3}{50}
+\masuran{問4}{40}
+\ranrow{\ranu{問5(1)}{.5\linewidth}{g}\ranu{(2)}{.5\linewidth}{L}}
+\ranrow{\ran{問6}{.5\linewidth}\ranu{問7}{.5\linewidth}{g}}
+\saiten{5}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{鉛蓄電池と電気分解}
+\begin{kotae}{大問1　解答（20点）}
+\kl{問1}{ア：鉛 \ce{Pb}　イ：酸化鉛(IV) \ce{PbO2}　ウ：二次（蓄）（各1点）}
+\kl{問2}{負極：\ce{Pb + SO4^2- -> PbSO4 + 2e-}（2点）}
+\kl{}{正極：\ce{PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O}（2点）}
+\kl{問3}{(1) 19 g（2点）　(2) 29\,\%（3点）}
+\kl{問4}{負極。放電と逆向きの反応を起こすために，電子を送り込む必要があるから。（2点）}
+\kl{問5}{\ce{2H2O -> O2 + 4H+ + 4e-}（2点）}
+\kl{問6}{1.3 g（2点）}
+\kl{問7}{酸素，0.22 L（完答2点）}
+\end{kotae}
+\kq{3}電子2 molが流れると，負極は\ce{Pb}が\ce{PbSO4}になって96 g増えます。0.40 molでは$96\times0.20=19.2\fallingdotseq19$ gです。\par
+また，電子2 molで\ce{H2SO4}が2 mol減り，\ce{H2O}が2 mol増えます。0.40 molでは，\ce{H2SO4}が39.2 g減り，水が7.2 g増えます。
+\[\frac{500\times0.350-39.2}{500-39.2+7.2}\times100=\frac{135.8}{468}\times100\fallingdotseq29\,\%\]
+
+\kq{6}流れた電子は$\dfrac{2.00\times1930}{9.65\times10^{4}}=0.0400$ molです。銅は\ce{Cu^2+ + 2e- -> Cu}より0.0200 molで，$0.0200\times63.5=1.27\fallingdotseq1.3$ gです。
+
+\kq{7}直列なので，電解槽IIにも0.0400 molの電子が流れます。\ce{O2}は$0.0400\div4=0.0100$ molで，0.224 Lです。
+\point{直列の電解槽では，どの電極にも同じ物質量の電子が流れます。まず電子の物質量を出します。}
+
+\clearpage
+\kaisetsudai{2}{反応と熱}
+\begin{kotae}{大問2　解答（20点）}
+\kl{問1}{$T_{\rm A}$（1点）}
+\kl{}{熱が外へ逃げなかった場合の最高温度を，直線を延長して推定できるから。（2点）}
+\kl{問2}{$-45$ kJ/mol（4点）}
+\kl{問3}{$-56$ kJ/mol（4点）}
+\kl{問4}{どの組合せでも，\ce{H+}と\ce{OH-}から水ができる反応が起こるだけだから。（2点）}
+\kl{問5}{$-2221$ kJ/mol（3点）}
+\kl{問6}{60\,\%（4点）}
+\end{kotae}
+\kq{2}水溶液は$96.0+4.0=100$ g，温度上昇は$30.6-20.0=10.6$ Kです。発熱量は$100\times4.2\times10.6=4.45\times10^{3}$ Jです。\ce{NaOH}は0.100 molなので，1 molあたり44.5 kJの発熱で，$\Delta H_{1}\fallingdotseq-45$ kJ/molです。
+
+\kq{3}実験2の発熱量は$100\times4.2\times24.0=1.01\times10^{4}$ Jで，$\Delta H_{2}=-100.8$ kJ/molです。実験2の変化は，「固体の溶解」と「中和」を合わせたものです。
+\[\Delta H_{\text{中和}}=\Delta H_{2}-\Delta H_{1}=-100.8-(-44.5)\fallingdotseq-56\ \text{kJ/mol}\]
+途中の値は丸めずに計算し，最後に有効数字2桁にします。
+
+\kq{5}$\Delta H=(\text{生成物の生成エンタルピーの和})-(\text{反応物の和})$より，
+\[\Delta H=3\times(-394)+4\times(-286)-(-105)=-2221\ \text{kJ/mol}\]
+
+\kq{6}混合気体は0.500 molです。メタンを$x$ molとすると，$891x+2221(0.500-x)=712$より$x\fallingdotseq0.30$です。体積百分率は物質量の割合に等しいので，60\,\%です。
+\point{発熱量の問題では，$\Delta H$は負，「発生した熱量」は正の値です。符号を式に入れる前に確かめます。}
+
+\clearpage
+\kaisetsudai{3}{ナトリウムとアルミニウムの工業的製法}
+\begin{kotae}{大問3　解答（20点）}
+\kl{問1}{ア：アンモニア　イ：炭酸水素ナトリウム　ウ：炭酸カルシウム（各1点）}
+\kl{問2}{\ce{NaCl + NH3 + CO2 + H2O -> NaHCO3 + NH4Cl}（2点）}
+\kl{問3}{水溶液を塩基性にして，二酸化炭素を多く溶かすため。（2点）}
+\kl{問4}{\ce{2NaCl + CaCO3 -> Na2CO3 + CaCl2}（2点）}
+\kl{問5}{59 kg（3点）}
+\kl{問6}{\ce{Al2O3 + 2NaOH + 3H2O -> 2Na[Al(OH)4]}（2点）}
+\kl{問7}{アルミナの融解する温度を下げるため。（2点）}
+\kl{}{陰極：\ce{Al^3+ + 3e- -> Al}（1点）}
+\kl{問8}{$5.8\times10^{7}$ C（3点）}
+\end{kotae}
+\kq{3}アンモニアは水によく溶け，二酸化炭素は水に少ししか溶けません。先にアンモニアを吸収させて塩基性にすると，二酸化炭素がよく溶けて\ce{HCO3-}が多くなります。
+
+\kq{5}炭酸ナトリウム53 kgは$\dfrac{53\times10^{3}}{106}=500$ molです。全体の式より，塩化ナトリウムは1000 mol必要で，$58.5\times1000$ g $=58.5$ kg $\fallingdotseq59$ kgです。
+
+\kq{8}アルミニウムは$\dfrac{5.4\times10^{3}}{27.0}=200$ molです。電子は600 mol必要なので，$600\times9.65\times10^{4}\fallingdotseq5.8\times10^{7}$ Cです。
+\point{アンモニアソーダ法は，途中の式を足し合わせると，\ce{NH3}が消えて全体の式になります。}
+
+\clearpage
+\kaisetsudai{4}{エステルの構造決定}
+\begin{kotae}{大問4　解答（20点）}
+\kl{問1}{組成式 \ce{C5H10O2}，分子式 \ce{C5H10O2}（3点）}
+\kl{問2}{けん化（1点）}
+\kl{問3}{ギ酸（2点）\quad\vc{\chemfig{H-C(=[2]O)-OH}}}
+\kl{問4}{（3点）\quad\vc{\chemfig{CH_3-CH^{\ast}(-[6]OH)-CH_2-CH_3}}}
+\kl{問5}{（各1点）}
+\par\vspace{1mm}{\centering\setchemfig{atom sep=1.5em}%
+\vc{\chemfig{CH_2=CH-CH_2-CH_3}}\qquad
+\vc{\chemfig{C(-[3]H_3C)(-[5]H)=C(-[1]CH_3)(-[7]H)}}\qquad
+\vc{\chemfig{C(-[3]H_3C)(-[5]H)=C(-[1]H)(-[7]CH_3)}}\par}\vspace{1mm}
+\kl{問6}{（各2点）}
+\par\vspace{1mm}\noindent\hspace{1em}B\quad\vc{\chemfig{CH_3-C(=[2]O)-O-CH(-[6]CH_3)-CH_3}}\qquad
+C\quad\vc{\chemfig{CH_3-CH_2-C(=[2]O)-O-CH_2-CH_3}}\par\vspace{2mm}
+\kl{問7}{\ce{CHI3}（1点）}
+\kl{問8}{（完答3点）}
+\par\vspace{1mm}\noindent\hspace{1em}\vc{\chemfig{CH_3-CH_2-CH_2-C(=[2]O)-O-CH_3}}\qquad
+\vc{\chemfig{CH_3-CH(-[6]CH_3)-C(=[2]O)-O-CH_3}}\par
+\end{kotae}
+\kq{1}\ce{C}は$110\times\dfrac{12}{44}=30.0$ mg，\ce{H}は$45.0\times\dfrac{2.0}{18}=5.0$ mg，\ce{O}は$51.0-35.0=16.0$ mgです。
+\[\text{C}:\text{H}:\text{O}=\frac{30.0}{12}:\frac{5.0}{1.0}:\frac{16.0}{16}=5:10:2\]
+組成式の式量が102で，分子量と等しいので，分子式も\ce{C5H10O2}です。
+
+\kq{3}銀鏡反応を示すカルボン酸は，ホルミル基をもつギ酸です。
+
+\kq{6}Eは炭素数4で不斉炭素原子をもつので，2-ブタノールです（Aはギ酸のエステル）。Gはヨードホルム反応を示し，酸化するとケトンになる2-プロパノールなので，Fは酢酸です。第一級アルコールでヨードホルム反応を示すIはエタノールと決まるので，残るHは炭素数3のプロピオン酸です。
+\point{加水分解の問題は，カルボン酸とアルコールの炭素数の和がエステルの炭素数になることから組合せを絞ります。}
+
+\clearpage
+\kaisetsudai{5}{糖類}
+\begin{kotae}{大問5　解答（20点）}
+\kl{問1}{ア：ホルミル（アルデヒド）　イ：マルトース　ウ：転化糖}
+\kl{}{エ：アミロース　オ：アミロペクチン（各1点）}
+\kl{問2}{（3点）}
+\par\vspace{1mm}{\centering\haworth{OH}{H}\par}\vspace{1mm}
+\kl{問3}{還元性を示す構造どうしで結合しているため，水溶液中で開環できないから。（3点）}
+\kl{問4}{らせん状のデンプン分子の中に，ヨウ素分子が取り込まれるから。（2点）}
+\kl{問5}{(1) 9.2 g（2点）　(2) 4.5 L（2点）}
+\kl{問6}{(ア)，(イ)，(ウ)（完答1点）}
+\kl{問7}{29 g（2点）}
+\end{kotae}
+\kq{3}スクロースは，グルコースの1位とフルクトースの2位のヒドロキシ基の間で縮合しています。どちらも開環してホルミル基などを生じる部分なので，還元性を示しません。
+
+\kq{5}デンプン\ce{(C6H10O5)_{$n$}}の式量は$162n$です。16.2 gから得られるグルコースは0.100 molなので，エタノールと二酸化炭素は0.200 molずつです。エタノールは$0.200\times46=9.2$ g，二酸化炭素は$0.200\times22.4\fallingdotseq4.5$ Lです。
+
+\kq{6}トレハロースは，2分子のグルコースが1位どうしで結合した二糖で，還元性を示しません。
+
+\kq{7}繰り返し単位\ce{C6H7O2(OH)3}（162）が\ce{C6H7O2(OCOCH3)3}（288）になります。$0.100\times288=28.8\fallingdotseq29$ gです。
+\point{多糖の計算は，繰り返し単位1つあたりの式量（162）で考えます。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問は5題で，各20点です。理科1科目の試験時間は90分です。
+  \item 理論が2題前後，無機が1題，有機・高分子が2題という並びが見られます。
+  \item 空欄の語句，反応式，計算（有効数字を指定，計算過程を示す）を組み合わせます。
+  \item 2026年度は「40字以内」「50字以内」のように，字数を決めた理由説明がいくつも出ました。
+  \item 冷却曲線や実験装置の図を読み取る問いがあります。
+\end{itemize}\par}
+
+\komidashi{直近2年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|Y|Y|}
+\hline 大問 & 2025年度 & 2026年度 \\ \hline
+1 & 原子の構成と同位体，塩素 & 凝固点降下と浸透圧 \\ \hline
+2 & 反応速度と反応次数 & 酢酸（電離平衡と緩衝液） \\ \hline
+3 & 金属とそのイオン（亜鉛・銅・鉄） & アルカリ土類金属と溶解度積 \\ \hline
+4 & 芳香族化合物の反応と分離 & 元素分析とアルコールの構造決定 \\ \hline
+5 & 合成高分子と重合度 & アミノ酸・タンパク質・酵素 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 鉛蓄電池と電気分解 & 直近2年に電池と電気分解の大問がありません。 \\ \hline
+2 & 反応と熱 & 直近2年に熱化学の大問がありません。グラフの読み取りを入れました。 \\ \hline
+3 & \ce{Na}と\ce{Al}の工業的製法 & 無機は金属の性質が中心でした。製法と計算を組み合わせました。 \\ \hline
+4 & エステルの構造決定 & 元素分析から構造を決める形は2026年度にも出ています。化合物の種類を変えました。 \\ \hline
+5 & 糖類 & 高分子は2025年度が合成高分子，2026年度がタンパク質でした。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，山口大学が公開している2025・2026年度前期日程の化学の問題・解答例・出題の意図と，令和9年度の募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

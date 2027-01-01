@@ -1,0 +1,275 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{和歌山大学}
+\renewcommand{\nittei}{後期日程}
+\renewcommand{\daimonsu}{1}
+\renewcommand{\chuijikan}{本番（システム工学部）の「選択問題」は120分で，数学・物理・化学の3題から2題を選びます。この冊子は化学の大問だけなので，目安は\nijijikan 分，満点は\nijimanten 点です（後期日程の600点を2題に分けた想定です）。}
+% 本番の化学は選択問題（2026年度の冊子名は総合問題）の大問3。問題A・B・Cをすべて解き，80文字程度の説明と計算式を書かせる。
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{4.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\mon}[2]{\par\vspace{1mm}\noindent\hangindent=4.6em\hangafter=1\hspace*{2.6em}\makebox[2em][l]{\sffamily\bfseries\large #1}#2\par\vspace{1.5mm}}
+\newcommand{\kk}[1]{\mbox{（\hspace{0.7em}#1\hspace{0.7em}）}}
+\newcommand{\kqq}[1]{\par\vspace{1.5mm}\noindent{\sffamily\bfseries #1}\hspace{0.8em}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\saiten}{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／100}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　後期日程（予想）　選択問題}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{60}{300}
+%================ 問題
+\mondaistart
+\daimon{3}{次の問題A，B，Cのすべてに答えなさい。}
+\begin{suuchi}
+問題を解くにあたって，必要ならば次の値を用いなさい。
+
+原子量　H $=1.00$，C $=12.0$，O $=16.0$，Na $=23.0$，Cl $=35.5$
+
+水の融解熱　6.00~kJ/mol　　水の蒸発熱　40.7~kJ/mol
+
+液体の水の比熱　4.20~J/(g$\cdot$K)　　水のモル沸点上昇　0.52~K$\cdot$kg/mol
+
+ファラデー定数　$9.65\times10^{4}$~C/mol
+
+0~℃，$1.013\times10^{5}$~Paにおける気体1~molの体積　22.4~L
+\end{suuchi}
+
+\mon{A}{図1は，$1.013\times10^{5}$~Paのもとで，$-20$~℃の氷36.0~gに毎分一定の熱量を加えたときの，加熱時間と温度の関係を表した模式図である。図2は水の蒸気圧曲線である。以下の設問に答えなさい。熱は外へ逃げないものとする。}
+
+\vspace{1mm}
+\noindent\hspace*{2mm}\begin{minipage}[b]{70mm}\centering
+\begin{tikzpicture}[x=1mm,y=1mm,line width=0.5pt,font=\small]
+  \draw[-{Stealth[length=2mm]}] (0,0) -- (0,46);
+  \draw[-{Stealth[length=2mm]}] (0,0) -- (60,0);
+  \draw[line width=1.1pt] (0,3) -- (6,10) -- (15,10) -- (28,36) -- (50,36) -- (56,43);
+  \foreach \x/\y/\t in {6/10/a,15/10/b,28/36/c,50/36/d}{
+    \draw[densely dotted] (\x,0) -- (\x,\y); \node[below] at (\x,0) {\t};}
+  \draw[densely dotted] (0,10) -- (6,10); \draw[densely dotted] (0,36) -- (28,36);
+  \node[left] at (0,10) {0}; \node[left] at (0,36) {100}; \node[left] at (0,3) {$-20$};
+  \node[above right] at (0,44) {温度〔℃〕};
+  \node[below] at (52,-4.5) {加熱時間};
+\end{tikzpicture}\\[1mm]
+{\small 図1}
+\end{minipage}\hfill
+\begin{minipage}[b]{68mm}\centering
+\begin{tikzpicture}
+\begin{axis}[width=62mm,height=60mm,xmin=60,xmax=100,ymin=0,ymax=11,
+  xtick={60,70,80,90,100},ytick={0,1,...,11},yticklabels={0,,2,,4,,6,,8,,10,},
+  grid=both,grid style={black!30,line width=0.2pt},
+  tick label style={font=\footnotesize},label style={font=\footnotesize},
+  xlabel={温度〔℃〕},ylabel={蒸気圧〔$\times10^{4}$ Pa〕},ylabel style={yshift=-2mm}]
+\addplot[black,line width=1pt,smooth] coordinates {(60,1.99)(65,2.50)(70,3.12)(75,3.86)(80,4.74)(85,5.78)(90,7.01)(95,8.45)(100,10.13)};
+\end{axis}
+\end{tikzpicture}\\[1mm]
+{\small 図2}
+\end{minipage}
+\vspace{2mm}
+
+\begin{sho}[leftmargin=4.6em,itemsep=4pt]
+\item 図1のa～bの間，およびc～dの間で起こっている状態変化の名称をそれぞれ答えなさい。
+\item 図1のbからdまでに加えた熱量は何kJか，有効数字3桁で答えなさい。答えを求めるために用いた計算式も示しなさい。
+\item 図1のc～dの間で，熱を加え続けても温度が変化しない理由を，句読点を含めて，80文字程度で答えなさい。
+\item 外圧が$7.0\times10^{4}$~Paのとき，水の沸点は何℃か。図2から読み取りなさい。
+\newpage
+\item 水200~gに塩化ナトリウム5.85~gを溶かした水溶液の，$1.013\times10^{5}$~Paにおける沸点は何℃か。小数第2位まで答えなさい。計算式も示しなさい。ただし，塩化ナトリウムは完全に電離しているものとする。
+\item 設問(5)の水溶液を沸騰させ続けると，温度がしだいに高くなる。その理由を，句読点を含めて，80文字程度で答えなさい。
+\end{sho}
+
+\clearpage
+\mon{B}{塩素は17族元素の一つである。この塩素について，以下の設問(1)から(6)に答えなさい。}
+\begin{sho}[leftmargin=4.6em,itemsep=7pt]
+\item 塩素の単体の分子式を答えなさい。また，常温・常圧での色と状態を答えなさい。
+\item 中性の塩素原子がもつ価電子の数を答えなさい。
+\item 塩素原子は1価の陰イオンになりやすい。その理由を簡潔に答えなさい。
+\item 次亜塩素酸HClOは弱い酸で，水溶液中で\ce{HClO <=> H+ + ClO-}のように電離する。電離定数$K_\mathrm{a}$を$2.90\times10^{-8}$~mol/L（25~℃）とするとき，$2.90\times10^{-2}$~mol/Lの次亜塩素酸水溶液における電離度と水素イオン濃度を求めなさい。答えを求めるために用いた計算式も示しなさい。ただし，水の電離は無視する。
+\item 実験室では，酸化マンガン(IV)に濃塩酸を加えて加熱し，塩素を発生させる。
+\begin{sentaku}[label=(\alph*),itemsep=2pt]
+\item この反応を化学反応式で示しなさい。
+\item 発生した気体を，水，濃硫酸の順に通す。水と濃硫酸は，それぞれ何を取り除くためか。
+\item 塩素は水に溶けると一部が反応する。この化学反応式を示しなさい。
+\end{sentaku}
+\item 工業的には，塩化ナトリウム水溶液を陽イオン交換膜で仕切って電気分解し，塩素と水酸化ナトリウムを製造する。
+\begin{sentaku}[label=(\alph*),itemsep=2pt]
+\item 陽極と陰極で起こる変化を，それぞれ電子\ce{e-}を含んだ反応式で示しなさい。
+\item 9.65~Aの電流を$1.00\times10^{4}$~秒間流した。発生する塩素の体積（0~℃，$1.013\times10^{5}$~Pa）と，生じる水酸化ナトリウムの質量を，それぞれ有効数字3桁で答えなさい。計算式も示しなさい。
+\end{sentaku}
+\end{sho}
+
+\clearpage
+\mon{C}{次に示した化合物AからLについて，以下の設問(1)から(8)に答えなさい。}
+\vspace{1mm}
+{\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\centering\arraybackslash}p{44mm}>{\centering\arraybackslash}p{42mm}>{\centering\arraybackslash}p{48mm}@{}}
+\chemfig{CH_3-CH_2-OH} & \chemfig{CH_3-O-CH_3} & \chemfig{CH_3-C(=[2]O)-H}\\
+\sffamily\bfseries A & \sffamily\bfseries B & \sffamily\bfseries C\\[1.5mm]
+\chemfig{CH_3-C(=[2]O)-CH_3} & \chemfig{CH_3-C(=[2]O)-OH} & \chemfig{H-C(=[2]O)-OH}\\
+\sffamily\bfseries D & \sffamily\bfseries E & \sffamily\bfseries F\\[1.5mm]
+\chemfig{CH_3-C(=[2]O)-O-CH_2-CH_3} & \chemfig{CH_3-CH_2-CH_2-OH} & \chemfig{CH_3-CH(-[6]OH)-CH_3}\\
+\sffamily\bfseries G & \sffamily\bfseries H & \sffamily\bfseries I\\[1.5mm]
+\chemfig{CH_3-CH_2-CH_2-CH_2-OH} & \chemfig{CH_3-CH_2-O-CH_2-CH_3} & \chemfig{CH_3-C(-[2]CH_3)(-[6]OH)-CH_3}\\
+\sffamily\bfseries J & \sffamily\bfseries K & \sffamily\bfseries L
+\end{tabular}\par}
+\vspace{2mm}
+\begin{sho}[leftmargin=4.6em,itemsep=3pt]
+\item 化合物B，C，DおよびGの化合物名をそれぞれ答えなさい。
+\item 次の(ア)から(エ)のそれぞれにあてはまる化合物を，すべて記号で答えなさい。
+\begin{sentaku}[itemsep=1pt]
+\item[(ア)] 第二級アルコール
+\item[(イ)] アンモニア性硝酸銀水溶液と反応して銀鏡をつくる化合物
+\item[(ウ)] A，B，D，E，Iのうち，ヨードホルム反応を示す化合物
+\item[(エ)] 互いに異性体の関係にある化合物（組に分けて答えること）
+\end{sentaku}
+\item 化合物D，E，G，Jをそれぞれ1.00~molずつ完全燃焼させるとき，消費する酸素が最も多いものの記号と，その酸素の物質量を答えなさい。
+\newpage
+\item 2本の試験管に水を2~mLずつ入れ，一方に化合物Aを，もう一方に化合物Jを1~mLずつ加えてよく振り混ぜた後，静置した。それぞれの様子を，理由を添えて答えなさい。
+\item 化合物Aと化合物Eの混合物に少量の濃硫酸を加えて加熱すると，化合物Gが生じる。この反応を化学反応式で示しなさい。
+\item 化合物Eを12.0~g用いて設問(5)の反応を行うとき，すべてが化合物Gになるとすると，化合物Gは何g得られるか。有効数字3桁で答えなさい。計算式も示しなさい。
+\item 反応後の液を分液ろうとに移し，炭酸水素ナトリウム水溶液を加えて振り混ぜると気体が発生した。このとき化合物Eに起こる反応を化学反応式で示しなさい。
+\item 設問(7)の操作の後，塩化カルシウム水溶液で洗ってアルコールを除き，上層を無水塩化カルシウムで乾燥した。この液から化合物Gを純粋に取り出すのに最も適した操作の名称を答えなさい。あわせて，その操作の注意点を二つ答えなさい。
+\end{sho}
+
+%================ 解答用紙
+\setlength{\rantakasa}{9mm}
+\yoshiatama[\label{niji:yoshi}]{1}{大問3　問題A}
+\ranrow{\ran{\shortstack{(1)\\a～b}}{.5\linewidth}\ran{c～d}{.5\linewidth}}
+\ranrow{\ranu[30mm]{(2)}{\linewidth}{kJ}}
+\masuran{(3)}{100}
+\ranrow{\ranu{(4)}{\linewidth}{℃}}
+\ranrow{\ranu[30mm]{(5)}{\linewidth}{℃}}
+\masuran{(6)}{100}
+\saiten
+
+\yoshiatama{2}{大問3　問題B}
+\ranrow{\ran{(1)分子式}{.34\linewidth}\ran{色}{.33\linewidth}\ran{状態}{.33\linewidth}}
+\ranrow{\ran{(2)}{\linewidth}}
+\ranrow{\ran[15mm]{(3)}{\linewidth}}
+\ranrow{\ran[30mm]{(4)}{\linewidth}}
+\ranrow{\ran{(5)(a)}{\linewidth}}
+\ranrow{\ran{(b)水}{.5\linewidth}\ran{濃硫酸}{.5\linewidth}}
+\ranrow{\ran{(c)}{\linewidth}}
+\ranrow{\ran{(6)陽極}{\linewidth}}
+\ranrow{\ran{陰極}{\linewidth}}
+\ranrow{\ran[26mm]{(b)}{\linewidth}}
+\ranrow{\ranu{\shortstack{塩素の\\体積}}{.5\linewidth}{L}\ranu{\shortstack{NaOHの\\質量}}{.5\linewidth}{g}}
+\saiten
+
+\yoshiatama{3}{大問3　問題C}
+\ranrow{\ran{(1) B}{.5\linewidth}\ran{C}{.5\linewidth}}
+\ranrow{\ran{D}{.5\linewidth}\ran{G}{.5\linewidth}}
+\ranrow{\ran{(2)(ア)}{.5\linewidth}\ran{(イ)}{.5\linewidth}}
+\ranrow{\ran{(ウ)}{.5\linewidth}\ran{(エ)}{.5\linewidth}}
+\ranrow{\ran{(3)記号}{.5\linewidth}\ranu{酸素}{.5\linewidth}{mol}}
+\ranrow{\ran[22mm]{(4)}{\linewidth}}
+\ranrow{\ran{(5)}{\linewidth}}
+\ranrow{\ranu[24mm]{(6)}{\linewidth}{g}}
+\ranrow{\ran{(7)}{\linewidth}}
+\ranrow{\ran{(8)操作}{\linewidth}}
+\ranrow{\ran[20mm]{\shortstack{注意\\二つ}}{\linewidth}}
+\saiten
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{A}{水の状態変化と沸点上昇}
+\begin{kotae}{問題A　解答（100点）}
+\kl{(1)}{a～b　融解　　c～d　沸騰（蒸発）（各5点）}
+\kl{(2)}{96.5~kJ（20点）}
+\kl{(3)}{加えた熱は，液体の水の分子どうしを結びつけている水素結合を切り，分子を引き離して気体にするために使われるので，分子の熱運動を激しくして温度を上げることには使われないから。（20点）}
+\kl{(4)}{90~℃（10点）}
+\kl{(5)}{100.52~℃（20点）}
+\kl{(6)}{沸騰して蒸発するのは水だけで，塩化ナトリウムは液中に残るため，水溶液の質量モル濃度がしだいに大きくなり，濃度に比例する沸点上昇度も大きくなっていくから。（20点）}
+\end{kotae}
+\kqq{(2)}水36.0~gは2.00~molです。b～cで水を温める熱は$36.0\times4.20\times100=15.12\times10^{3}$~J，つまり15.12~kJです。c～dの蒸発熱は$2.00\times40.7=81.4$~kJです。合計は$15.12+81.4=96.52$なので，96.5~kJです。
+
+\kqq{(5)}塩化ナトリウムは$5.85\div58.5=0.100$~molです。質量モル濃度は0.500~mol/kgで，電離するので粒子は1.00~mol/kgになります。沸点上昇度は$0.52\times1.00=0.52$~Kです。
+\point{電解質は，電離した後の粒子の数で考えます。}
+
+\clearpage
+\kaisetsudai{B}{塩素の性質と製法}
+\begin{kotae}{問題B　解答（100点）}
+\kl{(1)}{\ce{Cl2}，黄緑色，気体（10点）}
+\kl{(2)}{7（5点）}
+\kl{(3)}{電子を1個受け取ると，アルゴンと同じ安定な電子配置になるから。（15点）}
+\kl{(4)}{電離度~$1.0\times10^{-3}$，\ce{[H+]}$=2.9\times10^{-5}$~mol/L（20点）}
+\kl{(5)}{(a) \ce{MnO2 + 4HCl -> MnCl2 + Cl2 + 2H2O}（9点）}
+\kl{}{(b) 水：塩化水素　　濃硫酸：水蒸気（各4点）}
+\kl{}{(c) \ce{Cl2 + H2O <=> HCl + HClO}（8点）}
+\kl{(6)}{(a) 陽極 \ce{2Cl- -> Cl2 + 2e-}　陰極 \ce{2H2O + 2e- -> H2 + 2OH-}（各6点）}
+\kl{}{(b) 塩素 11.2~L，水酸化ナトリウム 40.0~g（13点）}
+\end{kotae}
+\kqq{(4)}電離度を$\alpha$とします。$\alpha$は1に比べて十分小さいので，
+\[\alpha=\sqrt{\frac{K_\mathrm{a}}{c}}=\sqrt{\frac{2.90\times10^{-8}}{2.90\times10^{-2}}}=1.0\times10^{-3}\]
+\ce{[H+]}$=c\alpha=2.90\times10^{-2}\times1.0\times10^{-3}=2.9\times10^{-5}$~mol/Lです。
+
+\kqq{(6)}流れた電気量は$9.65\times1.00\times10^{4}=9.65\times10^{4}$~Cで，電子は1.00~molです。塩素は0.500~mol生じるので11.2~Lです。陰極では\ce{OH-}が1.00~mol生じ，水酸化ナトリウムは40.0~gになります。
+\point{気体を水に通してから濃硫酸に通す順番は，逆にできません。}
+
+\clearpage
+\kaisetsudai{C}{酸素を含む脂肪族化合物}
+\begin{kotae}{問題C　解答（100点）}
+\kl{(1)}{B ジメチルエーテル　C アセトアルデヒド　D アセトン　G 酢酸エチル（各2点）}
+\kl{(2)}{(ア) I　(イ) C，F　(ウ) A，D，I}
+\kl{}{(エ) AとB，HとI，JとKとL（各4点）}
+\kl{(3)}{J，6.00~mol（8点）}
+\kl{(4)}{A：水と自由に混じり合い，均一な1層になる。　J：溶けきらずに2層になる（上層がJ）。炭化水素基が大きく，水になじみにくいから。（14点）}
+\kl{(5)}{\ce{CH3COOH + C2H5OH <=> CH3COOC2H5 + H2O}（10点）}
+\kl{(6)}{17.6~g（16点）}
+\kl{(7)}{\ce{CH3COOH + NaHCO3 -> CH3COONa + H2O + CO2}（12点）}
+\kl{(8)}{蒸留（8点）。注意：沸騰石を入れる／温度計の球部を枝の付け根の高さにする／引火しやすいので湯浴で加熱する／冷却水は下から上へ流す，などから二つ（各4点）}
+\end{kotae}
+\kqq{(2)}ギ酸Fはホルミル基をもつので，銀鏡反応を示します。ヨードホルム反応は，\ce{CH3CO-}または\ce{CH3CH(OH)-}の構造をもつ化合物で起こります。酢酸では起こりません。
+
+\kqq{(3)}必要な酸素は，Dが4~mol，Eが2~mol，Gが5~mol，Jが6~molです。
+
+\kqq{(6)}酢酸は$12.0\div60.0=0.200$~molです。酢酸エチルの分子量は88.0なので，$0.200\times88.0=17.6$~gです。
+\point{分液で取り除くもの，乾燥で取り除くもの，蒸留で分けるものを整理します。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴（後期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item システム工学部の前期日程には理科の個別試験がないので，化学を出題する後期日程の総合問題を想定しました。
+  \item 令和9年度の募集要項では，数学・物理・化学の3題のうち2題を試験当日に選びます。試験時間は10時から12時です。
+  \item 2026年度の冊子名は「総合問題」で，令和9年度の要項では「選択問題」と書かれています。
+  \item 2026年度の化学は大問3で，問題A・B・Cをすべて解答する形でした。
+  \item 80文字程度の説明と，計算式を示させる問いがありました。
+\end{itemize}\par}
+
+\komidashi{2026年度の出題と，この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{42mm}|Y|}
+\hline 問題 & 2026年度 & この予想問題 \\ \hline
+A & 水と食塩水の冷却曲線，過冷却，凝固点降下 & 加熱曲線，蒸気圧曲線，沸点上昇。冷やす変化を温める変化に置きかえました。 \\ \hline
+B & 硫黄の同素体と酸化数，硫化水素の電離度，硫酸の反応と製法 & 塩素の単体とイオン，次亜塩素酸の電離度，塩素の製法。16族から17族に移しました。 \\ \hline
+C & 芳香族化合物A～Lの分類と反応，アセチル化，精製 & 脂肪族化合物A～Lの分類と反応，エステルの合成と精製。問い方の型は残しました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，和歌山大学が公開した2026年度の総合問題と，令和9年度の学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

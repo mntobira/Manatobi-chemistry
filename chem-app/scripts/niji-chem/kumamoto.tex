@@ -1,0 +1,344 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{熊本大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{解答時間の目安は\nijijikan 分です（本番は理科2科目で120分の学科が中心）。配点は大問1が34点，大問2と大問3が各33点の合計\nijimanten 点で，いずれも編集部の想定です。}
+% 本番は大問3題。句読点は「，。」、空欄ア・イ…と下線部a)，b)…、問は（問1）、小問は(ア)(イ)、計算は過程と有効数字2桁
+\tooshibango
+\setlist*[toi]{label={（問\arabic*）},labelwidth=3.4em,labelsep=0.2em,leftmargin=3.6em}
+\makeatletter
+\newcommand{\aiueo}[1]{\expandafter\@aiueo\csname c@#1\endcsname}
+\newcommand{\@aiueo}[1]{\ifcase#1\or ア\or イ\or ウ\or エ\or オ\fi}
+\makeatother
+\AddEnumerateCounter{\aiueo}{\@aiueo}{ア}
+\newlist{kana}{enumerate}{1}
+\setlist[kana]{label={(\aiueo*)},labelsep=0.5em,leftmargin=2em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1)}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\saiten}[2]{\par\vspace{1.5mm}\noindent\hfill\ranu[9mm]{\shortstack{採点欄\\#1}}{46mm}{／#2}\par}
+% NO2 の濃度のグラフ（#1 に解答の曲線を入れる）
+\newcommand{\gurafu}[1]{%
+\begin{tikzpicture}[x=0.95cm,y=0.72cm,font=\footnotesize]
+  \foreach \k in {1,2,3,4,5} {\draw[black!30,very thin,dashed] (0,\k) -- (8.2,\k); \node[left] at (0,\k) {\k.0};}
+  \draw[->,line width=0.5pt] (0,0) -- (8.6,0) node[right]{時間};
+  \draw[->,line width=0.5pt] (0,0) -- (0,5.5);
+  \node[anchor=west] at (0.1,5.5) {\ce{NO2}のモル濃度（$\times10^{-2}$ mol/L）};
+  \node[left] at (0,0) {0};
+  \draw[densely dashed] (2,0) -- (2,5.1); \node[below] at (2,0) {$t_1$};
+  \draw[line width=1.1pt] (0,2) -- (2,2);
+  #1
+\end{tikzpicture}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{60}{100}
+
+%================ 問題
+\mondaistart
+\noindent 必要ならば，次の数値を用いよ。\par
+\begin{suuchi}
+原子量：H = 1.0，C = 12，N = 14，O = 16，S = 32
+
+気体定数：$R=8.3\times10^{3}$ Pa$\cdot$L/(mol$\cdot$K)
+
+0℃，$1.013\times10^{5}$ Paにおける気体のモル体積：22.4 L/mol
+
+$\sqrt{161}=12.7$，$\log_{10}2=0.30$，$\log_{10}3=0.48$
+\end{suuchi}
+
+\daimon{1}{次の文章を読み，以下の各問いに答えよ。（配点34点）}
+\begin{honbun}
+二酸化窒素\ce{NO2}は\kuran{ア}色の有毒な気体である。\ks{a}{\ce{NO2}を温水と反応させると，硝酸と一酸化窒素が生じる}。
+
+\ce{NO2}は，常温ではその一部が2分子ずつ結合して，無色の四酸化二窒素\ce{N2O4}になる。密閉容器の中では，次の式①の可逆反応が平衡状態となる。
+\[\ce{N2O4}\text{（気）}\ \ce{<=>}\ 2\,\ce{NO2}\text{（気）}\qquad\cdots\cdots\text{①}\]
+式①の正反応は\kuran{イ}反応である。そのため，平衡状態の混合気体を入れた容器を氷水に浸すと，気体の色は\kuran{ウ}くなる。このように，平衡状態にある反応の濃度，圧力，温度などの条件を変えると，その変化の影響をやわらげる向きに平衡が移動する。これを\kuran{エ}の原理という。
+
+また，平衡状態の混合気体を注射器に入れ，\ks{b}{温度を一定に保ったままピストンを急に押し込むと，気体の色は，押し込んだ直後に濃くなり，その後しだいにうすくなる}。
+\end{honbun}
+\begin{toi}
+\item 空欄\kuran{ア}～\kuran{エ}に当てはまる適切な語句を記せ。
+\item 下線部a)の反応を化学反応式で表せ。また，この反応で，\ce{NO2}中の窒素原子の酸化数は，生成物中でそれぞれいくつになるかを答えよ。
+\item \ce{NO2}（気）と\ce{N2O4}（気）の生成エンタルピーを，それぞれ33 kJ/mol，9.0 kJ/molとして，式①の正反応の反応エンタルピー$\Delta H$〔kJ〕を求めよ。
+\item 下線部b)のように色が変化する理由を，80字程度で説明せよ。
+\end{toi}
+\clearpage
+\begin{honbun}
+容積10 Lの密閉容器に\ce{N2O4}を0.50 molだけ入れ，温度を300 Kに保ったところ，\ce{N2O4}の20\,\%が解離して，式①の反応が平衡状態になった。
+\end{honbun}
+\begin{toi}
+\item この温度における式①の濃度平衡定数$K_{\rm c}$を，単位をつけて求めよ。計算過程を示して，有効数字2桁で答えよ。
+\item この平衡状態における混合気体の全圧〔Pa〕と，圧平衡定数$K_{\rm p}$〔Pa〕を求めよ。計算過程を示して，それぞれ有効数字2桁で答えよ。
+\item この平衡状態から，時刻$t_1$で，温度を300 Kに保ったまま容器の容積を10 Lから5.0 Lに瞬間的に小さくした。$t_1$以後の\ce{NO2}のモル濃度の時間変化を，解答欄のグラフにかき加えよ。ただし，$t_1$の直後の濃度と，新しい平衡状態における濃度の値がわかるようにかき，新しい平衡状態の濃度を求める計算過程も示せ。
+\item 式①の反応が平衡状態にある混合気体に，温度を一定に保ちながら，次の(ア)，(イ)のようにアルゴンを加えた。式①の平衡はどうなるか。「右に移動する」「左に移動する」「移動しない」のいずれかを選び，理由とともに答えよ。
+  \begin{kana}
+  \item 容器の容積を一定に保って，アルゴンを加える。
+  \item 混合気体の全圧を一定に保って，アルゴンを加える。
+  \end{kana}
+\end{toi}
+
+\daimon{2}{次の文章を読み，以下の各問いに答えよ。（配点33点）}
+\begin{honbun}
+硫黄は周期表の\kuran{ア}族に属する元素で，原子は\kuran{イ}個の価電子をもつ。単体には，斜方硫黄，単斜硫黄，ゴム状硫黄などの\kuran{ウ}がある。
+
+硫黄を燃焼させると二酸化硫黄\ce{SO2}が生じる。\ks{a}{\ce{SO2}は還元剤としてはたらくことが多いが，硫化水素\ce{H2S}に対しては酸化剤としてはたらく}。
+
+硫酸は，工業的には接触法でつくられる。まず，\ks{b}{酸化バナジウム(V)\ce{V2O5}を触媒として，\ce{SO2}を空気中の酸素と反応させて}三酸化硫黄\ce{SO3}にする。次に，\ks{c}{\ce{SO3}を濃硫酸に吸収させて}\kuran{エ}とし，これを希硫酸でうすめて濃硫酸にする。
+
+濃硫酸は，さまざまな性質をもつ。たとえば，\ks{d}{スクロースに濃硫酸を加えると，黒色になる}。また，\ks{e}{銅に濃硫酸を加えて加熱すると，気体が発生する}。濃硫酸を水でうすめるときは，\ks{f}{冷やしながら，水に濃硫酸を少しずつ加える}。
+\end{honbun}
+\begin{toi}
+\item 空欄\kuran{ア}～\kuran{エ}に当てはまる適切な数値または語句を記せ。
+\item 次の(ア)，(イ)の反応を，それぞれ化学反応式で表せ。
+  \begin{kana}
+  \item 下線部a)で，\ce{SO2}が酸化剤としてはたらく\ce{H2S}との反応。
+  \item \ce{SO2}をヨウ素ヨウ化カリウム水溶液に通じると，溶液の褐色が消える反応。
+  \end{kana}
+\item 下線部b)で，触媒は反応の速さを大きくするが，平衡状態における\ce{SO3}の量は増やさない。この理由を説明せよ。
+\item 下線部c)のように，\ce{SO3}を水に直接吸収させない理由を説明せよ。
+\item 硫黄16 kgがすべて硫酸になったとすると，質量パーセント濃度96\,\%の濃硫酸は何kg得られるか。計算過程を示して，有効数字2桁で答えよ。
+\end{toi}
+\clearpage
+\begin{toi}
+\item 質量パーセント濃度96\,\%，密度1.84 g/cm$^{3}$の濃硫酸のモル濃度〔mol/L〕を求めよ。また，この濃硫酸を用いて1.0 mol/Lの希硫酸500 mLをつくるには，濃硫酸は何mL必要か。計算過程を示して，それぞれ有効数字2桁で答えよ。
+\item 下線部d)～f)について，次の(ア)～(ウ)に答えよ。
+  \begin{kana}
+  \item 下線部d)の変化は，濃硫酸のどのような性質（作用）によるものか。
+  \item 下線部e)の反応を化学反応式で表せ。
+  \item 下線部f)のように操作する理由を説明せよ。
+  \end{kana}
+\item \ce{SO2}を含む排ガス10 L（0℃，$1.013\times10^{5}$ Pa）を，$1.0\times10^{-2}$ mol/Lのヨウ素ヨウ化カリウム水溶液20 mLに通じて，\ce{SO2}をすべて反応させた。残ったヨウ素を$2.0\times10^{-2}$ mol/Lのチオ硫酸ナトリウム\ce{Na2S2O3}水溶液で滴定すると，14.0 mLを要した。排ガス中の\ce{SO2}の体積百分率〔\%〕を求めよ。計算過程を示して，有効数字2桁で答えよ。ただし，ヨウ素とチオ硫酸ナトリウムは次のように反応し，排ガス中の\ce{SO2}以外の成分はヨウ素と反応しないものとする。
+\[\ce{I2 + 2Na2S2O3 -> 2NaI + Na2S4O6}\]
+\end{toi}
+
+\daimon{3}{次の文章を読み，以下の各問いに答えよ。（配点33点）}
+\begin{honbun}
+タンパク質は，多数の$\alpha$-アミノ酸が\kuran{ア}結合でつながった高分子化合物である。$\alpha$-アミノ酸は一般式\ce{R-CH(NH2)-COOH}で表され，グリシン以外の$\alpha$-アミノ酸は\kuran{イ}原子をもつので，鏡像異性体がある。アミノ酸は，結晶中では\ks{a}{双性イオンとして存在し，分子量が同じくらいの有機化合物に比べて融点が高い}。水溶液中では，pHによってイオンの状態が変わり，全体の電荷が0になるpHを\kuran{ウ}という。
+
+タンパク質の分子は，らせん状の$\alpha$-ヘリックスやジグザグ状の$\beta$-シートなどの部分構造をとる。これらの構造は，\ks{b}{ペプチド結合の$>$\ce{C=O}と$>$\ce{N-H}の間にはたらく結合}によって保たれている。また，\ks{c}{卵白の水溶液を加熱すると固まる}。
+\end{honbun}
+\begin{toi}
+\item 空欄\kuran{ア}～\kuran{ウ}に当てはまる適切な語句を記せ。
+\item 下線部a)のように，アミノ酸の融点が高い理由を説明せよ。
+\item アラニン（R = \ce{CH3}）の水溶液をpH 1，pH 6，pH 12にしたとき，最も多く存在するイオンの構造式を，それぞれ次の例にならって記せ。
+  \zu{（構造式の例：乳酸）\quad\vc{\chemfig{CH_3-CH(-[2]OH)-COOH}}}
+\item アラニンの水溶液中では，次の2つの電離平衡が成り立つ。$\mathrm{A^{+}}$は陽イオン，$\mathrm{A^{\pm}}$は双性イオン，$\mathrm{A^{-}}$は陰イオンを表す。アラニンの等電点のpHを求めよ。計算過程を示して，有効数字2桁で答えよ。
+\[\mathrm{A^{+}}\ \ce{<=>}\ \mathrm{A^{\pm}}+\ce{H+}\qquad K_{1}=4.0\times10^{-3}\ \text{mol/L}\]
+\[\mathrm{A^{\pm}}\ \ce{<=>}\ \mathrm{A^{-}}+\ce{H+}\qquad K_{2}=2.5\times10^{-10}\ \text{mol/L}\]
+\item 下線部b)の結合の名称を記せ。また，下線部c)の現象の名称を記し，この現象が起こる理由を説明せよ。
+\end{toi}
+\clearpage
+\begin{honbun}
+トリペプチドXについて，次の実験を行った。Xを構成するアミノ酸は，次の表の中の3種類で，1分子ずつである。また，Xのペプチド結合は，すべて$\alpha$-アミノ基と$\alpha$-カルボキシ基の間でできている。
+\end{honbun}
+\vspace{1mm}
+{\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|l|c||l|l|c|}
+\hline 名称 & 側鎖R & 分子量 & 名称 & 側鎖R & 分子量 \\ \hline
+グリシン & \ce{H} & 75 & チロシン & \ce{CH2C6H4OH} & 181 \\
+アラニン & \ce{CH3} & 89 & グルタミン酸 & \ce{CH2CH2COOH} & 147 \\
+システイン & \ce{CH2SH} & 121 & リシン & \ce{(CH2)4NH2} & 146 \\
+フェニルアラニン & \ce{CH2C6H5} & 165 & セリン & \ce{CH2OH} & 105 \\ \hline
+\end{tabular}\par}
+\begin{jikken}
+\item Xを完全に加水分解すると，アミノ酸A，B，Cが得られた。Xの分子量は367であった。
+\item Bには鏡像異性体がなかった。
+\item Xの水溶液に濃硝酸を加えて加熱すると黄色になり，冷やしてからアンモニア水を加えると橙黄色になった。また，Aの水溶液に塩化鉄(III)水溶液を加えると，呈色した。
+\item Xの水溶液に水酸化ナトリウム水溶液を加えて加熱し，酢酸鉛(II)水溶液を加えても，黒色の沈殿は生じなかった。
+\item pH 6.0の緩衝液を用いてA，B，Cを電気泳動すると，Cは陽極側へ移動したが，AとBはほとんど移動しなかった。
+\item XのN末端（ペプチド結合に使われていない$\alpha$-アミノ基がある側）のアミノ酸は，Cであった。
+\item Xをおだやかに加水分解して得られたジペプチドの1つは，濃硝酸を加えて加熱しても黄色にならなかった。
+\end{jikken}
+\begin{toi}
+\item アミノ酸A，B，Cの名称と構造式をそれぞれ記せ。
+\item トリペプチドXの構造式を記せ。
+\item Xの水溶液に水酸化ナトリウム水溶液と少量の硫酸銅(II)水溶液を加えると，呈色するか。理由とともに答えよ。
+\item ある食品1.00 gに含まれる窒素をすべてアンモニアに変え，0.100 mol/Lの硫酸20.0 mLに完全に吸収させた。残った硫酸を0.100 mol/Lの水酸化ナトリウム水溶液で中和滴定すると，11.0 mLを要した。この食品中のタンパク質の含有率〔質量\%〕を求めよ。計算過程を示して，有効数字2桁で答えよ。ただし，窒素はすべてタンパク質に由来し，タンパク質中の窒素の質量の割合は16\,\%とする。
+\end{toi}
+
+%================ 解答用紙
+\yoshistart{100}
+\setlength{\rantakasa}{11mm}
+\ranmidashi{\fbox{1}}
+\ranrow{\ran{問1 ア}{.25\linewidth}\ran{イ}{.25\linewidth}\ran{ウ}{.25\linewidth}\ran{エ}{.25\linewidth}}
+\ranrow{\ran[12mm]{\shortstack{問2\\反応式}}{.66\linewidth}\ran[12mm]{酸化数}{.34\linewidth}}
+\ranrow{\ranu[11mm]{問3}{\linewidth}{kJ}}
+\ranrow{\ran[20mm]{問4}{\linewidth}}
+\ranrow{\ranu[19mm]{\shortstack{問5\\計算過程}}{\linewidth}{}}
+\ranrow{\ran[20mm]{\shortstack{問6\\計算過程}}{\linewidth}}
+\ranrow{\ranc[47mm]{\shortstack{問7\\グラフ}}{\linewidth}{\gurafu{}}}
+\ranrow{\ran[14mm]{\shortstack{問7\\計算過程}}{\linewidth}}
+\ranrow{\ran[12mm]{問8(ア)}{\linewidth}}
+\ranrow{\ran[12mm]{(イ)}{\linewidth}}
+\saiten{大問1}{34}
+
+\clearpage
+\ranmidashi{\fbox{2}}
+\ranrow{\ran{問1 ア}{.22\linewidth}\ran{イ}{.22\linewidth}\ran{ウ}{.26\linewidth}\ran{エ}{.30\linewidth}}
+\ranrow{\ran{問2(ア)}{\linewidth}}
+\ranrow{\ran{(イ)}{\linewidth}}
+\ranrow{\ran[19mm]{問3}{\linewidth}}
+\ranrow{\ran[19mm]{問4}{\linewidth}}
+\ranrow{\ranu[23mm]{\shortstack{問5\\計算過程}}{\linewidth}{kg}}
+\ranrow{\ran[28mm]{\shortstack{問6\\計算過程}}{\linewidth}}
+\ranrow{\ran{問7(ア)}{.3\linewidth}\ran{(イ)}{.7\linewidth}}
+\ranrow{\ran[18mm]{(ウ)}{\linewidth}}
+\ranrow{\ranu[30mm]{\shortstack{問8\\計算過程}}{\linewidth}{\%}}
+\saiten{大問2}{33}
+
+\clearpage
+\ranmidashi{\fbox{3}}
+\ranrow{\ran[10mm]{問1 ア}{.34\linewidth}\ran[10mm]{イ}{.33\linewidth}\ran[10mm]{ウ}{.33\linewidth}}
+\ranrow{\ran[16mm]{問2}{\linewidth}}
+\ranrow{\ran[22mm]{問3 pH1}{.34\linewidth}\ran[22mm]{pH6}{.33\linewidth}\ran[22mm]{pH12}{.33\linewidth}}
+\ranrow{\ran[18mm]{\shortstack{問4\\計算過程}}{\linewidth}}
+\ranrow{\ran[10mm]{問5 結合}{.5\linewidth}\ran[10mm]{現象}{.5\linewidth}}
+\ranrow{\ran[14mm]{理由}{\linewidth}}
+\ranrow{\ran[31mm]{問6 A}{.38\linewidth}\ran[31mm]{B}{.28\linewidth}\ran[31mm]{C}{.34\linewidth}}
+\ranrow{\ran[32mm]{問7}{\linewidth}}
+\ranrow{\ran[13mm]{問8}{\linewidth}}
+\ranrow{\ranu[22mm]{\shortstack{問9\\計算過程}}{\linewidth}{\%}}
+\saiten{大問3}{33}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{四酸化二窒素の解離平衡}
+\begin{kotae}{大問1　解答（34点）}
+\kl{問1}{ア：赤褐　イ：吸熱　ウ：うす　エ：ルシャトリエ（平衡移動）（各1点）}
+\kl{問2}{\ce{3NO2 + H2O -> 2HNO3 + NO}（2点）　\ce{HNO3}中は$+5$，\ce{NO}中は$+2$（2点）}
+\kl{問3}{$+57$ kJ（3点）}
+\kl{問4}{押し込んだ直後は体積が小さくなり，\ce{NO2}の濃度が大きくなるので色が濃くなる。その後，気体の分子数が減る向き（\ce{N2O4}ができる向き）に平衡が移動し，\ce{NO2}が減るのでうすくなる。（5点）}
+\kl{問5}{$K_{\rm c}=1.0\times10^{-2}$ mol/L（4点）}
+\kl{問6}{全圧 $1.5\times10^{5}$ Pa（2点）　$K_{\rm p}=2.5\times10^{4}$ Pa（3点）}
+\kl{問7}{$t_1$の直後は$4.0\times10^{-2}$ mol/L，新しい平衡では$2.9\times10^{-2}$ mol/L（グラフ3点，計算2点）}
+\par\vspace{1mm}{\centering\gurafu{\draw[line width=1.1pt] (2,2) -- (2,4);
+  \draw[line width=1.1pt] plot[domain=2:8.1,samples=90] (\x,{2.92+1.08*exp(-1.5*(\x-2))});
+  \node[above right] at (2,4) {4.0}; \node[above] at (7,2.95) {2.9};}\par}
+\kl{問8}{(ア) 移動しない。容積が一定なら，\ce{N2O4}と\ce{NO2}の分圧は変わらないから。（2点）}
+\kl{}{(イ) 右に移動する。全体の体積が大きくなって\ce{N2O4}と\ce{NO2}の分圧の和が小さくなるので，気体の分子数が増える向きに移動するから。（2点）}
+\end{kotae}
+\kq{3}反応エンタルピーは，（生成物の生成エンタルピーの和）$-$（反応物の生成エンタルピーの和）です。
+\[\Delta H=33\times2-9.0=57\ \text{kJ}\]
+正の値なので吸熱反応です。冷やすと左に移動し，色はうすくなります。
+
+\kq{5}解離した\ce{N2O4}は$0.50\times0.20=0.10$ molです。平衡時は\ce{N2O4}が0.40 mol，\ce{NO2}が0.20 molなので，
+\[K_{\rm c}=\frac{[\ce{NO2}]^{2}}{[\ce{N2O4}]}=\frac{0.020^{2}}{0.040}=1.0\times10^{-2}\ \text{mol/L}\]
+
+\kq{6}全物質量は0.60 molなので，$p=\dfrac{0.60\times8.3\times10^{3}\times300}{10}\fallingdotseq1.5\times10^{5}$ Paです。分圧とモル濃度の関係$p_{\rm X}=[\mathrm{X}]RT$から，$K_{\rm p}=K_{\rm c}RT=1.0\times10^{-2}\times8.3\times10^{3}\times300\fallingdotseq2.5\times10^{4}$ Paとなります。
+
+\kq{7}容積を半分にした直後は，濃度が2倍の$4.0\times10^{-2}$ mol/Lになります。新しい平衡の\ce{NO2}を$x$ mol/Lとします。\ce{N2O4}がまったく解離していないとしたときの濃度は$0.50\div5.0=0.10$ mol/Lなので，$[\ce{N2O4}]=0.10-\dfrac{x}{2}$です。
+\[\frac{x^{2}}{0.10-x/2}=1.0\times10^{-2}\quad\text{より}\quad x^{2}+0.0050x-0.0010=0\]
+\[x=\frac{-0.0050+\sqrt{0.004025}}{2}=\frac{-0.0050+0.0050\sqrt{161}}{2}\fallingdotseq2.9\times10^{-2}\]
+新しい濃度は，もとの$2.0\times10^{-2}$ mol/Lより大きく，直後の$4.0\times10^{-2}$ mol/Lより小さくなります。
+\point{平衡の移動は変化を「やわらげる」だけで，打ち消しきりません。グラフはこの大小関係を外さないようにかきます。}
+
+\clearpage
+\kaisetsudai{2}{硫黄とその化合物}
+\begin{kotae}{大問2　解答（33点）}
+\kl{問1}{ア：16　イ：6　ウ：同素体　エ：発煙硫酸（各1点）}
+\kl{問2}{(ア) \ce{SO2 + 2H2S -> 3S + 2H2O}（2点）}
+\kl{}{(イ) \ce{SO2 + I2 + 2H2O -> H2SO4 + 2HI}（2点）}
+\kl{問3}{触媒は活性化エネルギーを小さくして，正反応と逆反応の速さをどちらも大きくするだけで，平衡の位置は変えないから。（3点）}
+\kl{問4}{水と激しく反応して発熱し，硫酸の霧が生じて吸収しにくくなるから。（3点）}
+\kl{問5}{51 kg（4点）}
+\kl{問6}{18 mol/L（2点），28 mL（2点）}
+\kl{問7}{(ア) 脱水作用（2点）}
+\kl{}{(イ) \ce{Cu + 2H2SO4 -> CuSO4 + SO2 + 2H2O}（2点）}
+\kl{}{(ウ) 濃硫酸は水に溶けるときに多量の熱を出す。濃硫酸に水を加えると，上に浮いた水が沸騰して硫酸が飛び散り，危険だから。（3点）}
+\kl{問8}{$1.3\times10^{-2}$\,\%（4点）}
+\end{kotae}
+\kq{2}(ア)では，\ce{SO2}の\ce{S}の酸化数は$+4$から0に下がり，\ce{H2S}の\ce{S}は$-2$から0に上がります。(イ)では\ce{SO2}が還元剤で，\ce{S}は$+4$から$+6$になります。
+
+\kq{5}\ce{S} 1 molから\ce{H2SO4} 1 molができます。$\dfrac{16\times10^{3}}{32}=500$ mol，\ce{H2SO4}は$500\times98=4.9\times10^{4}$ g（49 kg）なので，$49\div0.96\fallingdotseq51$ kgです。
+
+\kq{6}1 L（1840 g）中の\ce{H2SO4}は$1840\times0.96\div98\fallingdotseq18.0$ molです。必要な体積を$V$ mLとすると，$18.0\times V=1.0\times500$より$V\fallingdotseq28$ mLです。
+
+\kq{8}はじめの\ce{I2}は$2.0\times10^{-4}$ mol，残った\ce{I2}は\ce{Na2S2O3}の半分の
+\[2.0\times10^{-2}\times\frac{14.0}{1000}\times\frac12=1.4\times10^{-4}\ \text{mol}\]
+よって\ce{SO2}は$6.0\times10^{-5}$ molです。体積は$6.0\times10^{-5}\times22.4=1.34\times10^{-3}$ Lなので，$\dfrac{1.34\times10^{-3}}{10}\times100\fallingdotseq1.3\times10^{-2}$\,\%です。
+\point{逆滴定は「はじめの量 $=$ 相手と反応した量 $+$ 滴定で調べた残り」の式を1本立てます。}
+
+\clearpage
+\kaisetsudai{3}{アミノ酸とペプチド}
+\begin{kotae}{大問3　解答（33点）}
+\kl{問1}{ア：ペプチド（アミド）　イ：不斉炭素　ウ：等電点（各1点）}
+\kl{問2}{双性イオンどうしが静電気的な引力（イオン結合に似た力）で強く引き合っているから。（3点）}
+\kl{問3}{（各1点）}
+\par\vspace{1mm}{\centering\setchemfig{atom sep=1.5em}%
+pH 1：\vc{\chemfig{CH_3-CH(-[2]NH_3^{+})-COOH}}\quad
+pH 6：\vc{\chemfig{CH_3-CH(-[2]NH_3^{+})-COO^{-}}}\quad
+pH 12：\vc{\chemfig{CH_3-CH(-[2]NH_2)-COO^{-}}}\par}\vspace{1mm}
+\kl{問4}{6.0（4点）}
+\kl{問5}{結合：水素結合（1点）　現象：変性（1点）}
+\kl{}{理由：加熱により水素結合などが切れて，タンパク質の立体構造が変化するから。（2点）}
+\kl{問6}{A：チロシン　B：グリシン　C：グルタミン酸（名称と構造式で各2点）}
+\par\vspace{1mm}\noindent\hspace{1em}A\quad\vc{\chemfig{HO-*6(=-=(-CH_2-CH(-[2]NH_2)-COOH)-=-)}}
+\par\vspace{2mm}\noindent\hspace{1em}B\quad\vc{\chemfig{H_2N-CH_2-COOH}}\qquad C\quad\vc{\chemfig{HOOC-CH_2-CH_2-CH(-[2]NH_2)-COOH}}
+\par\vspace{2mm}
+\kl{問7}{（4点）}
+\par\vspace{1mm}{\centering\setchemfig{atom sep=1.5em}\chemfig{H_2N-CH(-[6]CH_2-[6]CH_2-[6]COOH)-C(=[2]O)-NH-CH_2-C(=[2]O)-NH-CH(-[6]CH_2-[6]*6(=-=(-OH)-=-))-COOH}\par}\vspace{2mm}
+\kl{問8}{呈色する（赤紫色）。Xはペプチド結合を2つもつトリペプチドで，ビウレット反応を示すから。（2点）}
+\kl{問9}{25\,\%（4点）}
+\end{kotae}
+\clearpage
+\kq{4}$K_{1}K_{2}=\dfrac{[\mathrm{A^{-}}][\ce{H+}]^{2}}{[\mathrm{A^{+}}]}$で，等電点では$[\mathrm{A^{+}}]=[\mathrm{A^{-}}]$です。
+\[[\ce{H+}]=\sqrt{K_{1}K_{2}}=\sqrt{4.0\times10^{-3}\times2.5\times10^{-10}}=1.0\times10^{-6}\ \text{mol/L}\]
+よって$\mathrm{pH}=6.0$です。
+
+\kq{6}まず，実験ごとに分かることを整理します。
+\par\vspace{1mm}
+{\centering\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|l|}
+\hline 実験 & 分かること \\ \hline
+1 & 3種類の分子量の和から水2分子（36）を引くと367 \\
+2 & 不斉炭素原子がないBはグリシン \\
+3 & Aはベンゼン環とフェノール性のヒドロキシ基をもつ（チロシン） \\
+4 & 硫黄を含むシステインはない \\
+5 & Cは酸性アミノ酸（グルタミン酸） \\
+6・7 & 並び順はC－B－A \\ \hline
+\end{tabular}\par}\vspace{1mm}
+
+\noindent Cは，pH 6.0で陰イオンになるので陽極へ移ります。3つを組み合わせた分子量は$181+75+147-18\times2=367$で，実験1と合います。
+
+\kq{7}N末端はC（グルタミン酸）です。実験7の黄色にならないジペプチドはA（チロシン）を含まないので，BとCがとなり合います。よってC－B－Aの順です。
+
+\kq{9}\ce{NH3}を$n$ molとします。\ce{H2SO4}は2価なので，
+\[2\times0.100\times\frac{20.0}{1000}=n+0.100\times\frac{11.0}{1000}\]
+より$n=2.9\times10^{-3}$ molです。窒素は$2.9\times10^{-3}\times14=0.0406$ g，タンパク質は$0.0406\div0.16\fallingdotseq0.254$ gで，含有率は25\,\%です。
+\point{ペプチドの配列は，「末端」と「部分加水分解でとなり合う組」を順に使って決めます。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問は3題です。理科は2科目で120分の学科が中心で，化学の目安は60分です。
+  \item 文章を読み，空欄ア，イ…を埋め，下線部a)，b)…の問いに答える形が中心です。
+  \item 計算問題は，計算過程を示して有効数字2桁で答える形です。
+  \item 理由を文章で説明する問いが多く出ます。構造式，単位格子，滴定曲線などをかく問いもあります。
+  \item 2026年度は典型的な知識と理由説明が中心で，化学平衡や反応速度を主題にした大問はありませんでした。
+\end{itemize}\par}
+
+\komidashi{直近3年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+1 & 12族元素（会話文） & 反応速度と触媒 & ケイ素とその化合物 \\ \hline
+2 & フッ素とその化合物 & 炭素の単体と燃料電池 & 鉄とその化合物 \\ \hline
+3 & エステルの構造決定 & 環式の炭化水素と糖 & \ce{C4H10O}の異性体と高分子 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 気体の解離平衡と熱化学 & 2026年度は理論を主題にした大問がありません。化学平衡は直近3年で大問の主題になっていないので選びました。 \\ \hline
+2 & 硫黄と硫酸 & 無機は，元素を1つ決めて性質と工業的製法を問う形です。16族は直近3年に主題になっていません。 \\ \hline
+3 & アミノ酸とペプチド & 直近3年の有機は，エステル，炭化水素，アルコールと糖・合成高分子が中心です。アミノ酸とタンパク質を選びました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，熊本大学が公開している2024～2026年度前期日程の化学の問題と解答例をもとにした，まなとび化学の見立てです。試験時間と配点は募集要項で確認してください。\par}
+
+\nijicolophon
+\end{document}

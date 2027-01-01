@@ -1,0 +1,444 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{東京科学大学}
+\renewcommand{\shikenshu}{理工学系 一般選抜}
+% 本番形式：第Ⅰ問〜第Ⅲ問（各50点），問題1〜15の通し番号，番号選択と1枠1数字
+\newcommand{\suji}[1]{{\fboxsep0pt\fbox{\rule[-1.1mm]{0pt}{4.8mm}\makebox[3.8mm]{\sffamily #1}}}\hspace{0.5mm}}
+\renewcommand{\chuijikan}{解答時間は\nijijikan 分，満点は\nijimanten 点（各大問50点）を想定しています。解答上の注意は問題の最後のページにあります。解き始める前に必ず読むこと。数字は次の例にならって枠内にていねいに書くこと。\par\vspace{1mm}\suji{0}\suji{1}\suji{2}\suji{3}\suji{4}\suji{5}\suji{6}\suji{7}\suji{8}\suji{9}}
+\newcommand{\hk}{{\fboxsep0pt\fbox{\rule[-1.6mm]{0pt}{6.2mm}\rule{5.6mm}{0pt}}}}
+\newcounter{dmn}
+\newcommand{\dmon}[2]{\ifnum\value{dmn}>0 \clearpage\fi\stepcounter{dmn}%
+  \noindent{\sffamily\bfseries\large 第#1問（50点満点）}\par\vspace{1.5mm}%
+  #2\par\nobreak\vspace{1.5mm}\noindent\rule{\linewidth}{0.4pt}\par\vspace{4mm}}
+\newenvironment{mon}[1]{\begin{list}{}{\setlength{\leftmargin}{2.4em}\setlength{\labelwidth}{2.4em}\setlength{\labelsep}{0pt}%
+  \setlength{\listparindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}}\item[{\sffamily\bfseries\LARGE #1}\hfill]}{\end{list}}
+\newcommand{\shitagaki}{\par\vspace{7mm}\noindent\tikz\draw[dashed,line width=0.3pt](0,0)--(\linewidth,0);\par\nobreak\noindent{\sffamily\scriptsize 下書き欄}\par}
+\newcommand{\tsugi}{\shitagaki\clearpage}
+\newlist{erabi}{enumerate}{1}
+\setlist[erabi]{label={\arabic*．},labelwidth=1.8em,labelsep=0.2em,leftmargin=2em,itemsep=4pt,topsep=5pt,parsep=0pt}
+\newlist{kiji}{itemize}{1}
+\setlist[kiji]{labelwidth=1.8em,labelsep=0.2em,leftmargin=2em,itemsep=3pt,topsep=5pt,parsep=0pt}
+\newcommand{\tq}{\par\vspace{3mm}\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\sffamily\bfseries 問}}
+\newcommand{\tqi}[1]{\par\vspace{3mm}\noindent\hangindent=3em\hangafter=1\makebox[3em][l]{\sffamily\bfseries 問\,#1}}
+\newcommand{\kkran}[1]{\par\nobreak\vspace{2.5mm}\noindent\hspace*{4em}#1\par}
+\binoppenalty=10000
+\begin{document}
+\setchemfig{atom sep=1.6em,bond offset=1pt}
+\nijicover{2027}{1}{120}{150}
+%================ 問題
+\mondaistart
+{\raggedleft\small（3大問　15問　150点）\par}\vspace{1mm}
+%---------------- Ⅰ
+\dmon{Ⅰ}{問題1と問題2と問題5については，1つまたは2つの正答がある。解答用紙の所定の枠の中に，正答の番号を記入せよ。問題3と問題4については，所定の枠の中に，0から9までの適当な数字を1枠に1つ記入せよ。}
+\begin{mon}{1}
+金属の単体，塩，およびオキソ酸に関するつぎの記述のうち，正しいものはどれか。
+\begin{erabi}
+\item アルミニウムは濃硝酸にはほとんど溶けないが，水酸化ナトリウム水溶液には水素を発生して溶ける。
+\item 鉄を希硫酸に溶かすと水素が発生し，鉄(Ⅲ)イオンを含む水溶液になる。
+\item 銅を希硝酸に溶かすと，おもに二酸化窒素が発生する。
+\item 亜鉛は塩酸には溶けるが，水酸化ナトリウム水溶液には溶けない。
+\item 過塩素酸，硫酸，リン酸の中心の原子の酸化数は，この順に$+7$，$+6$，$+5$である。
+\item 塩化銀の白色沈殿は，光を当てても色が変わらない。
+\end{erabi}
+\end{mon}
+\tsugi
+\begin{mon}{2}
+\ce{Na+}，\ce{Al^3+}，\ce{Ca^2+}，\ce{Fe^3+}，\ce{Cu^2+}，\ce{Zn^2+}，\ce{Ag+}，\ce{Ba^2+}のうち，6種類の金属イオンを含む硝酸塩の混合水溶液がある。この水溶液について，つぎの操作ア〜カを順に行った。
+\begin{kiji}
+\item[ア．] 希塩酸を加えると白色沈殿Aが生じた。Aはアンモニア水に溶けた。
+\item[イ．] アのろ液に硫化水素を通じると，黒色沈殿Bが生じた。
+\item[ウ．] イのろ液を煮沸したのち硝酸を加えて加熱し，アンモニア水を過剰に加えると，赤褐色沈殿Cが生じた。Cに水酸化ナトリウム水溶液を過剰に加えても，溶ける物質はなかった。
+\item[エ．] ウのろ液に硫化水素を通じると，白色沈殿Dが生じた。
+\item[オ．] エのろ液に炭酸アンモニウム水溶液を加えると，白色沈殿Eが生じた。Eを塩酸に溶かした液は，橙赤色の炎色反応を示した。
+\item[カ．] オのろ液は，黄色の炎色反応を示した。
+\end{kiji}
+\tq つぎの記述のうち，誤っているものはどれか。
+\begin{erabi}
+\item Aがアンモニア水に溶けると，直線形の錯イオンが生じる。
+\item Bに含まれる金属の単体は，塩酸には溶けないが，希硝酸には溶ける。
+\item ウで硝酸を加えるのは，残った硫化水素を中和するためである。
+\item Cを塩酸に溶かした液にチオシアン酸カリウム水溶液を加えると，血赤色になる。
+\item Dの金属の単体は，濃い水酸化ナトリウム水溶液に水素を発生して溶ける。
+\item Eを含む水に二酸化炭素を通じ続けると，Eは水酸化物の沈殿に変わる。
+\end{erabi}
+\end{mon}
+\tsugi
+\begin{mon}{3}
+リン酸水溶液を電解液とする水素－酸素燃料電池を放電させると，水が2.70~g生じた。このとき流れた電子をすべて使って，0.200~mol/Lの硫酸銅(Ⅱ)水溶液500~mLを，白金を両極として電気分解した。流れた電子はすべて電極での反応に使われ，発生する気体は水に溶けないものとする。ただし，各元素の原子量は，H $=1.0$，O $=16$，Cu $=63.5$とし，標準状態（0~℃，$1.013\times10^{5}$~Pa）の気体1~molの体積は22.4~Lとする。
+\tqi{i} 電気分解で陰極に析出した銅は何gか。
+\kkran{\hk．\hk\hk\ g}
+\tqi{ii} 電気分解で両極に発生した気体の体積の合計は，標準状態で何Lか。
+\kkran{\hk．\hk\ L}
+\end{mon}
+\tsugi
+\begin{mon}{4}
+25~℃における酢酸の電離定数は$K_{\mathrm a}=2.7\times10^{-5}$~mol/Lである。水溶液の温度は25~℃に保つものとする。必要ならば，$\sqrt{1.35}=1.16$を用いよ。また，答は四捨五入して示せ。
+\tqi{i} 0.20~mol/Lの酢酸水溶液中の酢酸の電離度はいくらか。
+\kkran{\hk．\hk\ $\times10^{-2}$}
+\tqi{ii} この酢酸水溶液100~mLに，0.20~mol/Lの水酸化ナトリウム水溶液を何mL加えると，pHが5.00になるか。
+\kkran{\hk\hk\ mL}
+\end{mon}
+\tsugi
+\begin{mon}{5}
+NaCl型，CsCl型，閃亜鉛鉱（ZnS）型の結晶は，いずれも陽イオンと陰イオンの数の比が$1:1$の立方晶系の結晶である。閃亜鉛鉱型では，陰イオンが面心立方格子をつくり，単位格子を8等分した小さい立方体の中心のうち，互いに隣り合わない4か所に陽イオンがある。イオンは球とみなす。
+
+\zu{\begin{tikzpicture}[x={(1cm,0cm)},y={(0.42cm,0.3cm)},z={(0cm,1cm)},scale=2.3,line width=0.4pt]
+  \foreach \a/\b/\c/\d/\e/\f in {0/0/0/1/0/0,1/0/0/1/1/0,1/1/0/0/1/0,0/1/0/0/0/0,0/0/1/1/0/1,1/0/1/1/1/1,1/1/1/0/1/1,0/1/1/0/0/1,0/0/0/0/0/1,1/0/0/1/0/1,1/1/0/1/1/1,0/1/0/0/1/1}
+    {\draw (\a,\b,\c)--(\d,\e,\f);}
+  \foreach \px/\py/\pz in {0.25/0.25/0.25,0.75/0.75/0.25,0.75/0.25/0.75,0.25/0.75/0.75}
+    {\fill (\px,\py,\pz) circle (1.2pt);}
+  \foreach \px/\py/\pz in {0/0/0,1/0/0,0/1/0,1/1/0,0/0/1,1/0/1,0/1/1,1/1/1,0.5/0.5/0,0.5/0.5/1,0.5/0/0.5,0.5/1/0.5,0/0.5/0.5,1/0.5/0.5}
+    {\draw[fill=white] (\px,\py,\pz) circle (1.7pt);}
+\end{tikzpicture}\\ 閃亜鉛鉱型の単位格子（●陽イオン，○陰イオン）}
+
+\tq つぎの記述のうち，正しいものはどれか。
+\begin{erabi}
+\item NaCl型では，ある陽イオンに最も近い位置にある陽イオンの数は6である。
+\item CsCl型の単位格子に含まれる陽イオンと陰イオンは，それぞれ1個である。
+\item 閃亜鉛鉱型では，1個の陽イオンに接する陰イオンの数は8である。
+\item 閃亜鉛鉱型の単位格子の一辺を$a$とすると，最も近い陽イオンと陰イオンの中心間の距離は$\dfrac{\sqrt3}{4}a$である。
+\item イオンの配位数は，NaCl型のほうがCsCl型より大きい。
+\item 式量$M$のNaCl型結晶の単位格子の一辺を$a$，アボガドロ定数を$N_{\mathrm A}$とすると，密度は$\dfrac{M}{a^{3}N_{\mathrm A}}$である。
+\end{erabi}
+\end{mon}
+\shitagaki
+%---------------- Ⅱ
+\dmon{Ⅱ}{問題6と問題7については，1つまたは2つの正答がある。解答用紙の所定の枠の中に，正答の番号を記入せよ。問題8と問題9については，所定の枠の中に，0から9までの適当な数字を1枠に1つ記入せよ。問題10については，指示にしたがって所定の枠の中に適切な式を記せ。}
+\begin{mon}{6}
+つぎの記述のうち，誤っているものはどれか。
+\begin{erabi}
+\item 塩化水素の沸点がフッ化水素より低いのは，塩化水素の分子量がフッ化水素より小さいためである。
+\item 同じ温度では，分子量が小さい気体ほど，分子の平均の速さが大きい。
+\item 水分子は非共有電子対を2組もち，アンモニア分子は非共有電子対を1組もつ。
+\item 純物質の気体は，どのような温度でも，圧力を高くすれば凝縮して液体になる。
+\item 疎水コロイドに親水コロイドを十分に加えると，凝析が起こりにくくなる。
+\item 同じ質量モル濃度の薄い水溶液を比べると，凝固点降下度はグルコースより塩化ナトリウムのほうが大きい。
+\end{erabi}
+\end{mon}
+\tsugi
+\begin{mon}{7}
+反応とエンタルピー変化に関するつぎの記述のうち，正しいものはどれか。ただし，結合エネルギー〔kJ/mol〕は，\ce{H\bond{-}H}が436，\ce{Cl\bond{-}Cl}が243，\ce{H\bond{-}Cl}が432である。
+\begin{erabi}
+\item ダイヤモンドと黒鉛は同じ炭素の単体なので，燃焼エンタルピーは等しい。
+\item 強塩基との中和エンタルピーは，弱酸でも強酸でも常に等しい。
+\item 塩化水素（気）の生成エンタルピーは$-92.5$~kJ/molである。
+\item 触媒を加えると，活性化エネルギーも反応エンタルピーの絶対値も小さくなる。
+\item 水（液）が同じ温度の水蒸気に変わるとき，エンタルピーは増加する。
+\item 吸熱反応は，温度や濃度などの条件によらず，自発的に進むことはない。
+\end{erabi}
+\end{mon}
+\tsugi
+\begin{mon}{8}
+AとBからCが生じる不可逆反応 \ce{A + B -> C} がある。温度を一定にして，AとBの初濃度を変え，反応開始直後のCの生成速度$v$を測定すると，表の結果が得られた。$v$は，速度定数を$k$として，$v=k[\mathrm A]^{x}[\mathrm B]^{y}$の形で表される。
+\zu{\renewcommand{\arraystretch}{1.25}\begin{tabular}{cccc}
+\toprule
+実験 & $[\mathrm A]$〔mol/L〕 & $[\mathrm B]$〔mol/L〕 & $v$〔mol/(L$\cdot$s)〕\\
+\midrule
+1 & 0.10 & 0.10 & $2.0\times10^{-3}$\\
+2 & 0.20 & 0.10 & $4.0\times10^{-3}$\\
+3 & 0.20 & 0.30 & $3.6\times10^{-2}$\\
+\bottomrule
+\end{tabular}}
+\tqi{i} $k$の値はいくらか。
+\kkran{\hk．\hk\ L$^{2}$/(mol$^{2}\cdot$s)}
+\tqi{ii} $[\mathrm A]=0.30$~mol/L，$[\mathrm B]=0.20$~mol/Lとして反応を始めた。Cの濃度が0.10~mol/Lになった瞬間のCの生成速度はいくらか。反応の間，体積と温度は一定とする。
+\kkran{\hk．\hk\ $\times10^{-3}$~mol/(L$\cdot$s)}
+\end{mon}
+\tsugi
+\begin{mon}{9}
+四酸化二窒素と二酸化窒素の間には，つぎの可逆反応が成り立つ。
+\[\ce{N2O4}\text{（気）} \ce{<=>} 2\,\ce{NO2}\text{（気）}\]
+容積1.0~Lの密閉容器に\ce{N2O4}を0.060~mol入れ，温度を一定に保つと，平衡状態で\ce{NO2}が0.060~mol生じていた。
+\tqi{i} この温度における濃度平衡定数は何mol/Lか。
+\kkran{\hk．\hk\ $\times10^{-1}$~mol/L}
+\tqi{ii} 温度を保ったまま容器の容積を$V$~Lに変えると，はじめに入れた\ce{N2O4}の75\,\%が解離した状態で平衡に達した。$V$はいくらか。
+\kkran{\hk．\hk\ L}
+\end{mon}
+\tsugi
+\begin{mon}{10}
+分子量$M$の1価のカルボン酸を$w$〔g〕とり，ベンゼン$W$〔g〕に完全に溶かした。この溶液の凝固点は，純粋なベンゼンの凝固点より$\Delta t$〔K〕低かった。ベンゼン中では，このカルボン酸の分子の一部は，図のように2分子が水素結合で結びついた二量体になっており，残りは1分子のまま存在する。
+
+\zu{\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,every node/.style={inner sep=1.2pt,font=\sffamily}]
+  \node (r1) at (0,0) {R}; \node (c1) at (0.8,0) {C};
+  \node (o1) at (1.35,0.55) {O}; \node (o2) at (1.35,-0.55) {O}; \node (h1) at (2.05,-0.55) {H};
+  \node (h2) at (2.75,0.55) {H}; \node (o3) at (3.45,0.55) {O}; \node (o4) at (3.45,-0.55) {O};
+  \node (c2) at (4.0,0) {C}; \node (r2) at (4.8,0) {R};
+  \draw (r1)--(c1)--(o2)--(h1); \draw (r2)--(c2)--(o3)--(h2);
+  \draw[double,double distance=1.5pt] (c1)--(o1); \draw[double,double distance=1.5pt] (c2)--(o4);
+  \draw[dotted,line width=1pt] (o1)--(h2); \draw[dotted,line width=1pt] (h1)--(o4);
+\end{tikzpicture}\\ 図　カルボン酸の二量体（点線は水素結合）}
+
+ベンゼンのモル凝固点降下を$K_{\mathrm f}$〔K$\cdot$kg/mol〕とし，溶かしたカルボン酸の分子のうち，二量体になっている分子の割合を$\alpha$（$0\le\alpha\le1$）とする。溶液は希薄溶液とする。
+\tq $\alpha$を，$M$，$w$，$W$，$\Delta t$，$K_{\mathrm f}$を用いて表せ。
+\end{mon}
+\shitagaki
+%---------------- Ⅲ
+\dmon{Ⅲ}{問題11については，所定の枠の中に，0から9までの適当な数字を1枠に1つ記入せよ。問題12と問題13と問題14については，1つまたは2つの正答がある。解答用紙の所定の枠の中に，正答の番号を記入せよ。問題15については，指示にしたがって所定の枠の中に適切な構造を記せ。}
+\begin{mon}{11}
+ポリ酢酸ビニル172~gを水酸化ナトリウム水溶液で完全にけん化し，ポリビニルアルコールを得た。これをホルムアルデヒド水溶液で処理して，ヒドロキシ基の一部をアセタール化すると，ビニロン92.8~gが得られた。アセタール化では，図のように，2個のヒドロキシ基と1分子のホルムアルデヒドから水1分子がとれる。高分子の末端は考えないものとする。ただし，各元素の原子量は，H $=1.0$，C $=12$，O $=16$とする。
+
+\zu{\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,every node/.style={inner sep=1.2pt,font=\sffamily}]
+  \node (a) at (0,0) {CH\textsubscript{2}}; \node (b) at (1.15,0) {CH}; \node (c) at (2.3,0) {CH\textsubscript{2}}; \node (d) at (3.45,0) {CH};
+  \node (p) at (1.15,-0.85) {O}; \node (m) at (2.3,-0.85) {CH\textsubscript{2}}; \node (q) at (3.45,-0.85) {O};
+  \draw (-0.75,0)--(a)--(b)--(c)--(d)--(4.2,0); \draw (b)--(p)--(m)--(q)--(d);
+\end{tikzpicture}\\ 図　ビニロン中のアセタール化された部分}
+
+\tqi{i} ポリビニルアルコールのヒドロキシ基の何\,\%がアセタール化されたか。
+\kkran{\hk\hk\ \%}
+\tqi{ii} アセタール化で反応したホルムアルデヒドは何gか。
+\kkran{\hk\hk\ g}
+\end{mon}
+\tsugi
+\begin{mon}{12}
+つぎの記述ア〜ウを読み，下の問に答えよ。炭素－炭素二重結合をもつ化合物にオゾンを反応させたのち亜鉛を加えると，つぎのように二重結合が切れてカルボニル化合物が生じる（オゾン分解）。
+\zu{\chemfig{C(-[3]R^1)(-[5]R^2)=C(-[1]R^3)(-[7]R^4)} $\quad\xrightarrow{\ \text{\sffamily オゾン，亜鉛}\ }\quad$ \chemfig{C(-[3]R^1)(-[5]R^2)=O} $\;+\;$ \chemfig{O=C(-[1]R^3)(-[7]R^4)}}
+\begin{kiji}
+\item[ア．] 化合物Aは，分子式\ce{C6H12}の鎖状のアルケンである。
+\item[イ．] Aをオゾン分解すると，2種類の異なるカルボニル化合物CとDが生じる。
+\item[ウ．] CとDのうち，一方だけがヨードホルム反応を示す。
+\end{kiji}
+\tq Aとして考えられる化合物は複数ある。つぎの記述のうち，誤っているものはどれか。ただし，鏡像異性体は考えないものとする。
+\begin{erabi}
+\item Aのうち，シス－トランス異性体が存在する構造をもつものは2種類である。
+\item Aは，シス－トランス異性体を区別しないで数えると，4種類ある。
+\item Aに臭素を付加させて得られる化合物は，いずれも不斉炭素原子をもつ。
+\item Aの中には，生じるCとDがともに銀鏡反応を示すものがある。
+\item Aに水素を付加させて得られるアルカンは，全部で2種類である。
+\item CとDの一方がケトンになるAは，3種類である。
+\end{erabi}
+\end{mon}
+\tsugi
+\begin{mon}{13}
+芳香族化合物に関するつぎの記述のうち，正しいものはどれか。
+\begin{erabi}
+\item アニリンの塩酸溶液に亜硝酸ナトリウム水溶液を加えてジアゾ化するときは，加熱して反応を速める。
+\item \textit{o}-キシレンを過マンガン酸カリウムで酸化し，得られたカルボン酸を加熱すると，酸無水物が生じる。
+\item サリチル酸に無水酢酸と濃硫酸を作用させて得られる化合物は，塩化鉄(Ⅲ)水溶液で赤紫色になる。
+\item トルエンを構成するすべての原子は，常に同一平面上にある。
+\item ベンゼンに鉄粉を触媒として塩素を作用させると，おもに付加反応が起こる。
+\item 安息香酸は炭酸より弱い酸なので，炭酸水素ナトリウム水溶液には溶けない。
+\end{erabi}
+\end{mon}
+\tsugi
+\begin{mon}{14}
+天然高分子化合物とその構成成分に関するつぎの記述のうち，正しいものはどれか。ただし，原子量は，H $=1.0$，C $=12$，O $=16$とする。
+\begin{erabi}
+\item アミロペクチンは枝分かれ構造をもつため，アミロースよりも濃い青色のヨウ素デンプン反応を示す。
+\item RNAを構成する糖はデオキシリボースである。
+\item マルトースとスクロースは，加水分解するといずれもグルコースだけを生じる。
+\item セルロースのすべてのヒドロキシ基を酢酸エステルにすると，繰り返し単位の式量は162から288になる。
+\item ビウレット反応は，アミノ酸1分子の水溶液でも陽性になる。
+\item グリシン2分子とアラニン1分子からなる鎖状のトリペプチドの構造異性体は3種類である。
+\end{erabi}
+\end{mon}
+\tsugi
+\begin{mon}{15}
+芳香族化合物Aに関するつぎの記述ア〜オを読み，下の問に答えよ。ただし，原子量は，H $=1.0$，C $=12$，O $=16$とする。
+\begin{kiji}
+\item[ア．] Aは炭素，水素，酸素からなる分子量208の化合物で，20.8~gを完全燃焼させると，二酸化炭素52.8~gと水14.4~gが生じる。
+\item[イ．] Aに金属ナトリウムを加えても，水素は発生しない。
+\item[ウ．] Aを水酸化ナトリウム水溶液で加水分解したのち酸性にすると，ベンゼン環をもつカルボン酸Bと，アルコールCが得られる。
+\item[エ．] Cは安定な化合物で，不斉炭素原子をもち，ヨードホルム反応を示す。
+\item[オ．] Bを過マンガン酸カリウムで十分に酸化して得られる化合物は，エチレングリコールと縮合重合させるとポリエチレンテレフタラートになる。
+\end{kiji}
+\tq 化合物Aの構造式を，例にならって示せ。立体異性体は区別しない。
+\par\vspace{3mm}\noindent（例）\par
+\zu{\chemfig{*6(-=-(-CH=CH-COOH)=(-OH)-=)}}
+\end{mon}
+\shitagaki
+%---------------- 解答上の注意（本番では裏表紙）
+\clearpage
+\begin{center}{\sffamily\bfseries\large 解答上の注意}\end{center}\vspace{2mm}
+化学の問題は，第Ⅰ問（問題1〜5），第Ⅱ問（問題6〜10），第Ⅲ問（問題11〜15）の3つのまとまりからできている。
+\par\vspace{3mm}
+\noindent\hangindent=4em\hangafter=1\makebox[4em][l]{\sffamily\bfseries 注意Ⅰ}問題1，2，5，6，7，12，13，14には，1つまたは2つの正答がある。所定の枠の中に，正答の番号を記入せよ。正答が2つあるときは，番号の順序は問わない。2つの正答がある問題は，2つとも正しい場合だけを正解とする。
+\par\vspace{2mm}
+\zu{正答が「3」のとき：\ \suji{}\suji{3}または\ \suji{3}\suji{}\\[2mm] 正答が「1と4」のとき：\ \suji{1}\suji{4}または\ \suji{4}\suji{1}}
+\noindent\hangindent=4em\hangafter=1\makebox[4em][l]{\sffamily\bfseries 注意Ⅱ}問題10と問題15には，指示にしたがって，所定の枠の中に式または構造を記せ。
+\par\vspace{3mm}
+\noindent\hangindent=4em\hangafter=1\makebox[4em][l]{\sffamily\bfseries 注意Ⅲ}その他の問題では，枠の中に0から9までの数字を1枠に1つ記入せよ。
+\par\vspace{2mm}
+\zu{答が6個で，枠が2つのとき：\ \suji{0}\suji{6}個}
+%================ 解答用紙（本番と同じく1枚）
+\newcommand{\yw}{{\fboxsep0pt\fbox{\rule[-2.6mm]{0pt}{8.6mm}\rule{8mm}{0pt}}}}
+\newcommand{\bn}[1]{\makebox[2em][l]{\sffamily\bfseries\large #1}}
+\newcommand{\gyo}[1]{\par\vspace{2.6mm}\noindent #1\par}
+\yoshistart{150}
+\ranmidashi{第Ⅰ問}
+\gyo{\bn{1}\yw\yw\hfill\bn{2}\yw\yw\hfill\bn{5}\yw\yw\hspace*{8mm}}
+\gyo{\bn{3}i\ \yw．\yw\yw\ g\hfill ii\ \yw．\yw\ L\hspace*{20mm}}
+\gyo{\bn{4}i\ \yw．\yw\ $\times10^{-2}$\hfill ii\ \yw\yw\ mL\hspace*{20mm}}
+\ranmidashi{第Ⅱ問}
+\gyo{\bn{6}\yw\yw\hfill\bn{7}\yw\yw\hspace*{45mm}}
+\gyo{\bn{8}i\ \yw．\yw\hfill ii\ \yw．\yw\ $\times10^{-3}$\hspace*{20mm}}
+\gyo{\bn{9}i\ \yw．\yw\ $\times10^{-1}$\hfill ii\ \yw．\yw\ L\hspace*{20mm}}
+\gyo{\bn{10}{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-2em-2\fboxrule\relax{\vbox to 19mm{\vss\hbox{\hspace{3mm}$\alpha=$}\vss}\hfil}}}}
+\ranmidashi{第Ⅲ問}
+\gyo{\bn{11}i\ \yw\yw\ \%\hfill ii\ \yw\yw\ g\hspace*{25mm}}
+\gyo{\bn{12}\yw\yw\hfill\bn{13}\yw\yw\hfill\bn{14}\yw\yw\hspace*{8mm}}
+\gyo{\bn{15}{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-2em-2\fboxrule\relax{\vbox to 40mm{\vfil}\hfil}}}}
+%================ 解答・解説
+\newcommand{\mq}[2]{\par\Needspace*{5\baselineskip}\vspace{3mm}\noindent{\sffamily\bfseries 問題#1}\hspace{1em}{\sffamily 正答\ #2}\par\nobreak\vspace{0.5mm}}
+\newlist{hyo}{itemize}{1}
+\setlist[hyo]{labelwidth=2em,labelsep=0.4em,leftmargin=2.4em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt}
+\kaisetsustart
+\linespread{1.3}\selectfont
+\begin{kotae}{正答一覧}
+\setlength{\parindent}{0pt}\linespread{1.3}\selectfont
+{\sffamily\bfseries 第Ⅰ問}\quad 1：1，5\quad 2：3，6\quad 3：i\,6.35 g，ii\,2.8 L\quad 4：i\,$1.2\times10^{-2}$，ii\,73 mL\quad 5：2，4\par
+{\sffamily\bfseries 第Ⅱ問}\quad 6：1，4\quad 7：3，5\quad 8：i\,2.0，ii\,$4.0\times10^{-3}$\quad 9：i\,$1.2\times10^{-1}$，ii\,4.5 L\quad 10：下の解説\par
+{\sffamily\bfseries 第Ⅲ問}\quad 11：i\,40\,\%，ii\,12 g\quad 12：2，5\quad 13：2\quad 14：4，6\quad 15：下の解説
+\end{kotae}
+配点の想定は各大問50点（問題1問につき10点）。番号を2つ選ぶ問題は，両方が合っている場合だけ得点とする。数値を2つ答える問題は各5点とする。
+%---------------- Ⅰ
+\kaisetsudai{Ⅰ}{無機の性質と，理論の計算}
+\mq{1}{1と5}
+\begin{hyo}
+\item[1○] \ce{Al}は濃硝酸中では表面に緻密な酸化物の膜ができて不動態となる。両性金属なので\ce{NaOH}水溶液には\ce{H2}を出して溶ける。
+\item[2×] 希硫酸の\ce{H+}は鉄を\ce{Fe^2+}までしか酸化しない。
+\item[3×] 希硝酸ではおもに\ce{NO}，濃硝酸ではおもに\ce{NO2}が出る。
+\item[4×] \ce{Zn}は両性金属で，\ce{NaOH}水溶液にも溶ける。
+\item[5○] \ce{HClO4}の\ce{Cl}は$+7$，\ce{H2SO4}の\ce{S}は$+6$，\ce{H3PO4}の\ce{P}は$+5$。
+\item[6×] \ce{AgCl}は感光性があり，光が当たると銀が生じて黒ずむ。
+\end{hyo}
+\mq{2}{3と6}
+沈殿はAが\ce{AgCl}，Bが\ce{CuS}，Cが\ce{Fe(OH)3}，Dが\ce{ZnS}，Eが\ce{CaCO3}で，ろ液に残るのは\ce{Na+}である。\ce{Al^3+}があればCの一部が過剰の\ce{NaOH}に溶け，\ce{Ba^2+}があれば炎色に黄緑色が現れるので，どちらも含まれない。
+\begin{hyo}
+\item[3×] 硝酸は酸化剤である。\ce{H2S}で\ce{Fe^2+}に還元された鉄を\ce{Fe^3+}に戻すために加える。
+\item[6×] \ce{CaCO3 + CO2 + H2O -> Ca(HCO3)2} の反応で溶ける。
+\end{hyo}
+\point{硫化水素を通じた後の鉄は\ce{Fe^2+}になっている。「煮沸」は\ce{H2S}を追い出す操作，「硝酸」は酸化する操作と分けて覚える。}
+\mq{3}{i\ 6.35 g\quad ii\ 2.8 L}
+水2.70~gは0.150~molである。水素－酸素燃料電池では水1~molあたり電子が2~mol流れるので，電子は0.300~mol。水溶液中の\ce{Cu^2+}は$0.200\times0.500=0.100$~molで，析出に使う電子は0.200~molである。
+
+陰極では，まず\ce{Cu}が$0.100\times63.5=6.35$~g析出し，残りの0.100~molの電子で\ce{H2}が0.0500~mol発生する。陽極では\ce{2H2O -> O2 + 4H+ + 4e-}より\ce{O2}が0.0750~mol発生する。気体は合計0.125~molで，$0.125\times22.4=2.80$~L。
+\point{\ce{Cu^2+}がなくなった後も電流は流れる。最初に電子と\ce{Cu^2+}の量を比べる。}
+\mq{4}{i\ $1.2\times10^{-2}$\quad ii\ 73 mL}
+i　$\alpha$は1に比べて十分小さいので，
+\[\alpha=\sqrt{\frac{K_{\mathrm a}}{c}}=\sqrt{\frac{2.7\times10^{-5}}{0.20}}=\sqrt{1.35\times10^{-4}}=1.16\times10^{-2}\]
+ii　pH 5.00では$\ce{[H+]}=1.0\times10^{-5}$~mol/Lだから，$\ce{[CH3COO^-]}/\ce{[CH3COOH]}=K_{\mathrm a}/\ce{[H+]}=2.7$。酢酸のうち$2.7/3.7$が中和されていればよい。酢酸と水酸化ナトリウムの濃度が等しいので，
+\[V=100\times\frac{2.7}{3.7}=72.9\cdots\approx 73\ \text{mL}\]
+\mq{5}{2と4}
+\begin{hyo}
+\item[1×] 最も近い陽イオンは12個（陽イオンだけを見ると面心立方格子）。
+\item[2○] 頂点の1種類が$\frac18\times8=1$個，中心の1種類が1個。
+\item[3×] 閃亜鉛鉱型の配位数は4である。
+\item[4○] 一辺$a/2$の小立方体の中心と頂点の距離なので，$\sqrt3a/4$。
+\item[5×] 配位数はNaCl型が6，CsCl型が8である。
+\item[6×] 単位格子にイオンの組が4つあるので，密度は$4M/(a^{3}N_{\mathrm A})$。
+\end{hyo}
+%---------------- Ⅱ
+\kaisetsudai{Ⅱ}{状態・熱・速度・平衡}
+\mq{6}{1と4}
+\begin{hyo}
+\item[1×] 分子量は\ce{HCl}のほうが大きい。\ce{HF}の沸点が高いのは分子間に水素結合がはたらくためである。
+\item[2○] 同じ温度なら分子の平均の運動エネルギーが等しいので，軽い分子ほど速い。
+\item[3○] \ce{H2O}の非共有電子対は2組，\ce{NH3}は1組。
+\item[4×] 臨界温度より高い温度では，どれだけ加圧しても液体にならない。
+\item[5○] 保護コロイドのはたらきである。
+\item[6○] \ce{NaCl}は電離して粒子の数がほぼ2倍になる。
+\end{hyo}
+\mq{7}{3と5}
+\begin{hyo}
+\item[1×] 結晶の構造がちがい，もっているエンタルピーが異なる。
+\item[2×] 弱酸では電離に熱が出入りするので，常に等しいとはいえない。
+\item[3○] $\Delta H=\frac12\times436+\frac12\times243-432=-92.5$~kJ/mol。
+\item[4×] 触媒は活性化エネルギーを下げるが，反応エンタルピーは変えない。
+\item[5○] 蒸発は吸熱なので，エンタルピーは増加する。
+\item[6×] エントロピーが大きく増加する場合は，吸熱でも自発的に進む。
+\end{hyo}
+\mq{8}{i\ 2.0\quad ii\ $4.0\times10^{-3}$}
+実験1と2から$[\mathrm A]$を2倍にすると$v$は2倍なので$x=1$。実験2と3から$[\mathrm B]$を3倍にすると$v$は9倍なので$y=2$。実験1より，
+\[k=\frac{2.0\times10^{-3}}{0.10\times0.10^{2}}=2.0\ \text{L}^2/(\text{mol}^2\cdot\text{s})\]
+\ce{C}が0.10~mol/Lできたとき，\ce{A}と\ce{B}は0.10~mol/Lずつ減るので，$[\mathrm A]=0.20$，$[\mathrm B]=0.10$~mol/L。$v=2.0\times0.20\times0.10^{2}=4.0\times10^{-3}$~mol/(L$\cdot$s)。
+\mq{9}{i\ $1.2\times10^{-1}$\quad ii\ 4.5 L}
+i　平衡で\ce{NO2}は0.060~mol，\ce{N2O4}は0.030~molだから，$K=0.060^{2}/0.030=0.12$~mol/L。
+
+ii　75\,\%が解離すると，\ce{N2O4}は0.015~mol，\ce{NO2}は0.090~molになる。
+\[0.12=\frac{(0.090/V)^{2}}{0.015/V}=\frac{0.54}{V}\qquad V=4.5\ \text{L}\]
+\point{容積を大きくすると粒子の数が増える向きに平衡が移る。解離度が50\,\%から75\,\%に増えたので$V>1.0$~Lになるはず，と確かめる。}
+\mq{10}{$\alpha=2-\dfrac{MW\Delta t}{500\,wK_{\mathrm f}}$}
+溶かしたカルボン酸は$n=w/M$~molである。このうち単独で残る分子は$n(1-\alpha)$~mol，二量体は$n\alpha/2$~molなので，溶質の粒子は合計$n(1-\alpha/2)$~molになる。溶媒は$W/1000$~kgだから，
+\[\Delta t=K_{\mathrm f}\times\frac{1000\,w}{MW}\Bigl(1-\frac{\alpha}{2}\Bigr)\]
+これを$\alpha$について解く。$\alpha=0$のとき$\Delta t=1000K_{\mathrm f}w/(MW)$，$\alpha=1$のときその半分になることを代入して確かめるとよい。
+%---------------- Ⅲ
+\kaisetsudai{Ⅲ}{高分子・異性体・構造決定}
+\mq{11}{i\ 40\,\%\quad ii\ 12 g}
+ポリ酢酸ビニルの繰り返し単位\ce{C4H6O2}の式量は86なので，172~gは単位2.00~molにあたる。ポリビニルアルコール（単位の式量44）は88.0~g。アセタール化1か所で，\ce{HCHO}（30）が加わり\ce{H2O}（18）がとれるので12ふえる。$(92.8-88.0)/12=0.400$~molがアセタール化され，使われた\ce{OH}は0.800~mol。割合は$0.800/2.00=40$\,\%，\ce{HCHO}は$0.400\times30=12$~g。
+\mq{12}{2と5}
+条件に合うAは次の5つである（下線はヨードホルム反応を示すほう）。
+
+\vspace{1mm}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule
+A & C，Dの一方 & もう一方\\
+\midrule
+2-ヘキセン & \underline{アセトアルデヒド} & ブタナール\\
+4-メチル-2-ペンテン & \underline{アセトアルデヒド} & 2-メチルプロパナール\\
+2-メチル-2-ペンテン & \underline{アセトン} & プロパナール\\
+2-メチル-1-ペンテン & \underline{2-ペンタノン} & ホルムアルデヒド\\
+2,3-ジメチル-1-ブテン & \underline{3-メチル-2-ブタノン} & ホルムアルデヒド\\
+\bottomrule
+\end{tabularx}\par}
+\vspace{1.5mm}
+2は5種類なので誤り。5は，ヘキサン，2-メチルペンタン，2,3-ジメチルブタンの3種類ができるので誤り。
+\point{3-メチル-2-ペンテンはC，Dの両方がヨードホルム反応を示すので除く。「一方だけ」を読み落とさない。}
+\mq{13}{2}
+\begin{hyo}
+\item[1×] 塩化ベンゼンジアゾニウムは分解しやすいので，5~℃以下に冷やして行う。
+\item[2○] フタル酸が生じ，加熱すると無水フタル酸になる。
+\item[3×] 生じるアセチルサリチル酸にはフェノール性ヒドロキシ基がない。
+\item[4×] メチル基の水素原子は，すべてが環と同じ平面には並ばない。
+\item[5×] 鉄触媒ではおもに置換反応が起こる。
+\item[6×] 安息香酸は炭酸より強い酸で，\ce{CO2}を出して溶ける。
+\end{hyo}
+\mq{14}{4と6}
+\begin{hyo}
+\item[1×] アミロペクチンは赤紫色，直鎖のアミロースが濃青色を示す。
+\item[2×] RNAの糖はリボースである。
+\item[3×] スクロースはグルコースとフルクトースを生じる。
+\item[4○] \ce{OH}1個がアセチル化されると42ふえるので，$162+42\times3=288$。
+\item[5×] ビウレット反応にはペプチド結合が2個以上必要である。
+\item[6○] 配列はGly-Gly-Ala，Gly-Ala-Gly，Ala-Gly-Glyの3種類。
+\end{hyo}
+\mq{15}{下の構造式}
+\zu{\chemfig{CH_3-*6(=-=(-C(=[2]O)-[0]O-CH(-[6]CH_3)-[0]CH_2-[0]O-[0]CH_3)-=-)}}
+0.100~molから\ce{CO2} 1.20~mol，\ce{H2O} 0.800~molが生じるので，分子式は\ce{C12H16O3}。イより\ce{OH}も\ce{COOH}もない。オより，Bはベンゼン環のパラ位に炭素を含む基をもつ安息香酸である。エより，Cは\ce{CH3CH(OH)\bond{-}}の部分をもつ。
+
+Bを$p$位に基Xをもつ安息香酸とする。Cを2-ブタノールとすると，Xは\ce{CH2OH}か\ce{OCH3}になるが，前者はイに反し，後者は酸化してもカルボキシ基にならない。そこでXを\ce{CH3}とすると，Cは\ce{C4H10O2}である。Aに\ce{OH}がないので，Cのもう1個の酸素はエーテル結合をつくる。条件に合う安定なCは\ce{CH3CH(OH)CH2OCH3}で，Bは$p$-トルイル酸である。
+\point{「アルコールの酸素は1個」と決めつけない。\ce{OH}でも\ce{COOH}でもない酸素は，エーテル結合を疑う。}
+%================ 出題分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{本番の形式（公開されている試験問題と募集案内から）}
+理工学系の一般選抜（前期日程）の化学は120分・150点。第Ⅰ問〜第Ⅲ問（各50点）の3大問に，問題1〜15が通し番号で並ぶ。1つまたは2つの正答を番号で答える正誤問題，数字を1枠に1つ記入する計算問題，文字式と構造式を書く問題からなる。第Ⅰ問が無機と理論，第Ⅱ問が理論，第Ⅲ問が有機という並びが続いている。
+
+\komidashi{直近2年の出題（公開されている試験問題・出題分析をもとに整理）}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+ & 2025年度 & 2026年度\\
+\midrule
+第Ⅰ問 & 金属元素の性質，物質の推定，鉛蓄電池と電気分解，炭酸の電離平衡，イオン結晶 & 金属の性質，金属イオンの分離，銅の電解精錬，溶解度積，金属の結晶格子\\
+第Ⅱ問 & 物質の状態と構成，希薄溶液，化学平衡，気液平衡と混合気体，反応エンタルピー & 理論の正誤，エンタルピー，反応速度式，化学平衡，ヘンリーの法則\\
+第Ⅲ問 & 芳香族，アルケンの異性体，多糖類，トリペプチド，芳香族の構造決定 & 合成ゴム，アルケンのオゾン分解，芳香族，天然高分子，脂肪族の構造決定\\
+\bottomrule
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{@{}lG{55mm}Y@{}}
+\toprule
+大問 & テーマ & ねらい\\
+\midrule
+Ⅰ & 金属と酸，系統分離，燃料電池と電気分解，酢酸の電離と緩衝液，イオン結晶 & 毎年出る電気分解・電離平衡・結晶を，量の関係で確実に処理する。\\
+Ⅱ & 状態とコロイド，熱化学，反応速度式，解離平衡，二量体と凝固点降下 & 文字式の1問は，粒子の数を数え直す型で出す。\\
+Ⅲ & ビニロン，オゾン分解と異性体，芳香族，天然高分子，エステルの構造決定 & 異性体の数え上げと，思い込みを外す構造決定。\\
+\bottomrule
+\end{tabularx}\par}
+
+\komidashi{解く順番と時間の目安}
+120分で15問なので1問8分が目安である。先に知識の比重が高い1，6，7，13，14を各4分ほどで片づけ，次に3，4，8，9，11の計算を各8分で解く。残った時間を，場合分けが必要な2，5，10，12と，構造決定の15に回す。番号を2つ選ぶ問題は1つ欠けると得点にならないので，6つの選択肢をすべて判定してから書く。
+\nijicolophon
+\end{document}

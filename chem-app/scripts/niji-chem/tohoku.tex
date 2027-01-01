@@ -1,0 +1,356 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{東北大学}
+\tooshibango
+\begin{document}
+\nijicover{2027}{1}{75}{100}
+
+%================ 問題
+\mondaistart
+\begin{suuchi}
+計算のために必要な場合には，次の数値を使用せよ。\par
+原子量　H = 1.0，C = 12.0，O = 16.0，S = 32.0，Cl = 35.5，Ni = 58.7，Cu = 63.5，Ag = 108\par
+ファラデー定数　$9.65\times10^{4}$ C/mol，アボガドロ定数　$6.0\times10^{23}$ /mol\par
+0\,℃，$1.013\times10^{5}$ Pa を気体の標準状態とし，標準状態にある理想気体のモル体積は 22.4 L/mol とする。
+\end{suuchi}
+
+\daimon{1}{次の文章〔Ⅰ〕と〔Ⅱ〕を読み，問1から問12に答えよ。}
+\begin{chu}{〔Ⅰ〕}
+水素とヨウ素を密閉容器に入れて高温に保つと，ヨウ化水素が生じ，やがて平衡状態に達する。
+\[\ce{H2\text{(気)} + I2\text{(気)} <=> 2HI\text{(気)}}\qquad \Delta H=-9\ \text{kJ}\qquad (1)\]
+反応物が生成物に変化するとき，途中でエネルギーの高い不安定な状態を経由する。この状態を\kuran{ア}という。反応物をこの状態にするのに必要な最小のエネルギーを活性化エネルギーという。触媒を用いると，活性化エネルギーは\kuran{イ}なるが，反応エンタルピーは変化しない。また，平衡状態とは，正反応と逆反応の速さが\kuran{ウ}なり，見かけ上は反応が止まったように見える状態である。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=0.82mm,>={Stealth[length=1.8mm]}]
+  \draw[->] (0,0) -- (0,50) node[above]{\small エネルギー};
+  \draw[->] (0,0) -- (84,0) node[below left]{\small 反応の進む向き};
+  \draw[line width=1pt] (4,20) -- (19,20) .. controls (28,20) and (30,43) .. (38,43) .. controls (46,43) and (49,12) .. (58,12) -- (80,12);
+  \draw[dashed,line width=0.4pt] (7,43) -- (70,43);
+  \draw[dashed,line width=0.4pt] (19,20) -- (80,20);
+  \draw[<->] (10,20) -- node[right]{\small a} (10,43);
+  \draw[<->] (66,12) -- node[right]{\small b} (66,43);
+  \draw[<->] (77,12) -- node[right]{\small c} (77,20);
+  \node[below] at (12,20) {\small $\mathsf{H_2+I_2}$};
+  \node[below] at (60,12) {\small $\mathsf{2HI}$};
+\end{tikzpicture}
+\zu{図1　反応(1)のエネルギー変化（模式図。高さの比は正確ではない）}
+\end{center}
+\begin{toi}
+  \item \kuran{ア}〜\kuran{ウ}に当てはまる語句を書け。
+  \item 図1の a〜c のうち，反応(1)の正反応の活性化エネルギーを表すものを一つ選べ。また，正反応の活性化エネルギーが 174 kJ のとき，逆反応の活性化エネルギーは何 kJ になるか。
+  \item 容積一定の容器に \ce{H2} 1.0 mol と \ce{I2} 1.0 mol を入れ，温度 $T$ に保つと，平衡状態で \ce{HI} が 1.6 mol 生じた。温度 $T$ における反応(1)の平衡定数はいくらか。
+  \item 同じ容器に \ce{HI} 3.0 mol だけを入れて温度 $T$ に保った。平衡状態における \ce{H2} の物質量は何 mol か。有効数字2桁で答えよ。
+  \item 反応(1)の正反応の速度が $v_1=k_1[\ce{H2}][\ce{I2}]$，逆反応の速度が $v_2=k_2[\ce{HI}]^{2}$ と表されるとする。平衡定数 $K$ を $k_1$ と $k_2$ を用いて表せ。
+  \item 反応(1)に関する次の(a)〜(d)の記述のうち，\underline{正しい}ものをすべて選び，解答欄の記号を○で囲め。
+  \begin{sentaku}
+    \item 温度を高くすると，平衡定数は小さくなる。
+    \item 温度一定で体積を半分にすると，\ce{HI} が生成する向きに平衡が移動する。
+    \item 触媒を加えると，平衡に達するまでの時間が短くなる。
+    \item 温度を高くすると，$k_1$ は大きくなり，$k_2$ は小さくなる。
+  \end{sentaku}
+\end{toi}
+\end{chu}
+
+\clearpage
+\begin{chu}{〔Ⅱ〕}
+水溶液中の塩化物イオンの濃度は，クロム酸カリウム \ce{K2CrO4} を指示薬に用いて，硝酸銀 \ce{AgNO3} 水溶液で滴定することにより求められる。塩化銀 \ce{AgCl} とクロム酸銀 \ce{Ag2CrO4} の溶解度積は，それぞれ次のとおりである。
+\begin{align*}
+[\ce{Ag+}][\ce{Cl-}]&=1.8\times10^{-10}\ \text{(mol/L)}^{2}\\
+[\ce{Ag+}]^{2}[\ce{CrO4^2-}]&=1.0\times10^{-12}\ \text{(mol/L)}^{3}
+\end{align*}
+濃度がわからない塩化ナトリウム水溶液 10.0 mL をとり，少量のクロム酸カリウム水溶液を加えたのち，0.100 mol/L の硝酸銀水溶液を滴下した。滴下量が 12.5 mL になったとき，\ce{Ag2CrO4} の沈殿が生じはじめたので，ここを滴定の終点とした。このとき，水溶液中の \ce{CrO4^2-} の濃度は $1.0\times10^{-2}$ mol/L であった。指示薬の水溶液の体積は無視できるものとする。
+\begin{toi}
+  \item この滴定で最初に生じる沈殿の化学式と色を書け。
+  \item 塩化銀の飽和水溶液中の銀イオンの濃度は何 mol/L か。有効数字2桁で答えよ。ただし，$\sqrt{1.8}=1.34$ とする。
+  \item 終点において，水溶液中に残っている塩化物イオンの濃度は何 mol/L か。有効数字2桁で答えよ。
+  \item もとの塩化ナトリウム水溶液の濃度は何 mol/L か。有効数字3桁で答えよ。
+  \item はじめの水溶液に含まれていた塩化物イオンのうち，終点で沈殿せずに水溶液中に残っているものは何\,％か。有効数字2桁で答えよ。
+  \item この滴定は強い酸性の水溶液では正しく行えない。水溶液を酸性にしたときに \ce{CrO4^2-} に起こる変化を，イオン反応式で書け。
+\end{toi}
+\end{chu}
+
+\daimon{2}{次の文章〔Ⅰ〕と〔Ⅱ〕を読み，問1から問13に答えよ。}
+\begin{chu}{〔Ⅰ〕}
+硫黄は周期表の\kuran{ア}族の元素で，原子は価電子を\kuran{イ}個もつ。斜方硫黄，単斜硫黄，ゴム状硫黄は，互いに\kuran{ウ}の関係にある。
+
+硫酸は，工業的には次の接触法でつくられる。硫黄を燃焼させて二酸化硫黄とする。次に，\ce{a)}\kasen{酸化バナジウム(Ⅴ)を触媒として，二酸化硫黄を空気中の酸素と反応させて三酸化硫黄にする。}生じた三酸化硫黄を濃硫酸に吸収させて発煙硫酸とし，これを希硫酸で薄めて濃硫酸を得る。
+\begin{toi}
+  \item \kuran{ア}〜\kuran{ウ}に当てはまる数値または語句を書け。
+  \item 下線部a)の変化を化学反応式で書け。
+  \item 下線部a)の反応で，二酸化硫黄 1 mol が反応するときの反応エンタルピー $\Delta H$〔kJ〕を，符号を付けて整数で答えよ。ただし，生成エンタルピー〔kJ/mol〕は \ce{SO2\text{(気)}}：$-297$，\ce{SO3\text{(気)}}：$-396$ とする。
+  \item 硫黄 16 kg がすべて硫酸になるとすると，質量パーセント濃度 98\,％ の濃硫酸は何 kg 得られるか。有効数字2桁で答えよ。
+  \item 次の(a)〜(d)では，濃硫酸のどの性質が利用されているか。下の語群から\mbox{一つずつ選べ。}
+  \begin{sentaku}
+    \item スクロースに濃硫酸を加えると，黒くなる。
+    \item 銅に濃硫酸を加えて加熱すると，気体が発生する。
+    \item 塩化ナトリウムに濃硫酸を加えて加熱すると，塩化水素が発生する。
+    \item 気体を濃硫酸に通して，含まれる水蒸気を除く。
+  \end{sentaku}
+  \eraberu{〔語群〕\quad 吸湿性\quad 脱水作用\quad 不揮発性\quad 酸化作用}
+  \item (b)で起こる変化を化学反応式で書け。
+\end{toi}
+\end{chu}
+
+\clearpage
+\begin{chu}{〔Ⅱ〕}
+銅の鉱石を製錬して得られる粗銅は，不純物を含む。高純度の銅を得るには，硫酸で酸性にした硫酸銅(Ⅱ)水溶液中で，粗銅板を\kuran{エ}極，純銅板を\kuran{オ}極として電気分解する。これを銅の電解精錬という。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,line width=0.6pt]
+  \draw (0,30) -- (0,0) -- (62,0) -- (62,30);
+  \draw[line width=0.4pt] (0,23) -- (62,23);
+  \foreach \y in {4,8,...,20} \draw[line width=0.2pt,dashed] (1,\y) -- (61,\y);
+  \draw[fill=black!25] (14,5) rectangle (18,29);
+  \draw[fill=white] (44,5) rectangle (48,29);
+  \draw (16,29) -- (16,39) -- (23,39);
+  \draw (39,39) -- (46,39) -- (46,29);
+  \draw (23,35) rectangle node{\small 直流電源} (39,43);
+  \node[left] at (13,27) {\small 粗銅板};
+  \node[right] at (49,27) {\small 純銅板};
+  \node[below] at (31,-1) {\small 硫酸で酸性にした硫酸銅(Ⅱ)水溶液};
+\end{tikzpicture}
+\zu{図2　銅の電解精錬の実験}
+\end{center}
+不純物としてニッケルと銀だけを含む粗銅板を用い，硫酸で酸性にした硫酸銅(Ⅱ)水溶液 1.00 L 中で，9.65 A の電流を 2000 秒間流した。その結果，粗銅板の質量は 6.44 g 減少し，水溶液中のニッケル(Ⅱ)イオンの濃度は $4.0\times10^{-3}$ mol/L 増加した。溶け出したニッケルはすべてイオンとして水溶液中にとどまり，銀はすべて単体のまま陽極泥になった。流れた電流はすべて金属の溶解と析出に使われ，水溶液の体積は変化しないものとする。
+\begin{toi}
+  \item \kuran{エ}，\kuran{オ}に当てはまる語句を書け。
+  \item この電気分解で流れた電子の物質量は何 mol か。有効数字2桁で答えよ。
+  \item 純銅板に析出した銅の質量は何 g か。有効数字3桁で答えよ。
+  \item 生じた陽極泥中の銀の質量は何 g か。有効数字2桁で答えよ。\underline{計算の過程も示せ。}
+  \item 水溶液中の銅(Ⅱ)イオンの濃度は何 mol/L 減少したか。有効数字2桁で答えよ。
+  \item 銅の結晶は面心立方格子で，単位格子の一辺は $3.6\times10^{-8}$ cm である。銅の密度は何 g/cm$^{3}$ か。有効数字2桁で答えよ。ただし，$3.6^{3}=46.7$ とする。
+  \item 硫酸銅(Ⅱ)水溶液に過剰のアンモニア水を加えたときに生じる錯イオンの化学式と，その水溶液の色を書け。
+\end{toi}
+\end{chu}
+
+\daimon{3}{次の文章〔Ⅰ〕と〔Ⅱ〕を読み，問1から問12に答えよ。}
+\begin{chu}{〔Ⅰ〕}
+分子量400以下の化合物 A は，ベンゼン環を二つもつエステルである。以下の実験1から実験10に関する記述を読み，問いに答えよ。構造式や不斉炭素原子の表示（＊）を求められた場合には，下の例にならって書け。特に指示がなければ，立体異性体は区別しない。
+\begin{center}
+（例）\quad\chemfig[atom sep=2em]{HOOC-[:0]*6(-=-(-[:0]CH_2-[:0]O-[:0]C(=[:90]O)-[:0]\overset{*}{C}H(-[:-90]CH_3)-[:0]OH)=-=)}
+\end{center}
+\begin{jikken}
+  \item A 7.80 mg を完全燃焼させたところ，二酸化炭素 20.90 mg と水 4.50 mg のみが生じた。
+  \item A に水酸化ナトリウム水溶液を加えて加熱し，完全に加水分解したのち，塩酸で酸性にすると，1 mol の A から化合物 B，C，D が 1 mol ずつ得られた。
+  \item B，C，D を含むジエチルエーテル溶液に炭酸水素ナトリウム水溶液を加えて振り混ぜると，B だけが水層に移った。水層を分けて塩酸を加えると，B が析出した。
+  \item B を加熱すると，分子内で水 1 分子がとれて，分子式 \ce{C8H4O3} の化合物 E が生じた。E は，酸化バナジウム(Ⅴ)を触媒としてナフタレンを酸化しても得られる。
+  \item C と D は，いずれも金属ナトリウムと反応して水素を発生した。C はベンゼン環をもつが，塩化鉄(Ⅲ)水溶液を加えても呈色しなかった。
+  \item C をおだやかに酸化すると，銀鏡反応を示す化合物 F が生じた。F をさらに酸化すると化合物 G が生じた。G は，トルエンを過マンガン酸カリウムで酸化したのち，酸性にしても得られる。
+  \item D はヨードホルム反応を示した。
+  \item D に濃硫酸を加えて加熱し，分子内で脱水すると，3種類のアルケン H，I，J が生じた。H と I は互いにシス-トランス異性体であった。J に塩化水素を付加させると，主生成物として不斉炭素原子をもつ化合物 K が生じた。
+  \item 化合物 M は C の構造異性体で，ベンゼン環をもつ。M に塩化鉄(Ⅲ)水溶液を加えると呈色した。また，M のベンゼン環の水素原子1個を臭素原子に置き換えた化合物は，2種類だけ考えられる。
+  \item M に無水酢酸を反応させると，化合物 N が生じた。N は塩化鉄(Ⅲ)水溶液を加えても呈色しなかった。
+\end{jikken}
+\par\Needspace*{5\baselineskip}
+\begin{toi}
+  \item A の分子式を書け。
+  \item B の化合物名と，E の構造式を書け。
+  \item F，G の構造式を書け。
+  \item D の構造式を書き，不斉炭素原子に＊を付けよ。
+  \item D のヨードホルム反応で生じる黄色沈殿の化学式と，同時に生じる有機化合物のナトリウム塩の示性式を書け。
+  \item H，I の構造式を，両者の違いがわかるように書け。また，J，K の構造式を書け。
+  \item A の構造式を書き，不斉炭素原子に＊を付けよ。
+  \item 次の(1)，(2)に当てはまる化合物の数を答えよ。
+  \begin{sho}
+    \item C の構造異性体のうち，ベンゼン環をもち，塩化鉄(Ⅲ)水溶液で呈色するもの
+    \item D の構造異性体のうち，金属ナトリウムと反応しないもの
+  \end{sho}
+  \item M，N の構造式を書け。
+\end{toi}
+\end{chu}
+
+\begin{chu}{〔Ⅱ〕}
+多数の単量体がエステル結合でつながった高分子をポリエステルという。ポリエチレンテレフタラート（PET）は，テレフタル酸と\kuran{あ}の\kuran{い}重合でつくられ，飲料の容器や繊維に使われる。ポリ乳酸は，乳酸2分子からできる環状のエステル（ラクチド）の\kuran{う}重合でつくられ，微生物などのはたらきで水と二酸化炭素に分解される。
+\begin{toi}
+  \item \kuran{あ}に当てはまる化合物名と，\kuran{い}，\kuran{う}に当てはまる語句を書け。
+  \item 平均分子量 $4.8\times10^{4}$ の PET 1分子に含まれるエステル結合は，平均でおよそ何個か。
+  \item 繰り返し単位 \ce{-[O-CH(CH3)-CO]-} からなる平均分子量 $3.6\times10^{4}$ のポリ乳酸がある。このポリ乳酸の重合度（繰り返し単位の数）を答えよ。また，このポリ乳酸 7.2 g が完全に分解されて水と二酸化炭素になるとき，生じる二酸化炭素は標準状態で何 L か。有効数字2桁で答えよ。分子の両末端は無視してよい。
+\end{toi}
+\end{chu}
+
+%================ 解答用紙
+\yoshistart{100}
+\setlength{\rantakasa}{13mm}
+\ranmidashi{第1問〔Ⅰ〕}
+\ranrow{\ran{問1 ア}{.333\linewidth}\ran{問1 イ}{.333\linewidth}\ran{問1 ウ}{.334\linewidth}}
+\ranrow{\ranc{問2 記号}{.5\linewidth}{a\qquad b\qquad c}\ranu{問2}{.5\linewidth}{kJ}}
+\ranrow{\ran{問3}{.333\linewidth}\ranu{問4}{.333\linewidth}{mol}\ran{問5}{.334\linewidth}}
+\ranrow{\ranc{問6}{\linewidth}{(a)\qquad\qquad (b)\qquad\qquad (c)\qquad\qquad (d)}}
+\ranmidashi{第1問〔Ⅱ〕}
+\ranrow{\ran{問7 化学式}{.5\linewidth}\ran{問7 色}{.5\linewidth}}
+\ranrow{\ranu{問8}{.5\linewidth}{mol/L}\ranu{問9}{.5\linewidth}{mol/L}}
+\ranrow{\ranu{問10}{.5\linewidth}{mol/L}\ranu{問11}{.5\linewidth}{％}}
+\ranrow{\ran{問12}{\linewidth}}
+\clearpage
+\ranmidashi{第2問〔Ⅰ〕}
+\ranrow{\ran{問1 ア}{.333\linewidth}\ran{問1 イ}{.333\linewidth}\ran{問1 ウ}{.334\linewidth}}
+\ranrow{\ran{問2}{\linewidth}}
+\ranrow{\ranu{問3}{.5\linewidth}{kJ}\ranu{問4}{.5\linewidth}{kg}}
+\ranrow{\ran{問5 (a)}{.5\linewidth}\ran{問5 (b)}{.5\linewidth}}
+\ranrow{\ran{問5 (c)}{.5\linewidth}\ran{問5 (d)}{.5\linewidth}}
+\ranrow{\ran{問6}{\linewidth}}
+\ranmidashi{第2問〔Ⅱ〕}
+\ranrow{\ran{問7 エ}{.5\linewidth}\ran{問7 オ}{.5\linewidth}}
+\ranrow{\ranu{問8}{.5\linewidth}{mol}\ranu{問9}{.5\linewidth}{g}}
+\ranrow{\ranu[34mm]{問10}{\linewidth}{答　　　　　　　g}}
+\ranrow{\ranu{問11}{.5\linewidth}{mol/L}\ranu{問12}{.5\linewidth}{g/cm$^{3}$}}
+\ranrow{\ran{問13 化学式}{.6\linewidth}\ran{問13 色}{.4\linewidth}}
+\clearpage
+\setlength{\rantakasa}{10mm}
+\ranmidashi{第3問〔Ⅰ〕}
+\ranrow{\ran{問1}{.333\linewidth}\ran{問2 B}{.666\linewidth}}
+\ranrow{\ran[26mm]{問2 E}{.333\linewidth}\ran[26mm]{問3 F}{.333\linewidth}\ran[26mm]{問3 G}{.334\linewidth}}
+\ranrow{\ran[18mm]{問4}{.5\linewidth}\ran[18mm]{問5}{.5\linewidth}}
+\ranrow{\ran[20mm]{問6 H}{.5\linewidth}\ran[20mm]{問6 I}{.5\linewidth}}
+\ranrow{\ran[18mm]{問6 J}{.5\linewidth}\ran[18mm]{問6 K}{.5\linewidth}}
+\ranrow{\ran[40mm]{問7}{\linewidth}}
+\ranrow{\ran{問8 (1)}{.5\linewidth}\ran{問8 (2)}{.5\linewidth}}
+\ranrow{\ran[24mm]{問9 M}{.5\linewidth}\ran[24mm]{問9 N}{.5\linewidth}}
+\ranmidashi{第3問〔Ⅱ〕}
+\ranrow{\ran{問10 あ}{.5\linewidth}\ran{問10 い}{.25\linewidth}\ran{問10 う}{.25\linewidth}}
+\ranrow{\ranu{問11}{.333\linewidth}{個}\ran{\shortstack{問12\\重合度}}{.333\linewidth}\ranu{\shortstack{問12\\\ce{CO2}}}{.334\linewidth}{L}}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{化学平衡・反応速度・沈殿滴定}
+\begin{kotae}{〔Ⅰ〕解答（\mbox{17点）}}
+問1　ア：遷移状態（活性化状態）　イ：小さく　ウ：等しく（各\mbox{1点）}\par
+問2　a（\mbox{1点）}，183 kJ（\mbox{2点）}　問3　64（\mbox{3点）}　問4　0.30 mol（\mbox{3点）}\par
+問5　$K=\dfrac{k_1}{k_2}$（\mbox{2点）}　問6　(a)，(c)（完答\mbox{3点）}
+\end{kotae}
+\kq{2}正反応の活性化エネルギーは反応物から山の頂上まで（a）。次の関係がある。
+\[\Delta H=(\text{正反応の活性化エネルギー})-(\text{逆反応の活性化エネルギー})\]
+よって，逆反応は $174+9=183$ kJ。
+
+\kq{3}平衡時は \ce{H2} 0.20 mol，\ce{I2} 0.20 mol，\ce{HI} 1.6 mol。両辺の分子数が等しく体積は約分できるので $K=\dfrac{1.6^{2}}{0.20\times0.20}=64$。
+
+\kq{4}生じる \ce{H2} を $x$ mol とすると \ce{I2} も $x$ mol，\ce{HI} は $3.0-2x$ mol。$\dfrac{(3.0-2x)^{2}}{x^{2}}=64$ より $\dfrac{3.0-2x}{x}=8$，$x=0.30$。
+
+\kq{5}平衡では $v_1=v_2$ なので $k_1[\ce{H2}][\ce{I2}]=k_2[\ce{HI}]^{2}$。よって $K=\dfrac{[\ce{HI}]^{2}}{[\ce{H2}][\ce{I2}]}=\dfrac{k_1}{k_2}$。
+
+\kq{6}(a) 発熱反応なので昇温で左に移動し，$K$ は小さくなる。(b) 気体の分子数が両辺で等しいので移動しない。(d) 温度を上げると $k_1$ も $k_2$ も大きくなる（$k_2$ の増え方が大きいので $K$ は小さくなる）。
+\point{「平衡定数が小さくなる」と「反応が遅くなる」は別のことです。昇温では正逆どちらの反応も速くなります。}
+
+\begin{kotae}{〔Ⅱ〕解答（\mbox{17点）}}
+問7　\ce{AgCl}，白色（完答\mbox{2点）}　問8　$1.3\times10^{-5}$ mol/L（\mbox{3点）}\par
+問9　$1.8\times10^{-5}$ mol/L（\mbox{3点）}　問10　0.125 mol/L（\mbox{3点）}\par
+問11　0.032\,％（\mbox{3点）}　問12　\ce{2CrO4^2- + 2H+ -> Cr2O7^2- + H2O}（\mbox{3点）}
+\end{kotae}
+\kq{8}$[\ce{Ag+}]=[\ce{Cl-}]$ なので $[\ce{Ag+}]=\sqrt{1.8}\times10^{-5}=1.34\times10^{-5}$ mol/L。
+
+\kq{9}\ce{Ag2CrO4} が沈殿しはじめるとき $[\ce{Ag+}]^{2}=\dfrac{1.0\times10^{-12}}{1.0\times10^{-2}}$，$[\ce{Ag+}]=1.0\times10^{-5}$ mol/L。このとき \ce{AgCl} の溶解平衡も成り立つので $[\ce{Cl-}]=\dfrac{1.8\times10^{-10}}{1.0\times10^{-5}}=1.8\times10^{-5}$ mol/L。
+
+\kq{10}終点までに加えた \ce{Ag+} は，ほぼすべて \ce{Cl-} と沈殿をつくる。$c\times10.0=0.100\times12.5$ より $c=0.125$ mol/L。
+
+\kq{11}終点の体積は 22.5 mL。残る \ce{Cl-} は $1.8\times10^{-5}\times22.5\times10^{-3}=4.05\times10^{-7}$ mol。はじめの量 $1.25\times10^{-3}$ mol に対して $3.24\times10^{-4}$，すなわち 0.032\,％。
+
+\kq{12}酸性では \ce{CrO4^2-}（黄色）が \ce{Cr2O7^2-}（橙赤色）に変わって \ce{CrO4^2-} の濃度が下がり，\ce{Ag2CrO4} が沈殿しにくくなる。
+\point{問11の値が小さいことが，この指示薬で終点を決めてよい理由です。}
+
+\kaisetsudai{2}{硫黄の工業的利用と銅の電解精錬}
+\begin{kotae}{〔Ⅰ〕解答（\mbox{17点）}}
+問1　ア：16　イ：6　ウ：同素体（各\mbox{1点）}　問2　\ce{2SO2 + O2 -> 2SO3}（\mbox{2点）}\par
+問3　$-99$ kJ（\mbox{3点）}　問4　50 kg（\mbox{3点）}\par
+問5　(a) 脱水作用　(b) 酸化作用　(c) 不揮発性　(d) 吸湿性（各\mbox{1点）}\par
+問6　\ce{Cu + 2H2SO4 -> CuSO4 + SO2 + 2H2O}（\mbox{2点）}
+\end{kotae}
+\kq{3}単体の \ce{O2} の生成エンタルピーは 0 である。
+\[\begin{aligned}\Delta H&=(\text{生成物の生成エンタルピー})-(\text{反応物の生成エンタルピー})\\
+&=(-396)-(-297)=-99\ \text{kJ}\end{aligned}\]
+
+\kq{4}硫黄 1 mol から硫酸 1 mol ができる。\ce{S} は $16\times10^{3}/32=500$ mol，\ce{H2SO4} は $500\times98=4.9\times10^{4}$ g。98\,％ の濃硫酸では $49/0.98=50$ kg。
+
+\kq{5}(a) は化合物中の \ce{H} と \ce{O} を水の形で奪う脱水作用，(d) は混じっている水を吸い取る吸湿性。この二つを区別する。
+
+\begin{kotae}{〔Ⅱ〕解答（\mbox{16点）}}
+問7　エ：陽　オ：陰（完答\mbox{2点）}　問8　0.20 mol（\mbox{2点）}　問9　6.35 g（\mbox{2点）}\par
+問10　0.11 g（\mbox{4点）}　問11　$4.0\times10^{-3}$ mol/L（\mbox{2点）}　問12　9.1 g/cm$^{3}$（\mbox{2点）}\par
+問13　\ce{[Cu(NH3)4]^2+}，深青色（完答\mbox{2点）}
+\end{kotae}
+\kq{8}$\dfrac{9.65\times2000}{9.65\times10^{4}}=0.20$ mol。
+
+\kq{9}陰極では \ce{Cu^2+ + 2e- -> Cu}。銅は 0.100 mol で 6.35 g。
+
+\kq{10}陽極では \ce{Cu} と \ce{Ni} が電子を2個ずつ放出して溶けるので，溶けた \ce{Cu} と \ce{Ni} は合わせて 0.100 mol。\ce{Ni} は $4.0\times10^{-3}$ mol（0.235 g），\ce{Cu} は 0.096 mol（6.096 g）。陽極の減少分から引くと $6.44-(6.096+0.235)=0.109$ g。
+
+\kq{11}\ce{Cu^2+} は陰極で 0.100 mol 減り，陽極から 0.096 mol 補われる。差し引き $4.0\times10^{-3}$ mol の減少。
+
+\kq{12}単位格子中の原子は4個。$d=\dfrac{4\times63.5}{6.0\times10^{23}\times46.7\times10^{-24}}=9.06\fallingdotseq9.1$ g/cm$^{3}$。
+\point{問11は「ニッケルが溶けた分だけ，銅(Ⅱ)イオンが減る」と考えると一目で答えられます。}
+
+\kaisetsudai{3}{芳香族エステルの構造決定とポリエステル}
+\begin{kotae}{〔Ⅰ〕解答（\mbox{23点）}}
+問1　\ce{C19H20O4}（\mbox{2点）}　問2　B：フタル酸（\mbox{1点）}，E：下図（\mbox{2点）}\par
+問3　F：\ce{C6H5-CHO}　G：\ce{C6H5-COOH}（各\mbox{2点）}　問4　\ce{CH3\bond{-}$\overset{*}{\mathsf{C}}$H(OH)\bond{-}CH2\bond{-}CH3}（\mbox{1点）}\par
+問5　\ce{CHI3}，\ce{CH3CH2COONa}（各\mbox{1点）}　問6　下図（各\mbox{1点）}　問7　下図（\mbox{3点）}\par
+問8　(1) 3　(2) 3（各\mbox{1点）}　問9　下図（各\mbox{1点）}
+\end{kotae}
+\begin{center}\small
+\begin{tabular}{c@{\hspace{10mm}}c}
+\chemfig{*6(=-*5(-(=O)-O-(=O)-)=-=-)} &
+\chemfig[atom sep=2em]{*6(=-(-[:-30]C(=[:-90]O)-[:0]O-[:0]\overset{*}{C}H(-[:-90]CH_3)-[:0]CH_2-[:0]CH_3)=(-[:30]C(=[:90]O)-[:0]O-[:0]CH_2-[:0]C_6H_5)-=-)}\\[1mm]
+E（無水フタル酸） & A
+\end{tabular}\par\vspace{3mm}
+\begin{tabular}{c@{\hspace{8mm}}c@{\hspace{8mm}}c}
+\chemfig[atom sep=2em]{C(-[:120,,,2]H_3C)(-[:240]H)=C(-[:60]CH_3)(-[:-60]H)} &
+\chemfig[atom sep=2em]{C(-[:120,,,2]H_3C)(-[:240]H)=C(-[:60]H)(-[:-60]CH_3)} &
+\ce{CH2=CH-CH2-CH3}\\[1mm]
+H，I の一方（シス形） & もう一方（トランス形） & J\\[2mm]
+\multicolumn{3}{c}{K：\ce{CH3\bond{-}$\overset{*}{\mathsf{C}}$HCl\bond{-}CH2\bond{-}CH3}}
+\end{tabular}\par\vspace{3mm}
+\begin{tabular}{c@{\hspace{12mm}}c}
+\chemfig{*6(=-(-CH_3)=-=(-[:150,,,2]HO)-)} &
+\chemfig{*6(=-(-CH_3)=-=(-[:150]O-[:180]C(=[:90]O)-[:180,,,2]H_3C)-)}\\[1mm]
+M（p-クレゾール） & N
+\end{tabular}
+\end{center}
+\kq{1}C は $20.90\times\dfrac{12}{44}=5.70$ mg，H は $4.50\times\dfrac{2.0}{18}=0.50$ mg，O は $7.80-5.70-0.50=1.60$ mg。$\mathrm{C}:\mathrm{H}:\mathrm{O}=\dfrac{5.70}{12}:\dfrac{0.50}{1.0}:\dfrac{1.60}{16}=19:20:4$。分子量400以下なので \ce{C19H20O4}（分子量312）。
+
+\kq{2}加熱で脱水するのは，2個の \ce{COOH} がオルト位にあるフタル酸である。
+
+\kq{3}G はトルエンの酸化で得られる安息香酸。したがって F はベンズアルデヒド，C はベンジルアルコール \ce{C6H5CH2OH} である。
+
+\kq{4}\ce{C19H20O4 + 2H2O -> B + C + D} より D の分子式は \ce{C4H10O}。ヨードホルム反応を示すアルコールは 2-ブタノールである。
+
+\kq{6}2-ブタノールの脱水では，2-ブテン（シス形・トランス形）と 1-ブテンが生じる。1-ブテンに \ce{HCl} が付加すると，主に 2-クロロブタンになる。
+
+\kq{7}B に C と D がそれぞれエステル結合したものが A である。不斉炭素原子は D に由来する部分にある。
+
+\kq{8}(1) \ce{C7H8O} でフェノール類はクレゾールの3種類（$o$-，$m$-，$p$-）。(2) 金属ナトリウムと反応しないのはエーテルで，ジエチルエーテル，メチルプロピルエーテル，メチルイソプロピルエーテルの3種類。
+
+\kq{9}ベンゼン環の水素が2種類だけになるのはパラ体である。N はフェノール性の \ce{OH} がアセチル化されたエステル。
+\point{実験を順に追うより，「B は加熱で脱水」「G はトルエンの酸化」のような決め手から先に確定させると速く解けます。}
+
+\begin{kotae}{〔Ⅱ〕解答（\mbox{10点）}}
+問10　あ：エチレングリコール（1,2-エタンジオール）　い：縮合　う：開環（各\mbox{1点）}\par
+問11　およそ500個（\mbox{3点）}　問12　重合度 500（\mbox{2点）}，6.7 L（\mbox{2点）}
+\end{kotae}
+\kq{11}PET の繰り返し単位の式量は 192 で，重合度は $4.8\times10^{4}/192=250$。1単位にエステル結合は2個あるので約500個。
+
+\kq{12}繰り返し単位 \ce{C3H4O2} の式量は 72 で，重合度は $3.6\times10^{4}/72=500$。繰り返し単位 0.10 mol から \ce{CO2} は 0.30 mol 生じ，$0.30\times22.4=6.72$ L。
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+  \item 大問3題で，理論，無機（理論計算を含む），有機の順が基本です。大問は〔Ⅰ〕〔Ⅱ〕などに分かれ，問の番号は大問ごとの通し番号です。
+  \item 空欄補充，数値，化学反応式，構造式を答える形式が中心です。計算過程の記述や論述は合わせて1〜2問の年が多く，2026年度はどちらも出ませんでした。本冊子では計算過程を1問だけ入れています。
+  \item 基本から標準が中心ですが，電離平衡の計算や構造決定は難化する\mbox{ことがあります。}
+  \item よく出るのは，酸化還元（滴定・電池・電気分解），結晶，化学平衡，構造決定です。反応エンタルピーは2025・2026年度と続けて出ました。近年は高分子も目立ちます。
+  \item 2026年度は，第1問が同位体とケイ酸塩，ダイヤモンドの結晶，炭酸カルシウムの溶解平衡，第2問が水素，遷移元素，金属イオンの分離，第3問がエステルの構造決定（実験14個）でした。
+\end{itemize}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.25}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{13mm}|G{33mm}|Y|}
+\hline 問題 & テーマ & ねらった理由 \\ \hline
+1〔Ⅰ〕 & ヨウ化水素の平衡 & 化学平衡は頻出。エネルギー図と反応速度もまとめて確認します。\\ \hline
+1〔Ⅱ〕 & 沈殿滴定と溶解度積 & 2025年度は硫化水素の電離平衡と固体の溶解度，2026年度は炭酸カルシウムの溶解平衡が出ています。滴定の形で問います。\\ \hline
+2〔Ⅰ〕 & 硫黄と接触法 & 無機の性質と製法に，近年続いている反応エンタルピーを組み合わせます。\\ \hline
+2〔Ⅱ〕 & 銅の電解精錬と結晶 & 電気分解と結晶格子はどちらも頻出です。\\ \hline
+3〔Ⅰ〕 & 芳香族ジエステルの構造決定 & 構造決定は頻出。多くの実験を読んで決める形に慣れます。\\ \hline
+3〔Ⅱ〕 & ポリエステル & 高分子の出題が近年目立つためです。\\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent 参考にした公開情報：東北大学が公開している2026年度一般選抜の化学の問題と出題意図，河合塾「2025年度 東北大学（前期）理科（化学）分析」，河合塾Kei-Net「東北大学 学習アドバイス（化学）」。分析の整理と予想はまなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

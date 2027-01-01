@@ -1,0 +1,352 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{福岡女子大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{試験時間は\nijijikan 分，\nijimanten 点です\\
+（大問ごとの配点は編集部の想定です）。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{90}{200}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要なら，次の数値を用いよ。解答に単位が必要なものには単位をつけること。
+
+原子量：H＝1.00，C＝12.0，O＝16.0，Na＝23.0，S＝32.0，Pb＝207
+
+ファラデー定数　$F=9.65\times10^{4}$~C/mol
+\end{suuchi}
+
+\daimon{Ⅰ}{次の文章(1)，(2)を読み，問1～問8に答えよ。（50点）}
+\begin{honbun}
+(1)　周期表の17族の元素をハロゲンという。ハロゲンの原子は価電子を\kuran{ア}個もち，1価の\kuran{イ}イオンになりやすい。単体はいずれも二原子分子で，常温・常圧で臭素は\kuran{ウ}体，ヨウ素は固体である。ヨウ素の固体は\kuran{エ}結晶で，加熱すると液体を経ずに気体になりやすい。固体が直接気体になる変化を\kuran{オ}という。
+
+実験室では，酸化マンガン(Ⅳ)に濃塩酸を加えて加熱し，塩素を発生させる。\ks{①}{発生した気体を，はじめに水，次に濃硫酸に通してから}，下方置換で捕集する。
+\end{honbun}
+\begin{toi}
+\item 文中の空欄ア～オに当てはまる適切な語や数値を記せ。
+\item 塩素が発生するときの化学反応式を記せ。
+\item 下線部①で，水と濃硫酸に通す目的をそれぞれ記せ。
+\item 次のa～cのうち，反応が起こるものをすべて選び，記号で答えよ。
+  \begin{sho}
+  \item[a] 臭化カリウム水溶液に塩素水を加える。
+  \item[b] 塩化カリウム水溶液にヨウ素を加える。
+  \item[c] ヨウ化カリウム水溶液に臭素水を加える。
+  \end{sho}
+\item ハロゲン化水素の水溶液のうち，弱酸で，ガラスを溶かすものがある。そのハロゲン化水素の化学式と，二酸化ケイ素との化学反応式を記せ。
+\end{toi}
+\clearpage
+\begin{honbun}
+(2)　\ce{Ag+}，\ce{Cu^2+}，\ce{Fe^3+}，\ce{Zn^2+}，\ce{Ca^2+}を含む硝酸酸性の水溶液がある。次の操作で，金属イオンを分けた。
+\par〔操作1〕希塩酸を加え，生じた沈殿Aをろ過した。
+\par〔操作2〕ろ液に硫化水素を通じ，生じた沈殿Bをろ過した。
+\par〔操作3〕ろ液を煮沸して硫化水素を追い出し，\ks{②}{希硝酸を加えて加熱した}。冷却後，アンモニア水を過剰に加え，生じた沈殿Cをろ過した。
+\par〔操作4〕ろ液に硫化水素を通じ，生じた沈殿Dをろ過した。ろ液をEとする。
+\end{honbun}
+\begin{toi}[resume]
+\item 沈殿A～Dの化学式と色を記せ。
+\item 下線部②の操作が必要な理由を40字以内で記せ。
+\item ろ液Eに残る金属イオンは，炭酸アンモニウム水溶液を加えると沈殿する。この沈殿の化学式を記せ。
+\end{toi}
+
+\daimon{Ⅱ}{次の文章(1)，(2)を読み，問1～問11に答えよ。（50点）}
+\begin{honbun}
+(1)　市販のオキシドールに含まれる過酸化水素の濃度を，次の操作で調べた。
+\par〔操作1〕オキシドール10.0~mLを\kuran{ア}でとり，100~mLの\kuran{イ}に入れて，標線まで純水を加えた。
+\par〔操作2〕薄めた液10.0~mLをコニカルビーカーにとり，純水と希硫酸を加えた。
+\par〔操作3〕0.0200~mol/Lの過マンガン酸カリウム水溶液を\kuran{ウ}から滴下したところ，17.6~mL加えたときに終点となった。
+\end{honbun}
+\begin{toi}
+\item 文中の空欄ア～ウに当てはまる実験器具の名称を記せ。
+\item \ce{MnO4^-}と\ce{H2O2}の変化を，それぞれ電子\ce{e^-}を含むイオン反応式で記せ。
+\item 終点はどのようにして判断するか。30字以内で記せ。
+\item 希硫酸の代わりに塩酸を用いてはいけない理由を40字以内で記せ。
+\item もとのオキシドール中の過酸化水素のモル濃度は何mol/Lか。有効数字3桁で求めよ。
+\item もとのオキシドール中の過酸化水素の質量パーセント濃度は何\%か。有効数字2桁で求めよ。オキシドールの密度は1.00~g/cm$^3$とする。
+\end{toi}
+\clearpage
+\begin{honbun}
+(2)　鉛蓄電池は，負極に\kuran{エ}，正極に\kuran{オ}，電解液に希硫酸を用いた電池で，充電してくり返し使える\kuran{カ}電池である。放電のときの全体の反応は，次の化学反応式で表される。
+\par\vspace{1mm}{\centering \ce{Pb + PbO2 + 2H2SO4 -> 2PbSO4 + 2H2O}\par}
+\end{honbun}
+\begin{toi}[resume]
+\item 文中の空欄エ～カに当てはまる適切な物質名や語を記せ。
+\item 放電で負極と正極に起こる反応を，電子\ce{e^-}を含むイオン反応式で記せ。
+\item 放電によって電子が0.200~mol流れた。このとき，負極と正極の質量は，それぞれ何g増えるか。
+\item 放電の前の電解液は，質量パーセント濃度30.0~\%の希硫酸500~gであった。電子が0.200~mol流れた後の硫酸の質量パーセント濃度は何\%か。有効数字3桁で求めよ。
+\item 5.00~Aの一定の電流で放電するとき，電子が0.200~mol流れるのにかかる時間は何秒か。有効数字3桁で求めよ。
+\end{toi}
+
+\daimon{Ⅲ}{次の文章(1)，(2)を読み，問1～問11に答えよ。（50点）}
+\begin{honbun}
+{\small［構造式の例］\quad\ce{CH3-CH2-CHO}}
+\par\vspace{2mm}
+(1)　分子式が\ce{C4H10O}のアルコールA～Dがある。次の実験1～3を行った。
+\par〔実験1〕硫酸酸性の二クロム酸カリウム水溶液を加えて温めると，A，B，Cは酸化されたが，Dは酸化されなかった。
+\par〔実験2〕AとBを酸化するとアルデヒドが生じ，Cを酸化するとケトンが生じた。
+\par〔実験3〕A～Dのうち，炭素原子の鎖に枝分かれがないのは，AとCであった。
+\end{honbun}
+\begin{toi}
+\item A～Dの構造式をそれぞれ記せ。
+\item A～Dのうち，不斉炭素原子をもつものを記号で答えよ。
+\item Cを濃硫酸とともに加熱して分子内で脱水すると，アルケンが生じる。考えられるアルケンは，シス－トランス異性体も区別すると何種類か。
+\item 分子式\ce{C4H10O}の化合物のうち，ナトリウムと反応しない異性体は何種類か。
+\item A～Dのうち，ヨードホルム反応を示すものを記号で答えよ。また，生じる黄色沈殿の化学式を記せ。
+\item Aにナトリウムを加えたときの化学反応式を記せ。
+\end{toi}
+\clearpage
+\begin{honbun}
+(2)　油脂Xは，1種類の脂肪酸RCOOHとグリセリンからなるエステルである。油脂X 44.2~gを完全にけん化するには，水酸化ナトリウムが6.00~g必要であった。また，油脂X 44.2~gには，0~℃，$1.013\times10^{5}$~Paで3.36~Lの水素が付加した。炭化水素基Rには，炭素原子間の三重結合はないものとする。
+\end{honbun}
+\begin{toi}[resume]
+\item 油脂Xの分子量を求めよ。
+\item 油脂X 1分子に含まれる炭素原子間の二重結合は何個か。
+\item 脂肪酸RCOOHの示性式を，\ce{C15H31COOH}のように記せ。
+\item 液体の油脂に水素を付加させて固体にしたものを何というか。
+\item セッケンは硬水の中では洗浄力が低下する。その理由を40字以内で記せ。
+\end{toi}
+
+\daimon{Ⅳ}{次の文章(1)，(2)を読み，問1～問8に答えよ。（50点）}
+\begin{honbun}
+(1)　分子式\ce{C12H22O11}で表される二糖は，2分子の単糖が脱水縮合した構造をもつ。このとき単糖どうしをつなぐエーテル結合を\kuran{ア}結合という。\kuran{イ}は2分子のグルコースからなる二糖で，水あめの主成分である。\ks{①}{\kuran{ウ}はグルコースとフルクトースからなる二糖で，還元性を示さない}。\kuran{ウ}を加水分解して得られる単糖の混合物を\kuran{エ}という。\kuran{オ}は牛乳に含まれる二糖で，グルコースとガラクトースからなる。
+\end{honbun}
+\begin{toi}
+\item 文中の空欄ア～オに当てはまる適切な語を記せ。
+\item 下線部①で，\kuran{ウ}が還元性を示さない理由を2行以内で記せ。
+\item \kuran{ウ}34.2~gを完全に加水分解すると，単糖は合計で何g得られるか。
+\item 問3で得られた単糖の混合物に，十分な量のフェーリング液を加えて加熱すると，酸化銅(Ⅰ)は何mol生じるか。単糖1~molから酸化銅(Ⅰ)1~molが生じるものとする。
+\end{toi}
+\clearpage
+\begin{honbun}
+(2)　核酸は，窒素を含む塩基，糖，\kuran{カ}が結合した\kuran{キ}を単位とする高分子である。DNAの糖は\kuran{ク}，RNAの糖はリボース\ce{C5H10O5}である。DNAは，2本の鎖が塩基どうしの\kuran{ケ}結合によって対をつくり，\kuran{コ}構造をとる。
+\end{honbun}
+\begin{toi}[resume]
+\item 文中の空欄カ～コに当てはまる適切な語を記せ。
+\item DNAでアデニンと対をつくる塩基と，RNAに含まれDNAには含まれない塩基の名称を，それぞれ記せ。
+\item ある2本鎖のDNAでは，全塩基の数のうちアデニンが28~\%であった。このDNAのグアニンは何\%か。
+\item リボースと比べて，\kuran{ク}の構造はどのように違うか。30字以内で記せ。
+\end{toi}
+
+%================ 解答用紙
+\yoshiatama[\label{niji:yoshi}]{1}{問題Ⅰ}
+\ranmidashi{問題Ⅰ}
+\ranrow{\ran[9mm]{問1 ア}{.34\linewidth}\ran[9mm]{イ}{.33\linewidth}\ran[9mm]{ウ}{.33\linewidth}}
+\ranrow{\ran[9mm]{エ}{.5\linewidth}\ran[9mm]{オ}{.5\linewidth}}
+\ranrow{\ran[11mm]{問2}{\linewidth}}
+\ranrow{\ran[11mm]{問3 水}{\linewidth}}
+\ranrow{\ran[11mm]{濃硫酸}{\linewidth}}
+\ranrow{\ran[9mm]{問4}{.5\linewidth}}
+\ranrow{\ran[11mm]{問5 式}{\linewidth}}
+\ranrow{\ran[9mm]{化学式}{.5\linewidth}}
+\ranrow{\ran[11mm]{問6 A}{.5\linewidth}\ran[11mm]{B}{.5\linewidth}}
+\ranrow{\ran[11mm]{C}{.5\linewidth}\ran[11mm]{D}{.5\linewidth}}
+\masuran{問7}{40}
+\ranrow{\ran[9mm]{問8}{.5\linewidth}}
+\saiten{50}
+
+\yoshiatama{2}{問題Ⅱ}
+\ranmidashi{問題Ⅱ}
+\ranrow{\ran[9mm]{問1 ア}{.34\linewidth}\ran[9mm]{イ}{.33\linewidth}\ran[9mm]{ウ}{.33\linewidth}}
+\ranrow{\ran[10mm]{問2 酸化剤}{\linewidth}}
+\ranrow{\ran[10mm]{還元剤}{\linewidth}}
+\masuran{問3}{30}
+\masuran{問4}{40}
+\ranrow{\ranu[10mm]{問5}{.5\linewidth}{mol/L}\ranu[10mm]{問6}{.5\linewidth}{\%}}
+\ranrow{\ran[9mm]{問7 エ}{.34\linewidth}\ran[9mm]{オ}{.33\linewidth}\ran[9mm]{カ}{.33\linewidth}}
+\ranrow{\ran[10mm]{問8 負極}{\linewidth}}
+\ranrow{\ran[10mm]{正極}{\linewidth}}
+\ranrow{\ranu[10mm]{問9 負極}{.5\linewidth}{g}\ranu[10mm]{正極}{.5\linewidth}{g}}
+\ranrow{\ranu[10mm]{問10}{.5\linewidth}{\%}\ranu[10mm]{問11}{.5\linewidth}{秒}}
+\saiten{50}
+
+\yoshiatama{3}{問題Ⅲ}
+\ranmidashi{問題Ⅲ}
+\ranrow{\ran[18mm]{問1 A}{.5\linewidth}\ran[18mm]{B}{.5\linewidth}}
+\ranrow{\ran[18mm]{C}{.5\linewidth}\ran[18mm]{D}{.5\linewidth}}
+\ranrow{\ran[9mm]{問2}{.5\linewidth}\ranu[9mm]{問3}{.5\linewidth}{種類}}
+\ranrow{\ranu[9mm]{問4}{.5\linewidth}{種類}}
+\ranrow{\ran[9mm]{問5 記号}{.5\linewidth}\ran[9mm]{沈殿}{.5\linewidth}}
+\ranrow{\ran[13mm]{問6}{\linewidth}}
+\ranrow{\ran[10mm]{問7}{.5\linewidth}\ranu[10mm]{問8}{.5\linewidth}{個}}
+\ranrow{\ran[10mm]{問9}{.5\linewidth}\ran[10mm]{問10}{.5\linewidth}}
+\masuran{問11}{40}
+\saiten{50}
+
+\yoshiatama{4}{問題Ⅳ}
+\ranmidashi{問題Ⅳ}
+\ranrow{\ran[9mm]{問1 ア}{.34\linewidth}\ran[9mm]{イ}{.33\linewidth}\ran[9mm]{ウ}{.33\linewidth}}
+\ranrow{\ran[9mm]{エ}{.5\linewidth}\ran[9mm]{オ}{.5\linewidth}}
+\ranrow{\ran[17mm]{問2}{\linewidth}}
+\ranrow{\ranu[10mm]{問3}{.5\linewidth}{g}\ranu[10mm]{問4}{.5\linewidth}{mol}}
+\ranrow{\ran[9mm]{問5 カ}{.34\linewidth}\ran[9mm]{キ}{.33\linewidth}\ran[9mm]{ク}{.33\linewidth}}
+\ranrow{\ran[9mm]{ケ}{.5\linewidth}\ran[9mm]{コ}{.5\linewidth}}
+\ranrow{\ran[10mm]{問6 対}{.5\linewidth}\ran[10mm]{RNA}{.5\linewidth}}
+\ranrow{\ranu[10mm]{問7}{.5\linewidth}{\%}}
+\masuran{問8}{30}
+\saiten{50}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{Ⅰ}{ハロゲンと金属イオンの分離}
+\begin{kotae}{問題Ⅰ　解答（50点）}
+\kl{問1}{ア~7　イ~陰　ウ~液　エ~分子　オ~昇華（各2点）}
+\kl{問2}{\ce{MnO2 + 4HCl -> MnCl2 + Cl2 + 2H2O}（4点）}
+\kl{問3}{水：塩化水素を除く。（3点）　濃硫酸：水蒸気を除く。（3点）}
+\kl{問4}{a，c（4点，完答）}
+\kl{問5}{\ce{HF}（2点）\newline \ce{SiO2 + 6HF -> H2SiF6 + 2H2O}（3点）}
+\kl{問6}{A~\ce{AgCl}，白　B~\ce{CuS}，黒\newline C~水酸化鉄(Ⅲ)\ce{Fe(OH)3}，赤褐　D~\ce{ZnS}，白（各3点）}
+\kl{問7}{例：硫化水素で還元された\ce{Fe^2+}を，酸化して\ce{Fe^3+}に戻すため。（5点）}
+\kl{問8}{\ce{CaCO3}（4点）}
+\end{kotae}
+\kq{3}濃塩酸を加熱するので，塩素には塩化水素と水蒸気が混じります。順番を逆にすると，乾燥した気体に再び水蒸気が混じります。
+\kq{4}酸化力は$\ce{Cl2}>\ce{Br2}>\ce{I2}$の順です。酸化力の強い単体が，弱いほうの陰イオンから電子をうばいます。
+\kq{6}\ce{CuS}は酸性でも沈殿します。\ce{ZnS}は中性や塩基性で沈殿します。\ce{Zn^2+}は過剰のアンモニア水に錯イオンとして溶けます。
+\point{硫化水素には還元作用があります。鉄のイオンの価数の変化に注意します。}
+
+\clearpage
+\kaisetsudai{Ⅱ}{酸化還元滴定と鉛蓄電池}
+\begin{kotae}{問題Ⅱ　解答（50点）}
+\kl{問1}{ア~ホールピペット　イ~メスフラスコ　ウ~ビュレット（各2点）}
+\kl{問2}{\ce{MnO4^- + 8H+ + 5e^- -> Mn^2+ + 4H2O}\newline \ce{H2O2 -> O2 + 2H+ + 2e^-}（各3点）}
+\kl{問3}{例：過マンガン酸イオンの赤紫色が消えなくなる。（4点）}
+\kl{問4}{例：塩化物イオンが酸化されて，過マンガン酸カリウムが余分に使われるから。（4点）}
+\kl{問5}{0.880~mol/L（5点）}
+\kl{問6}{3.0~\%（3点）}
+\kl{問7}{エ~鉛　オ~酸化鉛(Ⅳ)　カ~二次（各2点）}
+\kl{問8}{負極：\ce{Pb + SO4^2- -> PbSO4 + 2e^-}\newline 正極：\ce{PbO2 + 4H+ + SO4^2- + 2e^- -> PbSO4 + 2H2O}（各3点）}
+\kl{問9}{負極9.60~g，正極6.40~g（各2点）}
+\kl{問10}{26.9~\%（4点）}
+\kl{問11}{$3.86\times10^{3}$秒（2点）}
+\end{kotae}
+\kq{5}\ce{H2O2}と\ce{KMnO4}は物質量の比$5:2$で反応します。薄めた液の濃度を$c$とします。
+\par{\centering $c\times10.0\times2=0.0200\times17.6\times5$\qquad $c=0.0880$~mol/L\par}
+\noindent もとの濃度は，この10倍です。
+\kq{10}硫酸は0.200~mol（19.6~g）減り，水は0.200~mol（3.60~g）増えます。
+\par{\centering $\dfrac{150-19.6}{500-19.6+3.6}\times100=26.9$~\%\par}
+\point{濃度の計算では，溶液全体の質量の変化も忘れないようにします。}
+
+\clearpage
+\kaisetsudai{Ⅲ}{アルコールの区別と油脂}
+\begin{kotae}{問題Ⅲ　解答（50点）}
+\kl{問1}{A~\ce{CH3-CH2-CH2-CH2-OH}　B~\ce{(CH3)2CH-CH2-OH}\newline C~\ce{CH3-CH2-CH(OH)-CH3}　D~\ce{(CH3)3C-OH}（各3点）}
+\kl{問2}{C（3点）}
+\kl{問3}{3種類（4点）}
+\kl{問4}{3種類（3点）}
+\kl{問5}{C（1点），\ce{CHI3}（2点）}
+\kl{問6}{\ce{2C4H9OH + 2Na -> 2C4H9ONa + H2}（4点）}
+\kl{問7}{884（5点）}
+\kl{問8}{3個（4点）}
+\kl{問9}{\ce{C17H33COOH}（4点）}
+\kl{問10}{硬化油（3点）}
+\kl{問11}{例：\ce{Ca^2+}や\ce{Mg^2+}と反応して，水に溶けにくい塩ができるから。（5点）}
+\end{kotae}
+\kq{3}1-ブテン，シス-2-ブテン，トランス-2-ブテンの3種類です。
+\kq{4}エーテルは，ジエチルエーテル，メチルプロピルエーテル，イソプロピルメチルエーテルの3種類です。
+\kq{7}水酸化ナトリウムは0.150~molです。油脂はその3分の1の0.0500~molなので，分子量は$44.2/0.0500=884$です。
+\kq{8}水素は0.150~molです。油脂0.0500~molの3倍なので，二重結合は3個です。
+\kq{9}脂肪酸の分子量は$(884-92.0+54.0)/3=282$です。二重結合を1個もつ炭素数18の脂肪酸です。
+\point{けん化の量から分子量，水素の量から二重結合の数が分かります。}
+
+\clearpage
+\kaisetsudai{Ⅳ}{二糖と核酸}
+\begin{kotae}{問題Ⅳ　解答（50点）}
+\kl{問1}{ア~グリコシド　イ~マルトース　ウ~スクロース\newline エ~転化糖　オ~ラクトース（各2点）}
+\kl{問2}{例：グルコースとフルクトースが，還元性を示す構造をつくる部分どうしで結合しているから。（6点）}
+\kl{問3}{36.0~g（4点）}
+\kl{問4}{0.200~mol（4点）}
+\kl{問5}{カ~リン酸　キ~ヌクレオチド　ク~デオキシリボース\newline ケ~水素　コ~二重らせん（各2点）}
+\kl{問6}{チミン，ウラシル（各3点）}
+\kl{問7}{22~\%（5点）}
+\kl{問8}{例：2位の炭素に結合する\ce{-OH}が，\ce{-H}になっている。（5点）}
+\end{kotae}
+\kq{3}スクロース34.2~gは0.100~molなので，単糖は0.200~mol，つまり36.0~gです。
+\kq{4}グルコースもフルクトースも還元性を示します。
+\kq{7}アデニンとチミンが28~\%ずつです。残りの44~\%を，グアニンとシトシンが半分ずつ占めます。
+\point{スクロースは還元性を示しませんが，加水分解すると示すようになります。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 化学の試験時間は90分です。募集要項の配点は200点です。
+  \item 公開されている3年分は，どれも大問4題です。
+  \item 空欄補充，記号選択，反応式，基本的な計算が中心で，短い説明を書く問いもあります。
+\end{itemize}\par}
+
+\komidashi{公開されている3年分の大問}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|Y|Y|}
+\hline 大問 & 2023年度 & 2024年度 & 2025年度 \\ \hline
+Ⅰ & 金属と酸，電気分解 & 硝酸，硫酸，炭酸ナトリウムの工業的製法 & 第3周期の元素 \\ \hline
+Ⅱ & 化学反応とエネルギー & 気体の燃焼，圧平衡定数 & 弱酸の電離，中和滴定 \\ \hline
+Ⅲ & 脂肪族化合物の反応 & 芳香族化合物の分離 & 炭化水素 \\ \hline
+Ⅳ & 発酵，セルロース & 合成高分子 & タンパク質，多糖，呈色反応 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{31mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+Ⅰ & ハロゲン，金属イオンの分離 & 無機物質の大問が続いています。この2つは3年分の大問で中心になっていません。 \\ \hline
+Ⅱ & 酸化還元滴定，鉛蓄電池 & 中和滴定や電気分解は出ています。この2つは3年分に見当たりません。 \\ \hline
+Ⅲ & アルコール，油脂 & 有機化合物の大問は毎年あります。アルコールの異性体の区別と油脂の計算は見当たりません。 \\ \hline
+Ⅳ & 二糖，核酸 & 糖類・高分子は毎年出題。核酸は3年分に見当たりません。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問1つを20分ほどで解き，残りを見直しにあてます。
+  \item 教科書の反応式は，手で書いて覚えます。
+  \item 理由を問う説明は，40字ほどで書く練習をします。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，福岡女子大学が公開している令和5～7年度の前期日程の化学の試験問題と，令和9年度の学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

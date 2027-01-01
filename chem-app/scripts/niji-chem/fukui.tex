@@ -1,0 +1,319 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{福井大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{本番の理科（化学基礎・化学）は，建築・都市環境工学科と\\
+物質・生命化学科で選べる科目で，110分，大問4題です。\\
+この冊子は\nijijikan 分，\nijimanten 点です。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{110}{100}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要なら，次の数値を用いよ。
+
+原子量：H＝1.0，C＝12.0，O＝16.0，S＝32.0，Pb＝207
+
+ファラデー定数　$F=9.65\times10^{4}$~C/mol
+
+標準状態（0~℃，$1.013\times10^{5}$~Pa）の気体のモル体積　22.4~L/mol
+\end{suuchi}
+
+\daimon{1}{次のA，Bの文章を読み，以下の問1～問7に答えよ。（25点）}
+\begin{honbun}
+A．過酸化水素水に酸化マンガン(IV)を加えると，過酸化水素は水と酸素に分解する。このとき酸化マンガン(IV)は，自身は変化せずに反応を速くする\kuran{ア}としてはたらく。\kuran{ア}を加えると，\kuran{イ}エネルギーがより小さい経路で反応が進む。
+
+ある温度で，0.800~mol/Lの過酸化水素水100~mLに酸化マンガン(IV)を加え，過酸化水素の濃度を60秒ごとに調べると，表1の結果になった。反応による溶液の体積の変化はないものとする。
+\end{honbun}
+{\centering {\small 表1　過酸化水素の濃度の変化}\par\vspace{0.5mm}
+\begin{tabular}{|c|c|c|c|c|}
+\hline 時間〔s〕 & 0 & 60 & 120 & 180 \\ \hline
+濃度〔mol/L〕 & 0.800 & 0.600 & 0.450 & 0.338 \\ \hline
+\end{tabular}\par}
+\begin{toi}
+\item \kuran{ア}と\kuran{イ}に入る適切な語句を答えよ。
+\item 0～60秒の過酸化水素の平均の分解速度〔mol/(L·s)〕を，答えを導く過程とともに有効数字2桁で答えよ。
+\item 分解速度が過酸化水素の濃度に比例するとして，反応速度定数〔/s〕を求めよ。0～60秒の平均の速度と平均の濃度を用い，過程とともに有効数字2桁で答えよ。
+\item 0～60秒の間に発生した酸素は，標準状態で何mLか。有効数字3桁で答えよ。
+\end{toi}
+\vspace{1mm}
+\begin{honbun}
+B．無色の気体の四酸化二窒素と，赤褐色の気体の二酸化窒素の間には，次の平衡が成り立つ。
+\par\vspace{1mm}{\centering \ce{N2O4}（気） \ce{<=> 2NO2}（気）　　$\Delta H=57$~kJ\par}
+\end{honbun}
+\begin{toi}[resume]
+\item この平衡混合気体を注射器に入れ，温度を一定に保って急に圧縮すると，色は一瞬濃くなった後，しだいにうすくなった。うすくなる理由を説明せよ。
+\item 1.00~Lの容器に四酸化二窒素を0.100~mol入れ，ある温度に保つと，四酸化二窒素が0.060~molになったところで平衡に達した。この温度の濃度平衡定数を，単位をつけて有効数字2桁で求めよ。過程も記せ。
+\item 温度を高くすると，この平衡定数は大きくなるか小さくなるか，理由も答えよ。
+\end{toi}
+
+\daimon{2}{次のA，Bの文章を読み，以下の問1～問7に答えよ。（25点）}
+\begin{honbun}
+A．硫酸は，工業的には接触法でつくられる。硫黄を燃焼させて得た\kuran{ア}を，\kuran{イ}を触媒にして空気中の酸素と反応させ，\kuran{ウ}にする。\kuran{ウ}を濃硫酸に吸収させて\kuran{エ}とし，これを希硫酸でうすめて濃硫酸にする。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{エ}に入る適切な物質名を答えよ。
+\item \kuran{ア}から\kuran{ウ}が生じる反応を，化学反応式で記せ。
+\item 硫黄16.0~kgがすべて硫酸になるとすると，質量パーセント濃度98.0\%の硫酸は何kg得られるか。過程とともに有効数字3桁で答えよ。
+\item 濃硫酸を水でうすめるときの正しい方法を，理由とともに説明せよ。
+\end{toi}
+\vspace{1mm}
+\begin{honbun}
+B．鉛蓄電池は，負極に鉛，正極に酸化鉛(IV)，電解液に希硫酸を用いた二次電池である。放電すると，両方の電極の表面に水に溶けにくい硫酸鉛(II)が生じる。質量パーセント濃度35.0\%の希硫酸500~gを用いた鉛蓄電池を，5.00~Aの電流で3860秒間放電した。
+\end{honbun}
+\begin{toi}[resume]
+\item 放電するときに負極と正極で起こる反応を，電子\ce{e^-}を用いた反応式でそれぞれ記せ。
+\item この放電で，負極と正極の質量はそれぞれ何g増加するか。有効数字2桁で答えよ。
+\item 放電後の希硫酸の質量パーセント濃度〔\%〕を，過程とともに有効数字3桁で答えよ。
+\end{toi}
+
+\daimon{3}{次の文章を読み，以下の問1～問6に答えよ。構造式は例にならって記せ。（25点）}
+{\centering
+\vc{\chemfig{[:30]*6(-=(-CH_2-CH(-[6]NH_2)-COOH)-=-=)}}\hspace{2em}{\small 構造式の例}\par}
+\begin{honbun}
+化合物A，D，Gは，いずれも分子式が同じで，ベンゼン環に置換基を一つもつエステルである。
+
+\noindent〔実験1〕Aを15.0~mg完全燃焼させると，二酸化炭素39.6~mgと水9.0~mgが生じた。Aの分子量は150であった。
+
+\noindent〔実験2〕Aを水酸化ナトリウム水溶液で加水分解した後に酸性にすると，化合物BとCが得られた。Bは炭酸水素ナトリウム水溶液に気体を発生しながら溶けた。Cはヨードホルム反応を示した。
+
+\noindent〔実験3〕Dを同じように加水分解すると，化合物Eと酢酸が得られた。Eをおだやかに酸化すると銀鏡反応を示すFになり，Fをさらに酸化するとBになった。
+
+\noindent〔実験4〕Gを同じように加水分解すると，カルボン酸と化合物Jが得られた。Jは塩化鉄(III)水溶液を加えると紫色を呈した。
+\end{honbun}
+\begin{toi}
+\item Aの分子式を，答えを導く過程とともに記せ。
+\item 化合物A，D，Gの構造式を記せ。
+\item 化合物B，E，F，Jの名称を答えよ。
+\item Cのヨードホルム反応で生じる黄色沈殿の化学式を記せ。
+\item B，E，Jを溶かしたジエチルエーテル溶液に，炭酸水素ナトリウム水溶液を加えてよく振り混ぜた。水層に移る化合物を記号で答え，その理由を説明せよ。
+\item Jの水溶液に臭素水を十分に加えると生じる白色沈殿の化合物名を答えよ。
+\end{toi}
+
+\daimon{4}{次の文章を読み，以下の問1～問6に答えよ。（25点）}
+\begin{honbun}
+グルコースは，水溶液中では$\alpha$-グルコース，鎖状構造，$\beta$-グルコースが平衡状態にある。鎖状構造には\kuran{ア}基があるので，グルコースの水溶液は還元性を示す。
+
+デンプンは$\alpha$-グルコースが縮合重合した高分子化合物で，直鎖状の\kuran{イ}と，枝分かれの多い\kuran{ウ}からなる。一方，セルロースは\kuran{エ}-グルコースが縮合重合した直線状の高分子化合物で，分子どうしが多くの\kuran{オ}結合で束になるため，水に溶けにくい。セルロースをいったん溶かしてから繊維にしたものは再生繊維とよばれ，\kuran{カ}がその例である。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{カ}に入る適切な語句を答えよ。
+\item $\alpha$-グルコースと$\beta$-グルコースの構造のちがいを説明せよ。
+\item スクロースの水溶液が還元性を示さない理由を，構造にもとづいて説明せよ。
+\item ヨウ素デンプン反応の青紫色は，加熱すると消え，冷やすと再び現れる。この理由を説明せよ。
+\item デンプン81.0~gを完全に加水分解し，得られたグルコースをすべてアルコール発酵させると，エタノールは何g得られるか。過程とともに有効数字3桁で答えよ。
+\item セルロース81.0~gのすべてのヒドロキシ基をアセチル化すると，トリアセチルセルロースは何g得られるか。過程とともに有効数字3桁で答えよ。
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{10mm}
+\yoshiatama[\label{niji:yoshi}]{1}{問題1}
+\ranmidashi{問題1}
+\ranrow{\ran{問1 ア}{.5\linewidth}\ran{イ}{.5\linewidth}}
+\ranrow{\ran[24mm]{問2過程}{.66\linewidth}\ranu[24mm]{答}{.34\linewidth}{mol/(L·s)}}
+\ranrow{\ran[24mm]{問3過程}{.66\linewidth}\ranu[24mm]{答}{.34\linewidth}{/s}}
+\ranrow{\ranu{問4}{\linewidth}{mL}}
+\ranrow{\ran[28mm]{問5}{\linewidth}}
+\ranrow{\ran[24mm]{問6過程}{.66\linewidth}\ran[24mm]{答}{.34\linewidth}}
+\ranrow{\ran[22mm]{問7}{\linewidth}}
+\saiten{25}
+
+\yoshiatama{2}{問題2}
+\ranmidashi{問題2}
+\ranrow{\ran{問1 ア}{.5\linewidth}\ran{イ}{.5\linewidth}}
+\ranrow{\ran{ウ}{.5\linewidth}\ran{エ}{.5\linewidth}}
+\ranrow{\ran[13mm]{問2}{\linewidth}}
+\ranrow{\ran[26mm]{問3過程}{.66\linewidth}\ranu[26mm]{答}{.34\linewidth}{kg}}
+\ranrow{\ran[24mm]{問4}{\linewidth}}
+\ranrow{\ran[13mm]{問5負極}{\linewidth}}
+\ranrow{\ran[13mm]{正極}{\linewidth}}
+\ranrow{\ranu{問6負極}{.5\linewidth}{g}\ranu{正極}{.5\linewidth}{g}}
+\ranrow{\ran[30mm]{問7過程}{.66\linewidth}\ranu[30mm]{答}{.34\linewidth}{\%}}
+\saiten{25}
+
+\yoshiatama{3}{問題3}
+\ranmidashi{問題3}
+\ranrow{\ran[24mm]{問1過程}{.66\linewidth}\ran[24mm]{答}{.34\linewidth}}
+\ranrow{\ran[25mm]{問2 A}{\linewidth}}
+\ranrow{\ran[25mm]{D}{\linewidth}}
+\ranrow{\ran[25mm]{G}{\linewidth}}
+\ranrow{\ran{問3 B}{.5\linewidth}\ran{E}{.5\linewidth}}
+\ranrow{\ran{F}{.5\linewidth}\ran{J}{.5\linewidth}}
+\ranrow{\ran{問4}{\linewidth}}
+\ranrow{\ran[18mm]{問5}{\linewidth}}
+\ranrow{\ran{問6}{\linewidth}}
+\saiten{25}
+
+\yoshiatama{4}{問題4}
+\ranmidashi{問題4}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{エ}{.34\linewidth}\ran{オ}{.33\linewidth}\ran{カ}{.33\linewidth}}
+\ranrow{\ran[18mm]{問2}{\linewidth}}
+\ranrow{\ran[22mm]{問3}{\linewidth}}
+\ranrow{\ran[22mm]{問4}{\linewidth}}
+\ranrow{\ran[28mm]{問5過程}{.66\linewidth}\ranu[28mm]{答}{.34\linewidth}{g}}
+\ranrow{\ran[28mm]{問6過程}{.66\linewidth}\ranu[28mm]{答}{.34\linewidth}{g}}
+\saiten{25}
+
+%================ 解答・解説
+\kaisetsustart
+\linespread{1.2}\selectfont
+\kaisetsudai{1}{反応速度と化学平衡}
+\begin{kotae}{問題1　解答（25点）}
+\kl{問1}{(ア)~触媒　(イ)~活性化（各2点）}
+\kl{問2}{$3.3\times10^{-3}$~mol/(L·s)（4点）}
+\kl{問3}{$4.8\times10^{-3}$~/s（4点）}
+\kl{問4}{224~mL（3点）}
+\kl{問5}{例：圧力が高くなったので，気体の分子の数が減る向き（\ce{N2O4}が生じる向き）に平衡が移動し，赤褐色の\ce{NO2}が減るから。（4点）}
+\kl{問6}{0.11~mol/L（4点）}
+\kl{問7}{大きくなる。正反応が吸熱で，高温ほど平衡が右へ移るから。（2点）}
+\end{kotae}
+\kq{2}速度は$\dfrac{0.800-0.600}{60}=3.33\times10^{-3}$~mol/(L·s)です。
+
+\kq{3}平均の濃度は$(0.800+0.600)\div2=0.700$~mol/Lです。
+\par{\centering $k=\dfrac{3.33\times10^{-3}}{0.700}=4.8\times10^{-3}$~(/s)\par}
+
+\kq{4}分解した\ce{H2O2}は$0.200\times0.100=0.0200$~molです。\ce{2H2O2 -> 2H2O + O2}より，酸素は0.0100~molです。
+
+\kq{6}\ce{N2O4}が0.040~mol反応したので，\ce{NO2}は0.080~molです。
+\par{\centering $K=\dfrac{[\mathrm{NO_2}]^2}{[\mathrm{N_2O_4}]}=\dfrac{0.080^2}{0.060}=0.107$~mol/L\par}
+\point{圧縮直後の濃さは体積の減少，その後は平衡移動が原因です。}
+
+\clearpage
+\kaisetsudai{2}{硫酸と鉛蓄電池}
+\begin{kotae}{問題2　解答（25点）}
+\kl{問1}{(ア)~二酸化硫黄　(イ)~酸化バナジウム(V)\newline (ウ)~三酸化硫黄　(エ)~発煙硫酸（各1点）}
+\kl{問2}{\ce{2SO2 + O2 -> 2SO3}（2点）}
+\kl{問3}{50.0~kg（4点）}
+\kl{問4}{例：溶解熱が大きいので，冷やしながら水に濃硫酸を少しずつ加える。（3点）}
+\kl{問5}{負極：\ce{Pb + SO4^{2-} -> PbSO4 + 2e^-}（2点）\newline 正極：\ce{PbO2 + 4H^+ + SO4^{2-} + 2e^- -> PbSO4 + 2H2O}（2点）}
+\kl{問6}{負極9.6~g，正極6.4~g（各2点）}
+\kl{問7}{32.1~\%（4点）}
+\end{kotae}
+\kq{3}硫黄は$16.0\times10^{3}\div32.0=500$~molです。硫酸も500~molなので，質量は49.0~kgです。$49.0\div0.980=50.0$~kgです。
+
+\kq{6}電気量は$5.00\times3860=19300$~Cなので，電子は0.200~molです。電子2~molあたり，負極は\ce{SO4}の分の96~g，正極は\ce{SO2}の分の64~g重くなります。
+
+\kq{7}硫酸は0.200~mol（19.6~g）減り，水は0.200~mol（3.6~g）増えます。硫酸は$175-19.6=155.4$~g，水溶液は$500-19.6+3.6=484$~gです。
+\par{\centering $\dfrac{155.4}{484}\times100=32.1$~（\%）\par}
+\point{濃度の計算では，分母の水溶液の質量も変わることを忘れないようにします。}
+
+\clearpage
+\kaisetsudai{3}{芳香族エステルの構造決定}
+\begin{kotae}{問題3　解答（25点）}
+\kl{問1}{\ce{C9H10O2}（4点）}
+\kl{問2}{（各3点）\par\vspace{1mm}\noindent A~~\vc{\chemfig{[:30]*6(-=(-C(=[2]O)-O-CH_2-CH_3)-=-=)}}\par\vspace{1mm}\noindent D~~\vc{\chemfig{[:30]*6(-=(-CH_2-O-C(=[2]O)-CH_3)-=-=)}}\par\vspace{1mm}\noindent G~~\vc{\chemfig{[:30]*6(-=(-O-C(=[2]O)-CH_2-CH_3)-=-=)}}}
+\kl{問3}{B~安息香酸　E~ベンジルアルコール\newline F~ベンズアルデヒド　J~フェノール（各1点）}
+\kl{問4}{\ce{CHI3}（2点）}
+\kl{問5}{B。例：安息香酸は炭酸より強い酸なので，炭酸水素ナトリウムと反応して水に溶けやすい塩になるから。（4点）}
+\kl{問6}{2,4,6-トリブロモフェノール（2点）}
+\end{kotae}
+\kq{1}Cは$39.6\times\dfrac{12.0}{44.0}=10.8$~mg，Hは$9.0\times\dfrac{2.0}{18.0}=1.0$~mg，Oは残りの3.2~mgです。C：H：O＝9：10：2で，分子量150から\ce{C9H10O2}です。
+
+\kq{2}先に実験3を考えます。Dは酢酸ベンジルで，Eはベンジルアルコール，Fはベンズアルデヒド，Bは安息香酸です。よってCはエタノール，Aは安息香酸エチルです。Jはフェノールなので，Gはプロピオン酸フェニルです。
+\point{フェノール，カルボン酸，アルコールは，塩化鉄(III)と炭酸水素ナトリウムで見分けます。}
+
+\clearpage
+\kaisetsudai{4}{糖類}
+\begin{kotae}{問題4　解答（25点）}
+\kl{問1}{(ア)~ホルミル（アルデヒド）　(イ)~アミロース\newline (ウ)~アミロペクチン　(エ)~$\beta$　(オ)~水素\newline (カ)~レーヨン（各1点）}
+\kl{問2}{例：1位の炭素原子に結合するヒドロキシ基の向きが逆である。（3点）}
+\kl{問3}{例：グルコースとフルクトースの還元性を示す部分どうしで縮合していて，水溶液中で鎖状構造になれないから。（4点）}
+\kl{問4}{例：らせん構造の中に入ったヨウ素分子が加熱で外に出るため色が消え，冷やすと再び中に入るから。（4点）}
+\kl{問5}{46.0~g（4点）}
+\kl{問6}{144~g（4点）}
+\end{kotae}
+\kq{5}デンプンのくり返し単位（式量162）は$81.0\div162=0.500$~molです。グルコースも0.500~molで，\ce{C6H12O6 -> 2C2H5OH + 2CO2}より，エタノールは46.0~gです。
+
+\kq{6}\ce{[C6H7O2(OH)3]_n}の3個の\ce{OH}がすべて\ce{OCOCH3}になると，くり返し単位の式量は162から288になります。$0.500\times288=144$~gです。
+\point{高分子の量の計算は，くり返し単位の式量で考えます。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 工学部の化学は110分で，大問4題をすべて解きます。
+  \item 建築・都市環境工学科と物質・生命化学科の理科の配点は300点です。
+  \item 計算は「答えを導く過程」を書く欄があります。
+  \item 理由を説明させる問題と，例にならって構造式を書く問題が出ます。
+  \item 医学部医学科の冊子は大問3題で，2026年度は大問Ⅰ・Ⅱが工学部の大問1・2とほぼ同じ内容でした。
+\end{itemize}\par}
+
+\komidashi{直近2年の大問（工学部）}
+{\footnotesize\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|Y|}
+\hline 大問 & 2025年度 & 2026年度 \\ \hline
+1 & 物質の分離，燃焼熱，溶解度，ダイヤモンドの結晶 & 銅の電解精錬と不純物 \\ \hline
+2 & 金属元素，銀の化合物，電気分解，イオンの分離 & イオン結晶と格子エネルギー \\ \hline
+3 & アニリンの合成，フェノールのニトロ化 & 芳香族化合物とアルコールの反応 \\ \hline
+4 & アミノ酸とタンパク質 & 酵素，タンパク質，核酸 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 反応速度と化学平衡 & 直近2年では，大問の中心になっていません。理由の説明も作りやすい分野です。 \\ \hline
+2 & 硫酸と鉛蓄電池 & 電気分解は2年続けて出ましたが，電池は中心になっていません。 \\ \hline
+3 & 芳香族エステル & 大問3は2年とも芳香族化合物の反応です。 \\ \hline
+4 & 糖類 & 大問4は2年ともタンパク質を含む高分子です。2026年度はデンプンも出ました。糖類を中心にした形を想定しました。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 計算は，式と単位を残して書く練習をします。
+  \item 理由は「原因，起こること，結果」の順で1～2文にまとめます。
+  \item 大問1つを25分で解き，残りの10分を見直しにします。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，福井大学が公開している令和7・8年度の前期日程の理科（化学）の試験問題と，令和9年度の一般選抜学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

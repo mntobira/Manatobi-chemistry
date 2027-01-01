@@ -1,0 +1,371 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{宮崎大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{本番の理科は医・工・農で同じ問題冊子です。医学科は2科目120分で\\
+計200点，工学部・農学部は理科1科目90分で200点です。この冊子は\\
+\nijijikan 分，\nijimanten 点です（医学科は60分が目安）。大問ごとの配点は\\
+編集部の想定です。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\renewcommand{\chumidashi}[1]{\noindent〔#1〕\hspace{0.3em}}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{90}{100}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要があれば，次の値を用いなさい。
+
+原子量：H＝1.0，C＝12，O＝16，Fe＝56
+
+気体定数　$R=8.3\times10^{3}$~Pa·L/(K·mol)
+
+水のイオン積　$K_{\mathrm{w}}=1.0\times10^{-14}$~(mol/L)$^2$
+
+$\log_{10}2.0=0.30$，$\log_{10}3.0=0.48$，$\log_{10}7.0=0.85$
+
+気体はすべて理想気体とします。字数を指定している設問では，数字，アルファベット，句読点，括弧，記号はすべて1文字と数えます。
+\end{suuchi}
+
+\daimon{1}{次の文章を読み，下の各問に答えよ。}
+\begin{honbun}
+食酢に含まれる酸は，主に酢酸である。市販の食酢に含まれる酢酸の濃度を調べるために，次の操作1～3を行った。
+
+\chumidashi{操作1}シュウ酸二水和物\ce{(COOH)2*2H2O}（式量126）0.630~gを少量の水に溶かし，100~mLの\kuran{ア}に移したのち，標線まで水を加えた。
+
+\chumidashi{操作2}この水溶液10.0~mLを\ks{(a)}{\kuran{イ}でコニカルビーカーにはかり取り}，指示薬\kuran{エ}を数滴加えた。\kuran{ウ}に入れた水酸化ナトリウム水溶液を滴下したところ，12.5~mLを加えたところで中和点に達した。
+
+\chumidashi{操作3}食酢を水で正確に10倍にうすめた。このうすめた食酢10.0~mLを\kuran{イ}でコニカルビーカーにはかり取り，指示薬\kuran{エ}を加えて，操作2の水酸化ナトリウム水溶液で滴定したところ，中和点までに8.75~mLを要した。
+\end{honbun}
+\begin{toi}
+\item 空欄ア～エにあてはまる最も適切な語を次から選び，番号で記せ。\par\vspace{1mm}
+{\small (1)~メスフラスコ　(2)~メスシリンダー　(3)~ホールピペット　(4)~こまごめピペット\newline
+(5)~ビュレット　(6)~分液ろうと　(7)~フェノールフタレイン　(8)~メチルオレンジ}
+\item 下線部(a)で，空欄イの器具の内部が水でぬれていた。どのようにしてから使えばよいか。理由を含めて60字以内で記せ。
+\item 操作2について，次の問いに答えよ。
+\begin{sho}
+\item シュウ酸と水酸化ナトリウムの中和反応を化学反応式で記せ。
+\item 水酸化ナトリウム水溶液のモル濃度〔mol/L〕を有効数字2桁で求めよ。
+\end{sho}
+\item うすめる前の食酢について，酢酸のモル濃度〔mol/L〕と質量パーセント濃度〔％〕を有効数字2桁で求めよ。ただし，食酢の密度は1.0~g/cm$^3$とし，含まれる酸は酢酸のみとする。
+\end{toi}
+\clearpage
+\begin{toi}[resume]
+\item 操作3の滴定について，次の問いに答えよ。
+\begin{sho}
+\item 水酸化ナトリウム水溶液の滴下量と混合水溶液のpHの関係を表すグラフとして最も適切なものを，次の(A)～(D)から1つ選び，記号で記せ。
+\par\vspace{2mm}{\centering
+\newcommand{\tekitei}[2]{\begin{tikzpicture}[x=1.18mm,y=2mm,line width=0.4pt,font=\sffamily\scriptsize]
+\draw[->] (0,0) -- (18.5,0); \draw[->] (0,0) -- (0,15);
+\node[above] at (0,15) {pH};
+\node[left] at (0,0) {0}; \node[left] at (0,7) {7}; \node[left] at (0,14) {14};
+\draw (0,7) -- (0.6,7); \draw (0,14) -- (0.6,14);
+\node[below] at (11,0) {滴下量};
+\draw[line width=0.9pt] #2;
+\node at (9,-3.6) {\small (#1)};
+\end{tikzpicture}}%
+\tekitei{A}{(0,1.2) .. controls (7,1.6) and (8.75,2) .. (8.75,4) -- (8.75,10) .. controls (8.75,11.6) and (11,12.2) .. (17,12.4)}\hfill
+\tekitei{B}{(0,2.9) .. controls (0.8,4.4) and (2,4.3) .. (4.4,4.6) .. controls (7,5) and (8.75,5.4) .. (8.75,7) -- (8.75,10.5) .. controls (8.75,11.7) and (11,12.2) .. (17,12.4)}\hfill
+\tekitei{C}{(0,1.2) .. controls (7,1.6) and (8.75,2) .. (8.75,3.6) -- (8.75,6.8) .. controls (8.75,8.6) and (11,9.2) .. (17,9.4)}\hfill
+\tekitei{D}{(0,2.9) .. controls (0.8,4.4) and (2,4.3) .. (4.4,4.7) .. controls (7.5,5.3) and (8,6) .. (8.75,7) .. controls (9.5,8) and (11,9.1) .. (17,9.4)}\par}\vspace{1mm}
+\item この滴定の中和点で水溶液が塩基性を示す。その原因となる反応をイオン反応式で記せ。
+\end{sho}
+\item 酢酸の電離定数を$K_{\mathrm{a}}=2.8\times10^{-5}$~mol/Lとする。次の水溶液のpHを小数第2位まで求めよ。計算過程も記せ。
+\begin{sho}
+\item 操作3で滴定する前の，うすめた食酢
+\item 操作3で，中和に必要な量の半分の水酸化ナトリウム水溶液を加えたときの混合水溶液
+\end{sho}
+\end{toi}
+
+\daimon{2}{次の文章を読み，下の各問に答えよ。}
+\begin{honbun}
+鉄\ce{Fe}は，地殻中に酸素，ケイ素，アルミニウムに次いで多く含まれる元素で，周期表の第\kuran{ア}周期に属する遷移元素である。鉄の単体は，溶鉱炉で赤鉄鉱（主成分\ce{Fe2O3}）などを，コークスから生じる一酸化炭素で\kuran{イ}してつくる。このとき石灰石を加えるのは，鉄鉱石中の不純物を\kuran{ウ}として除くためである。溶鉱炉で得られる鉄は\kuran{エ}とよばれ，炭素を約4\,％含み，硬くてもろい。これを転炉に移して酸素を吹きこみ，炭素の割合を減らすと，ねばり強い\kuran{オ}になる。
+
+鉄は\ks{(b)}{希硫酸には気体を発生して溶ける}が，濃硝酸には表面にち密な酸化物の膜ができて溶けない。このような状態を\kuran{カ}という。鉄はさびやすいので，表面を亜鉛でおおった\kuran{キ}や，クロム，ニッケルとの合金である\kuran{ク}などが利用される。
+
+下線部(b)で得られた水溶液に水酸化ナトリウム水溶液を加えると，\ks{(c)}{緑白色の沈殿が生じる}。この沈殿を空気中に放置すると，しだいに酸化されて色が変わる。
+\end{honbun}
+\begin{toi}
+\item 空欄ア～クにあてはまる最も適切な数字または語を次から選び，番号で記せ。\par\vspace{1mm}
+{\small (1)~3　(2)~4　(3)~酸化　(4)~還元　(5)~スラグ　(6)~陽極泥　(7)~銑鉄　(8)~鋼\newline
+(9)~不動態　(10)~トタン　(11)~ブリキ　(12)~ステンレス鋼　(13)~ジュラルミン}
+\item 溶鉱炉で鉄をつくる反応について，次の問いに答えよ。
+\begin{sho}
+\item \ce{Fe2O3}が一酸化炭素によって鉄になる反応を，化学反応式で記せ。
+\item \ce{Fe2O3}を質量で80\,％含む鉄鉱石1.0~tから，鉄は最大で何kg得られるか。有効数字2桁で求めよ。
+\end{sho}
+\item 下線部(b)について，次の問いに答えよ。
+\begin{sho}
+\item この反応を化学反応式で記せ。
+\item 鉄2.8~gがすべて溶けたとき，発生する気体は27\,℃，$1.0\times10^{5}$~Paで何Lか。有効数字2桁で求めよ。
+\end{sho}
+\end{toi}
+\begin{toi}[resume]
+\item 下線部(c)について，沈殿が生じる反応を化学反応式で記せ。また，空気中に放置した後の沈殿の色と物質名を記せ。
+\item ヘキサシアニド鉄(III)酸カリウム\ce{K3[Fe(CN)6]}の水溶液は，\ce{Fe^2+}の検出に使われる。このとき水溶液中にある鉄の錯イオンの化学式を記せ。また，その形を次から1つ選び，番号で記せ。\par\vspace{1mm}
+{\small (1)~直線形　(2)~正方形　(3)~正四面体形　(4)~正八面体形}
+\item 空欄キは，傷がついて鉄が露出しても，鉄がさびにくい。その理由を60字以内で記せ。
+\end{toi}
+
+\daimon{3}{次の文章を読み，下の各問に答えよ。構造式は記入例にならって記せ。}
+\begin{honbun}
+\vc{〔記入例〕}\hspace{0.5em}\vc{\chemfig{*6(=-=(-CH=[0]CH-[0]COOH)-=-)}}
+
+炭素，水素，酸素だけからなる化合物A，B，Cは，いずれも分子量が150で，ベンゼン環とエステル結合を1つずつもつ，互いに構造異性体の関係にある化合物である。A~30.0~mgを完全燃焼させると，二酸化炭素79.2~mgと水18.0~mgが生じた。
+
+\chumidashi{実験1}Aを水酸化ナトリウム水溶液で加水分解したのち酸性にすると，芳香族化合物DとアルコールEが得られた。Eはヨードホルム反応を示した。
+
+\chumidashi{実験2}Bを同じように処理すると，カルボン酸Fと芳香族化合物Gが得られた。Gをおだやかに酸化すると銀鏡反応を示す化合物Hになり，Hをさらに酸化するとDになった。
+
+\chumidashi{実験3}Cを同じように処理すると，化合物I（分子式\ce{C6H6O}）とカルボン酸Jが得られた。Iの水溶液に塩化鉄(III)水溶液を加えると，紫色を呈した。
+\end{honbun}
+\begin{toi}
+\item Aの組成式と分子式を記せ。計算過程も記せ。
+\item 化合物A，B，Cの構造式を記せ。
+\item 実験1のヨードホルム反応で生じる黄色沈殿の化学式を記せ。
+\end{toi}
+\begin{toi}[resume]
+\item DとIを溶かしたジエチルエーテル溶液がある。分液ろうとに入れ，ある水溶液を加えてよく振ると，一方の化合物だけが塩となって水層に移った。
+\begin{sho}
+\item 加えた水溶液に溶けている物質の化学式と，水層に移った塩の名称を記せ。
+\item このように分けられる理由を，酸の強さに着目して60字以内で記せ。
+\end{sho}
+\item 化合物Hの構造式と名称を記せ。
+\item Iの水溶液に臭素水を十分に加えて生じる白色沈殿の構造式を記せ。
+\end{toi}
+
+\daimon{4}{次の文章を読み，下の各問に答えよ。}
+\begin{honbun}
+デンプンは，多数の\mbox{\kuran{ア}-グルコース}が\kuran{イ}縮合した高分子化合物で，直鎖状の\kuran{ウ}と，枝分かれをもつ\kuran{エ}からなる。デンプンの水溶液にヨウ素ヨウ化カリウム水溶液（ヨウ素液）を加えると，\ks{(d)}{青～青紫色を示し，加熱すると色が消え，冷やすと再び色が現れる}。一方，植物の細胞壁の主成分であるセルロースは，\mbox{\kuran{オ}-グルコース}が縮合した直線状の高分子化合物である。
+
+デンプンに酵素\kuran{カ}を作用させるとマルトースになり，マルトースは酵素マルターゼによりグルコースになる。\ks{(e)}{グルコースは，酵母がもつ酵素群チマーゼによって，エタノールと二酸化炭素になる}。
+\end{honbun}
+\begin{toi}
+\item 空欄ア～カにあてはまる最も適切な語を次から選び，番号で記せ。\par\vspace{1mm}
+{\small (1)~$\alpha$　(2)~$\beta$　(3)~脱水　(4)~付加　(5)~アミロース　(6)~アミロペクチン\newline
+(7)~アミラーゼ　(8)~セルラーゼ　(9)~インベルターゼ}
+\item グルコースは水溶液中で環状構造と鎖状構造の平衡にあり，フェーリング液を加えて加熱すると赤色沈殿を生じる。鎖状構造がもつ，還元性を示す官能基の名称と，赤色沈殿の化学式を記せ。
+\item スクロースの水溶液は還元性を示さない。その理由を50字以内で記せ。
+\end{toi}
+\begin{toi}[resume]
+\item デンプン32.4~gを完全に加水分解してグルコースにし，そのすべてを下線部(e)のように発酵させた。生じるエタノールの質量〔g〕と，二酸化炭素の27\,℃，$1.0\times10^{5}$~Paでの体積〔L〕を有効数字2桁で求めよ。計算過程も記せ。
+\item セルロース16.2~gを無水酢酸と反応させて，すべてのヒドロキシ基をアセチル化した。得られるトリアセチルセルロースは何gか。有効数字2桁で求めよ。
+\item 下線部(d)の色の変化が起こる理由を，分子の構造に着目して60字以内で記せ。
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{10mm}
+\yoshiatama[\label{niji:yoshi}]{1}{問題1}
+\ranmidashi{問題1}
+\ranrow{\ran{問1 ア}{.25\linewidth}\ran{イ}{.25\linewidth}\ran{ウ}{.25\linewidth}\ran{エ}{.25\linewidth}}
+\masuran{問2}{60}
+\ranrow{\ran[12mm]{問3 (1)}{\linewidth}}
+\ranrow{\ranu[12mm]{(2)}{\linewidth}{mol/L}}
+\ranrow{\ranu[12mm]{問4 濃度}{.5\linewidth}{mol/L}\ranu[12mm]{質量}{.5\linewidth}{％}}
+\ranrow{\ran[13mm]{問5 (1)}{.3\linewidth}\ran[13mm]{(2)}{.7\linewidth}}
+\ranrow{\ran[30mm]{問6 (1)}{\linewidth}}
+\ranrow{\ran[30mm]{(2)}{\linewidth}}
+\saiten{30}
+
+\yoshiatama{2}{問題2}
+\ranmidashi{問題2}
+\ranrow{\ran{問1 ア}{.25\linewidth}\ran{イ}{.25\linewidth}\ran{ウ}{.25\linewidth}\ran{エ}{.25\linewidth}}
+\ranrow{\ran{オ}{.25\linewidth}\ran{カ}{.25\linewidth}\ran{キ}{.25\linewidth}\ran{ク}{.25\linewidth}}
+\ranrow{\ran[13mm]{問2 (1)}{\linewidth}}
+\ranrow{\ranu[18mm]{(2)}{\linewidth}{kg}}
+\ranrow{\ran[13mm]{問3 (1)}{\linewidth}}
+\ranrow{\ranu[13mm]{(2)}{\linewidth}{L}}
+\ranrow{\ran[13mm]{問4 式}{\linewidth}}
+\ranrow{\ran{色}{.4\linewidth}\ran{物質名}{.6\linewidth}}
+\ranrow{\ran{問5 式}{.65\linewidth}\ran{形}{.35\linewidth}}
+\masuran{問6}{60}
+\saiten{25}
+
+\yoshiatama{3}{問題3}
+\ranmidashi{問題3}
+\ranrow{\ran[24mm]{問1 過程}{\linewidth}}
+\ranrow{\ran{組成式}{.5\linewidth}\ran{分子式}{.5\linewidth}}
+\ranrow{\ran[18mm]{問2 A}{\linewidth}}
+\ranrow{\ran[18mm]{B}{\linewidth}}
+\ranrow{\ran[18mm]{C}{\linewidth}}
+\ranrow{\ran{問3}{.4\linewidth}\ran{問4 式}{.6\linewidth}}
+\ranrow{\ran{塩の名称}{\linewidth}}
+\masuran{理由}{60}
+\ranrow{\ran[20mm]{問5 式}{.65\linewidth}\ran[20mm]{名称}{.35\linewidth}}
+\ranrow{\ran[22mm]{問6}{\linewidth}}
+\saiten{25}
+
+\yoshiatama{4}{問題4}
+\ranmidashi{問題4}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{エ}{.34\linewidth}\ran{オ}{.33\linewidth}\ran{カ}{.33\linewidth}}
+\ranrow{\ran{問2 名称}{.55\linewidth}\ran{化学式}{.45\linewidth}}
+\masuran{問3}{50}
+\ranrow{\ran[36mm]{問4 過程}{\linewidth}}
+\ranrow{\ranu{エタノール}{.5\linewidth}{g}\ranu{\ce{CO2}}{.5\linewidth}{L}}
+\ranrow{\ranu[14mm]{問5}{\linewidth}{g}}
+\masuran{問6}{60}
+\saiten{20}
+
+%================ 解答・解説
+\kaisetsustart
+\linespread{1.2}\selectfont
+\kaisetsudai{1}{中和滴定と電離平衡}
+\begin{kotae}{問題1　解答（30点）}
+\kl{問1}{ア~(1)　イ~(3)　ウ~(5)　エ~(7)（各1点）}
+\kl{問2}{例：使う水溶液で内部を数回すすいでから使う。水が残っていると水溶液がうすまり，はかり取る物質量が小さくなるから。（4点）}
+\kl{問3}{(1) \ce{(COOH)2 + 2NaOH -> (COONa)2 + 2H2O}（3点）\newline (2) $8.0\times10^{-2}$~mol/L（3点）}
+\kl{問4}{0.70~mol/L（3点），4.2\,％（3点）}
+\kl{問5}{(1) (B)（2点）\newline (2) \ce{CH3COO^- + H2O <=> CH3COOH + OH^-}（2点）}
+\kl{問6}{(1) 2.85　(2) 4.55（過程を含めて各3点）}
+\end{kotae}
+\kq{2}ホールピペットやビュレットは，中の溶液の濃度が変わらないように，使う溶液ですすぎます（共洗い）。メスフラスコやコニカルビーカーは，水でぬれたままでかまいません。
+
+\kq{3}シュウ酸は2価の酸なので，次の式が成り立ちます。
+\par{\centering $0.0500\times\dfrac{10.0}{1000}\times2=c\times\dfrac{12.5}{1000}$\par}
+これを解くと，$c=8.0\times10^{-2}$~mol/Lです。
+
+\kq{4}うすめた食酢の濃度は$0.080\times8.75\div10.0=0.070$~mol/Lです。もとはその10倍の0.70~mol/Lで，1~L（1000~g）中の酢酸は$0.70\times60=42$~gなので，4.2\,％です。
+
+\kq{6}(1) $[\ce{H^+}]=\sqrt{cK_{\mathrm{a}}}=\sqrt{0.070\times2.8\times10^{-5}}=1.4\times10^{-3}$~mol/Lです。$\mathrm{pH}=3-\log_{10}1.4=3-0.15=2.85$です。
+
+(2) 半分を中和すると$[\ce{CH3COOH}]=[\ce{CH3COO^-}]$となり，$[\ce{H^+}]=K_{\mathrm{a}}$です。$\mathrm{pH}=5-\log_{10}2.8=5-0.45=4.55$です。
+\point{中和点では，酸と塩基の「価数×物質量」が等しくなります。}
+
+\clearpage
+\kaisetsudai{2}{鉄とその化合物}
+\begin{kotae}{問題2　解答（25点）}
+\kl{問1}{ア~(2)　イ~(4)　ウ~(5)　エ~(7)\newline オ~(8)　カ~(9)　キ~(10)　ク~(12)（各1点）}
+\kl{問2}{(1) \ce{Fe2O3 + 3CO -> 2Fe + 3CO2}（2点）\newline (2) $5.6\times10^{2}$~kg（3点）}
+\kl{問3}{(1) \ce{Fe + H2SO4 -> FeSO4 + H2}（2点）　(2) 1.2~L（2点）}
+\kl{問4}{\ce{FeSO4 + 2NaOH -> Fe(OH)2 v + Na2SO4}（2点）\newline 赤褐色の水酸化鉄(III)（1点）}
+\kl{問5}{\ce{[Fe(CN)6]^{3-}}（1点），(4)（1点）}
+\kl{問6}{例：亜鉛は鉄よりイオン化傾向が大きいので，傷がついても亜鉛が先に酸化されて，鉄の酸化がおさえられるから。（3点）}
+\end{kotae}
+\kq{2}\ce{Fe2O3}は$8.0\times10^{2}$~kgで，式量160のうち鉄は112です。$8.0\times10^{2}\times\dfrac{112}{160}=5.6\times10^{2}$~kgになります。
+
+\kq{3}鉄は0.050~molで\ce{Fe^2+}になり，水素も0.050~mol発生します。気体の状態方程式から次のようになり，答えは1.2~Lです。
+\par{\centering $V=\dfrac{0.050\times8.3\times10^{3}\times300}{1.0\times10^{5}}=1.245$~(L)\par}
+
+\kq{6}ブリキ（スズめっき）は，傷がつくと鉄の方がイオンになりやすく，かえってさびやすくなります。トタンと反対です。
+\point{鉄は，希硫酸では\ce{Fe^2+}，塩素では\ce{Fe^3+}になります。価数と色はセットです。}
+
+\clearpage
+\kaisetsudai{3}{芳香族エステルの構造決定}
+\begin{kotae}{問題3　解答（25点）}
+\kl{問1}{組成式\ce{C9H10O2}，分子式\ce{C9H10O2}（過程を含めて4点）}
+\kl{問2}{（各3点）\par\vspace{1mm}\noindent A \vc{\chemfig{*6(=-=(-C(=[2]O)-[0]O-[0]CH_2-[0]CH_3)-=-)}}\par\vspace{1mm}\noindent B \vc{\chemfig{CH_3-C(=[2]O)-O-CH_2-*6(=-=-=-)}}\par\vspace{1mm}\noindent C \vc{\chemfig{CH_3-CH_2-C(=[2]O)-O-*6(=-=-=-)}}}
+\kl{問3}{\ce{CHI3}（2点）}
+\kl{問4}{(1) \ce{NaHCO3}，安息香酸ナトリウム（各1点）\newline (2) 例：安息香酸は炭酸より強い酸なので塩になるが，フェノールは炭酸より弱い酸なので反応しないから。（3点）}
+\kl{問5}{ベンズアルデヒド~\vc{\chemfig{*6(=-=(-CHO)-=-)}}（完答2点）}
+\kl{問6}{\vc{\chemfig{*6((-OH)=(-Br)-=(-Br)-=(-Br)-)}}（3点）}
+\end{kotae}
+\kq{1}Cは$79.2\times\dfrac{12}{44}=21.6$~mg，Hは$18.0\times\dfrac{2.0}{18}=2.0$~mg，Oは$30.0-21.6-2.0=6.4$~mgです。物質量の比はC：H：O＝9：10：2で，組成式の式量150が分子量と一致します。
+
+\kq{2}Eはヨードホルム反応を示すアルコールで，Dがベンゼン環をもつので，Eはエタノール，Dは安息香酸です。Gは酸化すると安息香酸になるのでベンジルアルコールで，Fは酢酸です。Iはフェノールなので，Jはプロピオン酸です。
+\point{加水分解の生成物は，炭素数の和がエステルの炭素数になります。}
+
+\clearpage
+\kaisetsudai{4}{糖類の構造と反応}
+\begin{kotae}{問題4　解答（20点）}
+\kl{問1}{ア~(1)　イ~(3)　ウ~(5)　エ~(6)　オ~(2)　カ~(7)（各1点）}
+\kl{問2}{ホルミル基（アルデヒド基），\ce{Cu2O}（各1点）}
+\kl{問3}{例：グルコースとフルクトースが，還元性を示す部分どうしで結合しているから。（3点）}
+\kl{問4}{エタノール18~g，二酸化炭素$1.0\times10$~L（各2点）}
+\kl{問5}{29~g（2点）}
+\kl{問6}{例：アミロースのらせん構造にヨウ素分子が入って呈色し，加熱するとらせんがほどけて外れ，冷やすと戻るから。（3点）}
+\end{kotae}
+\kq{4}デンプンの繰り返し単位\ce{C6H10O5}の式量は162なので，グルコースは$\dfrac{32.4}{162}=0.200$~molできます。\ce{C6H12O6 -> 2C2H5OH + 2CO2}より，エタノールと二酸化炭素は0.400~molずつです。この条件の気体は，1~molで24.9~Lになります。
+\par{\centering エタノール　$0.400\times46=18.4$~(g)\\ 二酸化炭素　$0.400\times24.9=9.96$~(L)\par}
+
+\kq{5}セルロースの単位は\ce{[C6H7O2(OH)3]}（162）で，アセチル化すると\ce{[C6H7O2(OCOCH3)3]}（288）になります。$16.2\times\dfrac{288}{162}=28.8$より，29~gです。
+\point{高分子の計算は，繰り返し単位の式量で考えると$n$が消えます。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問は4題です。文章を読み，問1，問2…に答えます。
+  \item 語群から選んで番号で答える空欄と，字数を指定した記述があります。
+  \item 構造式は，示された記入例にならって書きます。
+  \item 理科の問題冊子は，医学部・工学部・農学部で共通です。
+  \item 農学科は数学か理科から1科目，獣医学科は数学・理科・英語から2教科を選びます。
+  \item 工学部は，「数学＋理科」の得点と，数学だけを2倍した得点の高い方が使われます（理科の受験は必須です）。
+\end{itemize}\par}
+
+\komidashi{直近2年の大問}
+{\footnotesize\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|Y|}
+\hline 大問 & 2025年度 & 2026年度 \\ \hline
+1 & 周期表の領域と元素の性質 & 二酸化炭素の水への溶解（ヘンリーの法則） \\ \hline
+2 & 二酸化炭素の分子結晶 & アルミニウムの性質と熱化学 \\ \hline
+3 & 有機化合物の構造と反応，ペプチド & 元素分析とカルボン酸の構造 \\ \hline
+4 & 水素の製法と燃料電池 & アミノ酸，タンパク質，酵素 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{36mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 中和滴定と電離平衡 & 直近2年は滴定とpHの大問がないためです。常用対数の値は2年とも示されています。 \\ \hline
+2 & 鉄とその化合物 & 遷移元素を中心にした大問が，直近2年にないためです。 \\ \hline
+3 & 芳香族エステル & 有機の大問は2年続けて出ています。芳香族を中心にした構造決定を練習します。 \\ \hline
+4 & 糖類 & 2026年度はアミノ酸とタンパク質だったので，次の天然高分子として選びました。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 語群の空欄を落とさないように，用語を正確に覚えます。
+  \item 字数指定の記述は，原因と結果を1文でつなぐ練習をします。
+  \item 医学科を受ける人は，化学を60分で解き切る練習をします。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，宮崎大学が公開している令和7・8年度の前期日程の理科（化学）の試験問題と，令和9年度の一般選抜学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

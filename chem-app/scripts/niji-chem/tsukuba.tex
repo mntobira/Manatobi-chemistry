@@ -1,0 +1,367 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{筑波大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{本番の理科は2科目で120分（令和9年度の募集要項では16:15～18:15）なので，化学の目安は\nijijikan 分です。理科の配点は学群・学類で異なるため，この冊子は\nijimanten 点満点（編集部の想定）で採点します。}
+% 本番（前期・化学）は大問3題（問題Ⅰ～Ⅲ），すべて記述式。字数を指定した短い説明，計算，反応式，構造式
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{60}{100}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+解答にあたって，必要があれば次の値を用いよ。
+
+原子量：H 1.00　C 12.0　O 16.0　Ni 58.7　Cu 63.5　Ag 108
+
+式量：\ce{CuSO4} 159.5
+
+ファラデー定数：$9.65\times10^{4}$ C/mol　　アボガドロ定数：$6.02\times10^{23}$ /mol
+
+気体定数：$R=8.31$ J/(K$\cdot$mol)　　ベンゼンのモル凝固点降下：5.12 K$\cdot$kg/mol
+
+$\sqrt{2}=1.41$　　$3.61^{3}=47.0$　　$\log_{\mathrm e}2=\ln 2=0.69$
+
+字数を指定した問いでは，句読点，数字，記号もそれぞれ1字として数える。
+\end{suuchi}
+
+\daimon{Ⅰ}{銅に関する次の文章〔A〕～〔C〕を読み，以下の問いに答えよ。}
+\begin{honbun}
+\chumidashi{A}銅は周期表の11族に属する遷移元素である。工業的には，黄銅鉱（主成分\ce{CuFeS2}）を原料として，まず純度99\,\%程度の粗銅を得る。次に，図1のように，粗銅と純銅を電極として硫酸酸性の硫酸銅(II)水溶液を\ks{①}{電気分解する}と，純度99.99\,\%以上の銅が得られる。この操作を電解精錬という。このとき，粗銅は\kuran{ア}極に，純銅は\kuran{イ}極につなぐ。\ks{②}{粗銅に含まれる不純物の一部は，単体のまま粗銅の下に沈殿する}。この沈殿を\kuran{ウ}という。
+\end{honbun}
+\zu{\begin{tikzpicture}[x=1mm,y=1mm,line width=0.5pt,font=\small]
+  \draw[line width=0.8pt] (8,26) -- (8,0) -- (62,0) -- (62,26);
+  \draw (8,21) -- (62,21);
+  \fill[black!45] (19,6) rectangle (23,28);
+  \draw (47,6) rectangle (49,28);
+  \draw (21,28) -- (21,35) -- (32.5,35);
+  \draw (48,28) -- (48,35) -- (37.5,35);
+  \draw (32.5,31) rectangle (37.5,39);
+  \node at (35,42) {直流電源};
+  \node[left] at (18,12) {粗銅};
+  \node[right] at (50,12) {純銅};
+  \node at (35,4) {硫酸酸性の\ce{CuSO4}水溶液};
+\end{tikzpicture}\\[1mm] 図1\quad 銅の電解精錬}
+\begin{honbun}
+\chumidashi{B}銅の単体の結晶は\kuran{エ}格子をとり，\ks{③}{単位格子の一辺の長さは$3.61\times10^{-8}$~cmである}。
+\end{honbun}
+\begin{honbun}
+\chumidashi{C}硫酸銅(II)水溶液に少量のアンモニア水を加えると，\ks{④}{青白色の沈殿が生じる}。\ks{⑤}{この沈殿に過剰のアンモニア水を加えると，沈殿は溶けて深青色の水溶液になる}。一方，硫酸銅(II)五水和物の青色の結晶を加熱すると，段階的に水和水を失い，最後は\ks{⑥}{白色の無水物になる}。
+\end{honbun}
+\clearpage
+\begin{toi}
+\item \kuran{ア}～\kuran{エ}にあてはまる語句を答えよ。
+\item 下線部①で，陽極と陰極で銅が関係する変化を，それぞれ電子\ce{e^-}を含むイオン反応式で書け。
+\item 粗銅に不純物として亜鉛，ニッケル，銀，金が含まれるとする。下線部②で沈殿する金属をすべて選び，元素記号で答えよ。また，それらが沈殿する理由を30字以内で説明せよ。
+\item 下線部①の電気分解を2.00~Aの一定の電流で行い，陰極の質量を6.35~g増加させたい。電流を何秒間流せばよいか，有効数字3桁で答えよ。
+\item 不純物としてニッケルと銀だけを含む粗銅を用いて電解精錬を行ったところ，陰極の質量は6.35~g増加し，陽極の質量は6.45~g減少した。また，1.00~Lの電解液中の\ce{Cu^{2+}}のモル濃度は，$5.0\times10^{-3}$ mol/Lだけ減少した。溶け出したニッケルと，沈殿した銀の質量を，それぞれ有効数字2桁で求めよ。計算過程も記せ。ただし，電解液の体積は変化せず，流れた電気量はすべて金属の溶解と析出に使われたものとする。
+\item 下線部③をもとに，銅の原子半径〔cm〕と銅の密度〔g/cm$^{3}$〕を，それぞれ有効数字2桁で求めよ。原子は球とし，最も近い原子どうしは接しているものとする。
+\item 下線部④の沈殿の化学式を答えよ。また，下線部⑤の変化をイオン反応式で書き，生じる錯イオンの形を次から選べ。
+
+{\centering 直線形　　正方形　　正四面体形　　正八面体形\par}
+\item 硫酸銅(II)五水和物2.50~gを加熱し，ある温度に保ったところ，質量は1.78~gで一定になった。このとき残った固体を化学式で答えよ。
+\item 下線部⑥の無水物は，有機化合物中のわずかな水の検出に使われる。水に触れたときに見られる変化を20字以内で書け。
+\end{toi}
+
+\daimon{Ⅱ}{次の文章を読み，以下の問いに答えよ。}
+\begin{honbun}
+メタノールは化学工業の重要な原料で，工業的には触媒を用いて一酸化炭素と水素から合成される。
+\end{honbun}
+\shiki{\ce{CO}（気）$+$ \ce{2H2}（気）\,\ce{<=>}\, \ce{CH3OH}（気）}{1}
+\begin{honbun}
+反応が自発的に進むかどうかは，次の式で表されるギブズエネルギー変化$\Delta G$の符号で判断できる。温度と圧力が一定なら，$\Delta G<0$となる向きに変化が進む。
+\end{honbun}
+\shiki{$\Delta G=\Delta H-T\Delta S$}{2}
+\begin{honbun}
+ここで，$\Delta H$はエンタルピー変化，$T$は絶対温度，$\Delta S$はエントロピー変化である。
+\end{honbun}
+\begin{toi}
+\item 燃焼エンタルピーは，\ce{CO}（気）が$-283$ kJ/mol，\ce{H2}（気）が$-286$ kJ/mol，\ce{CH3OH}（気）が$-764$ kJ/molである（生じる水は液体とする）。反応(1)の反応エンタルピー$\Delta H$を求めよ。
+\item 反応(1)の$\Delta S$は$-220$ J/(K$\cdot$mol)で，負の値である。負になる理由を20字以内で説明せよ。
+\item $\Delta H$と$\Delta S$は温度によって変化しないものとする。500~Kにおける反応(1)の$\Delta G$〔kJ/mol〕を求めよ。また，$\Delta G<0$となるのは何Kより低い温度か，有効数字2桁で答えよ。
+\item 容積10.0~Lの密閉容器に\ce{CO} 1.00~molと\ce{H2} 2.00~molを入れ，触媒を加えて温度$T_1$に保ったところ，\ce{CH3OH}が0.500~mol生じて平衡状態になった。温度$T_1$での反応(1)の濃度平衡定数$K_{\mathrm c}$を，単位をつけて有効数字2桁で答えよ。
+\item 反応(1)の圧平衡定数$K_{\mathrm p}$を，$K_{\mathrm c}$，$R$，$T$を用いて表せ。
+\item 問4の平衡状態から，温度を$T_1$に保ったまま容積を5.00~Lにした。容積を変えた直後の各物質の濃度を$K_{\mathrm c}$の式に代入した値$Q$を求め，平衡がどちらに移動するかを理由とともに答えよ。
+\clearpage
+\item 圧力を$1.0\times10^{5}$~Paを単位として表すと，反応(1)の圧平衡定数$K_{\mathrm p}$と温度の間には次の関係がある。
+\[\ln K_{\mathrm p}=-\frac{\Delta H}{RT}+\frac{\Delta S}{R}\]
+図2は，$\ln K_{\mathrm p}$と$1/T$の関係を表した直線である。この直線の傾きから，反応(1)の$\Delta H$〔kJ/mol〕を有効数字2桁で求めよ。
+
+\zu{\begin{tikzpicture}[x=80mm,y=6mm,line width=0.5pt,font=\small]
+  \draw[-{Stealth[length=2mm]}] (0,0) -- (0.92,0) node[below=1pt] {$1/T$ $[10^{-3}$/K$]$};
+  \draw[-{Stealth[length=2mm]}] (0,0) -- (0,8.8) node[left] {$\ln K_{\mathrm p}$};
+  \draw[line width=1pt] (0.1,0.3) -- (0.8,8.0);
+  \draw[densely dotted] (0,1.4) -- (0.2,1.4) -- (0.2,0);
+  \draw[densely dotted] (0,6.9) -- (0.7,6.9) -- (0.7,0);
+  \fill (0.2,1.4) circle (1.6pt); \fill (0.7,6.9) circle (1.6pt);
+  \node[left] at (0,1.4) {$-4.6$}; \node[left] at (0,6.9) {$0.9$};
+  \node[below] at (0.2,0) {$2.00$}; \node[below] at (0.7,0) {$2.50$};
+\end{tikzpicture}\\[1mm] 図2\quad $\ln K_{\mathrm p}$と$1/T$の関係}
+\item ある触媒を用いると，反応(1)の正反応の速度定数$k$は，次の式に従う。$E_{\mathrm a}$は活性化エネルギー，$C$は温度によらない定数である。
+\[\ln k=-\frac{E_{\mathrm a}}{RT}+C\]
+温度を500~Kから520~Kに上げると，$k$は2.0倍になった。$E_{\mathrm a}$〔kJ/mol〕を有効数字2桁で求めよ。
+\item 反応(1)の正反応は，低温ほど平衡の面では有利である。それにもかかわらず，工業的には500～600~K程度の温度と高い圧力で合成している。この温度にする理由と高圧にする理由を，合わせて50字以内で説明せよ。
+\end{toi}
+
+\daimon{Ⅲ}{次の文章〔A〕および〔B〕を読み，以下の問いに答えよ。}
+\begin{honbun}
+\chumidashi{A}化合物\textsf{A}は，炭素，水素，酸素だけからなる芳香族化合物で，エステル結合をもつ。\textsf{A}について，次の実験1～6を行った。
+\end{honbun}
+\begin{jikken}
+\item 11.1~mgの\textsf{A}を完全燃焼させると，二酸化炭素26.4~mgと水6.30~mgが生じた。
+\item ベンゼン50.0~gに\textsf{A}を1.11~g溶かした溶液の凝固点は，純粋なベンゼンより0.512~K低かった。
+\item \textsf{A}に水酸化ナトリウム水溶液を加えて加熱し，完全に加水分解した。この液を蒸留すると，2種類のアルコール\textsf{C}と\textsf{D}が得られた。蒸留後に残った液に塩酸を加えて酸性にすると，芳香族化合物\textsf{B}の白色沈殿が生じた。
+\item \textsf{B}の分子式は\ce{C8H6O4}で，加熱しても分子内で脱水しなかった。また，\textsf{B}のベンゼン環の水素原子1個をニトロ基に置き換えた化合物は，1種類しかない。
+\item \textsf{C}と\textsf{D}にそれぞれヨウ素と水酸化ナトリウム水溶液を加えて温めると，\textsf{C}だけが黄色沈殿を生じた。
+\item \textsf{C}を硫酸酸性の二クロム酸カリウム水溶液で酸化すると，中性の化合物\textsf{E}が得られた。\textsf{E}は銀鏡反応を示さなかった。\textsf{D}を酸化銅(II)で穏やかに酸化すると，刺激臭のある気体\textsf{F}が生じた。
+\end{jikken}
+\begin{honbun}
+構造式は，次の例にならって書け。
+
+{\centering\vc{\chemfig{CH_3-C(=[2]O)-O-*6(=-=-=-)}}\par}
+\end{honbun}
+\begin{toi}
+\item \textsf{A}の分子式を求めよ。計算過程も記せ。
+\item \textsf{B}の構造式と名称を答えよ。
+\item \textsf{C}の名称と，実験5で生じた黄色沈殿の化学式を答えよ。
+\item \textsf{E}と\textsf{F}の名称をそれぞれ答えよ。
+\item \textsf{A}の構造式を書け。
+\item \textsf{B}と2分子の1価アルコールからなるジエステルのうち，\textsf{A}と同じ分子式をもつものは，\textsf{A}のほかに何種類あるか。また，それらの構造式をすべて書け。
+\end{toi}
+\clearpage
+\begin{honbun}
+\chumidashi{B}\textsf{B}は合成高分子の原料として重要である。\textsf{B}とエチレングリコール（1,2-エタンジオール）を\kuran{オ}重合させると，ポリエチレンテレフタラート（PET）が得られる。工業的には，\textsf{B}は分子式\ce{C8H10}の芳香族炭化水素\textsf{G}を酸化してつくられる。
+\end{honbun}
+\begin{toi}
+\setcounter{toii}{6}
+\item \kuran{オ}にあてはまる語句を答えよ。また，PETの構造を，繰り返し単位がわかるように書け。
+\item 平均分子量が$4.8\times10^{4}$のPETについて，平均の重合度（繰り返し単位の数）と，1分子中のエステル結合のおよその数を答えよ。分子の末端の構造は無視してよい。
+\item 9.6~gのPETを完全に加水分解すると，\textsf{B}は何g得られるか，有効数字2桁で答えよ。
+\item \textsf{G}の名称を答えよ。また，\textsf{G}の構造異性体である芳香族炭化水素のうち，過マンガン酸カリウムで酸化すると安息香酸になるものの名称を答えよ。
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{9mm}
+\yoshiatama[\label{niji:yoshi}]{1}{問題Ⅰ}
+\ranmidashi{問題Ⅰ}
+\ranrow{\ran{問1 ア}{.25\linewidth}\ran{イ}{.25\linewidth}\ran{ウ}{.25\linewidth}\ran{エ}{.25\linewidth}}
+\ranrow{\ran{問2 陽極}{.5\linewidth}\ran{陰極}{.5\linewidth}}
+\ranrow{\ran{問3 金属}{\linewidth}}
+\masuran{理由}{30}
+\ranrow{\ranu{問4}{\linewidth}{秒}}
+\ranrow{\ran[30mm]{\shortstack{問5\\計算過程}}{\linewidth}}
+\ranrow{\ranu{ニッケル}{.5\linewidth}{g}\ranu{銀}{.5\linewidth}{g}}
+\ranrow{\ranu{問6 半径}{.5\linewidth}{cm}\ranu{密度}{.5\linewidth}{g/cm$^{3}$}}
+\ranrow{\ran{問7 沈殿}{.6\linewidth}\ran{形}{.4\linewidth}}
+\ranrow{\ran{反応式}{\linewidth}}
+\ranrow{\ran{問8}{\linewidth}}
+\masuran{問9}{20}
+\saiten{34}
+
+\yoshiatama{2}{問題Ⅱ}
+\ranmidashi{問題Ⅱ}
+\ranrow{\ranu{問1}{\linewidth}{kJ/mol}}
+\masuran{問2}{20}
+\ranrow{\ranu{問3 $\Delta G$}{.55\linewidth}{kJ/mol}\ranu{温度}{.45\linewidth}{K}}
+\ranrow{\ran[14mm]{問4}{.6\linewidth}\ran[14mm]{問5}{.4\linewidth}}
+\ranrow{\ran[14mm]{問6 $Q$}{.3\linewidth}\ran[14mm]{\shortstack{移動の\\向きと理由}}{.7\linewidth}}
+\ranrow{\ranu[20mm]{問7}{\linewidth}{kJ/mol}}
+\ranrow{\ranu[20mm]{問8}{\linewidth}{kJ/mol}}
+\masuran{問9}{50}
+\saiten{33}
+
+\yoshiatama{3}{問題Ⅲ}
+\ranmidashi{問題Ⅲ}
+\ranrow{\ran[19mm]{\shortstack{問1\\計算過程}}{.7\linewidth}\ran[19mm]{分子式}{.3\linewidth}}
+\ranrow{\ran[19mm]{問2 構造式}{.65\linewidth}\ran[19mm]{名称}{.35\linewidth}}
+\ranrow{\ran{問3 C}{.5\linewidth}\ran{沈殿}{.5\linewidth}}
+\ranrow{\ran{問4 E}{.5\linewidth}\ran{F}{.5\linewidth}}
+\ranrow{\ran[20mm]{問5}{\linewidth}}
+\ranrow{\ranu[34mm]{問6}{\linewidth}{種類}}
+\ranrow{\ran[20mm]{問7 オ}{.3\linewidth}\ran[20mm]{構造}{.7\linewidth}}
+\ranrow{\ran{問8 重合度}{.5\linewidth}\ran{\shortstack{エステル\\結合}}{.5\linewidth}}
+\ranrow{\ranu{問9}{\linewidth}{g}}
+\ranrow{\ran{問10 G}{.5\linewidth}\ran{異性体}{.5\linewidth}}
+\saiten{33}
+
+%================ 解答・解説
+\kaisetsustart
+\linespread{1.2}\selectfont
+\renewcommand{\kq}[1]{\par\vspace{1mm}\noindent{\sffamily\bfseries 問#1}\hspace{0.8em}}
+\kaisetsudai{Ⅰ}{銅の電解精錬・結晶格子・錯イオン}
+\begin{kotae}{問題Ⅰ　解答（34点）}
+\kl{問1}{ア~陽　イ~陰　ウ~陽極泥　エ~面心立方（各1点）}
+\kl{問2}{陽極 \ce{Cu -> Cu^{2+} + 2e^-}　陰極 \ce{Cu^{2+} + 2e^- -> Cu}（各2点）}
+\kl{問3}{Ag，Au（2点）}
+\kl{}{理由の例：銅よりイオン化傾向が小さく，酸化されずに残るから。（3点）}
+\kl{問4}{$9.65\times10^{3}$ 秒（4点）}
+\kl{問5}{ニッケル 0.29~g，銀 0.12~g（各3点）}
+\kl{問6}{原子半径 $1.3\times10^{-8}$ cm，密度 9.0~g/cm$^{3}$（各2点）}
+\kl{問7}{\ce{Cu(OH)2}（1点），正方形（1点）}
+\kl{}{\ce{Cu(OH)2 + 4NH3 -> [Cu(NH3)4]^{2+} + 2OH^-}（2点）}
+\kl{問8}{\ce{CuSO4.H2O}（2点）}
+\kl{問9}{例：水を吸収して，白色から青色に変わる。（1点）}
+\end{kotae}
+\kq{3}陽極では，銅より酸化されやすい亜鉛とニッケルが先にイオンになり，溶液中に残ります。銀と金は酸化されず，単体のまま落ちます。理由には「銅よりイオン化傾向が小さい」と「イオンにならない」の両方を入れます。
+
+\kq{4}析出する銅は$\dfrac{6.35}{63.5}=0.100$ molで，電子は0.200~mol必要です。
+\[t=\frac{0.200\times9.65\times10^{4}}{2.00}=9.65\times10^{3}\ \text{秒}\]
+
+\kq{5}陰極に析出した銅は0.100~molです。陽極で溶けた銅を$x$~mol，ニッケルを$y$~molとすると，どちらも2価の陽イオンになるので，電子の量から$x+y=0.100$です。溶液中の\ce{Cu^{2+}}は，$x$~mol増えて0.100~mol減るので，減少量は$0.100-x=y$になります。よって$y=5.0\times10^{-3}$ mol，$x=0.095$ molです。
+
+ニッケルは$5.0\times10^{-3}\times58.7=0.2935$ g，溶けた銅は$0.095\times63.5=6.03$ gです。陽極の減少量から引くと，銀は
+\[6.45-6.033-0.294\fallingdotseq0.12\ \text{g}\]
+\point{\ce{Cu^{2+}}の減少量が，そのまま溶け出したニッケルの物質量になります。先にこの関係を式で確かめます。}
+
+\kq{6}面心立方格子では，面の対角線の方向に原子が接するので，$4r=\sqrt{2}\,a$です。
+\[r=\frac{1.41\times3.61\times10^{-8}}{4}\fallingdotseq1.3\times10^{-8}\ \text{cm}\]
+単位格子は原子4個分を含み，体積は$47.0\times10^{-24}$ cm$^{3}$です。
+\[d=\frac{4\times63.5}{6.02\times10^{23}\times47.0\times10^{-24}}\fallingdotseq9.0\ \text{g/cm}^{3}\]
+
+\kq{8}五水和物の式量は249.5で，2.50~gは約0.0100~molです。残った固体の式量は約178なので，$159.5+18n=178$より$n=1$です。
+
+\clearpage
+\kaisetsudai{Ⅱ}{メタノール合成の熱化学・平衡・反応速度}
+\begin{kotae}{問題Ⅱ　解答（33点）}
+\kl{問1}{$-91$ kJ/mol（4点）}
+\kl{問2}{例：気体分子の数が減り，乱雑さが減るから。（3点）}
+\kl{問3}{$\Delta G=+19$ kJ/mol（3点），$4.1\times10^{2}$ Kより低い温度（2点）}
+\kl{問4}{$1.0\times10^{2}$ (L/mol)$^{2}$（4点）}
+\kl{問5}{$K_{\mathrm p}=\dfrac{K_{\mathrm c}}{(RT)^{2}}$（2点）}
+\kl{問6}{$Q=25$ (L/mol)$^{2}$（2点）。$Q<K_{\mathrm c}$なので，$Q$が大きくなる右向き（\ce{CH3OH}が増える向き）に移動する。（2点）}
+\kl{問7}{$-91$ kJ/mol（4点）}
+\kl{問8}{75 kJ/mol（3点）}
+\kl{問9}{例：低温では反応が遅いので温度を上げ，高圧にして分子数が減る正反応側へ平衡を移動させる。（4点）}
+\end{kotae}
+\kq{1}反応エンタルピーは，反応物の燃焼エンタルピーの和から，生成物の燃焼エンタルピーを引いて求めます。
+\[\Delta H=\{(-283)+2\times(-286)\}-(-764)=-91\ \text{kJ/mol}\]
+
+\kq{3}単位をkJにそろえて，$\Delta G=-91-500\times(-0.220)=+19$ kJ/molです。$\Delta G=0$となる温度は$T=\dfrac{91}{0.220}\fallingdotseq4.1\times10^{2}$ Kで，これより低温で$\Delta G<0$になります。
+\point{$\Delta S$はJ，$\Delta H$はkJで与えられます。単位をそろえないと，1000倍ずれます。}
+
+\kq{4}平衡時の物質量は，\ce{CO} 0.500~mol，\ce{H2} 1.00~mol，\ce{CH3OH} 0.500~molです。
+\[K_{\mathrm c}=\frac{0.0500}{0.0500\times0.100^{2}}=1.0\times10^{2}\ (\text{L/mol})^{2}\]
+
+\kq{5}分圧は$p=[\,\text{X}\,]RT$なので，$K_{\mathrm p}=K_{\mathrm c}(RT)^{-2}$となります。
+
+\kq{6}容積が半分になると，各濃度は2倍になります。
+\[Q=\frac{0.100}{0.100\times0.200^{2}}=25\ (\text{L/mol})^{2}\]
+$Q$は$K_{\mathrm c}$の$\dfrac14$なので，\ce{CH3OH}が増える向きに反応が進みます。
+
+\kq{7}直線の傾きは$-\dfrac{\Delta H}{R}$です。図から
+\[\text{傾き}=\frac{0.9-(-4.6)}{(2.50-2.00)\times10^{-3}}=1.1\times10^{4}\ \text{K}\]
+よって$\Delta H=-8.31\times1.1\times10^{4}$ J/mol $\fallingdotseq-91$ kJ/molで，問1の値と一致します。
+
+\kq{8}2つの温度の式の差をとると，定数$C$が消えます。
+\[\ln2=\frac{E_{\mathrm a}}{R}\left(\frac{1}{500}-\frac{1}{520}\right)=\frac{E_{\mathrm a}}{13000R}\]
+よって$E_{\mathrm a}=0.69\times8.31\times13000\fallingdotseq7.5\times10^{4}$ J/molです。
+
+\kq{9}温度は「反応の速さ」，圧力は「平衡の移動」と，理由を分けて書きます。
+
+\clearpage
+\kaisetsudai{Ⅲ}{芳香族ジエステルの構造決定とPET}
+\begin{kotae}{問題Ⅲ　解答（33点）}
+\kl{問1}{\ce{C12H14O4}（5点）}
+\kl{問2}{テレフタル酸（1点）。構造式（2点）}
+\par\vspace{1.5mm}{\centering\vc{\chemfig{HO-C(=[2]O)-*6(=-=(-C(=[2]O)-OH)-=-)}}\par}\vspace{1.5mm}
+\kl{問3}{C：2-プロパノール，沈殿：\ce{CHI3}（各2点）}
+\kl{問4}{E：アセトン，F：ホルムアルデヒド（各2点）}
+\kl{問5}{（4点）}
+\par\vspace{1.5mm}{\centering\vc{\chemfig{CH_3-O-C(=[2]O)-*6(=-=(-C(=[2]O)-O-CH(-[2]CH_3)-CH_3)-=-)}}\par}\vspace{1.5mm}
+\kl{問6}{2種類（2点）。構造式（各1点）}
+\par\vspace{0.5mm}{\centering\setchemfig{atom sep=1.5em}\vc{\chemfig{CH_3-CH_2-O-C(=[2]O)-*6(=-=(-C(=[2]O)-O-CH_2-CH_3)-=-)}}\par\vspace{1mm}
+\vc{\chemfig{CH_3-O-C(=[2]O)-*6(=-=(-C(=[2]O)-O-CH_2-CH_2-CH_3)-=-)}}\par}\vspace{1.5mm}
+\kl{問7}{オ~縮合（1点）。構造（2点）}
+\par\vspace{1.5mm}{\centering$\chemleft[\,\chemfig{C(=[2]O)-*6(=-=(-C(=[2]O)-O-CH_2-CH_2-O-[,0.4,,,draw=none])-=-)}\chemright]_{n}$\par}\vspace{1.5mm}
+\kl{問8}{重合度 250，エステル結合 500個（各1点）}
+\kl{問9}{8.3~g（2点）}
+\kl{問10}{G：\textit{p}-キシレン，異性体：エチルベンゼン（各1点）}
+\end{kotae}
+\kq{1}燃焼の結果から，\ce{C}は7.20~mg，\ce{H}は0.700~mg，\ce{O}は3.20~mgです。物質量の比は$\ce{C}:\ce{H}:\ce{O}=6:7:2$で，組成式は\ce{C6H7O2}（式量111）です。実験2では$0.512=5.12\times\dfrac{1.11/M}{0.0500}$より$M=222$なので，分子式は\ce{C12H14O4}です。
+
+\kq{2}加熱で脱水しないので，フタル酸（オルト体）ではありません。ニトロ基を1個入れた化合物が1種類だけなのは，2つの\ce{COOH}がパラの位置にあるときです。
+
+\kq{3}\textsf{B}の炭素は8個なので，\textsf{C}と\textsf{D}の炭素は合わせて4個です。2種類のアルコールの組は，メタノールと炭素数3のアルコールに限られます。ヨードホルム反応を示すのは\mbox{2-プロパノール}で，\textsf{D}はメタノールです。
+\point{「2種類のアルコール」という条件で，エタノール2分子の組が消えます。}
+
+\kq{6}アルコールの炭素の分け方は，(2,~2)と(1,~3)です。(2,~2)はジエチルエステル，(1,~3)はプロピルとイソプロピルの2通りで，イソプロピルのものが\textsf{A}です。
+
+\kq{8}繰り返し単位は\ce{C10H8O4}（式量192）なので，重合度は$\dfrac{4.8\times10^{4}}{192}=250$です。繰り返し単位1つにつきエステル結合は2個あります。
+
+\kq{9}繰り返し単位は$\dfrac{9.6}{192}=0.050$ molで，\textsf{B}（分子量166）も0.050~mol，つまり8.3~g得られます。
+
+%================ 出題分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 令和9年度の募集要項では，理科は2月25日の16:15～18:15で，2科目を解く学類は120分です。化学は1科目60分が目安になります。
+  \item 大問は3題で，記述式です。計算，反応式，構造式に加えて，字数を指定した短い説明がよく出ると分析されています。
+  \item 第3問にあたる有機化学では，構造決定が続けて出ていると分析されています。
+  \item 2026年度の問題Ⅱのように，使う式を問題文で与えて考えさせる出題があります。
+\end{itemize}\par}
+
+\komidashi{直近の出題（公開情報で確認できた大問）}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{26mm}|Y|}
+\hline 年度・大問 & 内容 \\ \hline
+2025年度 問題Ⅰ & 鉄の化学。体心立方格子の密度，酸化鉄の還元，鉄イオンの反応，硫酸鉄(II)の熱分解 \\ \hline
+2026年度 問題Ⅱ & 熱化学・平衡・反応速度。ギブズエネルギー，アンモニア合成の平衡定数，溶解熱，光による連鎖反応 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{30mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+Ⅰ & 銅の電解精錬，結晶格子，錯イオン & 2025年度の鉄に続く金属の総合問題を想定し，最近の出題が空いていると分析されている電気分解を組み込みました。 \\ \hline
+Ⅱ & メタノール合成の熱化学，平衡，速度 & 熱化学と平衡と速度を1つの題材でつなぐ形が続いていると分析されているためです。与えられた式を使う問いも入れました。 \\ \hline
+Ⅲ & 芳香族ジエステル，PET & 構造決定に，異性体の数え上げと高分子の量の計算を組み合わせる形を想定しました。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 20字から50字の説明は，理由を1つに絞って書く練習をしておきます。
+  \item 見慣れない式が出ても，どの文字に何を入れるかを落ち着いて確かめます。
+  \item 構造決定は，各実験から「分かったこと」を1行ずつ書き出してから組み立てます。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，令和9年度の学生募集要項（一般選抜）と，公開されている出題解説・受験情報をもとにした，まなとび化学の見立てです。前期日程の問題は大学の入試情報サイトに掲載されていないため，過去問の原本は確認していません。\par}
+
+\nijicolophon
+\end{document}

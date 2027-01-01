@@ -1,0 +1,382 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{静岡大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{解答時間は\nijijikan 分です。大問4題の配点は各25\,\%で，この冊子は合計\nijimanten 点として採点します（理学部・工学部・農学部の前期日程を想定）。}
+% 本番は大問4題（各25%）。句読点は「，。」、長い本文の下線部(a)(b)…に問いが付く
+\tooshibango
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\sentakushi}[1]{\par\vspace{1mm}\noindent\hspace*{1em}#1\par}
+\newcommand{\hanashi}[2]{\par\noindent\hangindent=2.4em\hangafter=1\makebox[2.4em][l]{#1：}#2\par\vspace{0.6mm}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\saiten}[2]{\par\vspace{1.5mm}\noindent\hfill\ranu[9mm]{\shortstack{採点欄\\#1}}{46mm}{／#2}\par}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{80}{100}
+
+%================ 問題
+\mondaistart
+\noindent 【注意】必要ならば，次の数値を用いること。\par
+\begin{suuchi}
+原子量：H = 1.0，C = 12，N = 14，O = 16，Na = 23，S = 32，Cl = 35.5，Ca = 40
+
+気体定数：$8.3\times10^{3}$ Pa$\cdot$L/(mol$\cdot$K)\qquad 水のモル凝固点降下：1.85 K$\cdot$kg/mol
+
+$\log_{10}2=0.30$，$\log_{10}3=0.48$
+\end{suuchi}
+
+\daimon{1}{次の文章を読み，下の問いに答えよ。（配点 25\,\%）}
+\begin{honbun}
+寒い地域を走る自動車では，エンジンを冷やす水が凍らないように，\ks{(a)}{エチレングリコール\ce{C2H4(OH)2}を水に溶かした不凍液}が使われる。不揮発性の溶質を溶かした溶液は，純粋な溶媒に比べて蒸気圧が\kuran{ア}なり，凝固点が\kuran{イ}なるからである。道路の凍結を防ぐには，\ks{(b)}{塩化ナトリウムや塩化カルシウム}がまかれる。\ks{(c)}{塩化カルシウムは水に溶けるときに熱を発生する}ので，雪や氷をとかすはたらきが大きい。
+
+溶液の性質には，溶媒の分子は通すが溶質の粒子は通さない膜を使うと現れるものもある。このような膜を\kuran{ウ}という。\kuran{ウ}を隔てて純水と水溶液を接すると，水が水溶液の側へ移動する。この現象を\kuran{エ}といい，これを防ぐために水溶液の側に加える圧力を浸透圧という。\ks{(d)}{希薄な水溶液の浸透圧は，溶質粒子のモル濃度と絶対温度に比例する}。\ks{(e)}{ヒトの血液と浸透圧がほぼ等しい塩化ナトリウム水溶液}は生理食塩水とよばれ，点滴などに使われる。
+\end{honbun}
+\begin{toi}
+  \item 空欄\kuran{ア}～\kuran{エ}に入る適切な語句を記せ。
+  \item 下線部(a)に関して，水1.00 kgにエチレングリコールを溶かし，凝固点を$-10.0$\,℃にしたい。必要なエチレングリコールは何gか。所定の欄に計算過程を示し，有効数字2桁で答えよ。ただし，凝固点降下度は質量モル濃度に比例するものとする。
+  \item 下線部(b)に関して，次の(あ)～(う)をそれぞれ水100 gに溶かした。凝固点が低いものから順に記号で記せ。ただし，塩は完全に電離するものとする。
+  \sentakushi{(あ) エチレングリコール6.2 g\qquad(い) 塩化ナトリウム4.0 g}
+  \sentakushi{(う) 塩化カルシウム5.55 g}
+\end{toi}
+\clearpage
+\begin{toi}
+  \item 図1は，ある希薄な水溶液を冷やしたときの温度の変化（冷却曲線）である。次の(1)～(3)に答えよ。
+  \begin{sho}
+    \item この水溶液の凝固点として最も適切な温度を，$t_1$～$t_3$から一つ選べ。
+    \item 図1のように，液体が凝固点より低温でも凝固しない状態を何というか。
+    \item 凝固が始まって温度がいったん上がった後，温度がゆるやかに下がり続ける理由を簡潔に記せ。
+  \end{sho}
+  \zu{\begin{tikzpicture}[x=9mm,y=10.5mm,line width=0.5pt,every node/.style={font=\sffamily\footnotesize}]
+    \draw[-{Stealth}] (0,0)--(9.4,0) node[below left=1pt]{冷却時間};
+    \draw[-{Stealth}] (0,0)--(0,4.6) node[right]{温度};
+    \draw[line width=1pt] (0,4.2)--(3,1.35) .. controls (3.4,0.97) and (3.6,0.58) .. (3.8,0.55) .. controls (4,0.55) and (4.05,1.42) .. (4.4,1.45)--(8.5,0.23);
+    \draw[dashed] (2.208,2.102)--(4.4,1.45);
+    \draw[densely dotted] (0,2.102)--(2.208,2.102);
+    \draw[densely dotted] (0,1.45)--(4.4,1.45);
+    \draw[densely dotted] (0,0.55)--(3.8,0.55);
+    \node[left] at (0,2.102) {$t_1$}; \node[left] at (0,1.45) {$t_2$}; \node[left] at (0,0.55) {$t_3$};
+    \fill (2.208,2.102) circle (1.4pt);
+  \end{tikzpicture}\par\sffamily\footnotesize 図1\quad 水溶液の冷却曲線（破線は後半の直線部分を延長したもの）}
+  \item 下線部(c)に関して，水100 gに塩化カルシウム11.1 gを溶かすと，水溶液の温度は何K上がるか。塩化カルシウムの水への溶解エンタルピーを$-82$ kJ/mol，水溶液の比熱を4.2 J/(g$\cdot$K)とし，熱は外に逃げないものとする。所定の欄に計算過程を示し，有効数字2桁で答えよ。
+  \item 下線部(d)，(e)に関して，塩化ナトリウム0.90 gを水に溶かして100 mLにした生理食塩水がある。次の(1)～(3)に答えよ。
+  \begin{sho}
+    \item この水溶液の37\,℃での浸透圧は何Paか。所定の欄に計算過程を示し，有効数字2桁で答えよ。塩化ナトリウムは完全に電離するものとする。
+    \item 同じ温度で，この水溶液と浸透圧が等しいグルコース（分子量180）の水溶液を100 mLつくるには，グルコースは何g必要か。有効数字2桁で答えよ。
+    \item ヒトの赤血球を純水に入れるとどうなるか。理由とともに簡潔に記せ。
+  \end{sho}
+\end{toi}
+
+\daimon{2}{次の二人の会話文を読み，下の問いに答えよ。（配点 25\,\%）}
+\hanashi{葵}{食酢に含まれる酢酸は弱酸だから，水溶液の中では一部だけが電離しているんだよね。}
+\hanashi{蓮}{そう。式①の電離平衡が成り立っていて，\ks{(a)}{電離定数$K_{\rm a}$は，温度が変わらなければ一定}だよ。}
+\par\vspace{0.5mm}\noindent\hspace*{5em}\ce{CH3COOH <=> CH3COO- + H+}\hfill ①\hspace*{2em}\par\vspace{0.5mm}
+\hanashi{葵}{先週，0.100 mol/Lの酢酸水溶液20.0 mLを，0.100 mol/Lの水酸化ナトリウム水溶液で滴定したね。\ks{(b)}{器具が水でぬれていても，そのまま使えるかどうか}で迷ったよ。}
+\hanashi{蓮}{そのときの\ks{(c)}{滴定曲線}が図2だね。滴下量によって，pHの変わり方がずいぶん違う。}
+\hanashi{葵}{あれ，\ks{(d)}{中和点はpH 7ではない}んだね。\ks{(e)}{指示薬を選ぶ}ときに大事になりそう。}
+\hanashi{蓮}{滴下量が10.0 mLの前後では，水酸化ナトリウム水溶液を加えてもpHがあまり変わらない。酢酸と酢酸ナトリウムが混ざっていて，\kuran{ア}液になっているからだ。}
+\hanashi{葵}{\ks{(f)}{血液のpHがほぼ7.4に保たれている}のも，同じしくみなんだって。}
+\zu{\begin{tikzpicture}
+  \begin{axis}[width=92mm,height=70mm,xmin=0,xmax=30,ymin=0,ymax=14,xtick={0,5,10,15,20,25,30},ytick={0,2,4,6,7,8,10,12,14},
+    xlabel={水酸化ナトリウム水溶液の滴下量〔mL〕},ylabel={pH},grid=major,major grid style={black!18},
+    tick label style={font=\sffamily\scriptsize},label style={font=\sffamily\footnotesize},ylabel style={rotate=-90},tick align=inside]
+    \addplot[black,line width=1pt,smooth,tension=0.15] coordinates {(0,2.79) (0.3,2.99) (0.7,3.20) (1.2,3.40) (2,3.63) (3,3.82) (4,3.97) (6,4.20) (8,4.39) (10,4.57) (12,4.75) (14,4.94) (16,5.17) (17,5.32) (18,5.52) (19,5.85) (19.4,6.08) (19.7,6.39)};
+    \addplot[black,line width=1pt] coordinates {(19.7,6.39) (19.85,6.69) (19.95,7.17) (20,8.63) (20.05,10.10) (20.15,10.57) (20.3,10.87)};
+    \addplot[black,line width=1pt,smooth,tension=0.15] coordinates {(20.3,10.87) (20.6,11.17) (21,11.39) (22,11.68) (23,11.84) (24,11.96) (26,12.12) (28,12.22) (30,12.30)};
+  \end{axis}
+\end{tikzpicture}\par\sffamily\footnotesize 図2\quad 酢酸水溶液の滴定曲線}
+\clearpage
+\begin{toi}
+  \item 空欄\kuran{ア}に入る適切な語句を記せ。
+  \item 下線部(a)に関して，次の(1)～(3)に答えよ。
+  \begin{sho}
+    \item $K_{\rm a}$を，各成分のモル濃度[\ce{CH3COOH}]，[\ce{CH3COO-}]，[\ce{H+}]を用いて表せ。
+    \item $c$ mol/Lの酢酸水溶液の電離度$\alpha$を，$c$と$K_{\rm a}$を用いて表せ。ただし，$\alpha$は1に比べて十分に小さいものとする。
+    \item 酢酸水溶液を水でうすめると，電離度はどうなるか。解答欄の語句から一つ選び，○で囲め。
+  \end{sho}
+  \item 下線部(b)に関して，水でぬれたまま使ってよい器具を，次の(あ)～(え)から二つ選び，記号で記せ。
+  \sentakushi{(あ) ホールピペット\quad(い) ビュレット\quad(う) コニカルビーカー\quad(え) メスフラスコ}
+  \item 下線部(c)に関して，滴下量が次の(1)～(3)のときのpHを求めよ。所定の欄に計算過程を示し，小数第1位まで答えよ。ただし，$K_{\rm a}=2.7\times10^{-5}$ mol/L，水のイオン積は$1.0\times10^{-14}$ (mol/L)$^2$とする。
+  \begin{sho}
+    \item 0 mL（滴定前）\qquad (2) 5.0 mL\qquad (3) 30.0 mL
+    \setcounter{shoi}{3}
+  \end{sho}
+  \item 下線部(d)に関して，中和点の水溶液が塩基性を示す理由を，イオンを含む反応式を用いて説明せよ。
+  \item 下線部(e)に関して，この滴定に適した指示薬を次の(あ)，(い)から一つ選び，選んだ理由を記せ。括弧内は変色域のpHである。
+  \sentakushi{(あ) メチルオレンジ（3.1～4.4）\qquad(い) フェノールフタレイン（8.0～9.8）}
+  \item 0.100 mol/Lの酢酸水溶液100 mLと，0.100 mol/Lの酢酸ナトリウム水溶液100 mLを混合して，水溶液Xをつくった。次の(1)～(3)のpHを，小数第1位まで求めよ。水溶液の体積は，固体を加えても変わらないものとする。
+  \begin{sho}
+    \item 水溶液XのpH
+    \item 水溶液Xに，水酸化ナトリウムの固体0.20 gを加えて溶かした水溶液のpH
+    \item 純水200 mLに，水酸化ナトリウムの固体0.20 gを加えて溶かした水溶液のpH
+  \end{sho}
+  \item 下線部(f)に関して，血液では \ce{H2CO3 <=> H+ + HCO3-} の平衡がpHの変化をおさえている。この電離定数を$8.0\times10^{-7}$ mol/Lとすると，pH 7.4の血液中の[\ce{HCO3-}]は[\ce{H2CO3}]の何倍か。ただし，$10^{-7.4}=4.0\times10^{-8}$とする。
+\end{toi}
+
+\daimon{3}{次の文章を読み，下の問いに答えよ。（配点 25\,\%）}
+\begin{honbun}
+空気の体積の約78\,\%を占める窒素\ce{N2}は，\ks{(a)}{2個の原子が三重結合で結びついた分子}であり，常温では反応しにくい。工業的には\ks{(b)}{液体空気の分留}でつくられる。
+
+窒素の化合物であるアンモニアは，\ks{(c)}{四酸化三鉄を主成分とする触媒を用いて，窒素と水素を高温・高圧で反応させて}つくられる。この製法を\kuran{ア}法という。実験室では\ks{(d)}{塩化アンモニウムと水酸化カルシウムの混合物を加熱して}アンモニアを発生させる。
+
+硝酸は，\ks{(e)}{アンモニアを原料とする}\kuran{イ}法でつくられる。硝酸は強い酸であるとともに強い酸化剤でもあり，\ks{(f)}{銅や銀も溶かす}。しかし，アルミニウムや鉄は濃硝酸には溶けない。これは，表面にち密な酸化物の膜ができるためであり，このような状態を\kuran{ウ}という。
+
+窒素は，リン，カリウムとともに肥料の三要素とよばれ，\ks{(g)}{硫酸アンモニウム\ce{(NH4)2SO4}や尿素\ce{CO(NH2)2}}が肥料に使われる。
+\end{honbun}
+\begin{toi}
+  \item 空欄\kuran{ア}～\kuran{ウ}に入る適切な語句を記せ。
+  \item 下線部(a)に関して，窒素分子の電子式を記せ。
+  \item 下線部(b)に関して，液体空気の温度をゆっくり上げると，窒素と酸素のどちらが先に多く気体になるか。理由とともに簡潔に記せ。
+\end{toi}
+\clearpage
+\begin{toi}
+  \item 下線部(c)の反応 \ce{N2 + 3H2 <=> 2NH3} について，次の(1)～(3)に答えよ。
+  \begin{sho}
+    \item この反応の反応エンタルピー$\Delta H$は何kJか。結合エネルギーは，\ce{N\bond{3}N}が946 kJ/mol，\ce{H-H}が436 kJ/mol，\ce{N-H}が391 kJ/molとする。
+    \item 平衡状態でのアンモニアの割合は低温ほど大きくなるが，工業的には400～600\,℃で反応させる。その理由を簡潔に記せ。
+    \item 窒素1.0 molと水素3.0 molを容器に入れて反応させたところ，平衡状態でアンモニアの体積百分率は25\,\%になった。生成したアンモニアは何molか。所定の欄に計算過程を示し，有効数字2桁で答えよ。
+  \end{sho}
+  \item 下線部(d)に関して，次の(1)～(3)に答えよ。
+  \begin{sho}
+    \item この反応の化学反応式を記せ。
+    \item アンモニアの捕集方法の名称と，その方法を用いる理由を記せ。
+    \item アンモニアの乾燥剤に適するものを，次の(あ)～(え)から一つ選べ。
+    \sentakushi{(あ) 濃硫酸\quad(い) ソーダ石灰\quad(う) 塩化カルシウム\quad(え) 十酸化四リン}
+  \end{sho}
+  \item 下線部(e)に関して，次の(1)～(3)に答えよ。
+  \begin{sho}
+    \item 最初の段階では，白金を触媒にしてアンモニアを空気中の酸素と反応させ，一酸化窒素にする。この反応の化学反応式を記せ。
+    \item アンモニアから硝酸が生じる反応全体を，一つの化学反応式で記せ。
+    \item アンモニア3.4 kgをすべて硝酸にすると，質量パーセント濃度63\,\%の硝酸は何kgできるか。有効数字2桁で答えよ。
+  \end{sho}
+  \item 下線部(f)に関して，銅と濃硝酸の反応の化学反応式を記せ。
+  \item 下線部(g)の2つの化合物について，窒素の質量パーセントをそれぞれ有効数字2桁で答えよ。
+\end{toi}
+
+\daimon{4}{次の文章を読み，下の問いに答えよ。構造式は次の例にならって記せ。（配点 25\,\%）}
+\zu{\sffamily （例）\hspace{1.5em}\vc{\chemfig{H_3C-[0]O-[0]*6(=-=(-[0]CH_2-[0]OH)-=-)}}}
+\begin{honbun}
+化合物\textbf{A}は，炭素，水素，窒素，酸素からなり，分子量は211である。\textbf{A}は1分子中にベンゼン環を2つと窒素原子を1個もつ。\textbf{A}の構造を調べるために，実験1～4を行った。
+\end{honbun}
+\begin{jikken}
+  \item \textbf{A} 42.2 mgを完全燃焼させると，二酸化炭素123.2 mgと水23.4 mgが生じた。
+  \item \textbf{A}に塩酸を加えて十分に加熱すると，加水分解が起こった。冷やすと化合物\textbf{B}の白色結晶が析出した。これをろ過し，\ks{(a)}{ろ液に水酸化ナトリウム水溶液を加えて塩基性にすると，油状の化合物\textbf{C}が遊離した}。\textbf{C}にさらし粉水溶液を加えると赤紫色になった。
+  \item \textbf{B}を過マンガン酸カリウム水溶液で酸化してから酸性にすると，化合物\textbf{D}が得られた。\textbf{D}を加熱すると，分子内で水がとれて化合物\textbf{E}になった。
+  \item \ks{(b)}{\textbf{C}を塩酸に溶かし，氷で冷やしながら亜硝酸ナトリウム水溶液を加える}と，化合物\textbf{F}が生じた。\ks{(c)}{\textbf{F}の水溶液にナトリウムフェノキシドの水溶液を加える}と，橙赤色の化合物\textbf{G}が生じた。
+\end{jikken}
+\clearpage
+\begin{toi}
+  \item 化合物\textbf{A}の分子式を求めよ。所定の欄に計算過程を示せ。
+  \item 化合物\textbf{A}，\textbf{B}，\textbf{C}，\textbf{E}の構造式を記せ。
+  \item 下線部(a)で，\textbf{C}の塩酸塩から\textbf{C}が遊離する反応の化学反応式を記せ。
+  \item 下線部(b)，(c)の反応の名称をそれぞれ記せ。
+  \item 下線部(b)の操作を氷で冷やしながら行う理由を，化学反応式を示して説明せよ。
+  \item 化合物\textbf{G}の構造式を記せ。
+  \item \textbf{C}に無水酢酸を反応させると，アミド結合をもつ化合物\textbf{H}が生じる。\textbf{C} 1.86 gから\textbf{H} 2.16 gが得られたとき，収率は何\%か。有効数字2桁で答えよ。
+  \item \textbf{B}，\textbf{C}，フェノール，ニトロベンゼンを溶かしたジエチルエーテル溶液から，図3の操作で各成分を分けた。水層I～IIIおよびエーテル層IVに主に含まれる\textbf{B}，\textbf{C}，フェノール，ニトロベンゼン由来の物質を，それぞれ化合物名（塩は塩の名称）で答えよ。
+\end{toi}
+\zu{\begin{tikzpicture}[line width=0.5pt,every node/.style={font=\sffamily\footnotesize},box/.style={draw,minimum height=6.2mm,inner xsep=2.5mm}]
+  \node[box] (s) at (0,0) {エーテル溶液};
+  \node[box] (w1) at (-3.6,-1.5) {水層I};
+  \node[box] (e1) at (1.2,-1.5) {エーテル層};
+  \node[box] (w2) at (-2.4,-3.0) {水層II};
+  \node[box] (e2) at (2.4,-3.0) {エーテル層};
+  \node[box] (w3) at (-1.2,-4.5) {水層III};
+  \node[box] (e3) at (3.6,-4.5) {エーテル層IV};
+  \draw[-{Stealth}] (s) -- (e1) node[midway,right=2pt]{塩酸を加えて振る};
+  \draw[-{Stealth}] (s) -- (w1);
+  \draw[-{Stealth}] (e1) -- (e2) node[midway,right=2pt]{炭酸水素ナトリウム水溶液を加えて振る};
+  \draw[-{Stealth}] (e1) -- (w2);
+  \draw[-{Stealth}] (e2) -- (e3) node[midway,right=2pt]{水酸化ナトリウム水溶液を加えて振る};
+  \draw[-{Stealth}] (e2) -- (w3);
+\end{tikzpicture}\par\sffamily\footnotesize 図3\quad 分離の操作}
+
+%================ 解答用紙（大問ごとに1枚）
+\yoshistart{100}
+\setlength{\rantakasa}{11mm}
+\ranmidashi{\fbox{1}}
+\ranrow{\ran{問1 ア}{.25\linewidth}\ran{イ}{.25\linewidth}\ran{ウ}{.25\linewidth}\ran{エ}{.25\linewidth}}
+\ranrow{\ranu[30mm]{\shortstack{問2\\計算過程}}{\linewidth}{g}}
+\ranrow{\ranc{問3}{\linewidth}{\hspace{6mm}（低）\hspace{12mm}＜\hspace{20mm}＜\hspace{20mm}（高）}}
+\ranrow{\ran{問4(1)}{.35\linewidth}\ran{(2)}{.65\linewidth}}
+\ranrow{\ran[18mm]{(3)}{\linewidth}}
+\ranrow{\ranu[30mm]{\shortstack{問5\\計算過程}}{\linewidth}{K}}
+\ranrow{\ranu[28mm]{\shortstack{問6(1)\\計算過程}}{\linewidth}{Pa}}
+\ranrow{\ranu{(2)}{\linewidth}{g}}
+\ranrow{\ran[18mm]{(3)}{\linewidth}}
+\saiten{大問1}{25}
+
+\clearpage
+\ranmidashi{\fbox{2}}
+\ranrow{\ran[15mm]{問1 ア}{.35\linewidth}\ran[15mm]{問2(1)}{.65\linewidth}}
+\ranrow{\ran[15mm]{(2)}{.42\linewidth}\ranc[15mm]{(3)}{.58\linewidth}{大きくなる・変わらない・小さくなる}}
+\ranrow{\ran{問3}{\linewidth}}
+\ranrow{\ran[30mm]{\shortstack{問4(1)\\計算過程}}{\linewidth}}
+\ranrow{\ran[32mm]{(2)}{\linewidth}}
+\ranrow{\ran[22mm]{(3)}{\linewidth}}
+\ranrow{\ran[20mm]{問5}{\linewidth}}
+\ranrow{\ran[18mm]{問6}{.25\linewidth}\ran[18mm]{理由}{.75\linewidth}}
+\ranrow{\ran{問7(1)}{.34\linewidth}\ran{(2)}{.33\linewidth}\ran{(3)}{.33\linewidth}}
+\ranrow{\ranu{問8}{\linewidth}{倍}}
+\saiten{大問2}{25}
+
+\clearpage
+\ranmidashi{\fbox{3}}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran[18mm]{問2}{.3\linewidth}\ran[18mm]{問3}{.7\linewidth}}
+\ranrow{\ranu[15mm]{問4(1)}{.35\linewidth}{kJ}\ran[15mm]{(2)}{.65\linewidth}}
+\ranrow{\ranu[26mm]{\shortstack{(3)\\計算過程}}{\linewidth}{mol}}
+\ranrow{\ran{問5(1)}{\linewidth}}
+\ranrow{\ran[15mm]{(2)}{.75\linewidth}\ran[15mm]{(3)}{.25\linewidth}}
+\ranrow{\ran{問6(1)}{\linewidth}}
+\ranrow{\ran{(2)}{.62\linewidth}\ranu{(3)}{.38\linewidth}{kg}}
+\ranrow{\ran{問7}{\linewidth}}
+\ranrow{\ranu{\shortstack{問8\\硫安}}{.5\linewidth}{\%}\ranu{尿素}{.5\linewidth}{\%}}
+\saiten{大問3}{25}
+
+\clearpage
+\ranmidashi{\fbox{4}}
+\ranrow{\ran[30mm]{\shortstack{問1\\計算過程}}{\linewidth}}
+\ranrow{\ran[25mm]{問2 A}{.62\linewidth}\ran[25mm]{B}{.38\linewidth}}
+\ranrow{\ran[25mm]{C}{.5\linewidth}\ran[25mm]{E}{.5\linewidth}}
+\ranrow{\ran{問3}{\linewidth}}
+\ranrow{\ran{問4(b)}{.5\linewidth}\ran{(c)}{.5\linewidth}}
+\ranrow{\ran[20mm]{問5}{\linewidth}}
+\ranrow{\ran[25mm]{問6}{.66\linewidth}\ranu[25mm]{問7}{.34\linewidth}{\%}}
+\ranrow{\ran{問8 I}{.5\linewidth}\ran{II}{.5\linewidth}}
+\ranrow{\ran{III}{.5\linewidth}\ran{IV}{.5\linewidth}}
+\saiten{大問4}{25}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{希薄溶液の性質（凝固点降下と浸透圧）}
+\begin{kotae}{大問1　解答（25点）}
+\kl{問1}{ア：低く　イ：低く　ウ：半透膜　エ：浸透（各1点）}
+\kl{問2}{$3.4\times10^{2}$ g（3点）}
+\kl{問3}{（う）＜（い）＜（あ）（完答3点）}
+\kl{問4}{(1) $t_1$（1点）　(2) 過冷却（1点）}
+\kl{}{(3) 溶媒の水が先に凝固し，残った水溶液の濃度がしだいに大きくなって，凝固点が下がり続けるから。（3点）}
+\kl{問5}{18 K（3点）}
+\kl{問6}{(1) $7.9\times10^{5}$ Pa（3点）　(2) 5.5 g（2点）}
+\kl{}{(3) 赤血球の内部のほうが浸透圧が高いので，水が赤血球の中に入り，ふくらんで破裂する（溶血する）。（2点）}
+\end{kotae}
+\kq{2}必要な質量モル濃度$m$は，$10.0=1.85\times m$より$m=5.41$ mol/kgです。エチレングリコール\ce{C2H6O2}（分子量62）は$5.41\times62\fallingdotseq3.4\times10^{2}$ g必要です。
+
+\kq{3}凝固点降下度は，溶質\kasen{粒子}の質量モル濃度に比例します。水100 g中の粒子の物質量は，（あ）0.100 mol，（い）$\dfrac{4.0}{58.5}\times2\fallingdotseq0.137$ mol，（う）$\dfrac{5.55}{111}\times3=0.150$ molです。粒子が多いほど凝固点は低くなります。
+
+\kq{4}過冷却がなければ凝固が始まったはずの温度が凝固点です。後半の直線部分を左に延長し，冷却の直線と交わる点の温度$t_1$を読みます。
+
+\kq{5}\ce{CaCl2}は$11.1\div111=0.100$ molなので，発熱量は8.2 kJです。水溶液の質量は$100+11.1=111.1$ gなので，
+\[\Delta T=\frac{8.2\times10^{3}}{111.1\times4.2}\fallingdotseq17.6\ \text{K}\]
+
+\kq{6}(1) \ce{NaCl}のモル濃度は$\dfrac{0.90}{58.5}\div0.100=0.154$ mol/L，粒子は2倍の0.308 mol/Lです。
+\[\varPi=cRT=0.308\times8.3\times10^{3}\times(273+37)\fallingdotseq7.9\times10^{5}\ \text{Pa}\]
+(2) グルコースは電離しないので，0.308 mol/Lにします。$0.308\times0.100\times180\fallingdotseq5.5$ gです。
+\point{溶液の性質を比べるときは，溶質の「物質量」ではなく「電離後の粒子の数」で考えます。}
+
+\clearpage
+\kaisetsudai{2}{酢酸の電離平衡・滴定曲線・緩衝液}
+\begin{kotae}{大問2　解答（25点）}
+\kl{問1}{緩衝（1点）}
+\kl{問2}{(1) $K_{\rm a}=\dfrac{[\ce{CH3COO-}][\ce{H+}]}{[\ce{CH3COOH}]}$（2点）　(2) $\alpha=\sqrt{\dfrac{K_{\rm a}}{c}}$（2点）}
+\kl{}{(3) 大きくなる（1点）}
+\kl{問3}{（う），（え）（完答2点）}
+\kl{問4}{(1) 2.8　(2) 4.1　(3) 12.3（各2点）}
+\kl{問5}{中和で生じた\ce{CH3COO-}の一部が水と反応し，\ce{CH3COO- + H2O <=> CH3COOH + OH-}により\ce{OH-}が生じるから。（2点）}
+\kl{問6}{（い）（1点）。中和点が塩基性側にあり，pHが急に変わる範囲にフェノールフタレインの変色域が含まれるから。（1点）}
+\kl{問7}{(1) 4.6（1点）　(2) 5.0（2点）　(3) 12.4（1点）}
+\kl{問8}{20倍（3点）}
+\end{kotae}
+\kq{4}(1) $[\ce{H+}]=\sqrt{cK_{\rm a}}=\sqrt{2.7\times10^{-6}}$より，$\mathrm{pH}=6\times\dfrac12-\dfrac12\log_{10}2.7=3-0.22\fallingdotseq2.8$です。\par
+(2) 酢酸2.0 mmolのうち0.50 mmolが中和されるので，$[\ce{CH3COOH}]:[\ce{CH3COO-}]=3:1$です。$[\ce{H+}]=3K_{\rm a}=8.1\times10^{-5}$ mol/Lより，$\mathrm{pH}\fallingdotseq4.1$です。\par
+(3) 余った\ce{NaOH}は1.0 mmol，体積は50.0 mLなので$[\ce{OH-}]=2.0\times10^{-2}$ mol/L，$\mathrm{pH}=14-1.70=12.3$です。
+
+\kq{7}(1) 酢酸と酢酸イオンは10 mmolずつなので$[\ce{H+}]=K_{\rm a}$，$\mathrm{pH}\fallingdotseq4.6$です。\par
+(2) \ce{NaOH} 5.0 mmolで酢酸5.0 mmolが中和され，酢酸5.0 mmol，酢酸イオン15 mmolになります。$[\ce{H+}]=\dfrac{K_{\rm a}}{3}=9.0\times10^{-6}$ mol/L，$\mathrm{pH}\fallingdotseq5.0$です。\par
+(3) $[\ce{OH-}]=\dfrac{5.0\times10^{-3}}{0.200}=2.5\times10^{-2}$ mol/L，$\mathrm{pH}=14-1.60=12.4$です。純水ではpHが大きく変わりますが，水溶液Xでは約0.4しか変わりません。
+
+\kq{8}$\dfrac{[\ce{HCO3-}]}{[\ce{H2CO3}]}=\dfrac{K}{[\ce{H+}]}=\dfrac{8.0\times10^{-7}}{4.0\times10^{-8}}=20$
+\point{滴定曲線の問題は，「いま容器の中に何が何mmolあるか」を書き出してから式を選びます。}
+
+\clearpage
+\kaisetsudai{3}{窒素とその化合物}
+\begin{kotae}{大問3　解答（25点）}
+\kl{問1}{ア：ハーバー・ボッシュ　イ：オストワルト　ウ：不動態（各1点）}
+\kl{問2}{:N$\vdots\vdots$N:（三重結合の共有電子対3組と，両側の非共有電子対1組ずつ）（1点）}
+\kl{問3}{窒素。窒素は酸素より沸点が低いから。（2点）}
+\kl{問4}{(1) $-92$ kJ（2点）}
+\kl{}{(2) 低温では反応速度が小さく，平衡に達するまでに時間がかかるから。（2点）}
+\kl{}{(3) 0.80 mol（3点）}
+\kl{問5}{(1) \ce{2NH4Cl + Ca(OH)2 -> CaCl2 + 2NH3 + 2H2O}（2点）}
+\kl{}{(2) 上方置換法。水に非常に溶けやすく，空気より軽いから。（2点）　(3) （い）（1点）}
+\kl{問6}{(1) \ce{4NH3 + 5O2 -> 4NO + 6H2O}（1点）}
+\kl{}{(2) \ce{NH3 + 2O2 -> HNO3 + H2O}（1点）　(3) 20 kg（2点）}
+\kl{問7}{\ce{Cu + 4HNO3 -> Cu(NO3)2 + 2NO2 + 2H2O}（1点）}
+\kl{問8}{硫酸アンモニウム：21\,\%　尿素：47\,\%（各1点）}
+\end{kotae}
+\kq{4}(1) $\Delta H=(\text{切る結合})-(\text{できる結合})=(946+3\times436)-6\times391=-92$ kJです。\par
+(3) \ce{N2}が$x$ mol反応すると，\ce{N2} $1.0-x$，\ce{H2} $3.0-3x$，\ce{NH3} $2x$で，合計は$4.0-2x$ molです。体積百分率は物質量の割合に等しいので，$\dfrac{2x}{4.0-2x}=0.25$より$x=0.40$，\ce{NH3}は0.80 molです。
+
+\kq{6}(3) \ce{NH3} 3.4 kgは200 molで，\ce{HNO3}も200 mol（12.6 kg）できます。63\,\%の硝酸にすると$12.6\div0.63=20$ kgです。
+\point{オストワルト法は，全体の式 \ce{NH3 + 2O2 -> HNO3 + H2O} を使えば，\ce{N}の数が変わらないことから一気に計算できます。}
+
+\clearpage
+\kaisetsudai{4}{窒素を含む芳香族化合物の構造決定と分離}
+\begin{kotae}{大問4　解答（25点）}
+\kl{問1}{\ce{C14H13NO}（3点）}
+\kl{問2}{（A 3点，B 2点，C 1点，E 1点）}
+\par\vspace{1mm}\noindent\hspace{1em}A\quad\vc{\chemfig{*6(=-(-C(=[2]O)-[0]NH-[0]*6(=-=-=-))=(-CH_3)-=-)}}
+\par\vspace{3mm}\noindent\hspace{1em}B\quad\vc{\chemfig{*6(=-(-COOH)=(-CH_3)-=-)}}\qquad C\quad\vc{\chemfig{*6(=-(-NH_2)=-=-)}}\qquad E\quad\vc{\chemfig{*6(=-*5(-(=O)-O-(=O)-)=-=-)}}
+\par\vspace{2mm}
+\kl{問3}{\ce{C6H5NH3Cl + NaOH -> C6H5NH2 + NaCl + H2O}（2点）}
+\kl{問4}{(b) ジアゾ化　(c) ジアゾカップリング（カップリング）（各1点）}
+\kl{問5}{温度が高いと，塩化ベンゼンジアゾニウムが水と反応して分解するから。\ce{C6H5N2Cl + H2O -> C6H5OH + N2 + HCl}（3点）}
+\kl{問6}{（2点）\quad\vc{\chemfig{*6(=-(-N=[0]N-[0]*6(=-=(-[0]OH)-=-))=-=-)}}}
+\kl{問7}{80\,\%（2点）}
+\kl{問8}{I：アニリン塩酸塩　II：$o$-メチル安息香酸ナトリウム}
+\kl{}{III：ナトリウムフェノキシド　IV：ニトロベンゼン（各1点）}
+\end{kotae}
+\kq{1}\ce{C}は$123.2\times\dfrac{12}{44}=33.6$ mg，\ce{H}は$23.4\times\dfrac{2.0}{18}=2.6$ mgです。\textbf{A}は$42.2\div211=0.200$ mmolなので，1分子に\ce{C}は14個，\ce{H}は13個。残り6.0 mgから\ce{N} 1個分の2.8 mgを引くと3.2 mgで，\ce{O}は1個です。
+
+\kq{2}\textbf{C}はさらし粉で赤紫色になるのでアニリンです。\textbf{B}は炭素数$14-6=8$のカルボン酸で，酸化して得た\textbf{D}が分子内で脱水するので，\textbf{D}はフタル酸，\textbf{B}は$o$-メチル安息香酸です。\textbf{A}はこの2つがアミド結合した化合物です。
+
+\kq{7}\textbf{H}はアセトアニリド（分子量135）です。アニリン（分子量93）は0.0200 molなので，\textbf{H}は最大2.70 gできます。収率は$2.16\div2.70\times100=80$\,\%です。
+\point{分離の問題は，塩酸で塩基，炭酸水素ナトリウムでカルボン酸，水酸化ナトリウムでフェノール類，という順に水層へ移ります。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問は4題で，配点は各25\,\%。試験時間は80分です。
+  \item 長めの本文を読ませ，下線部(a)，(b)…に問いを付ける形が中心です。2025年度は会話文の大問がありました。
+  \item 計算問題は「所定の欄に計算過程を示し」，有効数字を指定する形です。
+  \item 理由を文章で説明する問いが毎年あります。
+  \item 並びはおおむね，身近な題材の理論（大問1・2），無機（大問3），有機（大問4）です。2026年度は大問2がイオン交換と電気分解でした。
+\end{itemize}\par}
+
+\komidashi{直近3年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+1 & メタンと熱化学・気体の溶解 & コロイドと蒸気圧 & 二酸化炭素の状態と溶解 \\ \hline
+2 & 化学平衡と平衡定数 & 反応とエネルギー（会話文） & イオン交換樹脂と電気分解 \\ \hline
+3 & 亜鉛・スズ・鉛 & 6種の金属の推定 & ハロゲンとヨウ素滴定 \\ \hline
+4 & エステルと医薬品の合成 & アルコール異性体とビニロン & アルケンとナイロン66 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 凝固点降下と浸透圧 & 直近3年に，凝固点降下と浸透圧は出ていません。身近な題材に合わせました。 \\ \hline
+2 & 酢酸の電離平衡と緩衝液 & 緩衝液を主題にした大問は直近3年にありません。2025年度の会話文の形も使いました。 \\ \hline
+3 & 窒素の化合物 & 直近3年の無機は金属とハロゲンが中心です。窒素を主題にした大問は出ていません。 \\ \hline
+4 & アミドと芳香族の分離 & 有機は毎年出ます。窒素を含む芳香族化合物は直近3年に出ていないので，アミドを選びました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，静岡大学が公開している2024～2026年度前期日程の化学の問題，正解・解答例，採点基準をもとにした，まなとび化学の見立てです。試験時間と配点は募集要項で確認してください。\par}
+
+\nijicolophon
+\end{document}

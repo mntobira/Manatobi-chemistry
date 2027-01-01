@@ -1,0 +1,418 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\xeCJKDeclareCharClass{CJK}{"2170 -> "2179}
+\setuniv{立命館大学}
+\renewcommand{\shikenshu}{一般選抜}
+\renewcommand{\nittei}{全学統一方式（理系）}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{解答時間は\nijijikan 分，満点は\nijimanten 点です（2027年度入学試験要項の理科の値です）。各問の配点は編集部の想定です。}
+% 本番の冊子の体裁：大問はローマ数字，問いは〔1〕（ⅰ），下線部は(a)，空欄は□，選択肢は①，マークと記述の併用。句読点は「，。」
+\makeatletter
+\renewcommand{\daimon}[2]{%
+  \ifnum\value{niji@dm}>0 \clearpage\fi\stepcounter{niji@dm}%
+  \setcounter{toiban}{0}%
+  \par\noindent\hangindent=2.4em\hangafter=1\makebox[2.4em][l]{\large #1}#2\par}
+\def\zrm#1{\expandafter\@zrm\csname c@#1\endcsname}
+\def\@zrm#1{\ifcase#1\or ⅰ\or ⅱ\or ⅲ\or ⅳ\fi}
+\AddEnumerateCounter{\zrm}{\@zrm}{ⅳ}
+\def\mj#1{\expandafter\@mj\csname c@#1\endcsname}
+\def\@mj#1{\ifcase#1\or ①\or ②\or ③\or ④\or ⑤\or ⑥\or ⑦\or ⑧\fi}
+\AddEnumerateCounter{\mj}{\@mj}{⑧}
+\makeatother
+\setlist*[toi]{before=\linespread{1.42}\selectfont,label={〔\arabic*〕},labelwidth=2.6em,labelsep=0.3em,leftmargin=2.9em,itemsep=4mm,topsep=4mm}
+\newlist{shomon}{enumerate}{1}
+\setlist[shomon]{label={（\zrm*）},labelwidth=2.6em,labelsep=0.2em,leftmargin=2.8em,align=left,itemsep=3mm,topsep=2mm,parsep=0pt,listparindent=1em}
+\newlist{maru}{enumerate}{1}
+\setlist[maru]{label={\mj*},labelsep=0.5em,leftmargin=2em,itemsep=0pt,topsep=2pt,parsep=0pt}
+\newenvironment{honbun}{\begin{list}{}{\setlength{\leftmargin}{2.4em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}%
+  \setlength{\parsep}{0pt}\setlength{\topsep}{2mm}}\item[]\linespread{1.6}\selectfont}{\end{list}}
+% 下線部と記号（記号は下線の始まりの下につける）
+\newcommand{\ka}[2]{\leavevmode\rlap{\smash{\raisebox{-1.7ex}{\sffamily\fontsize{6}{7}\selectfont (#1)}}}\CJKunderline{#2}}
+\newcommand{\waku}{{\fboxsep0pt\fbox{\hbox to 2.6em{\rule[-0.4ex]{0pt}{2.2ex}\hfil}}}}
+\newcommand{\mk}{その番号を解答用紙に\mbox{マークせよ。}}
+\newcommand{\ki}{解答用紙の\waku 内に\mbox{記入せよ。}}
+% 横並びの選択肢  \s{幅}{番号}{中身}
+\newcommand{\s}[3]{\makebox[#1][l]{#2\hspace{0.5em}#3}}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\kl}[2]{\par\noindent\hangindent=4.4em\hangafter=1\makebox[4.4em][l]{\sffamily #1}#2\par}
+\newcommand{\seito}[2]{\par\noindent\hangindent=4em\hangafter=1\makebox[4em][l]{生徒#1：}#2\par}
+\newenvironment{hyo}[1]{\par\vspace{1.5mm}\begin{center}\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{#1}}{\end{tabular}\end{center}}
+% 滴定曲線
+\newcommand{\kyokusen}[2]{\begin{tikzpicture}[font=\sffamily\scriptsize]
+  \begin{axis}[width=69mm,height=55mm,scale only axis=false,xmin=0,xmax=24,ymin=0,ymax=14,
+    xtick={0,5,10,15,20},ytick={0,2,4,6,8,10,12,14},grid=major,grid style={black!18,line width=0.3pt},
+    xlabel={滴下量〔mL〕},ylabel={pH},ylabel style={rotate=-90},xlabel style={yshift=1mm},
+    axis line style={line width=0.5pt},tick style={black},title={\normalsize #1},title style={at={(0,1)},anchor=south east,yshift=-1mm}]
+    \addplot[black,line width=1pt] coordinates {#2};
+  \end{axis}
+\end{tikzpicture}}
+% 解答用紙のマーク欄と反応式の欄
+\newcommand{\mrow}[1]{\hbox to 70mm{\makebox[13mm][l]{\sffamily\scriptsize #1}\begin{tikzpicture}[baseline=-0.6ex,line width=0.35pt]
+  \foreach \i in {1,...,9} {\draw (\i*6.1mm,0) ellipse (2.2mm and 1.8mm); \node[font=\sffamily\fontsize{5}{6}\selectfont] at (\i*6.1mm,0) {\i};}
+\end{tikzpicture}\hfil}\nointerlineskip\vskip1.7mm}
+\newcommand{\hanno}[2][16mm]{\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to #1{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont\shortstack{#2}\hss}\vss}\vrule\kern2mm
+  \vbox to #1{\vfil\hbox to 9mm{\rule{0pt}{2ex}\hfil}\vfil\hbox to 9mm{\small$\longrightarrow$\hfil}\vfil}\hfil}}}\kern-\fboxrule}}
+\newcommand{\saiten}[1]{\par\vspace{1.5mm}\noindent\hfill\ranu[8mm]{\shortstack{採点欄\\#1}}{40mm}{／25}\par}
+\renewcommand{\kq}[1]{\par\vspace{1.5mm}\noindent{\sffamily\bfseries 〔#1〕}\hspace{0.6em}}
+\begin{document}
+\setchemfig{atom sep=2.1em,bond offset=1pt}
+\nijicover{2027}{1}{80}{100}
+
+%================ 問題
+\mondaistart
+%---- Ⅰ
+\daimon{Ⅰ}{次の文章を読み，〔1〕～〔7〕の問いに答えよ。ただし，必要に応じて，\mbox{以下の値を用いよ。}}
+\begin{honbun}
+\noindent 原子量：H ＝ 1.0，C ＝ 12，O ＝ 16\par
+\noindent 酢酸の電離定数：$K_{\mathrm{a}}=2.7\times10^{-5}$ mol/L，$\log_{10}3=0.48$\par\vspace{3mm}
+酢酸は食酢の主な酸で，水溶液中では一部の分子だけが電離する\kuran{あ}酸である。酢酸は水溶液中で次のように電離し，平衡になる。
+\[\ce{CH3COOH <=> CH3COO- + H+}\]
+酢酸水溶液の濃度を$c$ mol/L，電離度を$\alpha$とすると，$\alpha$が1より十分に小さいとき，$\alpha$は\kuran{い}と表される。したがって，温度が一定ならば，酢酸水溶液の濃度がうすいほど$\alpha$は\kuran{う}なる。
+
+食酢に含まれる酸の濃度を調べるために，次の実験を行った。ただし，食酢中の酸はすべて酢酸とする。\ka{a}{食酢を正確に10倍にうすめた}。このうすめた水溶液10.0 mLをコニカルビーカーにとり，\ka{b}{指示薬を加えて，0.100 mol/Lの水酸化ナトリウム水溶液で滴定した}ところ，中和点までに7.20 mLを要した。
+
+また，\ka{c}{酢酸と酢酸ナトリウムの混合水溶液}は，少量の酸や塩基を加えてもpHがあまり変化しない。このようなはたらきをする水溶液を緩衝液という。
+\begin{toi}
+  \item 文章中の\kuran{あ}～\kuran{う}にあてはまる語句と式の組み合わせとして，最も適当なものを下の選択肢の中から選び，\mk
+  \begin{hyo}{|c|c|c|c|}\hline
+    選択肢 & \kuran{あ} & \kuran{い} & \kuran{う}\\\hline
+    ① & 強 & $\sqrt{cK_{\mathrm{a}}}$ & 大きく\\
+    ② & 強 & $\sqrt{K_{\mathrm{a}}/c}$ & 小さく\\
+    ③ & 弱 & $\sqrt{cK_{\mathrm{a}}}$ & 大きく\\
+    ④ & 弱 & $\sqrt{cK_{\mathrm{a}}}$ & 小さく\\
+    ⑤ & 弱 & $\sqrt{K_{\mathrm{a}}/c}$ & 大きく\\
+    ⑥ & 弱 & $\sqrt{K_{\mathrm{a}}/c}$ & 小さく\\
+    ⑦ & 弱 & $K_{\mathrm{a}}/c$ & 大きく\\
+    ⑧ & 弱 & $K_{\mathrm{a}}/c$ & 小さく\\\hline
+  \end{hyo}
+  \clearpage
+  \item 0.030 mol/Lの酢酸水溶液について，（ⅰ）および（ⅱ）の問いに答えよ。
+  \begin{shomon}
+    \item 電離度を，\textbf{有効数字2桁}で\ki
+    \item この水溶液のpHとして，最も適当な値を下の選択肢の中から選び，\mk\par
+    \s{4.4em}{①}{1.5}\s{4.4em}{②}{2.5}\s{4.4em}{③}{3.0}\s{4.4em}{④}{3.5}\s{4.4em}{⑤}{4.6}
+  \end{shomon}
+  \item 下線部(a)および(b)の操作について，（ⅰ）および（ⅱ）の問いに答えよ。
+  \begin{shomon}
+    \item 下線部(a)の操作で使う器具の組み合わせとして，最も適当なものを下の選択肢の中から選び，\mk
+    \begin{maru}
+      \item こまごめピペットとメスシリンダー
+      \item ホールピペットとメスフラスコ
+      \item ホールピペットとコニカルビーカー
+      \item ビュレットとビーカー
+      \item メスシリンダーとメスフラスコ
+    \end{maru}
+    \item 下線部(b)の指示薬と，中和点で見られる色の変化の組み合わせとして，最も適当なものを下の選択肢の中から選び，\mk
+    \begin{maru}
+      \item メチルオレンジ，赤色から黄色
+      \item メチルオレンジ，黄色から赤色
+      \item フェノールフタレイン，無色からうすい赤色
+      \item フェノールフタレイン，赤色から無色
+    \end{maru}
+  \end{shomon}
+  \item うすめる前の食酢について，（ⅰ）および（ⅱ）の問いに答えよ。
+  \begin{shomon}
+    \item 酢酸のモル濃度（mol/L）を，\textbf{有効数字3桁}で\ki
+    \item 食酢の密度を1.02 g/cm$^{3}$とするとき，酢酸の質量パーセント濃度（\%）として，最も適当な値を下の選択肢の中から選び，\mk\par
+    \s{4.4em}{①}{0.42}\s{4.4em}{②}{3.6}\s{4.4em}{③}{4.2}\s{4.4em}{④}{4.3}\s{4.4em}{⑤}{4.4}\s{4.4em}{⑥}{7.2}
+  \end{shomon}
+  \clearpage
+  \item 0.100 mol/Lの酢酸水溶液10.0 mLに，0.100 mol/Lの水酸化ナトリウム水溶液を滴下した。このときの滴定曲線として，最も適当なものを下の選択肢の中から選び，\mk
+  \par\vspace{2mm}\noindent\hspace*{-2.9em}\kyokusen{①}{(0,2.79) (0.3,3.16) (1,3.63) (2,3.97) (3,4.20) (4,4.39) (5,4.57) (6,4.75) (7,4.94) (8,5.17) (9,5.52) (9.5,5.84) (9.8,6.24) (9.95,6.68) (10,6.91) (10.05,7.14) (10.2,7.58) (10.5,7.96) (11,8.26) (12,8.56) (13,8.73) (14,8.86) (15,8.95) (16,9.03) (18,9.16) (20,9.25) (22,9.33) (24,9.40)}\hfill\kyokusen{②}{(0,1.00) (0.3,1.03) (1,1.09) (2,1.18) (3,1.27) (4,1.37) (5,1.48) (6,1.60) (7,1.75) (8,1.95) (9,2.28) (9.5,2.59) (9.8,3.00) (9.95,3.60) (10,7.00) (10.05,10.40) (10.2,11.00) (10.5,11.39) (11,11.68) (12,11.96) (13,12.12) (14,12.22) (15,12.30) (16,12.36) (18,12.46) (20,12.52) (22,12.57) (24,12.61)}\par\vspace{3mm}
+  \noindent\hspace*{-2.9em}\kyokusen{③}{(0,2.79) (0.3,3.16) (1,3.63) (2,3.97) (3,4.20) (4,4.39) (5,4.57) (6,4.75) (7,4.94) (8,5.17) (9,5.52) (9.5,5.85) (9.8,6.26) (9.95,6.87) (10,8.63) (10.05,10.40) (10.2,11.00) (10.5,11.39) (11,11.68) (12,11.96) (13,12.12) (14,12.22) (15,12.30) (16,12.36) (18,12.46) (20,12.52) (22,12.57) (24,12.61)}\hfill\kyokusen{④}{(0,2.64) (0.3,2.91) (1,3.31) (2,3.62) (4,3.97) (6,4.20) (8,4.39) (10,4.57) (12,4.75) (14,4.94) (16,5.17) (18,5.52) (19,5.85) (19.6,6.26) (19.9,6.87) (20,8.70) (20.1,10.52) (20.4,11.12) (21,11.51) (22,11.80) (24,12.07)}\par
+  \item 酢酸ナトリウムを水に溶かすと，電離して生じた酢酸イオンの一部が水と反応する。この反応をイオン反応式で表し，\ki
+  \item 下線部(c)について，0.100 mol/Lの酢酸水溶液100 mLと0.100 mol/Lの酢酸ナトリウム水溶液100 mLを混ぜた水溶液に，塩化水素を0.0050 mol通じた。この水溶液のpHを\textbf{小数第1位}まで求め，\ki ただし，塩化水素を通じても水溶液の体積は変化しないものとする。
+\end{toi}
+\end{honbun}
+
+%---- Ⅱ
+\daimon{Ⅱ}{次の文章を読み，〔1〕～〔10〕の問いに答えよ。ただし，必要に応じて，\mbox{以下の値を用いよ。}}
+\begin{honbun}
+\noindent 原子量：H ＝ 1.0，O ＝ 16，S ＝ 32\par\vspace{3mm}
+硫黄は，周期表の\kuran{あ}族に属し，原子は価電子を\kuran{い}個もつ。硫黄の単体には斜方硫黄，単斜硫黄，ゴム状硫黄などがあり，これらは互いに同素体である。\ka{a}{硫黄を空気中で燃焼させると，二酸化硫黄が生じる}。
+
+硫酸は，工業的には\kuran{う}法によって製造される。この方法では，\ka{b}{酸化バナジウム(V)を触媒として，二酸化硫黄を空気中の酸素で酸化して三酸化硫黄とする}。次に，三酸化硫黄を濃硫酸に吸収させて\kuran{え}とし，これを希硫酸でうすめて濃硫酸にする。
+
+濃硫酸には，\ka{c}{銅と加熱すると気体を発生させる}性質や，\ka{d}{スクロースに加えると黒くする}性質がある。一方，\ka{e}{硫化鉄(II)に希硫酸を加えると，腐卵臭のある気体が発生する}。
+\begin{toi}
+  \item 文章中の\kuran{あ}および\kuran{い}にあてはまる数の組み合わせとして，最も適当なものを下の選択肢の中から選び，\mk
+  \begin{hyo}{|c|c|c|c|c|c|c|}\hline
+    選択肢 & ① & ② & ③ & ④ & ⑤ & ⑥\\\hline
+    \kuran{あ} & 15 & 15 & 16 & 16 & 17 & 17\\
+    \kuran{い} & 5 & 6 & 4 & 6 & 6 & 7\\\hline
+  \end{hyo}
+  \item 文章中の\kuran{う}にあてはまる語句を\textbf{漢字2文字}で，\kuran{え}にあてはまる物質名を\textbf{漢字4文字}で，それぞれ\ki
+  \item 単体に同素体が存在する元素を，下の選択肢の中から\textbf{すべて}選び，\mk\par
+  \s{4.4em}{①}{C}\s{4.4em}{②}{N}\s{4.4em}{③}{O}\s{4.4em}{④}{Na}\s{4.4em}{⑤}{P}\s{4.4em}{⑥}{Cl}
+  \item 下線部(b)の反応は，次の式で表される発熱反応であり，可逆反応である。
+  \[\ce{2SO2}\,(\text{気})+\ce{O2}\,(\text{気})\rightleftarrows\ce{2SO3}\,(\text{気})\qquad\Delta H=-198\ \text{kJ}\]
+  この反応に関する記述として正しいものを，下の選択肢の中から\textbf{2つ}選び，\mk
+  \begin{maru}
+    \item 温度を高くすると，平衡は三酸化硫黄が増える向きに移動する。
+    \item 圧力を高くすると，平衡は三酸化硫黄が増える向きに移動する。
+    \item 触媒を加えると，平衡は三酸化硫黄が増える向きに移動する。
+    \item 触媒を加えると，平衡に達するまでの時間が短くなる。
+    \item 平衡状態では，正反応も逆反応も止まっている。
+  \end{maru}
+  \clearpage
+  \item 次のオキソ酸のうち，中心の原子（S，N，P，Cl）の酸化数が最も大きいものを選び，\mk\par
+  \s{5.4em}{①}{\ce{H2SO3}}\s{5.4em}{②}{\ce{H2SO4}}\s{5.4em}{③}{\ce{HNO3}}\s{5.4em}{④}{\ce{H3PO4}}\s{5.4em}{⑤}{\ce{HClO4}}
+  \item 下線部(c)の変化を化学反応式で表し，\ki なお，解答用紙の上の段には左辺を，下の段の$\rightarrow$以降には右辺を記入すること。
+  \item 下線部(d)の変化は，濃硫酸のどの性質によるものか。最も適当なものを下の選択肢の中から選び，\mk\par
+  \s{6.6em}{①}{脱水作用}\s{6.6em}{②}{吸湿性}\s{6.6em}{③}{酸化作用}\s{6.6em}{④}{不揮発性}\s{6.6em}{⑤}{強酸性}
+  \item 下線部(e)の変化を化学反応式で表し，\ki
+  \item 下線部(e)で発生する気体の水溶液に二酸化硫黄を通じると，白くにごった。この変化に関する記述として，最も適当なものを下の選択肢の中から選び，\mk
+  \begin{maru}
+    \item 二酸化硫黄は還元剤としてはたらき，硫酸が生じる。
+    \item 二酸化硫黄は酸化剤としてはたらき，硫黄が生じる。
+    \item 下線部(e)の気体は酸化剤としてはたらき，硫黄が生じる。
+    \item 中和反応が起こり，亜硫酸塩が沈殿する。
+  \end{maru}
+  \item 硫黄16 kgをすべて硫酸にしたとすると，質量パーセント濃度98\%の濃硫酸は何kg得られるか。最も適当な値を下の選択肢の中から選び，\mk\par
+  \s{4.4em}{①}{32}\s{4.4em}{②}{40}\s{4.4em}{③}{49}\s{4.4em}{④}{50}\s{4.4em}{⑤}{98}
+\end{toi}
+\end{honbun}
+
+%---- Ⅲ
+\daimon{Ⅲ}{次の文章を読み，〔1〕～〔8〕の問いに答えよ。ただし，必要に応じて，\mbox{以下の値を用いよ。}}
+\begin{honbun}
+\noindent 原子量：H ＝ 1.0，C ＝ 12，O ＝ 16\par\vspace{3mm}
+炭素，水素，酸素だけからなる分子量88のエステルA，B，Cがある。A，B，Cは互いに構造異性体である。A 22.0 mgを完全燃焼させたところ，二酸化炭素44.0 mgと水18.0 mgが生じた。A，B，Cを用いて，次の実験を行った。
+
+\begin{description}[leftmargin=4em,labelwidth=3.4em,labelsep=0.6em,font=\sffamily\bfseries,itemsep=1.5mm,topsep=2mm]
+  \item[実験1] A，B，Cにそれぞれ水酸化ナトリウム水溶液を加えて加熱した後，酸性にすると，Aからはカルボン酸DとアルコールE，Bからはカルボン酸FとアルコールG，Cからはカルボン酸HとアルコールIが得られた。
+  \item[実験2] Dは銀鏡反応を示したが，FとHは示さなかった。
+  \item[実験3] E，G，Iに，ヨウ素と水酸化ナトリウム水溶液を加えて温めると，EとGでは\ka{a}{黄色の沈殿}が生じたが，Iでは生じなかった。
+  \item[実験4] Gを硫酸で酸性にした二クロム酸カリウム水溶液で十分に酸化すると，Fが得られた。
+\end{description}
+\begin{toi}
+  \item Aについて，（ⅰ）および（ⅱ）の問いに答えよ。
+  \begin{shomon}
+    \item 組成式を\ki
+    \item 分子式を\ki
+  \end{shomon}
+  \item Aと同じ分子式をもつエステルは，A自身を含めて何種類あるか。最も適当な値を下の選択肢の中から選び，\mk\par
+  \s{4.4em}{①}{2}\s{4.4em}{②}{3}\s{4.4em}{③}{4}\s{4.4em}{④}{5}\s{4.4em}{⑤}{6}
+  \item 下線部(a)の沈殿の化学式を\ki
+  \clearpage
+  \item エステルA，B，Cの構造式を，解答例にならって\ki\par\vspace{2mm}
+  {\fboxsep3mm\fbox{（解答例）\quad\vc{\chemfig{CH_3-CH_2-C(=[2]O)-H}}}}
+  \item Dが銀鏡反応を示すのは，Dの分子の中に\waku 基と同じ構造があるためである。\waku にあてはまる語句を\textbf{カタカナ4文字}で，解答用紙に記入せよ。
+  \item Eと同じ分子式をもつ化合物は，E自身を含めて何種類あるか。最も適当な値を下の選択肢の中から選び，\mk\par
+  \s{4.4em}{①}{2}\s{4.4em}{②}{3}\s{4.4em}{③}{4}\s{4.4em}{④}{5}
+  \item Gに関する記述として正しいものを，下の選択肢の中から\textbf{すべて}選び，\mk
+  \begin{maru}
+    \item ナトリウムと反応して，水素を発生する。
+    \item 濃硫酸を加えて加熱すると，温度の条件によって，アルケンやエーテルが生じる。
+    \item 水溶液は中性である。
+    \item 炭酸水素ナトリウム水溶液に加えると，二酸化炭素が発生する。
+    \item 酸化すると，ケトンになる。
+  \end{maru}
+  \item 分子式\ce{C4H10O}のアルコールのうち，不斉炭素原子をもつものの構造式を\ki
+\end{toi}
+\end{honbun}
+
+%---- Ⅳ
+\daimon{Ⅳ}{次の文章を読み，〔1〕～〔8〕の問いに答えよ。ただし，必要に応じて，\mbox{以下の値を用いよ。}}
+\begin{honbun}
+\noindent 原子量：H ＝ 1.0，C ＝ 12，N ＝ 14，O ＝ 16\par\vspace{3mm}
+高校3年生の生徒A，B，Cが，衣服や食品に含まれる高分子について話している。以下は，そのときの会話である。
+\end{honbun}
+\begin{tcolorbox}[colback=white,colframe=black,boxrule=0.5pt,sharp corners,left=3mm,right=3mm,top=2mm,bottom=2mm,left skip=2.4em]
+\linespread{1.6}\selectfont
+\seito{A}{絹や羊毛は，タンパク質でできていると習ったね。タンパク質は，多数の$\alpha$-アミノ酸が\ka{a}{ペプチド結合}でつながった高分子だよ。}
+\seito{B}{タンパク質を作る$\alpha$-アミノ酸のうち，\ka{b}{グリシン}以外は不斉炭素原子をもつと聞いたよ。水溶液中では，pHによって電荷の状態が\mbox{変わるんだよね。}}
+\seito{C}{そうそう。全体の電荷が0になるpHを\kuran{あ}というんだ。\ka{c}{絹のおもな成分はフィブロインというタンパク質で，グリシンやアラニンが多く含まれている}そうだよ。}
+\seito{A}{タンパク質の水溶液に，水酸化ナトリウム水溶液と少量の硫酸銅(II)水溶液を加えると\kuran{い}色になる。これを\kuran{う}反応というね。}
+\seito{B}{濃硝酸を加えて加熱すると黄色になる反応もあったね。ベンゼン環をもつアミノ酸が含まれていると起こるんだ。}
+\seito{C}{タンパク質に熱や酸を加えると，\ka{d}{立体構造が変化して，性質が変わる}。ゆで卵が固まるのもそのためだね。}
+\seito{A}{合成繊維の\ka{e}{ナイロン66}は，絹のような繊維をめざして\mbox{開発されたそうだよ。}}
+\seito{B}{飲料の容器に使われる\ka{f}{ポリエチレンテレフタラート}は，繊維にするとポリエステルとして衣服にも使われているね。}
+\end{tcolorbox}
+\begin{honbun}
+\begin{toi}
+  \item 文章中の\kuran{あ}～\kuran{う}にあてはまる語句の組み合わせとして，最も適当なものを下の選択肢の中から選び，\mk
+  \begin{hyo}{|c|c|c|c|}\hline
+    選択肢 & \kuran{あ} & \kuran{い} & \kuran{う}\\\hline
+    ① & 中和点 & 赤紫 & ビウレット\\
+    ② & 中和点 & 黄 & キサントプロテイン\\
+    ③ & 等電点 & 赤紫 & ビウレット\\
+    ④ & 等電点 & 赤紫 & ニンヒドリン\\
+    ⑤ & 等電点 & 黄 & ビウレット\\
+    ⑥ & 等電点 & 黄 & ニンヒドリン\\\hline
+  \end{hyo}
+  \item 下線部(a)と同じ種類の結合を多数もつ合成高分子を，下の選択肢の中から\textbf{すべて}選び，\mk
+  \begin{maru}
+    \item ナイロン6
+    \item ポリエチレン
+    \item ポリエチレンテレフタラート
+    \item ナイロン66
+    \item ポリ塩化ビニル
+  \end{maru}
+  \item 下線部(b)について，グリシン2分子とアラニン1分子がペプチド結合した鎖状のトリペプチドは何種類あるか。最も適当な値を下の選択肢の中から選び，\mk ただし，鏡像異性体は区別しない。\par
+  \s{4.4em}{①}{2}\s{4.4em}{②}{3}\s{4.4em}{③}{4}\s{4.4em}{④}{6}
+  \item 下線部(c)のアラニンは，強い酸性の水溶液中ではおもに陽イオンになっている。この陽イオンの構造式を\ki
+  \item 下線部(c)について，グリシンとアラニンが物質量の比1：1で縮合した，分子量の非常に大きいポリペプチドの窒素の含有率（質量\%）として，最も適当な値を下の選択肢の中から選び，\mk\par
+  \s{4.4em}{①}{11}\s{4.4em}{②}{16}\s{4.4em}{③}{19}\s{4.4em}{④}{22}\s{4.4em}{⑤}{25}
+  \item 下線部(d)の現象を何というか。\textbf{漢字2文字}で\ki
+  \item 下線部(e)の原料となる2種類の化合物名を\ki
+  \item 下線部(f)について，（ⅰ）および（ⅱ）の問いに答えよ。
+  \begin{shomon}
+    \item この高分子は，原料の分子から水分子がとれながら次々に結合してできる。このような重合を何というか。\textbf{漢字4文字}で\ki
+    \item 平均分子量が$4.8\times10^{4}$のポリエチレンテレフタラートの，1分子あたりのエステル結合の数として，最も適当な値を下の選択肢の中から選び，\mk\par
+    \s{6.4em}{①}{$1.3\times10^{2}$}\s{6.4em}{②}{$2.5\times10^{2}$}\s{6.4em}{③}{$5.0\times10^{2}$}\s{6.4em}{④}{$1.0\times10^{3}$}
+  \end{shomon}
+\end{toi}
+\end{honbun}
+
+%================ 解答用紙
+\yoshistart{100}
+\ranmidashi{マーク欄（番号を黒くぬりつぶす。2つ以上選ぶ問いは同じ行にぬる）}
+\vspace{1mm}
+\noindent\begin{minipage}[t]{0.49\linewidth}
+{\sffamily\bfseries\small Ⅰ}\par\vspace{1mm}
+\mrow{〔1〕}\mrow{〔2〕（ⅱ）}\mrow{〔3〕（ⅰ）}\mrow{〔3〕（ⅱ）}\mrow{〔4〕（ⅱ）}\mrow{〔5〕}
+\vspace{1.5mm}{\sffamily\bfseries\small Ⅲ}\par\vspace{1mm}
+\mrow{〔2〕}\mrow{〔6〕}\mrow{〔7〕}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+{\sffamily\bfseries\small Ⅱ}\par\vspace{1mm}
+\mrow{〔1〕}\mrow{〔3〕}\mrow{〔4〕}\mrow{〔5〕}\mrow{〔7〕}\mrow{〔9〕}\mrow{〔10〕}
+\vspace{1.5mm}{\sffamily\bfseries\small Ⅳ}\par\vspace{1mm}
+\mrow{〔1〕}\mrow{〔2〕}\mrow{〔3〕}\mrow{〔5〕}\mrow{〔8〕（ⅱ）}
+\end{minipage}\par
+\ranmidashi{記述欄　Ⅰ}
+\ranrow{\ran{\shortstack{〔2〕\\（ⅰ）}}{.5\linewidth}\ranu{\shortstack{〔4〕\\（ⅰ）}}{.5\linewidth}{mol/L}}
+\ranrow{\ran[11mm]{〔6〕}{\linewidth}}
+\ranrow{\ran{〔7〕}{.5\linewidth}}
+\saiten{Ⅰ}
+\ranmidashi{記述欄　Ⅱ}
+\ranrow{\ran{〔2〕う}{.5\linewidth}\ran{え}{.5\linewidth}}
+\hanno{〔6〕}
+\hanno{〔8〕}
+\saiten{Ⅱ}
+
+\clearpage
+\ranmidashi{記述欄　Ⅲ}
+\ranrow{\ran{\shortstack{〔1〕\\（ⅰ）}}{.34\linewidth}\ran{（ⅱ）}{.33\linewidth}\ran{〔3〕}{.33\linewidth}}
+\ranrow{\ran[24mm]{〔4〕A}{.5\linewidth}\ran[24mm]{B}{.5\linewidth}}
+\ranrow{\ran[24mm]{C}{.5\linewidth}\ran[24mm]{〔5〕}{.5\linewidth}}
+\ranrow{\ran[24mm]{〔8〕}{.5\linewidth}}
+\saiten{Ⅲ}
+\ranmidashi{記述欄　Ⅳ}
+\ranrow{\ran[24mm]{〔4〕}{.62\linewidth}\ran[24mm]{〔6〕}{.38\linewidth}}
+\ranrow{\ran[12mm]{〔7〕}{.5\linewidth}\ran[12mm]{}{.5\linewidth}}
+\ranrow{\ran{\shortstack{〔8〕\\（ⅰ）}}{.5\linewidth}}
+\saiten{Ⅳ}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{Ⅰ}{酢酸の電離平衡と中和滴定}
+\begin{kotae}{解答（\mbox{25点）}}
+\kl{〔1〕}{⑤（\mbox{3点）}}
+\kl{〔2〕}{（ⅰ）$3.0\times10^{-2}$（\mbox{3点）}　（ⅱ）③（\mbox{2点）}}
+\kl{〔3〕}{（ⅰ）②　（ⅱ）③（各\mbox{2点）}}
+\kl{〔4〕}{（ⅰ）0.720 mol/L（\mbox{3点）}　（ⅱ）③（\mbox{3点）}}
+\kl{〔5〕}{③（\mbox{2点）}}
+\kl{〔6〕}{\ce{CH3COO- + H2O <=> CH3COOH + OH-}（\mbox{2点）}}
+\kl{〔7〕}{4.1（\mbox{3点）}}
+\end{kotae}
+\kq{2}$\alpha=\sqrt{K_{\mathrm{a}}/c}=\sqrt{2.7\times10^{-5}/0.030}=\sqrt{9.0\times10^{-4}}=3.0\times10^{-2}$。$[\ce{H+}]=c\alpha=9.0\times10^{-4}$ mol/Lなので，$\mathrm{pH}=4-2\log_{10}3\fallingdotseq3.0$。
+\kq{4}うすめた水溶液の濃度を$x$ mol/Lとすると，$x\times10.0=0.100\times7.20$より$x=0.0720$。もとの食酢は10倍の0.720 mol/L。食酢1 Lは1020 gで，酢酸を$0.720\times60=43.2$ g含むので，$43.2\div1020\times100\fallingdotseq4.2$ \%。
+\kq{5}はじめのpHは約2.8，中和点は10.0 mLで塩基性側になります。①は弱酸と弱塩基，②は強酸と強塩基の曲線で，④は中和に20 mL必要な場合です。
+\kq{7}混合直後は，\ce{CH3COOH}と\ce{CH3COO-}が0.010 molずつあります。塩化水素を通じると\ce{CH3COO- + H+ -> CH3COOH}の反応が起こり，\ce{CH3COOH}は0.015 mol，\ce{CH3COO-}は0.0050 molになります。$[\ce{H+}]=K_{\mathrm{a}}\dfrac{[\ce{CH3COOH}]}{[\ce{CH3COO-}]}=2.7\times10^{-5}\times3=8.1\times10^{-5}$ mol/Lなので，$\mathrm{pH}=6-4\log_{10}3\fallingdotseq4.1$。
+\point{〔4〕は「10倍にうすめた」と「密度」の2か所で差がつきます。単位をつけて1 Lあたりで考えます。}
+
+\clearpage
+\kaisetsudai{Ⅱ}{硫黄と硫酸}
+\begin{kotae}{解答（\mbox{25点）}}
+\kl{〔1〕}{④（\mbox{2点）}}
+\kl{〔2〕}{う：接触　え：発煙硫酸（各\mbox{2点）}}
+\kl{〔3〕}{①，③，⑤（完答\mbox{2点）}　　〔4〕②，④（完答\mbox{2点）}}
+\kl{〔5〕}{⑤（\mbox{2点）}}
+\kl{〔6〕}{\ce{Cu + 2H2SO4 -> CuSO4 + SO2 + 2H2O}（\mbox{3点）}}
+\kl{〔7〕}{①（\mbox{2点）}}
+\kl{〔8〕}{\ce{FeS + H2SO4 -> FeSO4 + H2S}（\mbox{3点）}}
+\kl{〔9〕}{②（\mbox{2点）}　　〔10〕④（\mbox{3点）}}
+\end{kotae}
+\kq{4}右向きは発熱し，気体の分子数が減る反応です。温度を上げると左に，圧力を上げると右に移動します。触媒は平衡を移動させず，反応を速くします。
+\kq{5}酸化数は，①$+4$，②$+6$，③$+5$，④$+5$，⑤$+7$です。
+\kq{9}\ce{2H2S + SO2 -> 3S + 2H2O}。\ce{SO2}の\ce{S}は$+4$から0に下がるので，酸化剤としてはたらいています。
+\kq{10}硫黄16 kgは500 molで，硫酸500 mol（49 kg）になります。98\%の濃硫酸は$49\div0.98=50$ kgです。
+\point{\ce{SO2}は酸化剤にも還元剤にもなります。酸化数の変化で\mbox{判断します。}}
+
+\clearpage
+\kaisetsudai{Ⅲ}{エステルの構造決定}
+\begin{kotae}{解答（\mbox{25点）}}
+\kl{〔1〕}{（ⅰ）\ce{C2H4O}（\mbox{2点）}　（ⅱ）\ce{C4H8O2}（\mbox{1点）}}
+\kl{〔2〕}{③（\mbox{2点）}　　〔3〕\ce{CHI3}（\mbox{2点）}}
+\vspace{2mm}
+\kl{〔4〕}{A\quad\vc{\chemfig{H-C(=[2]O)-O-CH(-[2]CH_3)-CH_3}}}
+\vspace{2mm}
+\kl{}{B\quad\vc{\chemfig{CH_3-C(=[2]O)-O-CH_2-CH_3}}}
+\vspace{2mm}
+\kl{}{C\quad\vc{\chemfig{CH_3-CH_2-C(=[2]O)-O-CH_3}}\quad（各\mbox{3点）}}
+\vspace{2mm}
+\kl{〔5〕}{ホルミル（\mbox{2点）}　　〔6〕②（\mbox{2点）}}
+\kl{〔7〕}{①，②，③（完答\mbox{3点）}}
+\vspace{2mm}
+\kl{〔8〕}{\vc{\chemfig{CH_3-CH(-[6]OH)-CH_2-CH_3}}\quad（\mbox{2点）}}
+\end{kotae}
+\kq{1}22.0 mg中の\ce{C}は$44.0\times\frac{12}{44}=12.0$ mg，\ce{H}は$18.0\times\frac{2.0}{18}=2.0$ mg，\ce{O}は8.0 mg。原子の数の比は$\ce{C}:\ce{H}:\ce{O}=2:4:1$で，分子量88から分子式は\ce{C4H8O2}です。
+\kq{4}Dは銀鏡反応を示すのでギ酸。Eは\ce{C3H8O}でヨードホルム反応を示すので2-プロパノールです。Gを酸化するとFになるので，GとFの炭素数は同じ2個で，Gはエタノール，Fは酢酸。残るCは，Hが銀鏡反応を示さず，Iがヨードホルム反応を示さないので，プロピオン酸とメタノールのエステルです。
+\point{Cは「Iがヨードホルム反応を示さない」だけでは決まりません。実験2の「Hは銀鏡反応を示さない」と合わせて使います。}
+
+\clearpage
+\kaisetsudai{Ⅳ}{アミノ酸・タンパク質と合成繊維}
+\begin{kotae}{解答（\mbox{25点）}}
+\kl{〔1〕}{③（\mbox{3点）}　　〔2〕①，④（完答\mbox{2点）}}
+\kl{〔3〕}{②（\mbox{2点）}}
+\vspace{2mm}
+\kl{〔4〕}{\vc{\chemfig{CH_3-CH(-[6]NH_3^{+})-COOH}}\quad（\mbox{3点）}}
+\vspace{2mm}
+\kl{〔5〕}{④（\mbox{3点）}　　〔6〕変性（\mbox{2点）}}
+\kl{〔7〕}{アジピン酸，ヘキサメチレンジアミン（順不同，各\mbox{2点）}}
+\kl{〔8〕}{（ⅰ）縮合重合（\mbox{3点）}　（ⅱ）③（\mbox{3点）}}
+\end{kotae}
+\kq{3}アラニンの位置が，N末端，中央，C末端の3通りあります。
+\kq{5}くり返し単位は，グリシンの部分（式量57）とアラニンの部分（式量71）を合わせた128で，\ce{N}を2個含みます。$28\div128\times100\fallingdotseq22$ \%。
+\kq{8}（ⅱ）くり返し単位の式量は192なので，重合度は$4.8\times10^{4}\div192=250$。くり返し単位1個あたりエステル結合は2個なので，約500個です。
+\point{縮合重合の計算では，とれた水の分を引いた「くり返し単位」の式量を\mbox{使います。}}
+
+%================ 出題分析
+\clearpage
+\bunsekistart
+\komidashi{形式の特徴（全学統一方式（理系）の化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 理科は80分・100点で，1科目を解答します（2027年度入学試験要項）。
+  \item 2026年度2月3日の化学は大問4題，各25点で，マークと記述を併用していました。大問1題あたりの目安は約20分です。
+  \item 大学の講評によると，無機化学と理論化学が1題ずつ，有機化学の分野が2題（有機化学と高分子化学）で，教科書の基礎をもとに計算力を問う方針です。
+  \item 空欄や下線部に対する問いが並び，語句の組み合わせを選ぶ表，化学反応式や構造式の記述が出ます。2月3日の大問Ⅳは会話文でした。
+\end{itemize}\par}
+
+\komidashi{2026年度2月3日の出題}
+{\footnotesize\linespread{1.2}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{6mm}|G{34mm}|Y|}
+\hline 大問 & 分野 & 主な内容 \\ \hline
+Ⅰ & 物質の状態・変化・平衡 & ナトリウムと塩素，結晶格子，イオン結晶の融点，電気分解 \\ \hline
+Ⅱ & 無機化学 & リン（同素体，オキソ酸，燃料電池，過リン酸石灰） \\ \hline
+Ⅲ & 有機化学 & ベンゼンとフェノール，キシレンの酸化，指示薬と蛍光物質 \\ \hline
+Ⅳ & 高分子化学 & デンプンと糖類，酵素，浸透圧（会話文） \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.2}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{6mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+Ⅰ & 酢酸の電離平衡と中和滴定 & 2月3日の大問Ⅰは結晶と電気分解が中心でした。計算力を測りやすい酸・塩基の平衡を選びました。 \\ \hline
+Ⅱ & 硫黄と硫酸 & 講評は，オキソ酸のように複数の元素にまたがる学習をすすめています。2026年度のリンに続く非金属元素として選びました。 \\ \hline
+Ⅲ & エステルの構造決定 & 2月3日の大問Ⅲは芳香族が中心でした。講評がすすめる，構造・性質・反応を関連づけた理解を脂肪族で問います。 \\ \hline
+Ⅳ & アミノ酸・タンパク質と合成繊維 & 2月3日は糖類が中心でした。残る高分子の分野を，会話文の形式で問います。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，大学が公開している2026年度の化学の問題（2月3日実施）とその講評，2026年度の化学の解答例（2月2日・3日・7日，3月7日），2027年度の一般選抜入学試験要項をもとにした，まなとび化学の見立てです。2025年度以前の問題は確認していません。学部ごとの科目の指定と配点は，要項で確認してください。\par}
+
+\nijicolophon
+\end{document}

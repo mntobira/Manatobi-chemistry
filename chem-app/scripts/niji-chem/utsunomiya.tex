@@ -1,0 +1,356 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{宇都宮大学}
+\renewcommand{\chuijikan}{解答時間の目安は\nijijikan 分です（工学部基盤工学科化学系の理科の時間。農学部は第1問・第2問を90分）。満点は\nijimanten 点です（化学系の前期日程・理科の配点。大問ごとの内訳は編集部の想定です）。}
+% 本番は「第1問」の下に 問1・問2、その下に (1)(2)…。読点は「、」
+\makeatletter
+\renewcommand{\daimon}[2]{%
+  \ifnum\value{niji@dm}>0 \clearpage\fi\stepcounter{niji@dm}%
+  \par\noindent{\sffamily\bfseries\large 第#1問}\hspace{1em}#2\par\vspace{2mm}}
+\makeatother
+\renewcommand{\mondaistart}{\label{niji:mondai}%
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{3.2em}学}\par\vspace{1mm}{\small（答えは解答用紙の所定欄に記入せよ。）}\end{center}}
+\newcommand{\saiten}[2]{\par\vspace{2mm}\noindent\hfill\ranu[9mm]{\shortstack{採点欄\\#1}}{46mm}{／#2}\par}
+% 計算過程つきの解答欄（結果は破線枠内）：\keisan[高さ]{ラベル}{幅}{単位}
+\newcommand{\keisan}[4][30mm]{{\fboxsep0pt\fbox{\hbox to \dimexpr#3-\fboxrule\relax{%
+  \vbox to #1{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #2\hss}\vss}\vrule\kern1mm
+  \vbox to #1{\kern1.2mm\hbox{\sffamily\fontsize{6.5}{8}\selectfont 計算過程}\vss}\hfil
+  \vbox to #1{\vss\hbox{\begin{tikzpicture}[line width=0.4pt]
+     \draw[dashed] (0,0) rectangle (36mm,8mm);
+     \node[anchor=south east,inner sep=1mm,font=\sffamily\fontsize{7.5}{9}\selectfont] at (36mm,0) {#4};
+   \end{tikzpicture}\kern1mm}\kern1mm}}}}\kern-\fboxrule}
+% 解離度のグラフ（解答欄と解答で同じ目盛）
+\newcommand{\graphnakami}{}
+\newcommand{\kairigraph}[2]{%
+  \begin{tikzpicture}
+    \begin{axis}[width=#1,height=#2,scale only axis,xmin=0,xmax=6,ymin=0,ymax=1,
+      xtick={0,1,...,6},ytick={0,0.2,0.4,0.6,0.8,1.0},minor x tick num=1,minor y tick num=1,
+      grid=both,major grid style={black!35},minor grid style={black!18},
+      tick label style={font=\scriptsize\sffamily},label style={font=\scriptsize\sffamily},
+      xlabel={全圧（$\times10^{5}$ Pa）},ylabel={解離度 $\alpha$},xlabel shift=-2pt,ylabel shift=-2pt]
+      \graphnakami
+    \end{axis}
+  \end{tikzpicture}}
+\begin{document}
+\nijicover{2027}{1}{120}{550}
+
+%================ 問題
+\mondaistart
+\noindent 第1問から第3問について、必要があれば、次の数値を使うこと。\par
+\noindent\hspace{1em}原子量　H = 1.0、C = 12.0、O = 16.0、Na = 23.0、S = 32.0、Cu = 64.0\par
+\noindent\hspace{1em}アボガドロ定数　$N_{\mathrm{A}}=6.0\times10^{23}$ /mol
+\vspace{4mm}
+
+%---- 第1問
+\daimon{1}{以下の問1および問2に答えよ。}
+\begin{chu}{問1}
+次の文章を読み、以下の問い(1)～(5)に答えよ。
+
+金属の単体では、原子が\kuran{ア}結合によって規則正しく並んだ結晶をつくる。この結合では、価電子が特定の原子にとどまらず、結晶全体を自由に移動する。このような電子を\kuran{イ}という。金属をたたくと薄く広がる性質を\kuran{ウ}性、引っ張ると細長く延びる性質を\kuran{エ}性という。
+
+金属の結晶構造の多くは、図1の体心立方格子、面心立方格子と、\kuran{オ}構造のいずれかである。結晶中で、1個の原子に最も近いところにある原子の数を\kuran{カ}という。銅の結晶は面心立方格子で、単位格子の一辺の長さは $3.6\times10^{-8}$ cm である。
+\begin{center}
+\begin{tikzpicture}[x={(23mm,0mm)},y={(0mm,23mm)},z={(-8mm,-7mm)},line width=0.5pt,
+  atom/.style={fill=black!35,draw=black}]
+  \foreach \ox in {0,2.2} {
+    \begin{scope}[shift={(\ox,0,0)}]
+      \draw[dashed] (0,0,0)--(1,0,0) (0,0,0)--(0,1,0) (0,0,0)--(0,0,1);
+      \draw (1,0,0)--(1,1,0)--(0,1,0) (1,0,0)--(1,0,1)--(0,0,1) (0,1,0)--(0,1,1)--(0,0,1)
+            (1,1,0)--(1,1,1)--(0,1,1) (1,0,1)--(1,1,1);
+      \foreach \p in {(0,0,0),(1,0,0),(0,1,0),(1,1,0),(0,0,1),(1,0,1),(0,1,1),(1,1,1)} \filldraw[atom] \p circle[radius=1.5mm];
+    \end{scope}}
+  \filldraw[atom] (0.5,0.5,0.5) circle[radius=1.5mm];
+  \begin{scope}[shift={(2.2,0,0)}]
+    \foreach \p in {(0.5,0.5,0),(0.5,0,0.5),(0,0.5,0.5),(1,0.5,0.5),(0.5,1,0.5),(0.5,0.5,1)} \filldraw[atom] \p circle[radius=1.5mm];
+  \end{scope}
+  \node[font=\small\sffamily] at (0.32,-0.55,0) {体心立方格子};
+  \node[font=\small\sffamily] at (2.52,-0.55,0) {面心立方格子};
+\end{tikzpicture}
+\end{center}
+\zu{図1　金属の単位格子（丸は原子の中心の位置を示す）}
+\begin{sho}
+  \item 文章中の\kuran{ア}～\kuran{カ}に当てはまる語句を記せ。
+  \item 体心立方格子と面心立方格子について、単位格子に含まれる原子の数と\kuran{カ}の数をそれぞれ記せ。
+  \item 銅原子の半径は何 cm か。有効数字2桁で求めよ。ただし、$\sqrt{2}=1.41$ とする。なお、計算過程も記せ。
+  \item 銅の結晶の密度は何 g/cm$^{3}$ か。有効数字2桁で求めよ。ただし、$3.6^{3}=46.7$ とする。なお、計算過程も記せ。
+  \item 鉄は常温では体心立方格子であるが、加熱すると、ある温度で面心立方格子に変化する。原子の半径が変わらないものとすると、このとき密度は何倍になるか。有効数字3桁で求めよ。ただし、$\sqrt{2}=1.414$、$\sqrt{3}=1.732$ とする。なお、計算過程も記せ。
+\end{sho}
+\end{chu}
+
+\begin{chu}{問2}
+オキシドールに含まれる過酸化水素の濃度を求めるため、次の実験1～3を行った。以下の問い(1)～(7)に答えよ。
+\begin{jikken}
+  \item シュウ酸二水和物 \ce{(COOH)2*2H2O} をはかり取って水に溶かし、0.0500 mol/L のシュウ酸水溶液 100 mL を正確につくった。
+  \item このシュウ酸水溶液 10.0 mL をコニカルビーカーにとり、希硫酸を加えて温め、ビュレットから過マンガン酸カリウム水溶液を滴下すると、12.5 mL 加えたところで終点になった。
+  \item オキシドールを正確に10倍に薄めた水溶液 10.0 mL をコニカルビーカーにとり、希硫酸を加えて、実験2と同じ過マンガン酸カリウム水溶液で滴定すると、22.0 mL 加えたところで終点になった。
+\end{jikken}
+\begin{sho}
+  \item 実験1で必要なシュウ酸二水和物は何 g か。有効数字3桁で求めよ。
+  \item 実験1で、水溶液の体積を正確に 100 mL にするために使う器具の名称を記せ。
+  \item 実験2で起こる反応を、イオンを含む反応式で記せ。
+  \item 実験2、実験3の終点は、どのように判断するか。色の変化がわかるように記せ。
+  \item この滴定で、水溶液を酸性にするのに塩酸を使ってはいけない理由を記せ。
+  \item 過マンガン酸カリウム水溶液のモル濃度は何 mol/L か。有効数字3桁で求めよ。なお、計算過程も記せ。
+  \item 薄める前のオキシドール中の過酸化水素のモル濃度（有効数字3桁）と、質量パーセント濃度（有効数字2桁）を求めよ。ただし、オキシドールの密度は 1.0 g/cm$^{3}$ とする。なお、計算過程も記せ。
+\end{sho}
+\end{chu}
+
+%---- 第2問
+\daimon{2}{以下の問1および問2に答えよ。}
+\begin{chu}{問1}
+分子式 \ce{C8H10O} で表される芳香族化合物 A、B、C、D がある。次の実験1～6を読み、以下の問い(1)～(6)に答えよ。
+\begin{jikken}
+  \item A～D に金属ナトリウムを加えると、A、B、C では水素が発生したが、D は反応しなかった。
+  \item A～D に塩化鉄(Ⅲ)水溶液を加えても、いずれも呈色しなかった。
+  \item A～C にヨウ素と水酸化ナトリウム水溶液を加えて温めると、A だけが黄色沈殿を生じた。
+  \item A、B を濃硫酸と加熱して分子内で脱水すると、どちらからも同じ化合物 E が得られた。E は臭素水を脱色し、付加重合すると高分子 F になった。
+  \item C を過マンガン酸カリウムで酸化したのち酸性にすると、ジカルボン酸 G が得られた。G を加熱すると、分子内で脱水して化合物 H になった。
+  \item D を実験5と同じ方法で酸化すると、安息香酸が得られた。
+\end{jikken}
+\begin{sho}
+  \item 化合物 A～D の構造式を記せ。
+  \item A～D のうち、不斉炭素原子をもつものを記号で答えよ。
+  \item 実験3の反応の名称と、黄色沈殿の化学式を記せ。
+  \item 化合物 E と高分子 F の名称を記せ。
+  \item 化合物 G と H の構造式を記せ。
+  \item 分子式 \ce{C8H10O} の芳香族化合物のうち、塩化鉄(Ⅲ)水溶液で呈色するものは、全部で何種類あるか。
+\end{sho}
+\end{chu}
+
+\begin{chu}{問2}
+次の文章を読み、以下の問い(1)～(5)に答えよ。
+
+日本で開発された合成繊維のビニロンは、次のようにつくられる。酢酸ビニルを\kuran{ア}重合させてポリ酢酸ビニルとし、これを水酸化ナトリウム水溶液で\kuran{イ}すると、ポリビニルアルコールが得られる。ポリビニルアルコールは水に溶けやすいが、ホルムアルデヒド水溶液で処理してヒドロキシ基の一部を\kuran{ウ}化すると、水に溶けないビニロンになる。ビニロンは、ヒドロキシ基が残っているので、適度な\kuran{エ}性をもつ。なお、\kasen{ポリビニルアルコールは、ビニルアルコールを重合させてつくることはできない。}
+\begin{sho}
+  \item 文章中の\kuran{ア}～\kuran{エ}に当てはまる語句を記せ。
+  \item 下線部の理由を記せ。
+  \item アセチレンに酢酸を付加させて酢酸ビニルをつくるときの化学反応式を記せ。
+  \item ポリ酢酸ビニル 43 g を完全に\kuran{イ}するのに必要な水酸化ナトリウムは何 g か。有効数字2桁で求めよ。なお、計算過程も記せ。
+  \item ポリビニルアルコール 88 g のヒドロキシ基の30\%をホルムアルデヒドと反応させた。必要なホルムアルデヒドは何 g か。また、得られるビニロンは何 g か。それぞれ有効数字2桁で求めよ。なお、計算過程も記せ。
+\end{sho}
+\end{chu}
+
+%---- 第3問
+\daimon{3}{以下の問1、問2および問3に答えよ。}
+\begin{chu}{問1}
+鉛蓄電池は、図2のように、負極に鉛 Pb、正極に酸化鉛(Ⅳ) \ce{PbO2}、電解液に希硫酸を用いた二次電池である。以下の問い(1)～(4)に答えよ。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,line width=0.5pt,font=\small\sffamily]
+  \draw (0,30) -- (0,0) -- (56,0) -- (56,30);
+  \draw (0,22) -- (56,22);
+  \filldraw[fill=black!45] (12,4) rectangle (17,33);
+  \filldraw[fill=black!18] (39,4) rectangle (44,33);
+  \draw (14.5,33) -- (14.5,40) -- (22,40) (34,40) -- (41.5,40) -- (41.5,33);
+  \draw (22,37) rectangle (34,43); \node at (28,40) {抵抗};
+  \node[anchor=east] at (11,27) {Pb};
+  \node[anchor=west] at (45,27) {\ce{PbO2}};
+  \node at (28,11) {希硫酸};
+\end{tikzpicture}
+\end{center}
+\zu{図2　鉛蓄電池の放電}
+\begin{sho}
+  \item 放電するとき、負極と正極で起こる反応を、それぞれ電子 \ce{e-} を含むイオン反応式で記せ。
+  \item 放電によって電子 2.0 mol が流れたとき、負極と正極の質量は、それぞれ何 g 増加するか。
+  \item 放電前の電解液は、質量パーセント濃度 35.0\%の希硫酸 1000 g であった。電子 0.50 mol が流れたあとの希硫酸の質量パーセント濃度は何\%か。有効数字3桁で求めよ。なお、計算過程も記せ。
+  \item 充電するには、外部の直流電源の正極を、鉛蓄電池の正極と負極のどちらに接続すればよいか。
+\end{sho}
+\end{chu}
+
+\begin{chu}{問2}
+無色の四酸化二窒素 \ce{N2O4} は、次の式のように解離して赤褐色の二酸化窒素 \ce{NO2} になり、平衡状態になる。
+\[\ce{N2O4\text{(気)} <=> 2NO2\text{(気)}}\qquad \Delta H=57\ \text{kJ}\]
+ピストンのついた容器に $n$ [mol] の \ce{N2O4} を入れて温度を一定に保つと、解離度が $\alpha$ の平衡状態になり、全圧は $P$ [Pa] であった。解離度は、はじめの \ce{N2O4} のうち解離したものの割合である。以下の問い(1)～(7)に答えよ。
+\begin{sho}
+  \item 平衡状態での \ce{N2O4}、\ce{NO2}、気体全体の物質量を、それぞれ $n$ と $\alpha$ を用いて表せ。
+  \item 圧平衡定数 $K_{\mathrm{p}}$ [Pa] を、$\alpha$ と $P$ を用いて表せ。なお、導く過程も記せ。
+  \item ある温度では、$P=6.0\times10^{5}$ Pa のとき $\alpha=0.20$ であった。この温度での $K_{\mathrm{p}}$ は何 Pa か。有効数字2桁で求めよ。
+  \item (3)と同じ温度で、$P=2.0\times10^{5}$ Pa にしたときの $\alpha$ を有効数字2桁で求めよ。なお、計算過程も記せ。
+  \item (3)と同じ温度で、全圧を 0 から $6.0\times10^{5}$ Pa まで変えたときの $\alpha$ の変化を、解答欄の図に実線で記せ。ただし、(3)と(4)の状態を表す点を●で示すこと。
+  \item 容器の圧力を一定に保って温度を上げると、気体の色はどうなるか。理由とともに記せ。
+  \item 温度を一定にしてピストンを急に押し込むと、気体の色は一瞬濃くなったあと、少しうすくなる。その理由を記せ。
+\end{sho}
+\end{chu}
+
+\begin{chu}{問3}
+次の表の結合エネルギーを用いて、以下の問い(1)～(3)に答えよ。
+\begin{center}\small
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline 結合 & H$-$H & Cl$-$Cl & H$-$Cl & N$\equiv$N & N$-$H \\ \hline
+結合エネルギー〔kJ/mol〕 & 436 & 243 & 432 & 946 & $x$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{sho}
+  \item \ce{H2\text{(気)} + Cl2\text{(気)} -> 2HCl\text{(気)}} の反応エンタルピーは何 kJ か。
+  \item \ce{N2\text{(気)} + 3H2\text{(気)} -> 2NH3\text{(気)}} の反応エンタルピーは $-92$ kJ である。表の $x$ の値を整数で求めよ。なお、計算過程も記せ。
+  \item (1)、(2)の計算のもとになるヘスの法則を、簡潔に説明せよ。
+\end{sho}
+\end{chu}
+
+%================ 解答用紙
+\yoshistart{550}
+\setlength{\rantakasa}{9mm}
+\ranmidashi{第1問　問1}
+\ranrow{\ran{(1)ア}{.333\linewidth}\ran{イ}{.333\linewidth}\ran{ウ}{.334\linewidth}}
+\ranrow{\ran{エ}{.333\linewidth}\ran{オ}{.333\linewidth}\ran{カ}{.334\linewidth}}
+\ranrow{\ranu{\shortstack{(2)\\体心}}{.5\linewidth}{原子 \hspace{4em} 個}\ranu{\shortstack{カ\\の数}}{.5\linewidth}{}}
+\ranrow{\ranu{\shortstack{(2)\\面心}}{.5\linewidth}{原子 \hspace{4em} 個}\ranu{\shortstack{カ\\の数}}{.5\linewidth}{}}
+\ranrow{\keisan[14mm]{(3)}{\linewidth}{cm}}
+\ranrow{\keisan[14mm]{(4)}{\linewidth}{g/cm$^{3}$}}
+\ranrow{\keisan[14mm]{(5)}{\linewidth}{倍}}
+\ranmidashi{問2}
+\ranrow{\ranu{(1)}{.45\linewidth}{g}\ran{(2)}{.55\linewidth}}
+\ranrow{\ran[10mm]{(3)}{\linewidth}}
+\ranrow{\ran[12mm]{(4)}{\linewidth}}
+\ranrow{\ran[12mm]{(5)}{\linewidth}}
+\ranrow{\keisan[12mm]{(6)}{\linewidth}{mol/L}}
+\ranrow{\keisan[12mm]{\shortstack{(7)\\モル}}{\linewidth}{mol/L}}
+\ranrow{\keisan[12mm]{\shortstack{(7)\\質量}}{\linewidth}{\%}}
+\saiten{第1問}{180}
+
+\clearpage
+\ranmidashi{第2問　問1}
+\ranrow{\ran[24mm]{(1)A}{.5\linewidth}\ran[24mm]{B}{.5\linewidth}}
+\ranrow{\ran[24mm]{C}{.5\linewidth}\ran[24mm]{D}{.5\linewidth}}
+\ranrow{\ran{(2)}{.28\linewidth}\ran{(3)名称}{.44\linewidth}\ran{化学式}{.28\linewidth}}
+\ranrow{\ran{(4)E}{.5\linewidth}\ran{F}{.5\linewidth}}
+\ranrow{\ran[24mm]{(5)G}{.5\linewidth}\ran[24mm]{H}{.5\linewidth}}
+\ranrow{\ranu{(6)}{.5\linewidth}{種類}}
+\ranmidashi{問2}
+\ranrow{\ran{(1)ア}{.25\linewidth}\ran{イ}{.25\linewidth}\ran{ウ}{.25\linewidth}\ran{エ}{.25\linewidth}}
+\ranrow{\ran[13mm]{(2)}{\linewidth}}
+\ranrow{\ran[10mm]{(3)}{\linewidth}}
+\ranrow{\keisan[15mm]{(4)}{\linewidth}{g}}
+\ranrow{\keisan[13mm]{\shortstack{(5)\\HCHO}}{\linewidth}{g}}
+\ranrow{\keisan[16mm]{\shortstack{ビニ\\ロン}}{\linewidth}{g}}
+\saiten{第2問}{180}
+
+\clearpage
+\ranmidashi{第3問　問1}
+\ranrow{\ran{\shortstack{(1)\\負極}}{\linewidth}}
+\ranrow{\ran{正極}{\linewidth}}
+\ranrow{\ranu{\shortstack{(2)\\負極}}{.33\linewidth}{g}\ranu{正極}{.33\linewidth}{g}\ran{(4)}{.34\linewidth}}
+\ranrow{\keisan[13mm]{(3)}{\linewidth}{\%}}
+\ranmidashi{問2}
+\ranrow{\ran{(1)\,\ce{N2O4}}{.33\linewidth}\ran{\ce{NO2}}{.33\linewidth}\ran{全体}{.34\linewidth}}
+\ranrow{\keisan[13mm]{(2)}{\linewidth}{}}
+\ranrow{\ranu{(3)}{.4\linewidth}{Pa}\keisan[9mm]{(4)}{.6\linewidth}{}}
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to 50mm{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont (5)\hss}\vss}\vrule\hfil
+  \vbox to 50mm{\vss\hbox{\kairigraph{96mm}{37mm}}\vss}\hfil}}}}
+\ranrow{\ran[11mm]{(6)}{\linewidth}}
+\ranrow{\ran[13mm]{(7)}{\linewidth}}
+\ranmidashi{問3}
+\ranrow{\ranu[12mm]{(1)}{.35\linewidth}{kJ}\keisan[12mm]{(2)}{.65\linewidth}{}}
+\ranrow{\ran[11mm]{(3)}{\linewidth}}
+\saiten{第3問}{190}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{金属の結晶と酸化還元滴定}
+\begin{kotae}{解答（\mbox{180点）}}
+問1　(1)　ア：金属　イ：自由電子　ウ：展　エ：延　オ：六方最密　カ：配位数（各\mbox{5点）}\par
+\hspace{2.6em}(2)　体心立方格子：2個、8　　面心立方格子：4個、12（各\mbox{5点）}\par
+\hspace{2.6em}(3)　$1.3\times10^{-8}$ cm（\mbox{15点）}　(4)　9.1 g/cm$^{3}$（\mbox{20点）}　(5)　1.09倍（\mbox{20点）}\par
+問2　(1)　0.630 g（\mbox{10点）}　(2)　メスフラスコ（\mbox{10点）}\par
+\hspace{2.6em}(3)　\ce{2MnO4- + 5(COOH)2 + 6H+ -> 2Mn^2+ + 10CO2 + 8H2O}（\mbox{15点）}\par
+\hangindent=4.4em\hangafter=1\hspace{2.6em}(4)　（例）滴下した過マンガン酸カリウム水溶液の赤紫色が消えなくなり、溶液がうすい赤色になったところを終点とする。（\mbox{10点）}\par
+\hangindent=4.4em\hangafter=1\hspace{2.6em}(5)　（例）塩化物イオンが過マンガン酸カリウムに酸化されて、過マンガン酸カリウムが余分に使われるから。（\mbox{10点）}\par
+\hspace{2.6em}(6)　0.0160 mol/L（\mbox{10点）}　(7)　0.880 mol/L、3.0\%（各\mbox{5点）}
+\end{kotae}
+\kq{1\,(3)}面心立方格子では面の対角線の方向に原子が接するので、$4r=\sqrt{2}\,a$。
+\[r=\frac{\sqrt{2}}{4}a=\frac{1.41\times3.6\times10^{-8}}{4}\fallingdotseq1.3\times10^{-8}\ \text{cm}\]
+\kq{1\,(4)}単位格子には原子が4個ある。
+\[d=\frac{4\times\dfrac{64}{6.0\times10^{23}}}{(3.6\times10^{-8})^{3}}\fallingdotseq9.1\ \text{g/cm}^{3}\]
+\kq{1\,(5)}同じ原子なので、密度の比は単位格子の体積あたりの原子の数の比である。体心では $a=\dfrac{4r}{\sqrt{3}}$、面心では $a=\dfrac{4r}{\sqrt{2}}$ だから、
+\[\frac{d_{\text{面心}}}{d_{\text{体心}}}=\frac{4}{2}\times\left(\frac{\sqrt{2}}{\sqrt{3}}\right)^{3}=\frac{4\sqrt{2}}{3\sqrt{3}}\fallingdotseq1.09\]
+\kq{2\,(6)}シュウ酸は2価の還元剤、\ce{MnO4-} は酸性で5価の酸化剤である。濃度を $c$ [mol/L] とすると、
+\[5\times c\times\frac{12.5}{1000}=2\times0.0500\times\frac{10.0}{1000}\qquad c=0.0160\]
+\kq{2\,(7)}薄めた水溶液の濃度を $x$ [mol/L] とする。\ce{H2O2} は2価の還元剤なので、$2\times x\times10.0=5\times0.0160\times22.0$ より $x=0.0880$。もとの濃度は 0.880 mol/L。1 L（1000 g）中に $0.880\times34.0\fallingdotseq29.9$ g あるので、3.0\%。
+\point{滴定は「何価の酸化剤・還元剤か」を書いてから式を立てます。薄めた倍率を最後に戻し忘れないこと。}
+
+\kaisetsudai{2}{芳香族化合物の構造決定と合成高分子}
+\begin{kotae}{解答（\mbox{180点）}}
+問1　(1)　下の図（各\mbox{8点）}　(2)　A（\mbox{8点）}\par
+\hspace{2.6em}(3)　ヨードホルム反応、\ce{CHI3}（各\mbox{5点）}　(4)　E：スチレン　F：ポリスチレン（各\mbox{5点）}\par
+\hspace{2.6em}(5)　下の図（各\mbox{8点）}　(6)　9種類（\mbox{14点）}\par
+問2　(1)　ア：付加　イ：けん化（加水分解）　ウ：アセタール　エ：吸湿（各\mbox{5点）}\par
+\hspace{2.6em}(2)　（例）ビニルアルコールは不安定で、すぐにアセトアルデヒドに変化するから。（\mbox{15点）}\par
+\hspace{2.6em}(3)　\ce{CH#CH + CH3COOH -> CH2=CHOCOCH3}（\mbox{15点）}\par
+\hspace{2.6em}(4)　20 g（\mbox{15点）}　(5)　ホルムアルデヒド 9.0 g（\mbox{10点）}、ビニロン 92 g（\mbox{15点）}
+\end{kotae}
+\begin{center}\small
+\setchemfig{atom sep=2.1em}
+\begin{tabular}{@{}c@{\hspace{1.4em}}c@{\hspace{1.4em}}c@{\hspace{1.4em}}c@{}}
+\chemfig{*6(=-=(-{CH(OH)CH_3})-=-)} & \chemfig{*6(=-=(-{CH_2CH_2OH})-=-)} &
+\chemfig{*6(=-=(-{CH_2OH})-(-{CH_3})=-)} & \chemfig{*6(=-=(-{CH_2OCH_3})-=-)}\\
+A & B & C & D\\[2mm]
+\multicolumn{2}{c}{\chemfig{*6(=-=(-COOH)-(-COOH)=-)}} & \multicolumn{2}{c}{\chemfig{*6(=-*5(-(=O)-O-(=O)-)=-=-)}}\\
+\multicolumn{2}{c}{G} & \multicolumn{2}{c}{H}
+\end{tabular}
+\end{center}
+\kq{1}Na と反応しない D はエーテル。酸化して安息香酸になるので、ベンゼン環の置換基は1つで、\ce{C6H5CH2OCH3} と決まる。A～C は塩化鉄(Ⅲ)で呈色しないのでアルコール。ヨードホルム反応を示す A は \ce{CH3CH(OH)-} をもつ。A と同じスチレンを与える B は \ce{C6H5CH2CH2OH}。C は酸化してできるジカルボン酸が脱水するので、置換基がオルト位に2つある。
+\kq{1\,(6)}呈色するのはフェノール類。エチルフェノールが3種類（オルト・メタ・パラ）、ジメチルフェノールが6種類で、合わせて9種類。
+\kq{2\,(4)}ポリ酢酸ビニルのくり返し単位の式量は86。43 g は 0.50 mol 分なので、\ce{NaOH} も 0.50 mol（20 g）必要。
+\kq{2\,(5)}くり返し単位（式量44）は 2.0 mol あり、その30\%の 0.60 mol のヒドロキシ基が反応する。ヒドロキシ基2個につきホルムアルデヒド1分子が反応するので、\ce{HCHO} は 0.30 mol（9.0 g）。このとき \ce{H2O}（18）がとれるので、質量は1か所につき $30-18=12$ 増える。$88+0.30\times12\fallingdotseq92$ g。
+\point{ビニロンの計算は「ヒドロキシ基2個で炭素が1個増える（式量が12増える）」と覚えると速く解けます。}
+
+\clearpage
+\kaisetsudai{3}{鉛蓄電池・解離平衡・結合エネルギー}
+\begin{kotae}{解答（\mbox{190点）}}
+問1　(1)　負極：\ce{Pb + SO4^2- -> PbSO4 + 2e-}\par
+\hspace{4.8em}正極：\ce{PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O}（各\mbox{10点）}\par
+\hspace{2.6em}(2)　負極 96 g、正極 64 g（各\mbox{10点）}　(3)　31.4\%（\mbox{20点）}　(4)　正極（\mbox{5点）}\par
+問2　(1)　\ce{N2O4}：$n(1-\alpha)$　\ce{NO2}：$2n\alpha$　全体：$n(1+\alpha)$（各\mbox{4点）}\par
+\hspace{2.6em}(2)　$K_{\mathrm{p}}=\dfrac{4\alpha^{2}P}{1-\alpha^{2}}$（\mbox{13点）}　(3)　$1.0\times10^{5}$ Pa（\mbox{10点）}　(4)　0.33（\mbox{15点）}\par
+\hspace{2.6em}(5)　下の図（\mbox{15点）}\par
+\hangindent=4.4em\hangafter=1\hspace{2.6em}(6)　（例）濃くなる。吸熱反応の向きに平衡が移動して、赤褐色の \ce{NO2} が増えるから。（\mbox{10点）}\par
+\hangindent=4.4em\hangafter=1\hspace{2.6em}(7)　（例）押し込んだ直後は \ce{NO2} の濃度が大きくなるので濃くなる。その後、分子の数が減る向きに平衡が移動して \ce{NO2} が減るから。（\mbox{10点）}\par
+問3　(1)　$-185$ kJ（\mbox{10点）}　(2)　391（\mbox{15点）}\par
+\hangindent=4.4em\hangafter=1\hspace{2.6em}(3)　（例）反応エンタルピーの総和は、反応の経路に関係なく、反応の初めの状態と終わりの状態で決まる。（\mbox{15点）}
+\end{kotae}
+\begin{center}
+\renewcommand{\graphnakami}{\addplot[black,line width=0.9pt,domain=0:6,samples=121]{1/sqrt(4*x+1)};
+  \addplot[only marks,mark=*,mark size=2pt,black] coordinates {(2,0.3333) (6,0.2)};}
+\kairigraph{96mm}{30mm}
+\end{center}
+\kq{1\,(3)}全体の反応は \ce{Pb + PbO2 + 2H2SO4 -> 2PbSO4 + 2H2O}（電子 2 mol）。0.50 mol の電子で、\ce{H2SO4} が 49 g 減り、水が 9.0 g 増える。
+\[\frac{350-49}{1000-49+9}\times100=\frac{301}{960}\times100\fallingdotseq31.4\]
+\kq{2\,(2)}分圧は $p_{\ce{N2O4}}=\dfrac{1-\alpha}{1+\alpha}P$、$p_{\ce{NO2}}=\dfrac{2\alpha}{1+\alpha}P$。これを $K_{\mathrm{p}}=\dfrac{p_{\ce{NO2}}^{\ 2}}{p_{\ce{N2O4}}}$ に代入する。
+\kq{2\,(4)}$K_{\mathrm{p}}=1.0\times10^{5}$ Pa、$P=2.0\times10^{5}$ Pa を代入すると、$8\alpha^{2}=1-\alpha^{2}$ より $\alpha=\dfrac{1}{3}\fallingdotseq0.33$。
+\kq{2\,(5)}$P$ が 0 に近いほど $\alpha$ は 1 に近づき、$P$ が大きくなるほど $\alpha$ は小さくなる。下に凸の曲線になる。
+\kq{3\,(2)}反応エンタルピー $=$（反応物の結合エネルギーの和）$-$（生成物の結合エネルギーの和）より、$-92=(946+3\times436)-6x$。$x=391$。
+\point{解離平衡は「はじめ・変化・平衡」の表を書けば、解離度がどこに入っても同じ手順で解けます。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 化学は第1問～第3問の3題で、各大問が問1・問2（・問3）に分かれます。
+  \item 工学部基盤工学科化学系は3題を120分で解きます。農学部は第1問・第2問の2題を90分で解きます（2027年度の学生募集要項の時間割と、2026年度の問題冊子の注意）。
+  \item 化学系の理科の配点は550点で、個別学力検査800点の中心です。
+  \item 語句の空欄補充、計算（過程も書く）、構造式、理由の説明に加え、解答欄の図にグラフをかく問題も出ています。
+\end{itemize}\par}
+
+\komidashi{直近3年の出題}
+{\small\linespread{1.2}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+第1問 & 金属イオンの推定、硫酸銅の溶解度、硫化銅の溶解度積 & 同位体と年代測定、アルミニウムの溶融塩電解 & 周期表と電子配置、食酢の中和滴定 \\ \hline
+第2問 & 糖・アミノ酸・脂質 & 有機化合物の分類と反応、ナイロン66 & 油脂とセッケン、エステルの構造決定 \\ \hline
+第3問 & 気体の溶解、凝固点降下 & 溶解度と浸透圧、アンモニアの合成 & 実在気体、蒸気圧、反応速度 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.2}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|G{33mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+第1問 & 単位格子、\ce{KMnO4} の滴定 & 直近3年で大きく扱われていない理論の基本です。滴定は形を変えて毎年の備えが必要です。 \\ \hline
+第2問 & \ce{C8H10O} の構造決定、ビニロン & 有機は構造決定と高分子の組合せが続いています。 \\ \hline
+第3問 & 鉛蓄電池、解離平衡、結合エネルギー & 電池と気体の解離平衡は直近3年で出ていません。グラフをかく問題も入れました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent 参考にした公開情報：宇都宮大学が公開している2024～2026年度前期日程の化学の問題と、令和9（2027）年度の一般選抜学生募集要項。分析の整理と予想はまなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

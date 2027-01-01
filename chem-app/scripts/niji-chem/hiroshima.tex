@@ -1,0 +1,359 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{広島大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{理科は2科目で150分・素点200点，1科目では75分・100点です（令和9年度一般選抜の学生募集要項）。この冊子は化学1科目分の\nijijikan 分・\nijimanten 点です。大問ごとの配点は想定です。}
+% 本番は大問〔Ⅰ〕～〔Ⅳ〕，それぞれ問1・問2。語句・反応式・構造式・計算が中心
+\newlist{ko}{enumerate}{1}
+\setlist[ko]{label=(\roman*),labelwidth=1.8em,labelsep=0.4em,leftmargin=4.9em,align=left,itemsep=3pt,topsep=3pt,parsep=0pt}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\mon}[1]{\par\vspace{2.5mm}\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\sffamily 問#1}}
+\newcommand{\nagare}{\par\noindent\hspace*{2.7em}\hangindent=2.7em\hangafter=0}
+\newcommand{\shiki}[1]{\par\vspace{1mm}\noindent\hspace*{4em}#1\par\vspace{1mm}}
+\newcommand{\keisan}[4][24mm]{{\fboxsep0pt\fbox{\hbox to \dimexpr#3-\fboxrule\relax{%
+  \vbox to #1{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #2\hss}\vss}\vrule\kern1mm
+  \vbox to #1{\kern1.2mm\hbox{\sffamily\fontsize{6.5}{8}\selectfont 計算}\vss}\hfil
+  \vbox to #1{\vss\hbox{\begin{tikzpicture}[line width=0.4pt]
+     \draw[dashed] (0,0) rectangle (30mm,8mm);
+     \node[anchor=south east,inner sep=1mm,font=\sffamily\fontsize{7.5}{9}\selectfont] at (30mm,0) {#4};
+   \end{tikzpicture}\kern1mm}\kern1mm}}}}\kern-\fboxrule}
+\newcommand{\saiten}[2]{\par\vspace{1.5mm}\noindent\hfill\ranu[9mm]{\shortstack{採点欄\\#1}}{46mm}{／#2}\par}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+% 大問の見出し〔Ⅰ〕
+\makeatletter
+\renewcommand{\daimon}[2]{%
+  \ifnum\value{niji@dm}>0 \clearpage\fi\stepcounter{niji@dm}%
+  \par\noindent\hangindent=2.7em\hangafter=1
+  \makebox[2.7em][l]{\sffamily\bfseries\large〔#1〕}#2\par\vspace{1mm}}
+\makeatother
+\renewcommand{\mondaistart}{%
+  \label{niji:mondai}%
+  \vspace*{16mm}
+  \begin{center}{\sffamily\bfseries\LARGE 化学基礎・化学}\hspace{0.6em}（4問）\end{center}
+  \vspace{12mm}
+  \begin{center}\sffamily\bfseries 注\hspace{0.8em}意\hspace{0.8em}事\hspace{0.8em}項\end{center}\vspace{4mm}
+  \begin{enumerate}[label=\arabic*,leftmargin=2em,itemsep=4pt]
+    \item 計算に必要な場合には，次の原子量を用いよ。\par
+      H：1.00\quad C：12.0\quad N：14.0\quad O：16.0\quad S：32.0
+    \item 計算問題を解答する場合には有効数字に注意し，必要ならば四捨五入すること。
+    \item 気体はすべて理想気体とし，標準状態（0℃，$1.013\times10^{5}$ Pa）の気体のモル体積は22.4 L/molとする。
+    \item 構造式は，次の記入例にならって記せ。
+  \end{enumerate}
+  \vspace{4mm}
+  \noindent\hspace{5em}\chemfig{*6(=-(-[0]C(=[2]O)-[0]O-[0]CH_2-[0]CH=[0]CH_2)=-=-)}
+  \clearpage}
+\begin{document}
+\setchemfig{atom sep=1.9em,bond offset=1pt}
+\nijicover{2027}{1}{75}{100}
+
+%================ 問題
+\mondaistart
+%---- Ⅰ
+\daimon{Ⅰ}{次の問1と問2の答えを解答欄に記入せよ。（25点）}
+\mon{1}次の文章を読み，以下の(i)～(v)の問いに答えよ。
+\nagare 硫黄は周期表の16族に属し，原子は価電子を\kuran{ア}個もつ。単体の硫黄には斜方硫黄，単斜硫黄，ゴム状硫黄などがあり，これらは互いに\kuran{イ}である。硫黄を空気中で燃焼させると，無色で刺激臭のある\ks{(a)}{二酸化硫黄}が生じる。工業的には，二酸化硫黄を\kuran{ウ}を主成分とする触媒を用いて酸素と反応させ，三酸化硫黄にする。これを濃硫酸に吸収させて\kuran{エ}とし，希硫酸でうすめて濃硫酸をつくる。この硫酸の工業的製法を\kuran{オ}法という。\ks{(b)}{濃硫酸は，スクロースなどの有機化合物から，水素と酸素を水の形でうばう}。また，\ks{(c)}{銅と濃硫酸を熱すると，気体が生じる}。\par
+\begin{ko}
+  \item \kuran{ア}～\kuran{オ}にあてはまる最も適切な数字，語句または物質名を記せ。
+  \item 下線部(a)について，二酸化硫黄が酸化剤としてはたらいている反応を，次の（あ）～（え）から一つ選び，記号で記せ。
+  \par（あ）\ce{SO2 + 2H2S -> 3S + 2H2O}
+  \par（い）\ce{SO2 + H2O2 -> H2SO4}
+  \par（う）\ce{SO2 + I2 + 2H2O -> H2SO4 + 2HI}
+  \par（え）\ce{SO2 + H2O <=> H2SO3}
+  \item 下線部(b)で示される濃硫酸の性質を何というか，記せ。
+  \item 下線部(c)の反応を，化学反応式で記せ。
+  \item 硫黄16 kgがすべて硫酸に変化するとき，質量パーセント濃度98\%の濃硫酸は何kg得られるか。有効数字2桁で記せ。
+\end{ko}
+\clearpage
+\mon{2}次の文章を読み，以下の(i)～(iii)の問いに答えよ。必要に応じて，ファラデー定数$F=9.65\times10^{4}$ C/molを用いよ。
+\nagare 鉛蓄電池は，負極に\kuran{カ}，正極に\kuran{キ}，電解液に希硫酸を用いた電池である。放電すると，両方の電極の表面に，水に溶けにくい白色の\kuran{ク}が生じる。外部の直流電源を使い，放電のときと逆向きに電流を流すと，起電力を回復させることができる。この操作を\kuran{ケ}といい，この操作ができる電池を\kuran{コ}電池という。\par
+\begin{ko}
+  \item \kuran{カ}～\kuran{コ}にあてはまる最も適切な語句または物質名を記せ。
+  \item 放電のときに正極で起こる変化を，電子\ce{e-}を含むイオン反応式で記せ。
+  \item 質量パーセント濃度35.0\%の希硫酸1000 gを電解液とする鉛蓄電池を，5.00 Aの一定の電流で9650秒間放電した。次の(1)～(3)の問いに答えよ。
+  \begin{sho}
+    \item 流れた電子の物質量〔mol〕を有効数字3桁で記せ。
+    \item 負極と正極の質量は，それぞれ何g増加したか。有効数字2桁で記せ。
+    \item 放電後の電解液の質量パーセント濃度〔\%〕を有効数字3桁で記せ。
+  \end{sho}
+\end{ko}
+
+%---- Ⅱ
+\daimon{Ⅱ}{次の問1と問2の答えを解答欄に記入せよ。（25点）}
+\mon{1}次の文章を読み，以下の(i)～(iv)の問いに答えよ。
+\nagare 化学反応にともなうエンタルピー変化を$\Delta H$とすると，発熱反応の$\Delta H$の符号は\kuran{ア}である。反応全体の$\Delta H$は，反応の経路によらず，反応の最初の状態と最後の状態で決まる。これを\kuran{イ}の法則という。必要に応じて，次の25℃での値を用いよ。\par
+\vspace{2mm}
+{\centering\small
+\begin{tabular}{|l|c|}
+\hline \ce{CO2}（気）の生成エンタルピー & $-394$ kJ/mol \\ \hline
+\ce{H2O}（液）の生成エンタルピー & $-286$ kJ/mol \\ \hline
+プロパン\ce{C3H8}（気）の生成エンタルピー & $-105$ kJ/mol \\ \hline
+メタン\ce{CH4}（気）の燃焼エンタルピー & $-891$ kJ/mol \\ \hline
+\ce{H-H}の結合エネルギー & 436 kJ/mol \\ \hline
+\ce{N#N}の結合エネルギー & 946 kJ/mol \\ \hline
+\ce{N-H}の結合エネルギー & 391 kJ/mol \\ \hline
+\end{tabular}\par}
+\begin{ko}
+  \item \kuran{ア}に「正」または「負」を，\kuran{イ}に人名を記せ。
+  \item プロパンの燃焼エンタルピー〔kJ/mol〕を整数で記せ。ただし，生じる水は液体とする。
+  \item 結合エネルギーの値を用いて，アンモニア\ce{NH3}（気）の生成エンタルピー〔kJ/mol〕を整数で記せ。
+  \item メタンとプロパンの混合気体0.250 molを完全燃焼させたところ，356 kJの熱が発生した。この混合気体中のメタンのモル分率を，有効数字2桁で記せ。ただし，生じる水は液体とする。
+\end{ko}
+\clearpage
+\mon{2}次の文章を読み，以下の(i)～(v)の問いに答えよ。必要に応じて，$\log_{10}2=0.30$，$\log_{10}3=0.48$を用いよ。
+\nagare 硫化水素\ce{H2S}は，水溶液中で次のように2段階で電離する。
+\shiki{\ce{H2S <=> H+ + HS-}}
+\shiki{\ce{HS- <=> H+ + S^2-}}
+\nagare これらをまとめた\ce{H2S <=> 2H+ + S^2-}の電離定数$K$は，次の式で表され，25℃で$K=1.2\times10^{-21}$ (mol/L)$^{2}$である。
+\shiki{$K=\dfrac{[\ce{H+}]^{2}[\ce{S^2-}]}{[\ce{H2S}]}$}
+\nagare \ce{H2S}を通じて飽和させた水溶液では，$[\ce{H2S}]$は0.10 mol/Lで一定とする。このとき，水溶液のpHが小さいほど，$[\ce{S^2-}]$は\kuran{ウ}なる。金属の硫化物が沈殿するかどうかは，陽イオンと\ce{S^2-}のモル濃度の積と，溶解度積$K_{\mathrm{sp}}$を比べて判断できる。25℃の$K_{\mathrm{sp}}$〔(mol/L)$^{2}$〕は，硫化銅(II)が$6.0\times10^{-30}$，硫化亜鉛が$2.0\times10^{-18}$である。
+\nagare \ce{Cu^2+}と\ce{Zn^2+}をそれぞれ0.010 mol/L含む水溶液を，$[\ce{H+}]=0.10$ mol/Lに保ちながら，25℃で\ce{H2S}を通じて飽和させた。\par
+\begin{ko}
+  \item \kuran{ウ}に「大きく」または「小さく」を記せ。
+  \item この水溶液中の$[\ce{S^2-}]$〔mol/L〕を有効数字2桁で記せ。
+  \item このとき沈殿する硫化物の化学式と，その沈殿の色を記せ。
+  \item 沈殿が生じたあとの水溶液に残る\ce{Cu^2+}の濃度〔mol/L〕を有効数字2桁で記せ。
+  \item \ce{H2S}を飽和させたまま，この水溶液のpHを大きくしていくと，硫化亜鉛が沈殿し始める。このときのpHを有効数字2桁で記せ。ただし，水溶液の体積変化は無視でき，\ce{Zn^2+}の濃度は0.010 mol/Lとする。
+\end{ko}
+
+%---- Ⅲ
+\daimon{Ⅲ}{次の問1と問2の答えを解答欄に記入せよ。構造式は記入例にならって記せ。（25点）}
+\mon{1}次の(1)～(6)の文章を読み，以下の(i)～(iv)の問いに答えよ。
+\begin{sho}[leftmargin=4.9em]
+  \item 化合物Aは炭素，水素，酸素からなるエステルで，分子量は102である。A 5.10 mgを完全燃焼させると，二酸化炭素11.0 mgと水4.50 mgが生じた。
+  \item Aを水酸化ナトリウム水溶液で加水分解したあと，反応液を酸性にすると，化合物Bと化合物Cが生じた。
+  \item Bは銀鏡反応を示さず，炭酸水素ナトリウム水溶液に気体を発生しながら溶けた。
+  \item Cにヨウ素と水酸化ナトリウム水溶液を加えて温めると，黄色の沈殿が生じた。
+  \item Cを硫酸酸性の二クロム酸カリウム水溶液で酸化すると，中性の化合物Dが得られた。Dは銀鏡反応を示さなかった。
+  \item Cを濃硫酸とともに加熱して分子内で脱水させると，化合物Eが生じた。Eは臭素水を脱色した。
+\end{sho}
+\begin{ko}
+  \item Aの分子式を記せ。
+  \item A～Eの構造式を記せ。
+  \item Aの構造異性体のうち，エステルであるものは，Aを含めて何種類あるか。ただし，鏡像異性体は区別しない。
+  \item B～Dのうち，ヨードホルム反応を示すものをすべて選び，B～Dの記号で記せ。
+\end{ko}
+\clearpage
+\mon{2}次の文章を読み，以下の(i)～(iii)の問いに答えよ。
+\nagare ベンゼンに濃硝酸と濃硫酸の混合物を作用させると，化合物Fが生じる。Fをスズと濃塩酸で還元したあと，水酸化ナトリウム水溶液を加えると，化合物Gが得られる。\ks{(d)}{Gの希塩酸溶液を氷で冷やしながら，亜硝酸ナトリウム水溶液を加える}と，化合物Hの水溶液が得られる。Hの水溶液をナトリウムフェノキシドの水溶液に加えると，橙赤色の化合物Iが生じる。\par
+\begin{ko}
+  \item 化合物F～Iの構造式を記せ。
+  \item 下線部(d)で氷で冷やすのはなぜか。冷やさないときに起こる変化がわかるように，40字以内で記せ。
+  \item 9.30 gのGを用いて，上の操作でIを合成した。GからIが80.0\%の割合で得られるとすると，Iは何g生じるか。有効数字2桁で記せ。
+\end{ko}
+
+%---- Ⅳ
+\daimon{Ⅳ}{次の問1と問2の答えを解答欄に記入せよ。（25点）}
+\mon{1}次の文章を読み，以下の(i)～(vi)の問いに答えよ。
+\nagare 分子内にアミノ基と\kuran{ア}基をもつ化合物をアミノ酸という。グリシン以外の$\alpha$-アミノ酸は，不斉炭素原子をもつ。アミノ酸は，結晶中では，正と負の両方の電荷をもつ\kuran{イ}イオンになっている。水溶液中で，アミノ酸の電荷が全体として0になるpHを\kuran{ウ}という。
+\nagare アラニンの陽イオンを\ce{A+}，\kuran{イ}イオンを\ce{A+-}，陰イオンを\ce{A-}と表すと，水溶液中では次の電離平衡が成り立つ。
+\shiki{\ce{A+ <=> A+- + H+}\qquad $K_{1}=5.0\times10^{-3}$ mol/L}
+\shiki{\ce{A+- <=> A- + H+}\qquad $K_{2}=2.0\times10^{-10}$ mol/L}
+\begin{ko}
+  \item \kuran{ア}～\kuran{ウ}にあてはまる最も適切な語句を記せ。
+  \item アラニンの\kuran{ウ}の値を有効数字2桁で記せ。
+  \item pH 1の水溶液中で最も多く存在するアラニンのイオンの構造式を記せ。
+  \item グリシン（分子量75），アラニン（分子量89），チロシン（分子量181）が1分子ずつ縮合してできた鎖状のトリペプチドXの分子量を整数で記せ。
+  \item グリシン，アラニン，チロシンを1分子ずつ含む鎖状のトリペプチドは，アミノ酸の結合の順序を考えると何種類あるか。ただし，鏡像異性体は区別しない。
+  \item Xの水溶液が示す反応を，次の（あ）～（う）からすべて選び，記号で記せ。
+  \par（あ）ビウレット反応で赤紫色になる。
+  \par（い）濃硝酸を加えて加熱すると黄色になる。
+  \par（う）水酸化ナトリウムを加えて加熱し，酢酸鉛(II)水溶液を加えると黒色沈殿が生じる。
+\end{ko}
+\clearpage
+\mon{2}次の文章を読み，以下の(i)～(iv)の問いに答えよ。
+\nagare 2種類以上の単量体を混ぜて重合させることを\kuran{エ}重合という。スチレンと1,3-ブタジエンを\kuran{エ}重合させて得られるスチレン-ブタジエンゴム（SBR）は，自動車のタイヤなどに使われる。
+\nagare スチレンと$p$-ジビニルベンゼンを\kuran{エ}重合させた合成樹脂にスルホ基を導入すると，陽イオン交換樹脂が得られる。\par
+\begin{ko}
+  \item \kuran{エ}にあてはまる最も適切な語句を記せ。
+  \item あるSBR 4.00 gに，触媒を用いて水素を完全に付加させたところ，標準状態で1.12 Lの水素が消費された。このSBR中のスチレン単位とブタジエン単位の物質量の比を，最も簡単な整数比で記せ。ただし，水素はベンゼン環には付加しないものとする。
+  \item 十分な量の陽イオン交換樹脂をつめた円筒に，濃度のわからない塩化カルシウム水溶液10.0 mLを通し，純水でよく洗い流して，流出液をすべて集めた。この流出液を0.100 mol/Lの水酸化ナトリウム水溶液で中和滴定すると，24.0 mLを要した。もとの塩化カルシウム水溶液のモル濃度〔mol/L〕を有効数字2桁で記せ。
+  \item 使ったあとの陽イオン交換樹脂をもとの状態に戻すには，何を流せばよいか。次の（あ）～（う）から一つ選び，記号で記せ。
+  \par（あ）希塩酸\qquad（い）水酸化ナトリウム水溶液\qquad（う）純水
+\end{ko}
+
+%================ 解答用紙
+\yoshistart{100}
+\setlength{\rantakasa}{9mm}
+\ranmidashi{〔Ⅰ〕}
+\ranrow{\ran{問1 ア}{.2\linewidth}\ran{イ}{.2\linewidth}\ran{ウ}{.2\linewidth}\ran{エ}{.2\linewidth}\ran{オ}{.2\linewidth}}
+\ranrow{\ran{(ii)}{.3\linewidth}\ran{(iii)}{.7\linewidth}}
+\ranrow{\ran{(iv)}{\linewidth}}
+\ranrow{\keisan[16mm]{(v)}{\linewidth}{kg}}
+\ranrow{\ran{問2 カ}{.2\linewidth}\ran{キ}{.2\linewidth}\ran{ク}{.2\linewidth}\ran{ケ}{.2\linewidth}\ran{コ}{.2\linewidth}}
+\ranrow{\ran{(ii)}{\linewidth}}
+\ranrow{\ranu{(iii)(1)}{.34\linewidth}{mol}\ranu{(2)負極}{.33\linewidth}{g}\ranu{正極}{.33\linewidth}{g}}
+\ranrow{\keisan[20mm]{(3)}{\linewidth}{\%}}
+\saiten{〔Ⅰ〕}{25}
+
+\clearpage
+\ranmidashi{〔Ⅱ〕}
+\ranrow{\ran{問1 ア}{.5\linewidth}\ran{イ}{.5\linewidth}}
+\ranrow{\keisan[22mm]{(ii)}{.5\linewidth}{kJ/mol}\keisan[22mm]{(iii)}{.5\linewidth}{kJ/mol}}
+\ranrow{\keisan[22mm]{(iv)}{\linewidth}{}}
+\ranrow{\ran{問2 (i)}{.3\linewidth}\ranu{(ii)}{.7\linewidth}{mol/L}}
+\ranrow{\ran{\shortstack{(iii)\\化学式}}{.5\linewidth}\ran{色}{.5\linewidth}}
+\ranrow{\keisan[26mm]{(iv)}{.5\linewidth}{mol/L}\keisan[26mm]{(v)}{.5\linewidth}{pH}}
+\saiten{〔Ⅱ〕}{25}
+
+\clearpage
+\ranmidashi{〔Ⅲ〕}
+\ranrow{\ran{問1 (i)}{\linewidth}}
+\ranrow{\ran[24mm]{(ii) A}{.5\linewidth}\ran[24mm]{B}{.5\linewidth}}
+\ranrow{\ran[24mm]{C}{.34\linewidth}\ran[24mm]{D}{.33\linewidth}\ran[24mm]{E}{.33\linewidth}}
+\ranrow{\ranu{(iii)}{.5\linewidth}{種類}\ran{(iv)}{.5\linewidth}}
+\ranrow{\ran[25mm]{問2 F}{.34\linewidth}\ran[25mm]{G}{.33\linewidth}\ran[25mm]{H}{.33\linewidth}}
+\ranrow{\ran[27mm]{I}{\linewidth}}
+\ranrow{\ran[17mm]{(ii)}{\linewidth}}
+\ranrow{\keisan[20mm]{(iii)}{\linewidth}{g}}
+\saiten{〔Ⅲ〕}{25}
+
+\clearpage
+\ranmidashi{〔Ⅳ〕}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\keisan[28mm]{(ii)}{.5\linewidth}{}\ran[28mm]{(iii)}{.5\linewidth}}
+\ranrow{\keisan[20mm]{(iv)}{.5\linewidth}{}\ranu[20mm]{(v)}{.25\linewidth}{種類}\ran[20mm]{(vi)}{.25\linewidth}}
+\ranrow{\ran{問2 (i)}{\linewidth}}
+\ranrow{\keisan[28mm]{(ii)}{\linewidth}{}}
+\ranrow{\keisan[28mm]{(iii)}{\linewidth}{mol/L}}
+\ranrow{\ran{(iv)}{\linewidth}}
+\saiten{〔Ⅳ〕}{25}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{Ⅰ}{硫黄と硫酸／鉛蓄電池}
+\begin{kotae}{解答（25点）}
+\kl{問1}{(i) ア：6　イ：同素体　ウ：酸化バナジウム(V)　エ：発煙硫酸　オ：接触（各1点）}
+\kl{}{(ii)（あ）（2点）　(iii) 脱水作用（1点）}
+\kl{}{(iv) \ce{Cu + 2H2SO4 -> CuSO4 + SO2 + 2H2O}（2点）　(v) 50 kg（3点）}
+\kl{問2}{(i) カ：鉛　キ：酸化鉛(IV)　ク：硫酸鉛(II)　ケ：充電　コ：二次（蓄）（各1点）}
+\kl{}{(ii) \ce{PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O}（2点）}
+\kl{}{(iii) (1) 0.500 mol（1点）　(2) 負極：24 g　正極：16 g（各1点）　(3) 31.4\%（2点）}
+\end{kotae}
+\kq{1}(ii)（あ）では，\ce{SO2}の硫黄の酸化数が$+4$から0に下がるので，\ce{SO2}は酸化剤です。（い），（う）では還元剤としてはたらき，（え）は酸化還元反応ではありません。
+
+(v) 硫黄原子の数は変わらないので，\ce{S} 1 molから\ce{H2SO4} 1 molが得られます。
+\[\frac{16\times10^{3}}{32.0}\times98.0\times\frac{100}{98}=50\times10^{3}\ \text{g}=50\ \text{kg}\]
+
+\kq{2}(iii) (1) $\dfrac{5.00\times9650}{9.65\times10^{4}}=0.500$ mol
+
+(2) 電子2 molが流れると，負極では\ce{Pb}が\ce{PbSO4}になって96.0 g増え，正極では\ce{PbO2}が\ce{PbSO4}になって64.0 g増えます。0.500 molではその$\dfrac14$なので，24 gと16 gです。
+
+(3) 電子2 molあたり\ce{H2SO4} 2 molが減り，\ce{H2O} 2 molが生じます。0.500 molでは，\ce{H2SO4}が49.0 g減り，水が9.00 g増えます。
+\[\frac{350-49.0}{1000-49.0+9.00}\times100=\frac{301}{960}\times100\fallingdotseq31.4\%\]
+\point{放電後の濃度は，溶質だけでなく，溶液全体の質量も変わることを忘れずに計算します。}
+
+\clearpage
+\kaisetsudai{Ⅱ}{反応エンタルピー／硫化物の沈殿}
+\begin{kotae}{解答（25点）}
+\kl{問1}{(i) ア：負　イ：ヘス（各1点）　(ii) $-2221$ kJ/mol（3点）}
+\kl{}{(iii) $-46$ kJ/mol（3点）　(iv) 0.60（4点）}
+\kl{問2}{(i) 小さく（1点）　(ii) $1.2\times10^{-20}$ mol/L（3点）}
+\kl{}{(iii) \ce{CuS}，黒色（各1点）　(iv) $5.0\times10^{-10}$ mol/L（3点）　(v) 3.1（4点）}
+\end{kotae}
+\kq{1}(ii) \ce{C3H8 + 5O2 -> 3CO2 + 4H2O}より，（生成物の生成エンタルピーの和）$-$（反応物の生成エンタルピーの和）を計算します。
+\[\Delta H=3\times(-394)+4\times(-286)-(-105)=-2221\ \text{kJ/mol}\]
+
+(iii) $\dfrac12$\ce{N2 + }$\dfrac32$\ce{H2 -> NH3}では，（反応物の結合エネルギーの和）$-$（生成物の結合エネルギーの和）です。
+\[\Delta H=\frac12\times946+\frac32\times436-3\times391=-46\ \text{kJ/mol}\]
+
+(iv) プロパンを$y$〔mol〕とすると，$891(0.250-y)+2221y=356$より$y\fallingdotseq0.100$ molです。メタンのモル分率は$\dfrac{0.150}{0.250}=0.60$です。
+
+\kq{2}(ii) $[\ce{S^2-}]=K\dfrac{[\ce{H2S}]}{[\ce{H+}]^{2}}=1.2\times10^{-21}\times\dfrac{0.10}{(0.10)^{2}}=1.2\times10^{-20}$ mol/L
+
+(iii) 濃度の積は，どちらも$0.010\times1.2\times10^{-20}=1.2\times10^{-22}$です。$K_{\mathrm{sp}}$より大きいのは\ce{CuS}だけです。
+
+(iv) $[\ce{Cu^2+}]=\dfrac{6.0\times10^{-30}}{1.2\times10^{-20}}=5.0\times10^{-10}$ mol/L
+
+(v) 沈殿し始めるとき，$[\ce{S^2-}]=\dfrac{2.0\times10^{-18}}{0.010}=2.0\times10^{-16}$ mol/Lです。
+\[[\ce{H+}]^{2}=\frac{1.2\times10^{-21}\times0.10}{2.0\times10^{-16}}=6.0\times10^{-7}\]
+よって，$\mathrm{pH}=\dfrac12\left(7-\log_{10}6\right)=\dfrac12(7-0.78)\fallingdotseq3.1$です。
+\point{pHを調整すると，硫化物を沈殿させ分けられます。\ce{CuS}は強い酸性でも沈殿します。}
+
+\clearpage
+\kaisetsudai{Ⅲ}{エステルの構造決定／アゾ化合物}
+\begin{kotae}{解答（25点）}
+\kl{問1}{(i) \ce{C5H10O2}（2点）　(ii)（各2点）}
+\par\vspace{1mm}\noindent\hspace{1em}A\quad\vc{\chemfig{CH_3-[0]C(=[2]O)-[0]O-[0]CH(-[2]CH_3)-[0]CH_3}}
+\quad B\quad\vc{\chemfig{CH_3-[0]C(=[2]O)-[0]OH}}
+\par\vspace{2mm}\noindent\hspace{1em}C\quad\vc{\chemfig{CH_3-[0]CH(-[2]OH)-[0]CH_3}}
+\quad D\quad\vc{\chemfig{CH_3-[0]C(=[2]O)-[0]CH_3}}
+\quad E\quad\vc{\chemfig{CH_2=[0]CH-[0]CH_3}}
+\par\vspace{2mm}
+\kl{}{(iii) 9種類（2点）　(iv) C，D（完答1点）}
+\kl{問2}{(i)（F，G，Hは各1点，Iは2点）}
+\par\vspace{1mm}\noindent\hspace{1em}F\quad\vc{\chemfig{*6(=-(-[0]NO_2)=-=-)}}
+\quad G\quad\vc{\chemfig{*6(=-(-[0]NH_2)=-=-)}}
+\quad H\quad\vc{\chemfig{*6(=-(-[0]N^{+}~[0]N)=-=-)}}\,\ce{Cl-}
+\par\vspace{2mm}\noindent\hspace{1em}I\quad\vc{\chemfig{*6(=-(-[0]N=[0]N-[0]*6(=-=(-[0]OH)-=-))=-=-)}}
+\par\vspace{2mm}
+\kl{}{(ii)（例）温度が高いとHが分解し，窒素とフェノールが生じるから。（2点）}
+\kl{}{(iii) 16 g（3点）}
+\end{kotae}
+\kq{1}(i) \ce{CO2}中の\ce{C}は3.00 mg，\ce{H2O}中の\ce{H}は0.500 mg，残りの\ce{O}は1.60 mgです。物質量の比は$5:10:2$で，分子量102から分子式は\ce{C5H10O2}です。
+
+(ii) Cはヨードホルム反応を示し，酸化すると中性で銀鏡反応を示さないケトンになるので，第二級アルコールの2-プロパノールです。したがってBは炭素数2の酢酸で，Aは酢酸イソプロピルです。
+
+(iii) ギ酸エステルが4種類，酢酸エステルが2種類，プロピオン酸エステルが1種類，酪酸とイソ酪酸のメチルエステルが2種類で，合計9種類です。
+
+\kq{2}(iii) Gはアニリン（分子量93），Iは$p$-ヒドロキシアゾベンゼン（分子量198）です。
+\[\frac{9.30}{93}\times\frac{80.0}{100}\times198\fallingdotseq16\ \text{g}\]
+\point{ヨードホルム反応は，\ce{CH3CO-}または\ce{CH3CH(OH)-}の部分があるかどうかで判断します。}
+
+\clearpage
+\kaisetsudai{Ⅳ}{アミノ酸とペプチド／合成ゴムとイオン交換樹脂}
+\begin{kotae}{解答（25点）}
+\kl{問1}{(i) ア：カルボキシ　イ：双性　ウ：等電点（各1点）}
+\kl{}{(ii) 6.0（3点）　(iii)（2点）\quad\vc{\chemfig{CH_3-[0]CH(-[2]NH_3^{+})-[0]COOH}}}
+\kl{}{(iv) 309（3点）　(v) 6種類（1点）　(vi)（あ），（い）（完答1点）}
+\kl{問2}{(i) 共（2点）　(ii) スチレン：ブタジエン $=1:4$（4点）}
+\kl{}{(iii) 0.12 mol/L（4点）　(iv)（あ）（2点）}
+\end{kotae}
+\kq{1}(ii) 電荷が全体として0のとき$[\ce{A+}]=[\ce{A-}]$です。$K_{1}K_{2}=\dfrac{[\ce{A-}][\ce{H+}]^{2}}{[\ce{A+}]}=[\ce{H+}]^{2}$より，$[\ce{H+}]=\sqrt{1.0\times10^{-12}}=1.0\times10^{-6}$ mol/Lとなり，pHは6.0です。
+
+(iv) 3分子が縮合すると水2分子がとれるので，$75+89+181-2\times18=309$です。
+
+(vi) Xはペプチド結合を2個もち，チロシンのベンゼン環を含みます。硫黄は含みません。
+
+\kq{2}(ii) 水素が付加するのはブタジエン単位の二重結合だけなので，ブタジエン単位は$\dfrac{1.12}{22.4}=0.0500$ molです。スチレン単位は$\dfrac{4.00-0.0500\times54.0}{104}=0.0125$ molなので，$1:4$。
+
+(iii) \ce{Ca^2+} 1 molが樹脂に吸着すると，\ce{H+} 2 molが出てきます。
+\[\frac{0.100\times24.0}{2\times10.0}=0.12\ \text{mol/L}\]
+\point{イオン交換では，イオンの価数に注意して，電荷の量をそろえます。}
+
+%================ 出題分析
+\clearpage
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 2025・2026年度は大問4題で，問1・問2に分かれた大問が多く出ています。
+  \item 理科は2科目150分（素点200点），1科目では75分（100点）です。大問1題の目安は18分ほどです。
+  \item 語句の穴埋め，化学反応式，構造式，数値や文字式の計算が中心です。
+  \item 原子量は冒頭にまとめて示され，定数は各問の中で示されます。
+\end{itemize}\par}
+
+\komidashi{直近2年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|Y|Y|}
+\hline 大問 & 2025年度 & 2026年度 \\ \hline
+〔Ⅰ〕 & 酸化数，オゾン，アンモニアと硝酸の製法 & 単体と二酸化ケイ素，コロイド，アルミニウムの電解 \\ \hline
+〔Ⅱ〕 & 反応速度と活性化エネルギー，酢酸の緩衝液と塩の加水分解 & ダイヤモンドと黒鉛の結晶，水の電離とpH \\ \hline
+〔Ⅲ〕 & 油脂の構造決定，芳香族化合物 & \ce{C3H8O}などの構造決定，カルボン酸の酸化と還元 \\ \hline
+〔Ⅳ〕 & 重合の種類，高分子の平均分子量 & 合成樹脂，グルコースと多糖 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+〔Ⅰ〕 & 硫黄と硫酸，鉛蓄電池 & 直近2年の無機は窒素，ケイ素，アルミニウムが中心でした。硫黄を選び，2年とも出ていない電池を組み合わせました。 \\ \hline
+〔Ⅱ〕 & 反応エンタルピー，硫化物の沈殿 & ヘスの法則の計算と溶解度積は，直近2年に出ていません。電離の平衡は2年とも出ています。 \\ \hline
+〔Ⅲ〕 & エステルの構造決定，アゾ化合物 & 異性体の構造決定は2年とも出ています。窒素を含む芳香族は直近2年に出ていません。 \\ \hline
+〔Ⅳ〕 & アミノ酸とペプチド，ゴムとイオン交換樹脂 & 高分子は2年続けて大問になっています。直近2年に出ていない分野を選びました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，広島大学が公開している2025・2026年度前期日程の化学の問題と解答例等，令和9（2027）年度一般選抜の学生募集要項をもとにした，まなとび化学の見立てです。試験時間と配点は，必ず募集要項で確認してください。\par}
+
+\nijicolophon
+\end{document}

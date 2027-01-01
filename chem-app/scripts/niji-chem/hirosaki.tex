@@ -1,0 +1,425 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{弘前大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{解答時間は\nijijikan 分（大学が公表している理科の試験時間と同じ）、満点は\nijimanten 点（編集部の想定）です。}
+% 本番の空欄は 〔　ア　〕
+\renewcommand{\kuran}[1]{〔\hspace{0.8em}#1\hspace{0.8em}〕}
+% 解答用紙の小計欄
+\newcommand{\shokei}{\par\vspace{2mm}\noindent\hfill\ranu[9mm]{小計}{46mm}{／25}\par}
+\begin{document}
+\nijicover{2027}{1}{90}{100}
+
+%================ 問題
+\mondaistart
+\begin{tcolorbox}[colback=white,colframe=black,boxrule=0.5pt,sharp corners,left=4mm,right=4mm,top=2mm,bottom=2mm]
+\small\linespread{1.3}\selectfont
+必要があれば，原子量および定数は次の値を使うこと。\par
+\hspace{1em}H = 1.0\quad C = 12.0\quad O = 16.0\quad Cl = 35.5\quad Mn = 55.0\par
+\hspace{1em}気体定数 $R = 8.31\times10^{3}$ Pa·L/(K·mol)\qquad $\log_{10}2=0.30$，$\log_{10}3=0.48$\par
+\hspace{1em}0\,℃，$1.013\times10^{5}$ Pa における気体のモル体積\quad 22.4 L/mol\par
+なお，構造式は次の例にならって記せ。\par
+\hspace{1em}（例）\quad
+\chemfig[atom sep=2em]{H_2N-C(-[:90]H)(-[:-90]CH_3)-C(=[:90]O)-OH}\hspace{3em}
+\chemfig[atom sep=2em]{*6(-=-(-[:0]CH_2-[:0]OH)=-=)}
+\end{tcolorbox}
+\vspace{3mm}
+
+\daimon{1}{次の〔Ⅰ〕，〔Ⅱ〕の文章を読み，各問いに答えよ。}
+\begin{chu}{〔Ⅰ〕}
+化合物 A，B，C，D は，いずれも分子量が 88 のエステルで，互いに構造異性体の関係にある。A 17.6 mg を完全燃焼させると，二酸化炭素 35.2 mg と水 14.4 mg のみが生じた。
+
+A〜D をそれぞれ水酸化ナトリウム水溶液で加水分解したのち，反応液を酸性にしてカルボン酸とアルコールを取り出し，次の結果を得た。
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item A と B からは，同じカルボン酸 E が得られた。{\small ①}\kasen{E は銀鏡反応を示した。}
+  \item A から得られたアルコール F はヨードホルム反応を示したが，B から得られたアルコール G は示さなかった。
+  \item C から得られたアルコール H はヨードホルム反応を示した。また，H を十分に酸化すると，C から得られたカルボン酸 I と同じ化合物になった。
+  \item D から得られたアルコール J を十分に酸化すると，E になった。
+\end{itemize}
+\begin{toi}
+  \item A の分子式を求めよ。計算の過程も示すこと。
+  \item A，B，C，D の構造式を記せ。
+  \item 下線部①について，カルボン酸である E が銀鏡反応を示す理由を，その構造に着目して簡潔に記せ。
+  \item ヨードホルム反応で生じる黄色沈殿の化学式を記せ。
+  \item F を酸化して得られる化合物の名称と，G をおだやかに酸化して得られる銀鏡反応を示す化合物の名称を，それぞれ記せ。
+  \item C を水酸化ナトリウム水溶液で加水分解するときの変化を，化学反応式で記せ。
+\end{toi}
+\end{chu}
+
+\clearpage
+\begin{chu}{〔Ⅱ〕}
+アセチレンに酢酸を付加させると\kuran{ア}が得られる。\kuran{ア}を\kuran{イ}重合させるとポリ酢酸ビニルになる。これを水酸化ナトリウム水溶液で\kuran{ウ}すると，{\small ②}\kasen{ポリビニルアルコール}が得られる。ポリビニルアルコールは水に溶けやすいが，ホルムアルデヒド水溶液を作用させてヒドロキシ基の一部をアセタール化すると，水に溶けにくい繊維になる。これがビニロンである。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,line width=0.5pt,>={Stealth[length=1.8mm]}]
+  \node (a) at (0,0) {\small アセチレン};
+  \node[draw,minimum width=15mm] (b) at (28,0) {\small \kuran{ア}};
+  \node[align=center] (c) at (56,0) {\small ポリ酢酸\\[-1mm]\small ビニル};
+  \node[align=center] (d) at (87,0) {\small ポリビニル\\[-1mm]\small アルコール};
+  \node (e) at (117,0) {\small ビニロン};
+  \draw[->] (a) -- node[above]{\scriptsize 酢酸} (b);
+  \draw[->] (b) -- node[above]{\scriptsize \kuran{イ}} (c);
+  \draw[->] (c) -- node[above]{\scriptsize \kuran{ウ}} (d);
+  \draw[->] (d) -- node[above]{\scriptsize HCHO} (e);
+\end{tikzpicture}
+\zu{図1　ビニロンの合成経路}
+\end{center}
+\begin{toi}
+  \item \kuran{ア}に当てはまる化合物の名称と，\kuran{イ}，\kuran{ウ}に当てはまる語句を記せ。
+  \item 下線部②は，ビニルアルコールを単量体として直接重合させてつくることができない。その理由を簡潔に記せ。
+  \item ポリビニルアルコール 88 g のヒドロキシ基のうち，30\,％ をアセタール化した。得られるビニロンの質量は何 g か。計算の過程を示し，有効数字2桁で答えよ。
+  \item 問3のアセタール化に必要な，質量パーセント濃度 36\,％ のホルムアルデヒド水溶液は，少なくとも何 g か。有効数字2桁で答えよ。
+\end{toi}
+\end{chu}
+
+%---------------- 第2問
+\daimon{2}{以下の文章を読み，各問いに答えよ。}
+周期表の17族に属する元素をハロゲンという。ハロゲンの原子は価電子を\kuran{ア}個もち，電子を1個受け取って1価の陰イオンになりやすい。単体はいずれも二原子分子で，常温・常圧で塩素は\kuran{イ}色の気体，臭素は\kuran{ウ}色の液体，ヨウ素は黒紫色の固体である。単体の酸化力は，原子番号が\kuran{エ}なるほど弱くなる。
+
+実験室では，図2のように{\small ①}\kasen{酸化マンガン(Ⅳ)に濃塩酸を加えて加熱し，塩素を発生させる。}発生した気体は，水を入れた洗気びん，濃硫酸を入れた洗気びんの順に通したのち，\kuran{オ}置換で捕集する。{\small ②}\kasen{塩素を水酸化カルシウムに吸収させると，さらし粉 \ce{CaCl(ClO).H2O} が得られる。}
+
+ハロゲンは水素と化合してハロゲン化水素をつくる。{\small ③}\kasen{フッ化水素の沸点は，ほかのハロゲン化水素に比べて著しく高い。}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,line width=0.5pt]
+  % 丸底フラスコと滴下ろうと
+  \draw (9,18.5) -- (9,28) (15,18.5) -- (15,28);
+  \draw (15,18.5) arc (70.5:-250.5:9);
+  \draw[fill=black!20] (8,28) rectangle (16,31);
+  \draw (10.6,22) -- (10.6,36);
+  \draw (10.6,40.5) circle (4.5);
+  \draw (4.2,6.5) -- (19.8,6.5);
+  \fill (7.5,3.2) circle (0.5) (9.5,2.2) circle (0.6) (11.6,2.8) circle (0.5) (13.6,2.1) circle (0.6) (15.8,3.1) circle (0.5);
+  % ガスバーナー
+  \draw (12,-1.2) .. controls (9.5,-4) and (10.5,-6) .. (12,-7) .. controls (13.5,-6) and (14.5,-4) .. (12,-1.2);
+  \draw[fill=black!35] (10.6,-12) rectangle (13.4,-7);
+  \draw (8,-12) -- (16,-12);
+  % 導管
+  \draw (13.4,22) -- (13.4,36) -- (33,36) -- (33,6);
+  \draw (39,21) -- (39,36) -- (57,36) -- (57,6);
+  \draw (63,21) -- (63,36) -- (82,36) -- (82,6);
+  % 洗気びん
+  \foreach \x in {28,52} {
+    \draw (\x+3,24) -- (\x,24) -- (\x,2) -- (\x+16,2) -- (\x+16,24) -- (\x+13,24);
+    \draw[fill=black!20] (\x+3,23) rectangle (\x+13,27);
+    \draw (\x,13) -- (\x+16,13);
+    \foreach \y in {5,8,11} \draw[line width=0.2pt,dashed] (\x+1,\y) -- (\x+15,\y);
+  }
+  \draw (33,23) -- (33,27) (39,23) -- (39,27) (57,23) -- (57,27) (63,23) -- (63,27);
+  % 捕集びん
+  \draw (76,28) -- (76,2) -- (92,2) -- (92,28);
+  \draw[line width=1pt] (73,28) -- (95,28);
+  \node[below] at (36,1) {\small 水};
+  \node[below] at (60,1) {\small 濃硫酸};
+  \node[below] at (84,1) {\small 捕集びん};
+  \node[left] at (6,41) {\small 濃塩酸};
+  \node[left,align=right] at (1,4) {\small 酸化\\[-1mm]\small マンガン(Ⅳ)};
+  \draw[line width=0.3pt] (1,4) -- (9,2.6);
+\end{tikzpicture}
+\zu{図2　塩素の発生と捕集}
+\end{center}
+\begin{toi}
+  \item \kuran{ア}〜\kuran{オ}に当てはまる数字または語句を記せ。
+  \item 下線部①の変化を化学反応式で記せ。
+  \item 下線部①の反応で，マンガン原子の酸化数はいくつからいくつに変化するか。
+  \item 図2の2つの洗気びんについて，次の(1)，(2)に答えよ。
+  \begin{sho}
+    \item 水，濃硫酸は，それぞれ何を取り除くために用いるか。
+    \item 2つの洗気びんをつなぐ順序を逆にしてはいけない理由を記せ。
+  \end{sho}
+  \item 次の(a)〜(d)のうち，反応が起こるものをすべて選べ。また，選んだもののうち一つについて，その変化をイオン反応式で記せ。
+  \begin{sentaku}
+    \item 臭化カリウム水溶液に塩素水を加える。
+    \item 塩化カリウム水溶液に臭素水を加える。
+    \item ヨウ化カリウム水溶液に臭素水を加える。
+    \item 臭化カリウム水溶液にヨウ素を加える。
+  \end{sentaku}
+  \item 下線部③の理由を簡潔に記せ。
+  \item ハロゲン化水素の水溶液のうち，弱酸であるものの名称を記せ。また，この水溶液はガラス容器に保存できない。ガラスの主成分である二酸化ケイ素との反応を化学反応式で記せ。
+  \item 下線部②の変化を化学反応式で記せ。
+  \item 酸化マンガン(Ⅳ) 8.7 g に十分な量の濃塩酸を加えて加熱し，完全に反応させた。発生する塩素は，0\,℃，$1.013\times10^{5}$ Pa で何 L か。計算の過程を示し，有効数字2桁で答えよ。
+  \item 問9の反応で，酸化された塩化水素の物質量は何 mol か。有効数字2桁で答えよ。
+\end{toi}
+
+%---------------- 第3問
+\daimon{3}{以下の文章を読み，各問いに答えよ。}
+青森県産のリンゴからつくられた食酢（リンゴ酢）に含まれる酸の量を調べるため，次の操作1〜3を行った。
+
+\begin{list}{}{\setlength{\leftmargin}{4.2em}\setlength{\labelwidth}{3.6em}\setlength{\labelsep}{0.6em}\setlength{\itemsep}{3pt}\setlength{\topsep}{4pt}\setlength{\parsep}{0pt}\setlength{\listparindent}{0pt}}
+\item[{\sffamily\bfseries 操作1}\hfill] シュウ酸二水和物 \ce{(COOH)2.2H2O}（式量 126）を $x$〔g〕はかり取って水に溶かし，\kuran{ア}に移して，正確に $5.00\times10^{-2}$ mol/L の水溶液 100 mL を調製した。
+\item[{\sffamily\bfseries 操作2}\hfill] 操作1の水溶液 10.0 mL を\kuran{イ}でコニカルビーカーにとり，指示薬を加えた。濃度がわからない水酸化ナトリウム水溶液を\kuran{ウ}から滴下したところ，終点までに 9.80 mL を要した。
+\item[{\sffamily\bfseries 操作3}\hfill] リンゴ酢 10.0 mL をとり，水を加えて正確に 100 mL とした。このうすめた水溶液 10.0 mL を，操作2の水酸化ナトリウム水溶液で滴定したところ，終点までに 7.35 mL を要した。
+\end{list}
+\begin{toi}
+  \item \kuran{ア}〜\kuran{ウ}に当てはまる実験器具の名称を記せ。
+  \item 操作2で用いる指示薬として適切なものを，メチルオレンジとフェノールフタレインから一つ選べ。また，その理由を記せ。
+  \item 操作1の $x$ の値を有効数字3桁で求めよ。
+  \item 水酸化ナトリウム水溶液の正確な濃度は，固体の水酸化ナトリウムの質量をはかって調製するだけでは決められず，操作2のように滴定で求める。その理由を記せ。
+  \item 水酸化ナトリウム水溶液の濃度は何 mol/L か。有効数字3桁で答えよ。
+  \item \kuran{ア}〜\kuran{ウ}の器具のうち，内部が純水でぬれたまま使ってもよいものを一つ選び，記号で答えよ。
+  \item リンゴ酢に含まれる酸はすべて酢酸であるとして，うすめる前のリンゴ酢中の酢酸のモル濃度〔mol/L〕を求めよ。計算の過程を示し，有効数字3桁で答えよ。
+  \item 問7のとき，うすめる前のリンゴ酢中の酢酸の質量パーセント濃度は何\,％か。リンゴ酢の密度を 1.01 g/cm$^{3}$ とし，計算の過程を示して有効数字2桁で答えよ。
+  \item 操作3のうすめた水溶液を，$7.50\times10^{-2}$ mol/L の酢酸水溶液とみなす。酢酸の電離定数を $2.7\times10^{-5}$ mol/L として，次の(1)，(2)に答えよ。
+  \begin{sho}
+    \item 酢酸の電離度を有効数字2桁で求めよ。ただし，電離度は1に比べて十分に小さいとし，$\sqrt{3.6}=1.9$ とする。
+    \item この水溶液の pH を小数第1位まで求めよ。
+  \end{sho}
+  \item 実際のリンゴ酢には，酢酸のほかにリンゴ酸などの酸も少量含まれる。問7で求めた値は，実際の酢酸のモル濃度より大きいか，小さいか。理由とともに記せ。
+\end{toi}
+
+%---------------- 第4問
+\daimon{4}{以下の文章を読み，各問いに答えよ。}
+過酸化水素水に少量の酸化マンガン(Ⅳ)を加えると，次の反応で\mbox{酸素が発生する。}
+\[\ce{2H2O2 -> 2H2O + O2}\]
+このとき酸化マンガン(Ⅳ)は，反応の前後で変化しない\kuran{ア}としてはたらき，活性化エネルギーの\kuran{イ}い経路で反応を進める。
+
+0.500 mol/L の過酸化水素水 100 mL に酸化マンガン(Ⅳ)を加え，27\,℃ に保って反応させた。発生した酸素を，図3のように水上置換で捕集した。反応開始から2分間に捕集した気体の体積は，27\,℃，大気圧 $1.013\times10^{5}$ Pa のもとで，メスシリンダーの内外の水面の高さをそろえて測ると 128 mL であった。27\,℃ の水の蒸気圧は $3.6\times10^{3}$ Pa である。反応による水溶液の体積の変化と，水溶液に溶ける酸素は無視できる。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,line width=0.5pt]
+  \draw (0,0) -- (22,0) -- (14,18) -- (14,24) -- (8,24) -- (8,18) -- cycle;
+  \draw (3.1,7) -- (18.9,7);
+  \foreach \y in {2.5,4.8} \draw[line width=0.2pt,dashed] (4,\y) -- (18,\y);
+  \fill (8,0.9) circle (0.5) (10.5,0.8) circle (0.6) (13,0.9) circle (0.5);
+  \draw[fill=black!20] (7,23) rectangle (15,27);
+  \draw (11,20) -- (11,34) -- (36,34) -- (36,4) -- (54,4) -- (54,10);
+  \draw (30,16) -- (30,0) -- (80,0) -- (80,16);
+  \draw (30,12) -- (48,12) (60,12) -- (80,12);
+  \foreach \y in {3,6,9} \draw[line width=0.2pt,dashed] (61,\y) -- (79,\y);
+  \foreach \y in {3,6,9} \draw[line width=0.2pt,dashed] (31,\y) -- (35,\y) (37,\y) -- (47,\y);
+  \draw (48,7) -- (48,40) -- (60,40) -- (60,7);
+  \draw (48,26) -- (60,26);
+  \foreach \y in {30,34,38} \draw[line width=0.3pt] (48,\y) -- (51,\y);
+  \draw (54,13) circle (0.8) (53,17) circle (0.7) (55,21) circle (0.9);
+  \node[below] at (11,-1) {\small 過酸化水素水＋\ce{MnO2}};
+  \node[right] at (61,36) {\small メスシリンダー};
+  \node[right] at (61,30) {\small 酸素};
+  \draw[line width=0.3pt] (61,30) -- (55,31);
+  \node[below] at (70,-1) {\small 水};
+\end{tikzpicture}
+\zu{図3　発生した酸素の捕集}
+\end{center}
+過酸化水素の濃度の変化を調べると，次の表のようになった。$y$ は，上で述べた2分間の測定結果から求められる値である。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|l|c|c|c|c|}
+\hline 反応時間〔min〕 & 0 & 2 & 4 & 6 \\ \hline
+過酸化水素の濃度〔mol/L〕 & 0.500 & $y$ & 0.320 & 0.256 \\ \hline
+\end{tabular}
+\end{center}
+\begin{toi}
+  \item \kuran{ア}，\kuran{イ}に当てはまる語句を記せ。
+  \item 酸素を水上置換で捕集できるのは，酸素にどのような性質があるためか。
+  \item 捕集した気体中の酸素の分圧は何 Pa か。有効数字3桁で答えよ。
+  \item 2分間で発生した酸素の物質量は何 mol か。計算の過程を示し，有効数字2\mbox{桁で答えよ。}
+  \item 表の $y$ の値を有効数字2桁で求めよ。
+  \item 0分から2分までの過酸化水素の平均の分解速度は何 mol/(L·min) か。有効数字2桁で答えよ。
+  \item 2分から4分までについて，過酸化水素の平均の分解速度と平均の濃度を求めよ。また，分解速度 $v$ が $v=k[\ce{H2O2}]$ と表されるとして，この区間の値から反応速度定数 $k$〔/min〕を有効数字2桁で求めよ。
+  \item 反応開始から6分後までに発生した酸素の物質量は何 mol か。有効数字2\mbox{桁で答えよ。}
+  \item 過酸化水素 1 mol が水（液）と酸素に分解するときの反応エンタルピー $\Delta H$〔kJ〕を，符号を付けて整数で答えよ。ただし，生成エンタルピー〔kJ/mol〕は，\ce{H2O2} の水溶液：$-191$，\ce{H2O}（液）：$-286$ とする。
+  \item 反応開始から6分後までに，この分解反応で発生した熱量は何 kJ か。有効数字2桁で答えよ。
+  \item 反応溶液の温度を高くすると，反応は速くなる。その理由を，「活性化エネルギー」という語を用いて記せ。
+\end{toi}
+
+%================ 解答用紙
+\yoshistart{100}
+\ranmidashi{第1問〔Ⅰ〕}
+\ranrow{\ranu[25mm]{問1}{\linewidth}{分子式　　　　　　　}}
+\ranrow{\ran[20mm]{問2 A}{.5\linewidth}\ran[20mm]{問2 B}{.5\linewidth}}
+\ranrow{\ran[20mm]{問2 C}{.5\linewidth}\ran[20mm]{問2 D}{.5\linewidth}}
+\ranrow{\ran[14mm]{問3}{\linewidth}}
+\ranrow{\ran{問4}{.3\linewidth}\ran{問5 F}{.35\linewidth}\ran{問5 G}{.35\linewidth}}
+\ranrow{\ran[12mm]{問6}{\linewidth}}
+\ranmidashi{第1問〔Ⅱ〕}
+\ranrow{\ran{問1 ア}{.4\linewidth}\ran{問1 イ}{.3\linewidth}\ran{問1 ウ}{.3\linewidth}}
+\ranrow{\ran[16mm]{問2}{\linewidth}}
+\ranrow{\ranu[24mm]{問3}{\linewidth}{答　　　　　　　g}}
+\ranrow{\ranu{問4}{.5\linewidth}{g}}
+\shokei
+
+\clearpage
+\ranmidashi{第2問}
+\ranrow{\ran{問1 ア}{.333\linewidth}\ran{問1 イ}{.333\linewidth}\ran{問1 ウ}{.334\linewidth}}
+\ranrow{\ran{問1 エ}{.5\linewidth}\ran{問1 オ}{.5\linewidth}}
+\ranrow{\ran[13mm]{問2}{\linewidth}}
+\ranrow{\ran{問3 前}{.5\linewidth}\ran{問3 後}{.5\linewidth}}
+\ranrow{\ran{\shortstack{問4(1)\\水}}{.5\linewidth}\ran{\shortstack{問4(1)\\濃硫酸}}{.5\linewidth}}
+\ranrow{\ran[18mm]{問4(2)}{\linewidth}}
+\ranrow{\ranc[13mm]{問5 記号}{.45\linewidth}{a\quad b\quad c\quad d}\ran[13mm]{問5 式}{.55\linewidth}}
+\ranrow{\ran[15mm]{問6}{\linewidth}}
+\ranrow{\ran[13mm]{問7 名称}{.34\linewidth}\ran[13mm]{問7 式}{.66\linewidth}}
+\ranrow{\ran[13mm]{問8}{\linewidth}}
+\ranrow{\ranu[24mm]{問9}{\linewidth}{答　　　　　　　L}}
+\ranrow{\ranu{問10}{.5\linewidth}{mol}}
+\shokei
+
+\clearpage
+\ranmidashi{第3問}
+\ranrow{\ran{問1 ア}{.333\linewidth}\ran{問1 イ}{.333\linewidth}\ran{問1 ウ}{.334\linewidth}}
+\ranrow{\ran[17mm]{\shortstack{問2\\指示薬}}{.36\linewidth}\ran[17mm]{問2 理由}{.64\linewidth}}
+\ranrow{\ranu{問3}{.5\linewidth}{g}}
+\ranrow{\ran[18mm]{問4}{\linewidth}}
+\ranrow{\ranu{問5}{.5\linewidth}{mol/L}\ran{問6}{.5\linewidth}}
+\ranrow{\ranu[25mm]{問7}{\linewidth}{答　　　　　　　mol/L}}
+\ranrow{\ranu[25mm]{問8}{\linewidth}{答　　　　　　　％}}
+\ranrow{\ran[12mm]{問9(1)}{.5\linewidth}\ran[12mm]{問9(2)}{.5\linewidth}}
+\ranrow{\ranc[20mm]{問10}{.36\linewidth}{大きい\quad 小さい}\ran[20mm]{理由}{.64\linewidth}}
+\shokei
+
+\clearpage
+\ranmidashi{第4問}
+\ranrow{\ran{問1 ア}{.5\linewidth}\ran{問1 イ}{.5\linewidth}}
+\ranrow{\ran[14mm]{問2}{\linewidth}}
+\ranrow{\ranu{問3}{.5\linewidth}{Pa}}
+\ranrow{\ranu[26mm]{問4}{\linewidth}{答　　　　　　　mol}}
+\ranrow{\ranu{問5}{.4\linewidth}{mol/L}\ranu{問6}{.6\linewidth}{mol/(L·min)}}
+\ranrow{\ranu{問7 速度}{.36\linewidth}{mol/(L·min)}\ranu{問7 濃度}{.32\linewidth}{mol/L}\ranu{問7 $k$}{.32\linewidth}{/min}}
+\ranrow{\ranu{問8}{.333\linewidth}{mol}\ranu{問9}{.333\linewidth}{kJ}\ranu{問10}{.334\linewidth}{kJ}}
+\ranrow{\ran[24mm]{問11}{\linewidth}}
+\shokei
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{エステルの構造決定とビニロン}
+\begin{kotae}{〔Ⅰ〕解答（\mbox{14点）}}
+問1　\ce{C4H8O2}（過程を含めて\mbox{3点）}\quad 問2　下の図（各\mbox{1点）}\par
+問3　E（ギ酸）は，カルボキシ基のほかにホルミル（アルデヒド）基の構造をもつため。（\mbox{2点）}\par
+問4　\ce{CHI3}（\mbox{1点）}\quad 問5　F から：アセトン　G から：プロピオンアルデヒド（プロパナール）（各\mbox{1点）}\par
+問6　\ce{CH3COOC2H5 + NaOH -> CH3COONa + C2H5OH}（\mbox{2点）}
+\end{kotae}
+\begin{center}\small
+\begin{tabular}{c@{\hspace{14mm}}c}
+\chemfig[atom sep=2em]{H-C(=[:90]O)-O-CH(-[:-90]CH_3)-CH_3} &
+\chemfig[atom sep=2em]{H-C(=[:90]O)-O-CH_2-CH_2-CH_3}\\[1mm]
+A（ギ酸イソプロピル） & B（ギ酸プロピル）\\[4mm]
+\chemfig[atom sep=2em]{CH_3-C(=[:90]O)-O-CH_2-CH_3} &
+\chemfig[atom sep=2em]{CH_3-CH_2-C(=[:90]O)-O-CH_3}\\[1mm]
+C（酢酸エチル） & D（プロピオン酸メチル）
+\end{tabular}
+\end{center}
+\kq{1}C は $35.2\times\dfrac{12}{44}=9.6$ mg，H は $14.4\times\dfrac{2.0}{18}=1.6$ mg，O は $17.6-9.6-1.6=6.4$ mg。
+$\mathrm{C}:\mathrm{H}:\mathrm{O}=\dfrac{9.6}{12}:\dfrac{1.6}{1.0}:\dfrac{6.4}{16}=2:4:1$ より組成式は \ce{C2H4O}（式量44）。分子量88なので分子式は \ce{C4H8O2}。
+
+\kq{2}\ce{C4H8O2} のエステルは4種類。E が銀鏡反応を示すので E はギ酸で，A と B はギ酸エステルである。\ce{C3H7OH} のうちヨードホルム反応を示す F は2-プロパノール，示さない G は1-プロパノール。H はエタノールで I は酢酸，J は酸化するとギ酸になるのでメタノールである。
+
+\kq{5}第二級アルコールの2-プロパノールはケトンに，第一級アルコールの1-プロパノールはおだやかに酸化するとアルデヒドになる。
+\point{「酸化すると相手のカルボン酸と同じになる」は酢酸エチルを決める定番の手がかりです。}
+
+\begin{kotae}{〔Ⅱ〕解答（\mbox{11点）}}
+問1　ア：酢酸ビニル　イ：付加　ウ：けん化（加水分解）（各\mbox{1点）}\par
+問2　ビニルアルコールは不安定で，ただちに異性体のアセトアルデヒドに変化するため。（\mbox{2点）}\par
+問3　92 g（過程を含めて\mbox{4点）}\quad 問4　25 g（\mbox{2点）}
+\end{kotae}
+\kq{3}ポリビニルアルコールの繰り返し単位 \ce{-CH2-CH(OH)-} の式量は44なので，88 g 中のヒドロキシ基は $88/44=2.0$ mol。アセタール化される \ce{OH} は $2.0\times0.30=0.60$ mol。
+\ce{OH} 2個とホルムアルデヒド1分子から水1分子がとれ，\ce{OH} 2個あたり炭素原子1個分（式量12）だけ質量が増える。
+\[88+\frac{0.60}{2}\times12=91.6\fallingdotseq 92\ \text{g}\]
+
+\kq{4}必要な \ce{HCHO} は 0.30 mol $=9.0$ g。36\,％ 水溶液では $9.0/0.36=25$ g。
+\point{アセタール化の計算は「\ce{OH} 2個で \ce{C} が1個増える」と覚えると\mbox{速くなります。}}
+
+\kaisetsudai{2}{ハロゲンの単体と化合物}
+\begin{kotae}{解答（\mbox{25点）}}
+問1　ア：7　イ：黄緑　ウ：赤褐　エ：大きく　オ：下方（各\mbox{1点）}\par
+問2　\ce{MnO2 + 4HCl -> MnCl2 + Cl2 + 2H2O}（\mbox{2点）}\quad 問3　$+4$ から $+2$（\mbox{1点）}\par
+問4　(1) 水：塩化水素　濃硫酸：水蒸気（各\mbox{1点）}\par
+\hspace{2.6em}(2) 濃硫酸を先にすると，後の水を通るときに気体が再び水蒸気を含み，乾いた塩素が得られないから。（\mbox{2点）}\par
+問5　(a)，(c)（\mbox{2点）}\quad (a) \ce{2Br- + Cl2 -> 2Cl- + Br2}，(c) \ce{2I- + Br2 -> 2Br- + I2} のいずれか（\mbox{1点）}\par
+問6　分子間に水素結合がはたらくため。（\mbox{2点）}\par
+問7　フッ化水素酸（\mbox{1点）}　\ce{SiO2 + 6HF -> H2SiF6 + 2H2O}（\mbox{2点）}\par
+問8　\ce{Ca(OH)2 + Cl2 -> CaCl(ClO).H2O}（\mbox{2点）}\par
+問9　2.2 L（過程を含めて\mbox{2点）}\quad 問10　0.20 mol（\mbox{1点）}
+\end{kotae}
+\kq{3}\ce{MnO2} は酸化剤で，Mn の酸化数は減る。酸化されるのは \ce{Cl-} である。
+
+\kq{5}酸化力は \ce{Cl2}＞\ce{Br2}＞\ce{I2}。酸化力の強い単体を，弱い単体の陰イオンに加えたときだけ反応が起こる。
+
+\kq{9}\ce{MnO2} の式量は87で，$8.7/87=0.10$ mol。\ce{Cl2} も 0.10 mol 生じ，$0.10\times22.4=2.24$ L。
+
+\kq{10}反応式の \ce{HCl} 4 mol のうち，酸化されて \ce{Cl2} になるのは 2 mol で，残り 2 mol は酸化数が変わらず \ce{MnCl2} になる。よって $0.10\times2=0.20$ mol。
+\point{「反応した \ce{HCl}」は 0.40 mol，「酸化された \ce{HCl}」は 0.20 mol。問われ方を読み分けます。}
+
+\kaisetsudai{3}{リンゴ酢の中和滴定}
+\begin{kotae}{解答（\mbox{25点）}}
+問1　ア：メスフラスコ　イ：ホールピペット　ウ：ビュレット（各\mbox{1点）}\par
+問2　フェノールフタレイン（\mbox{1点）}　弱酸と強塩基の中和では，中和点が塩基性側になるから。（\mbox{2点）}\par
+問3　0.630（\mbox{2点）}\par
+問4　固体の水酸化ナトリウムは空気中の水分を吸収し（潮解性），二酸化炭素とも反応するので，純粋な \ce{NaOH} の質量を正確にはかれないから。（\mbox{2点）}\par
+問5　0.102 mol/L（\mbox{2点）}\quad 問6　ア（\mbox{1点）}\par
+問7　0.750 mol/L（過程を含めて\mbox{3点）}\quad 問8　4.5\,％（過程を含めて\mbox{3点）}\par
+問9　(1) $1.9\times10^{-2}$（\mbox{2点）}　(2) 2.8（\mbox{2点）}\par
+問10　大きい。ほかの酸も水酸化ナトリウムと反応するので，酢酸だけのときより滴定量が多くなるから。（\mbox{2点）}
+\end{kotae}
+\kq{3}$5.00\times10^{-2}\times0.100\times126=0.630$ g。
+
+\kq{5}シュウ酸は2価の酸である。$2\times5.00\times10^{-2}\times10.0=c\times9.80$ より $c=0.10204\fallingdotseq0.102$ mol/L。
+
+\kq{6}メスフラスコはあとで水を加えるので，ぬれたままでよい。ホールピペットとビュレットは，中に入れる溶液でうすまらないように共洗いする。
+
+\kq{7}うすめた水溶液の濃度を $c'$ とすると $c'\times10.0=0.102\times7.35$ より $c'=0.0750$ mol/L。10倍にうすめたので，もとの濃度は 0.750 mol/L。
+
+\kq{8}1 L（1010 g）中の酢酸は $0.750\times60.0=45.0$ g。$\dfrac{45.0}{1010}\times100=4.45\cdots\fallingdotseq4.5$\,％。
+
+\kq{9}(1) $\alpha=\sqrt{\dfrac{K_{\mathrm{a}}}{c}}=\sqrt{\dfrac{2.7\times10^{-5}}{7.50\times10^{-2}}}=\sqrt{3.6\times10^{-4}}=1.9\times10^{-2}$。\par
+(2) $[\ce{H+}]=\sqrt{cK_{\mathrm{a}}}=\sqrt{2.025\times10^{-6}}$。$2.025=\dfrac{81}{40}$ なので $\log_{10}2.025=4\times0.48-(2\times0.30+1)=0.32$。$\mathrm{pH}=\dfrac{6-0.32}{2}=2.84\fallingdotseq2.8$。
+\point{問8の単位換算は「1 L あたり」で考えると，式が1本で済みます。}
+
+\kaisetsudai{4}{過酸化水素の分解速度と反応エンタルピー}
+\begin{kotae}{解答（\mbox{25点）}}
+問1　ア：触媒　イ：低（小さ）（各\mbox{1点）}\quad 問2　水に溶けにくい。（\mbox{2点）}\par
+問3　$9.77\times10^{4}$ Pa（\mbox{2点）}\quad 問4　$5.0\times10^{-3}$ mol（過程を含めて\mbox{3点）}\par
+問5　0.40（\mbox{2点）}\quad 問6　$5.0\times10^{-2}$ mol/(L·min)（\mbox{2点）}\par
+問7　速度 $4.0\times10^{-2}$ mol/(L·min)，濃度 0.36 mol/L（各\mbox{1点）}，$k=0.11$ /min（\mbox{2点）}\par
+問8　$1.2\times10^{-2}$ mol（\mbox{2点）}\quad 問9　$-95$ kJ（\mbox{2点）}\quad 問10　2.3 kJ（\mbox{2点）}\par
+問11　温度が高いほど，活性化エネルギー以上のエネルギーをもつ分子の割合が増えるから。（\mbox{2点）}
+\end{kotae}
+\kq{3}捕集した気体は酸素と水蒸気の混合気体で，水面をそろえると全圧は大気圧に等しい。$1.013\times10^{5}-3.6\times10^{3}=9.77\times10^{4}$ Pa。
+
+\kq{4}$n=\dfrac{PV}{RT}=\dfrac{9.77\times10^{4}\times0.128}{8.31\times10^{3}\times300}=5.0\times10^{-3}$ mol。
+
+\kq{5}分解した \ce{H2O2} は \ce{O2} の2倍の $1.0\times10^{-2}$ mol。はじめの $5.0\times10^{-2}$ mol から引いて $4.0\times10^{-2}$ mol。体積 0.100 L で割ると 0.40 mol/L。
+
+\kq{6}$(0.500-0.400)/2=5.0\times10^{-2}$ mol/(L·min)。
+
+\kq{7}速度は $(0.400-0.320)/2=0.040$，平均の濃度は $(0.400+0.320)/2=0.360$。$k=0.040/0.360=0.111$ /min。
+
+\kq{8}分解した \ce{H2O2} は $(0.500-0.256)\times0.100=2.44\times10^{-2}$ mol。\ce{O2} はその半分の $1.22\times10^{-2}$ mol。
+
+\kq{9}単体の \ce{O2} の生成エンタルピーは 0 である。
+\[\begin{aligned}\Delta H&=(\text{生成物の生成エンタルピー})-(\text{反応物の生成エンタルピー})\\
+&=(-286)-(-191)=-95\ \text{kJ}\end{aligned}\]
+
+\kq{10}$2.44\times10^{-2}\times95=2.3$ kJ。
+\point{気体の体積から濃度まで戻すときは，\ce{H2O2} と \ce{O2} の物質量の比 $2:1$ を落とさないようにします。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴}
+{\small\linespread{1.15}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=1pt,parsep=0pt]
+  \item 大問4題で，すべて必答です。解答用紙は大問ごとに分かれています。
+  \item 理科の試験時間は90分です。個別試験の理科の配点は学部・学科で異なります（理工学部では500点または\mbox{650点）}。
+  \item 語句の空欄補充，化学反応式，構造式，数値を答える問題に，短い理由の記述が加わります。計算は過程を書かせるものが多く，有効数字2桁が中心です。
+  \item 大学は化学の評価にあたって，最終的な解答に至るまでの過程を適切に記述できているかを重視すると示しています。
+\end{itemize}\par}
+
+\komidashi{直近3年の出題}
+{\small\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|Y|Y|Y|Y|}
+\hline 年度 & 第1問 & 第2問 & 第3問 & 第4問 \\ \hline
+2024 & 炭化水素，エステルの構造決定 & 水の性質，NaCl の結晶，浸透圧，銀の沈殿 & アンモニアの合成と電離 & 結合エネルギーと反応熱 \\ \hline
+2025 & 抽出・分離と分配係数 & 鉛蓄電池と電気分解 & 化学的酸素要求量（COD） & 水銀柱と気体の圧力 \\ \hline
+2026 & 芳香族化合物の反応経路 & 周期表，Na・Ca の化合物，酸化数，発酵 & 硫酸銅水溶液の濃度決定 & 可動壁の容器と気体の燃焼 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|G{29mm}|Y|}
+\hline 問題 & テーマ & ねらった理由 \\ \hline
+1〔Ⅰ〕 & エステルの構造決定 & 第1問は3年とも有機です。反応の結果から構造を決める力を確認します。\\ \hline
+1〔Ⅱ〕 & ビニロン & 直近3年は高分子の出題が見られないため，手薄になりやすいところです。\\ \hline
+2 & ハロゲン & 2026年度の第2問は周期表の知識と反応式が中心で，1族・2族が出ました。続けて17族を扱います。\\ \hline
+3 & 食酢の中和滴定 & 実験から濃度を求める問題が2025・2026年度と続いています。直近3年に出ていない中和滴定で問います。\\ \hline
+4 & 反応速度と反応エンタルピー & 気体の圧力が2年続いたので，水上置換の気体を入口に，反応速度を問います。\\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent 参考にした公開情報：弘前大学が公開している2024〜2026年度一般選抜（前期日程）の化学の問題，2026年度の解答例と出題意図，令和9（2027）年度の入学者選抜要項と学生募集要項。分析の整理と予想はまなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

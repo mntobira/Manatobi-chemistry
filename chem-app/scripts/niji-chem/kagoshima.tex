@@ -1,0 +1,376 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{鹿児島大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{解答時間は\nijijikan 分です（前期日程の理科は15:00～16:30）。医学部医学科は2科目150分なので，75分が目安です。配点（\nijimanten 点満点）は編集部の想定です。}
+% 本番（前期・化学）は大問4～5題。「次の文章を読み，問に答えなさい」、選択肢を記号で選ぶ問い、
+% 「導出過程も示しなさい」の計算、短い理由の説明、構造式
+\tooshibango
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{(#1)}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\bangou}[1]{\par\vspace{1mm}\noindent\hspace{1em}#1\par}
+\newcommand{\saiten}{\par\vspace{2mm}\noindent\hfill\ranu[9mm]{得点}{46mm}{／25}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{90}{100}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要に応じて，次の数値を使用しなさい。
+
+原子量：H = 1.00，C = 12.0，O = 16.0，Na = 23.0，Mn = 55.0
+
+0\,℃，$1.013\times10^{5}$ Paにおける気体1 molの体積：22.4 L
+
+また，構造式は次の例にならって書きなさい。
+
+\vspace{1mm}{\centering\vc{\chemfig{CH_2=CH-[,,,]*6(-=-(-CH(-[6]OH)-C(=[2]O)-CH_3)=-=)}}\par}
+\end{suuchi}
+
+\daimon{1}{次の文章を読み，問1～問8に答えなさい。}
+\begin{honbun}
+周期表の\kuran{(ア)}族に属する元素をハロゲンという。ハロゲンの原子は価電子を\kuran{(イ)}個もち，1価の\kuran{(ウ)}イオンになりやすい。単体はいずれも二原子分子で，常温・常圧では，フッ素と塩素は気体，臭素は\kuran{(エ)}体，ヨウ素は固体である。
+
+塩素は，実験室では図1のように，\ks{a}{酸化マンガン(IV)に濃塩酸を加えて加熱して}発生させる。発生した気体は，まず水を入れた洗気びんAに通し，次に濃硫酸を入れた洗気びんBに通してから，\kuran{(オ)}置換で捕集する。
+\end{honbun}
+\zu{\begin{tikzpicture}[line width=0.6pt,>={Stealth},font=\small,x=9mm,y=9mm,line join=round,
+  kan/.style={line width=0.6pt,double=white,double distance=1.6pt,rounded corners=2pt}]
+  % フラスコ
+  \draw (0.95,2.15) arc[start angle=104,end angle=436,radius=1.03];
+  \draw (0.95,2.15) -- (0.95,3.0) (1.45,2.15) -- (1.45,3.0);
+  \foreach \x/\y in {0.75/0.42,0.95/0.3,1.15/0.26,1.35/0.3,1.55/0.4,0.95/0.48,1.2/0.45,1.4/0.5} {\fill (\x,\y) circle (1.4pt);}
+  \draw (0.45,0.75) -- (1.95,0.75);
+  % 滴下ろうと
+  \draw (1.05,4.2) ellipse (0.3 and 0.48);
+  \draw (1.0,3.72) -- (1.0,1.6) (1.1,3.72) -- (1.1,1.6);
+  \fill[white] (0.82,3.0) rectangle (1.58,3.2); \draw (0.82,3.0) rectangle (1.58,3.2);
+  % 加熱（炎とバーナー）
+  \draw (1.2,0.04) .. controls (0.98,-0.2) and (0.9,-0.46) .. (1.2,-0.5) .. controls (1.5,-0.46) and (1.42,-0.2) .. (1.2,0.04);
+  \draw[line width=0.3pt] (1.2,-0.2) .. controls (1.08,-0.34) and (1.08,-0.48) .. (1.2,-0.49) .. controls (1.32,-0.48) and (1.32,-0.34) .. (1.2,-0.2);
+  \draw (1.1,-0.5) rectangle (1.3,-1.0); \draw (0.75,-1.0) rectangle (1.65,-1.16);
+  % コック
+  \fill[white] (0.97,3.45) rectangle (1.13,3.65); \draw (1.05,3.55) circle (0.1);
+  \draw[line width=0.9pt] (0.95,3.55) -- (0.7,3.55);
+  % 洗気びんA・B
+  \foreach \x in {3.0,5.7} {
+    \draw (\x,2.2) -- (\x,0) -- (\x+1.7,0) -- (\x+1.7,2.2);
+    \draw (\x-0.05,2.2) rectangle (\x+1.75,2.45);
+    \draw[line width=0.3pt] (\x,1.15) -- (\x+1.7,1.15);
+  }
+  \draw[kan] (1.3,3.05) -- (1.3,3.4) -- (3.4,3.4) -- (3.4,0.4);
+  \draw[kan] (4.3,2.0) -- (4.3,3.4) -- (6.1,3.4) -- (6.1,0.4);
+  \draw[kan] (7.0,2.0) -- (7.0,3.4) -- (8.5,3.4);
+  \draw[->] (8.55,3.4) -- (9.1,3.4) node[right]{捕集へ};
+  \node[left] at (0.7,4.2) {濃塩酸};
+  \draw[line width=0.3pt] (0.75,0.35) -- (-0.1,-0.25) node[left]{\ce{MnO2}};
+  \node at (4.05,0.55) {水}; \node at (6.8,0.55) {濃硫酸};
+  \node[below] at (3.85,0) {A}; \node[below] at (6.55,0) {B};
+\end{tikzpicture}\\[1mm] 図1\quad 塩素を発生させる装置}
+\clearpage
+\begin{toi}
+\item \kuran{(ア)}～\kuran{(オ)}に当てはまる適切な語句または数値を答えなさい。
+\item 下線部(a)の反応を化学反応式で書きなさい。
+\item 洗気びんA，Bで取り除かれる物質の名称を，それぞれ答えなさい。
+\item AとBの順序を逆にした場合，捕集した気体にはどのような不都合があるか。30字以内で説明しなさい。
+\item 酸化マンガン(IV) 8.70 gが完全に反応したとき，発生する塩素の体積は0\,℃，$1.013\times10^{5}$ Paで何Lか。有効数字2桁で答えなさい。
+\item 次の①～④のうち，反応が起こるものをすべて選び，番号で答えなさい。
+  \bangou{① 臭化カリウム水溶液に塩素水を加える。}
+  \bangou{② 塩化カリウム水溶液に臭素水を加える。}
+  \bangou{③ ヨウ化カリウム水溶液に臭素水を加える。}
+  \bangou{④ 臭化カリウム水溶液にヨウ素を加える。}
+\item 塩素をヨウ化カリウム水溶液に通じたときの反応を化学反応式で書きなさい。また，反応後の水溶液にデンプン水溶液を加えると何色になるか。
+\item ハロゲン化水素に関する次の①～④のうち，誤っているものを一つ選び，番号で答えなさい。
+  \bangou{① フッ化水素の水溶液は弱酸である。}
+  \bangou{② フッ化水素は，水素結合のため塩化水素より沸点が高い。}
+  \bangou{③ フッ化水素酸はガラスを溶かすので，ポリエチレン容器に保存する。}
+  \bangou{④ 水溶液の酸の強さは，$\ce{HCl}>\ce{HBr}>\ce{HI}$の順である。}
+\end{toi}
+
+\daimon{2}{次の文章を読み，問1～問9に答えなさい。}
+\begin{honbun}
+水素とヨウ素からヨウ化水素が生じる反応は可逆反応で，次の式(1)で表される。
+
+{\centering\ce{H2}（気）＋\ce{I2}（気）$\rightleftarrows$ \ce{2HI}（気）\qquad\qquad(1)\par}
+
+容積10 Lの密閉容器に水素1.00 molとヨウ素1.00 molを入れ，一定の温度$T$\,〔K〕に保ったところ，\ks{a}{平衡状態に達し}，ヨウ化水素が1.60 mol生じた。図1は，式(1)の反応の進行とエネルギーの関係を模式的に示したものである。
+\end{honbun}
+\zu{\begin{tikzpicture}[line width=0.6pt,>={Stealth},font=\small,x=9mm,y=9mm]
+  \draw[->] (0,0) -- (9,0) node[below left]{反応の進行};
+  \draw[->] (0,0) -- (0,4.2) node[above]{エネルギー};
+  \draw[line width=1pt] (0.6,1.7) -- (2.4,1.7) .. controls (3.4,1.7) and (3.6,3.7) .. (4.5,3.7) .. controls (5.4,3.7) and (5.6,0.9) .. (6.6,0.9) -- (8.4,0.9);
+  \draw[dashed,line width=0.4pt] (2.4,1.7) -- (7.9,1.7) (2.4,3.7) -- (6.3,3.7);
+  \draw[<->] (3.0,1.7) -- node[left]{a} (3.0,3.7);
+  \draw[<->] (6.0,0.9) -- node[right,pos=0.72]{b} (6.0,3.7);
+  \draw[<->] (7.5,0.9) -- node[right]{c} (7.5,1.7);
+  \node[below] at (1.4,1.7) {\ce{H2 + I2}}; \node[below] at (7.6,0.85) {\ce{2HI}};
+\end{tikzpicture}\\[1mm] 図1\quad 反応の進行とエネルギー}
+\clearpage
+\begin{toi}
+\item 結合エネルギーを，\ce{H-H}は436 kJ/mol，\ce{I-I}は151 kJ/mol，\ce{H-I}は298 kJ/molとして，式(1)の右向きの反応の反応エンタルピー$\Delta H$\,〔kJ〕を求めなさい。
+\item 式(1)の右向きの反応は，発熱反応と吸熱反応のどちらか。
+\item 下線部(a)の状態の説明として正しいものを一つ選び，番号で答えなさい。
+  \bangou{① 右向きの反応も左向きの反応も停止している。}
+  \bangou{② 右向きの反応と左向きの反応の速さが等しい。}
+  \bangou{③ \ce{H2}，\ce{I2}，\ce{HI}の物質量の比が1：1：2になっている。}
+  \bangou{④ 反応物がすべて生成物に変化している。}
+\item 温度$T$における式(1)の平衡定数$K$を求めなさい。導出過程も示しなさい。
+\item 同じ容器にヨウ化水素2.00 molだけを入れ，温度$T$に保って平衡状態に達したとき，水素は何mol生じているか。有効数字2桁で答えなさい。
+\item 平衡状態の混合気体の温度を上げると，ヨウ化水素の物質量は増えるか減るか。また，その理由を30字以内で説明しなさい。
+\item 温度$T$に保ったまま，容器の体積を半分にすると，平衡は移動するか。理由とともに答えなさい。
+\item 白金触媒を加えた場合の記述として正しいものを一つ選び，番号で答えなさい。
+  \bangou{① 活性化エネルギーが小さくなり，平衡定数は大きくなる。}
+  \bangou{② 活性化エネルギーが小さくなり，平衡定数は変わらない。}
+  \bangou{③ 反応エンタルピーの絶対値が小さくなる。}
+  \bangou{④ 右向きの反応だけが速くなる。}
+\item 図1で，右向きの反応の活性化エネルギーと，左向きの反応の活性化エネルギーを表すものを，a～cからそれぞれ選びなさい。
+\end{toi}
+
+\daimon{3}{次の文章［1］，［2］を読み，問1～問7に答えなさい。}
+\begin{honbun}
+\noindent\makebox[2em][l]{［1］}図1は，フェノールから化合物A，Bを経てサリチル酸Cをつくり，さらに医薬品として使われる化合物D，Eを合成する経路を示したものである。
+\end{honbun}
+\zu{\begin{tikzpicture}[line width=0.6pt,>={Stealth},font=\small,
+  k/.style={draw,minimum width=11mm,minimum height=7mm,inner sep=2pt},
+  l/.style={font=\sffamily\scriptsize,inner sep=1.5pt,align=center}]
+  \node[k] (p) at (0,0) {フェノール};
+  \node[k] (a) at (3.1,0) {A}; \node[k] (b) at (6,0) {B}; \node[k] (c) at (8.3,0) {C};
+  \node[k] (d) at (11.6,0.9) {D}; \node[k] (e) at (11.6,-0.9) {E};
+  \draw[->] (p) -- node[l,above]{\ce{NaOH}} (a);
+  \draw[->] (a) -- node[l,above]{\ce{CO2}} node[l,below]{高温・高圧} (b);
+  \draw[->] (b) -- node[l,above]{希硫酸} (c);
+  \draw[->] (c) |- node[l,above,pos=0.75]{無水酢酸} (d);
+  \draw[->] (c) |- node[l,below,pos=0.75]{メタノール，濃硫酸} (e);
+\end{tikzpicture}\\[1mm] 図1\quad サリチル酸と医薬品の合成経路}
+\begin{honbun}
+\noindent\makebox[2em][l]{［2］}分子式\ce{C4H8O2}のエステルF，Gがある。Fを加水分解すると，カルボン酸HとアルコールIが得られた。Hは銀鏡反応を示し，Iはヨードホルム反応を示した。Gを加水分解すると，カルボン酸JとアルコールKが得られ，Kを酸化するとJになった。
+\end{honbun}
+\begin{toi}
+\item 化合物A，C，D，Eの構造式を書きなさい。
+\item C，D，Eのうち，塩化鉄(III)水溶液を加えても呈色しないものを一つ選び，記号で答えなさい。
+\item D，Eの主な用途を次の①～④からそれぞれ選び，番号で答えなさい。
+  \bangou{① 解熱鎮痛薬\qquad ② 消炎鎮痛の塗り薬・湿布薬\qquad ③ 抗生物質\qquad ④ 胃の制酸薬}
+\item サリチル酸13.8 gがすべてDに変化したとすると，得られるDは何gか。有効数字3桁で答えなさい。
+\item 分子式\ce{C4H8O2}で表されるエステルは，全部で何種類あるか。
+\item 化合物F，Gの構造式を書きなさい。
+\item Hはカルボン酸であるが，銀鏡反応を示す。その理由を25字以内で説明しなさい。
+\end{toi}
+
+\daimon{4}{次の文章［1］，［2］を読み，問1～問8に答えなさい。}
+\begin{honbun}
+\noindent\makebox[2em][l]{［1］}油脂は，高級脂肪酸と3価のアルコールである\kuran{(ア)}のエステルである。油脂に水酸化ナトリウム水溶液を加えて加熱すると，\kuran{(ア)}と脂肪酸のナトリウム塩（セッケン）が生じる。この反応を\kuran{(イ)}という。セッケンは水中で，ある濃度以上になると，疎水性の部分を内側に，親水性の部分を外側に向けて集まり，\kuran{(ウ)}をつくる。油はこの内部に取り込まれて水中に分散する。この作用を\kuran{(エ)}作用という。
+
+1種類の脂肪酸だけからなる油脂X 44.2 gを完全に\kuran{(イ)}するには，水酸化ナトリウム6.00 gが必要であった。また，X 44.2 gには，0\,℃，$1.013\times10^{5}$ Paで3.36 Lの水素が付加した。
+
+\vspace{2mm}
+\noindent\makebox[2em][l]{［2］}ポリビニルアルコールは，酢酸ビニルを付加重合させたのち，水酸化ナトリウム水溶液で\kuran{(イ)}して得られる。ポリビニルアルコールは水に溶けやすいが，\ks{a}{ホルムアルデヒド水溶液で処理すると，水に溶けにくくなる}。こうして得られる繊維がビニロンである。
+\end{honbun}
+\begin{toi}
+\item \kuran{(ア)}～\kuran{(エ)}に当てはまる適切な語句を答えなさい。
+\item 油脂Xの分子量を整数で求めなさい。
+\item 油脂X 1分子に含まれる炭素原子間の二重結合は何個か。
+\item 油脂Xを構成する脂肪酸を示性式で書きなさい。
+\item セッケンは硬水中では洗浄力が低下する。その理由を30字以内で説明しなさい。
+\item 酢酸ビニルの構造式を書きなさい。
+\item ビニロンが適度な吸湿性をもつ理由を，構造に着目して説明しなさい。
+\item ポリビニルアルコール88.0 gのヒドロキシ基のうち40.0\,\%を，下線部(a)の反応（アセタール化）で変化させた。次の(1)，(2)を求めなさい。(2)は導出過程も示しなさい。
+  \bangou{(1) 反応したホルムアルデヒドの質量〔g〕}
+  \bangou{(2) 得られるビニロンの質量〔g〕}
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{8.6mm}
+\yoshiatama[\label{niji:yoshi}]{1}{大問1・大問2}
+\ranmidashi{\fbox{1}}
+\ranrow{\ran{問1(ア)}{.2\linewidth}\ran{(イ)}{.2\linewidth}\ran{(ウ)}{.2\linewidth}\ran{(エ)}{.2\linewidth}\ran{(オ)}{.2\linewidth}}
+\ranrow{\ran{問2}{\linewidth}}
+\ranrow{\ran{問3 A}{.5\linewidth}\ran{B}{.5\linewidth}}
+\masuran{問4}{30}
+\ranrow{\ranu{問5}{.5\linewidth}{L}\ran{問6}{.5\linewidth}}
+\ranrow{\ran{問7 式}{.72\linewidth}\ranu{色}{.28\linewidth}{色}}
+\ranrow{\ran{問8}{\linewidth}}
+\saiten
+\ranmidashi{\fbox{2}}
+\ranrow{\ranu{問1}{.34\linewidth}{kJ}\ran{問2}{.33\linewidth}\ran{問3}{.33\linewidth}}
+\ranrow{\ran[20mm]{\shortstack{問4\\導出過程}}{\linewidth}}
+\ranrow{\ranu{問5}{.5\linewidth}{mol}\ran{問6 増減}{.5\linewidth}}
+\masuran{理由}{30}
+\ranrow{\ran{問7}{\linewidth}}
+\ranrow{\ran{問8}{.34\linewidth}\ran{問9 右}{.33\linewidth}\ran{左}{.33\linewidth}}
+\saiten
+
+\yoshiatama{2}{大問3・大問4}
+\setlength{\rantakasa}{8.6mm}
+\ranmidashi{\fbox{3}}
+\ranrow{\ran[23mm]{問1 A}{.5\linewidth}\ran[23mm]{C}{.5\linewidth}}
+\ranrow{\ran[23mm]{D}{.5\linewidth}\ran[23mm]{E}{.5\linewidth}}
+\ranrow{\ran{問2}{.34\linewidth}\ran{問3 D}{.33\linewidth}\ran{E}{.33\linewidth}}
+\ranrow{\ranu{問4}{.5\linewidth}{g}\ranu{問5}{.5\linewidth}{種類}}
+\ranrow{\ran[16mm]{問6 F}{.5\linewidth}\ran[16mm]{G}{.5\linewidth}}
+\ranrow{\ran{問7}{\linewidth}}
+\saiten
+\ranmidashi{\fbox{4}}
+\ranrow{\ran{問1(ア)}{.25\linewidth}\ran{(イ)}{.25\linewidth}\ran{(ウ)}{.25\linewidth}\ran{(エ)}{.25\linewidth}}
+\ranrow{\ran{問2}{.34\linewidth}\ranu{問3}{.26\linewidth}{個}\ran{問4}{.4\linewidth}}
+\ranrow{\ran{問5}{\linewidth}}
+\ranrow{\ran[14mm]{問6}{.4\linewidth}\ran[14mm]{問7}{.6\linewidth}}
+\ranrow{\ranu[18mm]{問8(1)}{.34\linewidth}{g}\ranu[18mm]{\shortstack{(2)\\導出過程}}{.66\linewidth}{g}}
+\saiten
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{ハロゲンと塩素の製法}
+\begin{kotae}{大問1　解答（25点）}
+\kl{問1}{(ア) 17　(イ) 7　(ウ) 陰　(エ) 液　(オ) 下方（各1点）}
+\kl{問2}{\ce{MnO2 + 4HCl -> MnCl2 + Cl2 + 2H2O}（3点）}
+\kl{問3}{A：塩化水素　B：水蒸気（水）（各2点）}
+\kl{問4}{塩素が水蒸気を含んだまま捕集される。（3点）}
+\kl{問5}{2.2 L（3点）}
+\kl{問6}{①，③（過不足なく選んで2点）}
+\kl{問7}{\ce{Cl2 + 2KI -> 2KCl + I2}（2点），青紫色（1点）}
+\kl{問8}{④（2点）}
+\end{kotae}
+\kq{2}酸化マンガン(IV)は酸化剤としてはたらき，\ce{Cl-}を\ce{Cl2}に酸化します。この反応を進めるには，加熱が必要です。
+
+\kq{4}Aを後にすると，Bで乾かした塩素が水を通り，ふたたび水蒸気を含みます。
+
+\kq{5}\ce{MnO2}は$8.70\div87.0=0.100$ molです。\ce{Cl2}も0.100 mol生じるので，$0.100\times22.4=2.24$~L，有効数字2桁で2.2 Lです。
+
+\kq{6}酸化力は$\ce{Cl2}>\ce{Br2}>\ce{I2}$です。酸化力の強いほうの単体が，弱いほうの単体のイオンから電子を奪います。
+
+\kq{8}酸の強さは$\ce{HCl}<\ce{HBr}<\ce{HI}$で，\ce{HI}が最も強いです。
+\point{フッ化水素は，沸点が高い，弱酸，ガラスを溶かす，という3点がほかのハロゲン化水素と異なります。}
+
+\clearpage
+\kaisetsudai{2}{ヨウ化水素の生成と化学平衡}
+\begin{kotae}{大問2　解答（25点）}
+\kl{問1}{$-9$ kJ（3点）}
+\kl{問2}{発熱反応（1点）}
+\kl{問3}{②（2点）}
+\kl{問4}{$K=64$（4点）}
+\kl{問5}{0.20 mol（4点）}
+\kl{問6}{減る（1点）。正反応が発熱なので，吸熱の向きに移動するから。（3点）}
+\kl{問7}{移動しない。反応の前後で気体分子の総数が変わらないから。（3点）}
+\kl{問8}{②（2点）}
+\kl{問9}{右向き：a　左向き：b（各1点）}
+\end{kotae}
+\kq{1}切る結合のエネルギーから，できる結合のエネルギーを引きます。
+\[\Delta H=(436+151)-2\times298=-9\ \text{kJ}\]
+\kq{4}平衡時は\ce{H2}と\ce{I2}が$1.00-0.80=0.20$ mol，\ce{HI}が1.60 molです。容積は分母と分子で打ち消し合います。
+\[K=\frac{[\ce{HI}]^{2}}{[\ce{H2}][\ce{I2}]}=\frac{(0.160)^{2}}{0.020\times0.020}=64\]
+\kq{5}生じる\ce{H2}を$x$ molとすると，\ce{I2}も$x$ mol，\ce{HI}は$(2.00-2x)$ molです。
+\[\frac{(2.00-2x)^{2}}{x^{2}}=64\qquad\frac{2.00-2x}{x}=8\qquad x=0.20\]
+\point{触媒は平衡に達するまでの時間を短くしますが，平衡の位置と平衡定数は変えません。}
+
+\clearpage
+\kaisetsudai{3}{サリチル酸とエステルの構造決定}
+\begin{kotae}{大問3　解答（25点）}
+\kl{問1}{（各2点）}
+\par\vspace{2mm}{\centering A \vc{\chemfig{*6(=-=(-ONa)-=-)}}\qquad\qquad C \vc{\chemfig{*6(=-(-COOH)=(-OH)-=-)}}\par
+\vspace{3mm}D \vc{\chemfig{*6(=-(-COOH)=(-OCOCH_3)-=-)}}\qquad\qquad E \vc{\chemfig{*6(=-(-COOCH_3)=(-OH)-=-)}}\par}
+\vspace{1mm}
+\kl{問2}{D（2点）}
+\kl{問3}{D：①　E：②（各1点）}
+\kl{問4}{18.0 g（3点）}
+\kl{問5}{4種類（2点）}
+\kl{問6}{（各3点）}
+\par\vspace{2mm}{\centering F \vc{\chemfig{H-C(=[2]O)-O-CH(-[6]CH_3)-CH_3}}\qquad G \vc{\chemfig{CH_3-C(=[2]O)-O-CH_2-CH_3}}\par}
+\vspace{1mm}
+\kl{問7}{ホルミル基（アルデヒド基）をもつから。（2点）}
+\end{kotae}
+\kq{2}塩化鉄(III)水溶液は，ベンゼン環に直接ついた\ce{-OH}を検出します。Dはこの\ce{-OH}がアセチル化されています。
+
+\kq{4}サリチル酸（分子量138）は0.100 molです。D（分子量180）も0.100 molなので，18.0 gです。
+
+\kq{5}ギ酸プロピル，ギ酸イソプロピル，酢酸エチル，プロピオン酸メチルの4種類です。
+
+\kq{6}銀鏡反応を示すカルボン酸Hはギ酸なので，Iは炭素数3のアルコールです。ヨードホルム反応を示すのは2-プロパノールです。Gでは，Kのエタノールを酸化すると酢酸Jになります。
+
+\clearpage
+\kaisetsudai{4}{油脂・セッケンとビニロン}
+\begin{kotae}{大問4　解答（25点）}
+\kl{問1}{(ア) グリセリン　(イ) けん化　(ウ) ミセル　(エ) 乳化（各1点）}
+\kl{問2}{884（3点）}
+\kl{問3}{3個（2点）}
+\kl{問4}{\ce{C17H33COOH}（3点）}
+\kl{問5}{\ce{Ca^{2+}}や\ce{Mg^{2+}}と，水に溶けにくい塩をつくるから。（3点）}
+\kl{問6}{（2点）}
+\par\vspace{1mm}{\centering\vc{\chemfig{CH_2=CH-O-C(=[2]O)-CH_3}}\par}
+\vspace{1mm}
+\kl{問7}{親水性のヒドロキシ基が一部残っているから。（3点）}
+\kl{問8}{(1) 12.0 g（2点）　(2) 92.8 g（3点）}
+\end{kotae}
+\kq{2}\ce{NaOH}は$6.00\div40.0=0.150$ molです。油脂1 molは\ce{NaOH} 3 molと反応するので，Xは0.0500 molで，分子量は$44.2\div0.0500=884$です。
+
+\kq{3}\ce{H2}は$3.36\div22.4=0.150$ molで，Xの3倍です。
+
+\kq{4}脂肪酸の炭化水素基をRとすると，油脂は\ce{C3H5(OCOR)3}です。$173+3\text{R}=884$より$\text{R}=237$で，二重結合を1個もつ\ce{C17H33}です。
+
+\kq{8}くり返し単位\ce{-CH2-CH(OH)-}（式量44.0）は2.00 molで，\ce{-OH}も2.00 molです。反応する\ce{-OH}は0.800 molです。\ce{-OH} 2個につき\ce{HCHO} 1分子が反応するので，\ce{HCHO}は0.400 mol（12.0 g）です。このとき\ce{H2O}が0.400 mol（7.2 g）とれます。
+\[88.0+12.0-7.2=92.8\ \text{g}\]
+\point{アセタール化では\ce{-OH} 2個が\ce{-O-CH2-O-}に変わります。増える質量は，2個あたり炭素1個分の12です。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問は2025年度が5題，2026年度が4題です。このセットは4題にしています。
+  \item 理科は90分です。医学部医学科は2科目を150分で解きます。
+  \item 選択肢から記号で選ぶ問いと，語句・反応式・構造式を書く問いが混ざっています。
+  \item 計算は「導出過程も示しなさい」と指定されることがあります。理由を短く説明する問いも出ます。
+  \item 理論・無機・有機・高分子が，一通り出題されています。
+\end{itemize}\par}
+
+\komidashi{直近2年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|Y|Y|}
+\hline 大問 & 2025年度 & 2026年度 \\ \hline
+1 & 結晶格子，反応速度，塩と酸のpH，コロイド，芳香族の分離，ジペプチド & 亜鉛の反応と結晶構造，硫化物の沈殿 \\ \hline
+2 & 身の回りの金属元素 & 硫酸カルシウム・炭酸カルシウムの溶解と電離平衡 \\ \hline
+3 & アルコールの異性体，アルカンの燃焼，石油の分留 & \ce{C4H8}の異性体，アセチレン，エタノール，構造決定 \\ \hline
+4 & 糖類と甘味 & タンパク質，酵素，合成繊維 \\ \hline
+5 & 逆浸透法，イオン交換樹脂 & （大問は4題） \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & ハロゲン，塩素の製法 & 無機は2年続けて金属が中心だったので，非金属元素を選びました。 \\ \hline
+2 & 気体の化学平衡 & 平衡は水溶液の問題が出ているので，気体の平衡定数を選びました。 \\ \hline
+3 & サリチル酸，エステル & 大問では脂肪族の炭化水素とアルコールが続いたので，芳香族とエステルにしました。 \\ \hline
+4 & 油脂，ビニロン & 糖類とタンパク質が出たので油脂を選び，繊維はビニロンにしました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，鹿児島大学が公開している2025・2026年度前期日程の化学の問題と，令和9年度の学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

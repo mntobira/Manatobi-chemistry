@@ -1,8 +1,20 @@
 /**
- * LR（レジェンドレア）：大阪大学 前期日程 外国語（英語）対策の書き下ろし予想問題。
- * 各回を問題・解答解説の順に連結した1冊にし、ガチャ・マイPDFでも1アイテムとして扱う。
- * PDF は scripts/gacha-prints/osaka_mock/render.py で問題・解答を生成後、pdfunite で連結する。
+ * LR：大阪大学 化学（2次・前期日程）予想問題。化学ガチャの大当たり。
+ *   問題・解答用紙・解答解説・出題分析を1冊にまとめた白黒・B5判の書き下ろし。大学の過去問・公式問題ではない。
+ * このファイルは scripts/niji-chem/build.py が作る（手で直さない）。原稿は scripts/niji-chem/osaka.tex。
  */
 import type { GachaPrintDef } from './gachaPrints.generated';
 
-export const OSAKA_MOCK_PRINTS: readonly GachaPrintDef[] = [];
+export const OSAKA_MOCK_PRINTS: readonly GachaPrintDef[] = [
+  {
+    id: 'print_lr_osaka_1',
+    label: '大阪大学 化学2次 予想問題 第1回',
+    subject: 'chem_theory',
+    category: '演習プリント',
+    file: '/prints/print_lr_osaka_1.pdf',
+    thumb: '/prints/thumbs/print_lr_osaka_1.webp',
+    pages: 19,
+    kb: 228,
+    description: '本番と同じ白黒の冊子形式。問題・解答用紙・解答解説・出題分析つきのオリジナル予想問題です。大阪大学の公式問題ではありません。',
+  },
+];

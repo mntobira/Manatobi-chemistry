@@ -1,0 +1,409 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{お茶の水女子大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{試験時間の目安は\nijijikan 分，配点は\nijimanten 点です\\（本番の理科は180分で，化学と，物理か生物の1つを解きます）。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\makeatletter
+\xeCJKDeclareCharClass{CJK}{"24B6 -> "24B7}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\setlist[sho]{label=(\roman*),labelsep=0.5em,leftmargin=2.2em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\newcommand{\glc}[2]{\begin{tikzpicture}[x=13mm,y=12mm,line width=0.6pt,font=\footnotesize\sffamily,baseline=0pt]
+  \draw (2.1,0)--(1.55,0.55)--(0.55,0.55)--(-0.3,0);
+  \draw[line width=2pt,line join=round] (-0.3,0)--(0.3,-0.55)--(1.5,-0.55)--(2.1,0);
+  \node[fill=white,inner sep=1pt] at (1.55,0.55) {O};
+  \draw (2.1,0)--(2.1,0.36) node[above,inner sep=1pt] {#1} (2.1,0)--(2.1,-0.36) node[below,inner sep=1pt] {#2};
+  \draw (1.5,-0.55)--(1.5,-0.22) node[above,inner sep=1pt] {H} (1.5,-0.55)--(1.5,-0.9) node[below,inner sep=1pt] {OH};
+  \draw (0.3,-0.55)--(0.3,-0.22) node[above,inner sep=1pt] {OH} (0.3,-0.55)--(0.3,-0.9) node[below,inner sep=1pt] {H};
+  \draw (-0.3,0)--(-0.3,0.36) node[above,inner sep=1pt] {H} (-0.3,0)--(-0.3,-0.36) node[below,inner sep=1pt] {OH};
+  \draw (0.55,0.55)--(0.55,0.9) node[above,inner sep=1pt] {CH$_2$OH} (0.55,0.55)--(0.55,0.27) node[below,inner sep=1pt] {H};
+\end{tikzpicture}}
+% グラフの枠（解答用紙と解説で共用）。#1=かき込む曲線
+\newcommand{\grafB}[1]{\begin{tikzpicture}[x=10mm,y=26mm,line width=0.35pt,font=\sffamily\scriptsize]
+  \foreach \x in {4,5,...,13} {\draw[gray!45] (\x,0)--(\x,1); \node[below] at (\x,0) {\x};}
+  \foreach \y/\t in {0/0,0.5/0.5,1/1.0} {\draw[gray!45] (4,\y)--(13,\y); \node[left] at (4,\y) {\t};}
+  \draw[line width=0.6pt] (4,1.08)--(4,0)--(13.2,0);
+  \node[right] at (13.2,0) {pH};
+  \node[above] at (4,1.08) {Bのモル分率};
+  #1
+\end{tikzpicture}}
+\newcommand{\grafA}[1]{\begin{tikzpicture}[x=20mm,y=32mm,line width=0.35pt,font=\sffamily\scriptsize]
+  \foreach \x/\t in {0/0,1/1.0,2/2.0,3/3.0,4/4.0} {\draw[gray!45] (\x,0)--(\x,1); \node[below] at (\x,0) {\t};}
+  \foreach \y/\t in {0/0,0.2/0.2,0.4/0.4,0.6/0.6,0.8/0.8,1/1.0} {\draw[gray!45] (0,\y)--(4,\y); \node[left] at (0,\y) {\t};}
+  \draw[line width=0.6pt] (0,1.08)--(0,0)--(4.1,0);
+  \node[right] at (4.1,0) {全圧〔$\times10^{5}$ Pa〕};
+  \node[above] at (0,1.08) {解離度};
+  #1
+\end{tikzpicture}}
+\nijicover{2027}{1}{120}{250}
+%================ 問題
+\mondaistart
+\begin{center}\sffamily\bfseries\large 化学Ⓐ\end{center}
+\begin{suuchi}
+必要があれば，次の値を用いよ。
+
+原子量：H＝1.0，C＝12，O＝16
+
+$\log_{10}2.0=0.30$，$10^{0.60}=4.0$
+\end{suuchi}
+
+\daimon{1}{次のI，IIの文章を読み，下の問いに答えよ。（配点65）}
+\begin{honbun}
+I.　\ks{(a)}{水酸化ナトリウム水溶液は，空気中の二酸化炭素を吸収して一部が炭酸ナトリウムに変化する}。長く保存した水酸化ナトリウム水溶液（試料溶液X）に含まれる水酸化ナトリウムと炭酸ナトリウムの濃度を，次の滴定で調べた。
+
+X 20.0~mLを正確にはかり取り，指示薬Pを加えて0.100~mol/L塩酸を滴下したところ，23.0~mL加えた点で溶液の色が変化した（第1中和点）。続いて指示薬Qを加えて滴定を続けると，さらに3.00~mL加えた点で色が変化した（第2中和点）。指示薬PとQは，フェノールフタレインとメチルオレンジのいずれかである。
+\end{honbun}
+\begin{toi}
+\item 下線部(a)の変化を化学反応式で書け。
+\item 塩酸を加え始めてから第1中和点までに起こる反応と，第1中和点から第2中和点までに起こる反応を，それぞれ化学反応式ですべて書け。
+\item X中の水酸化ナトリウムと炭酸ナトリウムのモル濃度を，それぞれ有効数字2桁で求めよ。計算の過程も記せ。
+\item Xを調製した直後の水酸化ナトリウムのうち，炭酸ナトリウムに変化した割合は何\%か。有効数字2桁で求めよ。保存中の体積変化はないとする。
+\item 指示薬P，Qはそれぞれ何か。また，そのように選ぶ理由を，各中和点の水溶液の液性に触れて説明せよ。
+\end{toi}
+\clearpage
+\begin{honbun}
+II.　水に溶けた二酸化炭素は，水溶液中で次の2段階の電離平衡にある。
+\par{\centering \ce{CO2 + H2O <=> H+ + HCO3^-}　\quad(1)\par}
+\par{\centering \ce{HCO3^- <=> H+ + CO3^2-}　\qquad(2)\par}
+\noindent ここで\ce{CO2}をA，\ce{HCO3^-}をB，\ce{CO3^2-}をCと表し，式(1)，(2)の電離定数を$K_{1}$，$K_{2}$とする。水の濃度は一定とみなし，$K_{1}=4.0\times10^{-7}$~mol/L，$K_{2}=4.0\times10^{-11}$~mol/Lとする。
+\end{honbun}
+\begin{toi}[resume]
+\item 次の問いに答えよ。
+  \begin{sho}
+  \item 次の式の空欄\kuran{ア}，\kuran{イ}を，[A]，[B]，[C]，[\ce{H+}]を使って埋めよ。
+  \par{\centering $K_{1}=\fbox{ア}$　　$K_{2}=\fbox{イ}$\par}
+  \item A，B，Cのモル分率は，次のように表される。空欄\kuran{ウ}～\kuran{オ}に入る式を，[\ce{H+}]，$K_{1}$，$K_{2}$を用いて表せ。
+  \par{\centering A：$\dfrac{\fbox{ウ}}{D}$　　B：$\dfrac{\fbox{エ}}{D}$　　C：$\dfrac{\fbox{オ}}{D}$\par}
+  \noindent ただし，$D=[\ce{H+}]^{2}+K_{1}[\ce{H+}]+K_{1}K_{2}$である。
+  \end{sho}
+\item 炭酸水素ナトリウム水溶液では，[A]と[C]がほぼ等しいとみなせる。このことから$[\ce{H+}]=\sqrt{K_{1}K_{2}}$となることを示し，pHを小数第1位まで求めよ。
+\item Bのモル分率とpH（4から13まで）の関係を表すグラフの概形を，解答用紙にかけ。モル分率が0.5となる点と，最大となる点のpHがわかるようにすること。
+\item 血液のpHは約7.4に保たれている。次の問いに答えよ。ただし，血液中でも式(1)の電離定数は$K_{1}$であるとする。
+  \begin{sho}
+  \item pH~7.4における[B]/[A]の値を求めよ。
+  \item 血液に少量の酸が加わってもpHがほとんど変化しない理由を，イオン反応式を用いて説明せよ。
+  \end{sho}
+\end{toi}
+
+\daimon{2}{次のI，IIの文章を読み，問いに答えよ。構造式は例にならって書け。（配点60）\zu{例　\chemfig{*6(=-=(-COOH)-=-)}}}
+\begin{honbun}
+I.　工業的には，ベンゼンとプロペン（プロピレン）を触媒を用いて反応させて化合物\kuran{ア}をつくり，これを酸素で酸化した後，硫酸で分解することで，フェノールと化合物\kuran{イ}を得ている。
+
+フェノールに水酸化ナトリウム水溶液を加えると，ナトリウムフェノキシドになる。\ks{(b)}{ナトリウムフェノキシドに高温・高圧のもとで二酸化炭素を作用させる}と化合物Aの塩が得られ，これに希硫酸を加えるとAが生じる。Aに濃硫酸を加えて無水酢酸を作用させると解熱鎮痛剤に使われる化合物Bが，Aにメタノールと濃硫酸を加えて加熱すると消炎鎮痛剤に使われる化合物Cが生じる。
+\end{honbun}
+\begin{toi}
+\item 空欄\kuran{ア}，\kuran{イ}に当てはまる化合物の名称を答えよ。
+\item 下線部(b)の反応を化学反応式で書け。
+\item 化合物A，B，Cの構造式を書け。
+\item A，B，Cのうち，次の(i)，(ii)に当てはまるものをすべて選び，記号で答えよ。
+  \begin{sho}
+  \item 塩化鉄(Ⅲ)水溶液を加えると呈色する。
+  \item 炭酸水素ナトリウム水溶液に気体を発生しながら溶ける。
+  \end{sho}
+\item BとCの両方を含むジエチルエーテル溶液から，Bを分ける操作を，理由とともに100字程度で述べよ。
+\item A 2.76~gに無水酢酸を十分に反応させたところ，B 2.70~gが得られた。収率は何\%か。計算の過程も記せ。
+\end{toi}
+\clearpage
+\begin{honbun}
+II.　分子式\ce{C9H10O2}の芳香族エステルE1，E2，E3がある。それぞれを水酸化ナトリウム水溶液で加水分解した後，酸性にすると，次の結果になった。
+
+E1からは，炭酸水素ナトリウム水溶液に気体を発生して溶ける芳香族化合物Fと，ヨードホルム反応を示すアルコールGが得られた。
+
+E2からは，化合物Hとメタノールが得られた。Hを過マンガン酸カリウムで酸化すると，ポリエチレンテレフタラートの原料となる化合物が生じた。
+
+E3からは，酢酸と中性の化合物Jが得られた。Jをおだやかに酸化するとアルデヒドになり，さらに酸化するとFになった。
+\end{honbun}
+\begin{toi}[resume]
+\item E1，E2，E3の構造式を書け。
+\item 分子式\ce{C9H10O2}の芳香族エステルのうち，加水分解するとフェノール類と炭素数2以上のカルボン酸を生じるものの構造式をすべて書け。
+\end{toi}
+
+\clearpage
+\setcounter{niji@dm}{0}
+\begin{center}\sffamily\bfseries\large 化学Ⓑ\end{center}
+\begin{suuchi}
+必要があれば，次の値を用いよ。
+
+原子量：H＝1.0，C＝12，N＝14，O＝16
+
+標準状態（0~\textdegree C，$1.013\times10^{5}$~Pa）における気体のモル体積 22.4~L/mol
+\end{suuchi}
+\daimon{1}{次の文章を読み，下の問いに答えよ。気体はすべて理想気体とする。（配点65）}
+\begin{honbun}
+\ks{(a)}{二酸化窒素\ce{NO2}は，銅に濃硝酸を加えると発生する赤褐色の気体である}。\ce{NO2}は，無色の気体である四酸化二窒素\ce{N2O4}との間で，次の平衡状態になる。
+\par{\centering \ce{N2O4 (g) <=> 2NO2 (g)}　$\Delta H=57$~kJ　\quad(1)\par}
+\noindent 容積を変えられる容器に$n$~molの\ce{N2O4}だけを入れ，一定の温度，一定の全圧$P$のもとで平衡状態にした。このとき，はじめの\ce{N2O4}のうち解離した割合（解離度）を$\alpha$とする。平衡状態の\ce{NO2}の物質量は\kuran{ア}~mol，気体全体の物質量は\kuran{イ}~molである。したがって，\ce{NO2}の分圧は\kuran{ウ}$\times P$，\ce{N2O4}の分圧は\kuran{エ}$\times P$と表され，式(1)の圧平衡定数は$K_{\mathrm{p}}=$\kuran{オ}となる。
+\end{honbun}
+\begin{toi}
+\item \ce{N2O4}と\ce{NO2}の窒素原子の酸化数を，それぞれ答えよ。
+\item 下線部(a)の反応の化学反応式を書け。また，発生した\ce{NO2}の捕集法を，理由とともに答えよ。
+\item 空欄\kuran{ア}～\kuran{オ}に入る式を，$n$，$\alpha$，$P$のうち必要なものを用いて表せ。
+\item ある温度$T$で，全圧が$1.0\times10^{5}$~Paのとき，解離度は0.20であった。温度$T$における$K_{\mathrm{p}}$を，単位をつけて有効数字2桁で求めよ。
+\item 温度$T$で全圧を$4.0\times10^{5}$~Paにしたときの解離度を，有効数字2桁で求めよ。必要があれば$\sqrt{97}=9.85$を用いよ。
+\item 式(1)の平衡状態にある混合気体を注射器に入れ，温度を一定に保ちながらピストンを押して圧縮した。注射器の側面から観察すると，色は一瞬濃くなった後，しだいに薄くなった。この理由を説明せよ。
+\item 同じ混合気体を，体積を一定にして温めると，色が濃くなった。この理由を説明せよ。
+\item 温度$T$，全圧$1.0\times10^{5}$~Paでの混合気体の平均分子量を，有効数字2桁で求めよ。
+\item 温度$T$における全圧と解離度の関係を考える。
+  \begin{sho}
+  \item 解離度$\alpha$を，$K_{\mathrm{p}}$と全圧$P$を用いて表せ。
+  \item 全圧0から$4.0\times10^{5}$~Paの範囲で，全圧と解離度の関係を表すグラフの概形を，解答用紙にかけ。
+  \end{sho}
+\item \ce{NO2}(g)の生成エンタルピーを33~kJ/molとして，\ce{N2O4}(g)の値を求めよ。
+\end{toi}
+
+\daimon{2}{次の文章を読み，下の問いに答えよ。（配点60）}
+\begin{honbun}
+グルコース\ce{C6H12O6}は，水溶液中で$\alpha$-グルコース，鎖状構造のグルコース，$\beta$-グルコースの平衡状態にある。図は$\alpha$-グルコースの構造式である。
+\zu{\glc{H}{OH}\par 図　$\alpha$-グルコース}
+デンプンは多数の$\alpha$-グルコースが縮合した高分子で，直鎖状の\kuran{ア}と，枝分かれ構造をもつ\kuran{イ}からなる。デンプンは酵素\kuran{ウ}によってマルトースに分解され，マルトースは酵素マルターゼによってグルコースになる。酵母に含まれる酵素群\kuran{エ}は，グルコースをエタノールと二酸化炭素に分解する（アルコール発酵）。
+\end{honbun}
+\begin{toi}
+\item 空欄\kuran{ア}～\kuran{エ}に当てはまる語を答えよ。
+\item グルコースの水溶液がフェーリング液を還元するのは，鎖状構造に何という官能基があるためか。また，このとき生じる沈殿の化学式と色を答えよ。
+\item スクロースは2種類の単糖が結合した二糖であるが，その水溶液は還元性を示さない。2種類の単糖の名称を挙げて，理由を説明せよ。
+\item 図にならって，$\beta$-グルコースの構造式を書け。
+\item デンプン81~gを完全に加水分解すると，グルコースは何g得られるか。
+\item 問5で得たグルコースがすべてアルコール発酵したとする。反応を化学反応式で書き，生じるエタノールの質量〔g〕と，二酸化炭素の標準状態での体積〔L〕を有効数字2桁で求めよ。
+\item 分子量$4.86\times10^{5}$の\kuran{イ}のすべての\ce{-OH}を\ce{-OCH3}に変えた（メチル化した）後，希硫酸で完全に加水分解した。このとき，1位の\ce{-OCH3}は\ce{-OH}に戻る。生成物は，\ce{-OCH3}を4個もつX，3個もつY，2個もつZで，物質量の比はX：Y：Z＝1：23：1であった。この分子1個がもつ枝分かれの数を求めよ。考え方も記せ。
+\item マルターゼはマルトースを加水分解するが，グルコース2分子が$\beta$-1,4結合したセロビオースは加水分解しない。この性質の名称と，その理由を述べよ。
+\item デンプン水溶液にヨウ素ヨウ化カリウム水溶液を加えると青紫色になる。この液を加熱すると色が消え，冷やすと再び現れる。この理由を説明せよ。
+\end{toi}
+
+%================ 解答用紙
+\yoshiatama[\label{niji:yoshi}]{1}{化学Ⓐ　問題1}
+\ranrow{\ran[9mm]{問1}{\linewidth}}
+\ranrow{\ran[16mm]{問2 第1}{\linewidth}}
+\ranrow{\ran[9mm]{第2}{\linewidth}}
+\ranrow{\ran[18mm]{問3}{\linewidth}}
+\ranrow{\ranu[9mm]{問4}{.5\linewidth}{\%}}
+\ranrow{\ran[19mm]{問5}{\linewidth}}
+\ranrow{\ran[8mm]{問6 ア}{.5\linewidth}\ran[8mm]{イ}{.5\linewidth}}
+\ranrow{\ran[8mm]{ウ}{.34\linewidth}\ran[8mm]{エ}{.33\linewidth}\ran[8mm]{オ}{.33\linewidth}}
+\ranrow{\ran[16mm]{問7}{\linewidth}}
+\zuran{問8}{\grafB{}}
+\ranrow{\ran[8mm]{問9(i)}{.5\linewidth}}
+\ranrow{\ran[14mm]{(ii)}{\linewidth}}
+\saiten{65}
+
+\yoshiatama{2}{化学Ⓐ　問題2}
+\ranrow{\ran[8mm]{問1 ア}{.5\linewidth}\ran[8mm]{イ}{.5\linewidth}}
+\ranrow{\ran[10mm]{問2}{\linewidth}}
+\ranrow{\ran[25mm]{問3 A}{.34\linewidth}\ran[25mm]{B}{.33\linewidth}\ran[25mm]{C}{.33\linewidth}}
+\ranrow{\ran[9mm]{問4(i)}{.5\linewidth}\ran[9mm]{(ii)}{.5\linewidth}}
+\masuran{問5}{120}
+\ranrow{\ranu[17mm]{問6}{\linewidth}{\%}}
+\ranrow{\ran[23mm]{問7 E1}{.34\linewidth}\ran[23mm]{E2}{.33\linewidth}\ran[23mm]{E3}{.33\linewidth}}
+\ranrow{\ran[42mm]{問8}{\linewidth}}
+\saiten{60}
+
+\yoshiatama{3}{化学Ⓑ　問題1}
+\ranrow{\ran[9mm]{問1}{.5\linewidth}}
+\ranrow{\ran[11mm]{問2 式}{\linewidth}}
+\ranrow{\ran[15mm]{捕集法}{\linewidth}}
+\ranrow{\ran[11mm]{問3 ア}{.34\linewidth}\ran[11mm]{イ}{.33\linewidth}\ran[11mm]{ウ}{.33\linewidth}}
+\ranrow{\ran[11mm]{エ}{.5\linewidth}\ran[11mm]{オ}{.5\linewidth}}
+\ranrow{\ran[14mm]{問4}{.5\linewidth}\ran[14mm]{問5}{.5\linewidth}}
+\ranrow{\ran[24mm]{問6}{\linewidth}}
+\ranrow{\ran[17mm]{問7}{\linewidth}}
+\ranrow{\ran[11mm]{問8}{.5\linewidth}\ran[11mm]{問9(i)}{.5\linewidth}}
+\zuran{(ii)}{\grafA{}}
+\ranrow{\ranu[13mm]{問10}{\linewidth}{kJ/mol}}
+\saiten{65}
+
+\yoshiatama{4}{化学Ⓑ　問題2}
+\ranrow{\ran[9mm]{問1 ア}{.5\linewidth}\ran[9mm]{イ}{.5\linewidth}}
+\ranrow{\ran[9mm]{ウ}{.5\linewidth}\ran[9mm]{エ}{.5\linewidth}}
+\ranrow{\ran[10mm]{問2 基}{.34\linewidth}\ran[10mm]{化学式}{.33\linewidth}\ran[10mm]{色}{.33\linewidth}}
+\ranrow{\ran[21mm]{問3}{\linewidth}}
+\ranrow{\ran[34mm]{問4}{.6\linewidth}\ranu[34mm]{問5}{.4\linewidth}{g}}
+\ranrow{\ran[11mm]{問6 式}{\linewidth}}
+\ranrow{\ranu[11mm]{エタノール}{.5\linewidth}{g}\ranu[11mm]{\ce{CO2}}{.5\linewidth}{L}}
+\ranrow{\ranu[30mm]{問7}{\linewidth}{個}}
+\ranrow{\ran[21mm]{問8}{\linewidth}}
+\ranrow{\ran[21mm]{問9}{\linewidth}}
+\saiten{60}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{化学Ⓐ　炭酸の電離平衡と二段階滴定}
+\begin{kotae}{化学Ⓐ　問題1　解答（65点）}
+\kl{問1}{\ce{2NaOH + CO2 -> Na2CO3 + H2O}（4点）}
+\kl{問2}{第1中和点まで：\ce{NaOH + HCl -> NaCl + H2O}\newline　　　　　　　\ce{Na2CO3 + HCl -> NaHCO3 + NaCl}\newline 第1～第2中和点：\ce{NaHCO3 + HCl -> NaCl + H2O + CO2}（各3点）}
+\kl{問3}{水酸化ナトリウム 0.10~mol/L，炭酸ナトリウム$1.5\times10^{-2}$~mol/L（各5点）}
+\kl{問4}{23~\%（5点）}
+\kl{問5}{P：フェノールフタレイン　Q：メチルオレンジ（各2点）\newline 第1中和点は\ce{NaHCO3}の加水分解で弱い塩基性を示し，第2中和点は溶けた\ce{CO2}で弱い酸性を示す。それぞれの液性の範囲に変色域をもつ指示薬を選ぶ。（4点）}
+\kl{問6}{(i) ア $\dfrac{[\ce{H+}][\mathrm{B}]}{[\mathrm{A}]}$　イ $\dfrac{[\ce{H+}][\mathrm{C}]}{[\mathrm{B}]}$（各2点）\newline (ii) ウ $[\ce{H+}]^{2}$　エ $K_{1}[\ce{H+}]$　オ $K_{1}K_{2}$（各2点）}
+\kl{問7}{下の解説を参照。pH＝8.4（導出4点，pH 3点）}
+\kl{問8}{下の図。pH~6.4と10.4で0.5，pH~8.4で最大。（7点）}
+\kl{問9}{(i) 10（3点）\newline (ii) 加わった\ce{H+}は\ce{HCO3^- + H+ -> CO2 + H2O}の反応で\ce{HCO3^-}に取りこまれ，水溶液中の\ce{H+}はほとんど増えないから。（2点）}
+\end{kotae}
+\kq{3}第1中和点までに，水酸化ナトリウムはすべて中和され，炭酸ナトリウムは炭酸水素ナトリウムになります。X 20.0~mL中の\ce{NaOH}を$a$~mol，\ce{Na2CO3}を$b$~molとします。
+\par{\centering $a+b=0.100\times\dfrac{23.0}{1000}$，　$b=0.100\times\dfrac{3.00}{1000}$\par}
+\noindent $a=2.00\times10^{-3}$，$b=3.00\times10^{-4}$なので，濃度は0.10~mol/Lと0.015~mol/Lです。
+\kq{4}\ce{Na2CO3} 1~molは\ce{NaOH} 2~molからできます。調製直後の濃度は$0.100+2\times0.015=0.130$~mol/Lです。割合は$0.030\div0.130\times100\fallingdotseq23$~\%です。
+\kq{7}$K_{1}K_{2}=\dfrac{[\ce{H+}]^{2}[\mathrm{C}]}{[\mathrm{A}]}$です。$[\mathrm{A}]=[\mathrm{C}]$なので$[\ce{H+}]^{2}=K_{1}K_{2}$です。
+\par{\centering $[\ce{H+}]=\sqrt{1.6\times10^{-17}}=4.0\times10^{-9}$~mol/L\par}
+\noindent pHは$9-\log_{10}4.0=9-0.60=8.4$です。
+\kq{8}Bのモル分率は$K_{1}[\ce{H+}]/D$です。$[\ce{H+}]=K_{1}$（pH~6.4）ではAとBが等しく，$[\ce{H+}]=K_{2}$（pH~10.4）ではBとCが等しいので，どちらもほぼ0.5です。最大はpH~8.4で，値は約0.98です。
+\zu{\grafB{\draw[line width=1.1pt] plot[domain=4:13,samples=120] (\x,{1/(10^(6.4-\x)+1+10^(\x-10.4))});
+  \draw[dashed] (6.4,0)--(6.4,0.5) (10.4,0)--(10.4,0.5) (8.4,0)--(8.4,0.98);
+  \fill (6.4,0.5) circle (1.5pt) (10.4,0.5) circle (1.5pt) (8.4,0.98) circle (1.5pt);
+  \node[above] at (8.4,0.98) {8.4};
+  \node[left,fill=white,inner sep=1pt] at (6.3,0.57) {6.4};
+  \node[right,fill=white,inner sep=1pt] at (10.5,0.57) {10.4};}}
+\kq{9}(i) $10^{-7.4}=10^{0.60}\times10^{-8}=4.0\times10^{-8}$~mol/Lです。$[\mathrm{B}]/[\mathrm{A}]=K_{1}/[\ce{H+}]=10$です。
+\point{二段階滴定は，どの物質が何molの塩酸を使うかを先に書き出します。第2段階で反応するのは，もとの\ce{Na2CO3}から生じた\ce{NaHCO3}だけです。}
+
+\clearpage
+\kaisetsudai{2}{化学Ⓐ　芳香族化合物の合成と構造決定}
+{\setchemfig{atom sep=1.35em}
+\begin{kotae}{化学Ⓐ　問題2　解答（60点）}
+\kl{問1}{ア~クメン　イ~アセトン（各4点）}
+\kl{問2}{\ce{C6H5ONa + CO2 -> C6H4(OH)COONa}（4点）}
+\kl{問3}{\par\vspace{1mm}A \chemfig{*6(=-=(-COOH)-(-OH)=-)}\quad B \chemfig{*6(=-=(-COOH)-(-OCOCH_3)=-)}\quad C \chemfig{*6(=-=(-COOCH_3)-(-OH)=-)}（各3点）}
+\kl{問4}{(i) A，C　(ii) A，B（各3点）}
+\kl{問5}{下の解説を参照。（6点）}
+\kl{問6}{75~\%（7点）}
+\kl{問7}{\par\vspace{1mm}E1 \chemfig{*6(=-=(-COOCH_2CH_3)-=-)}\quad E2 \chemfig{*6((-H_3C)=-=(-COOCH_3)-=-)}\quad E3 \chemfig{*6(=-=(-CH_2OCOCH_3)-=-)}\newline（各4点）}
+\kl{問8}{\par\vspace{1mm}\chemfig{*6(=-=(-OCOCH_2CH_3)-=-)}\quad \chemfig{*6(=-=(-OCOCH_3)-(-CH_3)=-)}\quad \chemfig{*6(=(-CH_3)-=(-OCOCH_3)-=-)}\newline\vspace{1mm}\chemfig{*6((-H_3C)=-=(-OCOCH_3)-=-)}　（各2点）}
+\end{kotae}}
+\kq{5}（例）炭酸水素ナトリウム水溶液を加えて振り混ぜ，分け取った水層に塩酸を加えるとBが得られる。Bは炭酸より強い酸なので塩になって水層に移るが，Cは炭酸より弱いフェノール類なので反応せず，エーテル層に残るからである。水酸化ナトリウムではCも塩になり，分けられません。
+\kq{6}Aの分子量は138，Bは180です。A 2.76~gは0.0200~molなので，理論上のBは3.60~gです。収率は$2.70\div3.60\times100=75$~\%です。
+\kq{7}E1はヨードホルム反応を示すアルコールがエタノールなので，Fは安息香酸です。E2のHは酸化するとテレフタル酸になるので，$p$-トルイル酸です。E3のJはベンジルアルコールです。
+\kq{8}フェノール（\ce{C6}）とプロピオン酸，クレゾール（\ce{C7}，3種類）と酢酸の組合せで，合わせて4種類です。
+\point{分子式が同じエステルは，酸の炭素数とアルコール（またはフェノール類）の炭素数の組合せに分けて数えると，もれがなくなります。}
+
+\clearpage
+\kaisetsudai{1}{化学Ⓑ　四酸化二窒素の解離平衡}
+\begin{kotae}{化学Ⓑ　問題1　解答（65点）}
+\kl{問1}{\ce{N2O4}：$+4$　\ce{NO2}：$+4$（3点）}
+\kl{問2}{\ce{Cu + 4HNO3 -> Cu(NO3)2 + 2NO2 + 2H2O}（4点）\newline 下方置換。水に溶けて反応し，空気より重いから。（4点）}
+\kl{問3}{ア $2n\alpha$　イ $n(1+\alpha)$　ウ $\dfrac{2\alpha}{1+\alpha}$　エ $\dfrac{1-\alpha}{1+\alpha}$　オ $\dfrac{4\alpha^{2}}{1-\alpha^{2}}P$（各2点）}
+\kl{問4}{$1.7\times10^{4}$~Pa（5点）}
+\kl{問5}{0.10（7点）}
+\kl{問6}{圧縮した直後は体積が小さくなって\ce{NO2}の濃度が大きくなるので濃くなる。その後，気体の分子数が減る向き（\ce{N2O4}ができる向き）に平衡が移動するので薄くなる。（9点）}
+\kl{問7}{右向きの反応は吸熱反応なので，温度を上げると\ce{NO2}が増える向きに平衡が移動するから。（5点）}
+\kl{問8}{77（5点）}
+\kl{問9}{(i) $\alpha=\sqrt{\dfrac{K_{\mathrm{p}}}{4P+K_{\mathrm{p}}}}$（3点）　(ii) 下の図（5点）}
+\kl{問10}{9~kJ/mol（5点）}
+\end{kotae}
+\kq{3}はじめの\ce{N2O4}は$n$~molです。平衡では\ce{N2O4}が$n(1-\alpha)$~mol，\ce{NO2}が$2n\alpha$~molです。分圧は全圧にモル分率をかけて求めます。
+\par{\centering $K_{\mathrm{p}}=\dfrac{p_{\ce{NO2}}{}^{2}}{p_{\ce{N2O4}}}=\dfrac{4\alpha^{2}}{1-\alpha^{2}}P$\par}
+\kq{4}$K_{\mathrm{p}}=\dfrac{4\times0.040}{0.96}\times1.0\times10^{5}=1.66\cdots\times10^{4}$~Paです。
+\kq{5}$\alpha^{2}=K_{\mathrm{p}}/(4P+K_{\mathrm{p}})$に$K_{\mathrm{p}}=\tfrac{1}{6}\times10^{5}$を代入すると$\alpha^{2}=1/97$となり，$\alpha\fallingdotseq0.10$です。
+\kq{8}解離しても質量は変わらず，物質量が$(1+\alpha)$倍になります。
+\par{\centering 平均分子量$=\dfrac{92}{1+\alpha}=\dfrac{92}{1.20}\fallingdotseq77$\par}
+\kq{9}全圧0に近づくと$\alpha$は1に近づき，全圧が大きいほど小さくなります。
+\zu{\grafA{\draw[line width=1.1pt] plot[domain=0:4,samples=160] (\x,{1/sqrt(24*\x+1)});
+  \draw[dashed] (1,0)--(1,0.2) (4,0)--(4,0.102);
+  \fill (0,1) circle (1.5pt) (1,0.2) circle (1.5pt) (4,0.102) circle (1.5pt);
+  \node[above right] at (1,0.2) {0.20};
+  \node[above left] at (4,0.102) {0.10};}}
+\kq{10}$\Delta H=2\times33-x=57$より，$x=9$~kJ/molです。
+\point{問6は「直後の濃度の変化」と「その後の平衡の移動」を，2段階に分けて書きます。}
+
+\clearpage
+\kaisetsudai{2}{化学Ⓑ　糖類と酵素}
+\begin{kotae}{化学Ⓑ　問題2　解答（60点）}
+\kl{問1}{ア~アミロース　イ~アミロペクチン　ウ~アミラーゼ\newline エ~チマーゼ（各2点）}
+\kl{問2}{ホルミル基（アルデヒド基），\ce{Cu2O}，赤色（各2点）}
+\kl{問3}{グルコースとフルクトースが，還元性を示すもとになる部分どうしで結合しているため，水溶液中で鎖状構造になれないから。（6点）}
+\kl{問4}{\par\vspace{1mm}\glc{OH}{H}（5点）}
+\kl{問5}{90~g（6点）}
+\kl{問6}{\ce{C6H12O6 -> 2C2H5OH + 2CO2}（4点）\newline エタノール46~g，二酸化炭素22~L（各3点）}
+\kl{問7}{120個（10点）}
+\kl{問8}{基質特異性。酵素の活性部位の立体構造に合う物質だけが結合して反応するが，セロビオースは結合の向きが異なり合わないから。（5点）}
+\kl{問9}{ヨウ素はデンプンのらせん構造の中に取りこまれて発色する。加熱するとらせんがゆるんでヨウ素が外れ，冷やすともとに戻るから。（4点）}
+\end{kotae}
+\kq{5}デンプン\ce{(C6H10O5)_{$n$}}の繰り返し単位の式量は162です。81~gは単位0.50~mol分なので，グルコースは$0.50\times180=90$~gです。
+\kq{6}グルコース0.50~molから，エタノールと\ce{CO2}が1.0~molずつ生じます。体積は22.4~Lを有効数字2桁にして22~Lです。
+\kq{7}Xは非還元末端，Yは鎖の途中，Zは枝分かれの部分の単位です。グルコース単位$1+23+1=25$個あたりZが1個あります。分子中の単位は$4.86\times10^{5}\div162=3000$個なので，枝分かれは$3000\div25=120$個です。
+\point{メチル化の問題は，加水分解の後に\ce{-OH}になっている位置が，結合に使われていた位置だと考えます。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 化学科の前期日程では，理科の180分で，化学と物理か生物の1科目を解きます。
+  \item 化学科は化学Ⓐと化学Ⓑ（各2題）の4題が必答で，配点は250点です。物理か生物は100点です。
+  \item ほかの学科で化学を選ぶ場合は，化学Ⓑの2題を解きます（令和8年度の冊子）。
+  \item 理由の説明，式の導出，グラフや構造の図示が毎年出ます。
+\end{itemize}\par}
+
+\komidashi{公開されている3年分の大問（前期）}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|Y|Y|}
+\hline 順 & 令和6年度 & 令和7年度 & 令和8年度 \\ \hline
+Ⓐ1 & アルミニウムと金銀の製錬 & 沈殿滴定と溶解度積 & 酸化還元と反応速度 \\ \hline
+Ⓐ2 & 高分子の構造決定 & 芳香族の構造決定と分離 & 油脂とエステル \\ \hline
+Ⓑ1 & 理想気体と実在気体 & 分配平衡と凝固点降下 & イオン結晶の構造と密度 \\ \hline
+Ⓑ2 & アミノ酸とタンパク質 & 甘味料と酵素反応の速度 & アミノ酸の電離平衡 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{31mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+Ⓐ1 & 炭酸の電離平衡と二段階滴定 & モル分率の式を導く問題が出ています。中和滴定を中心にした大問は3年分にありません。 \\ \hline
+Ⓐ2 & 芳香族の合成と構造決定 & Ⓐの2題目は3年とも有機で，構造決定がくり返し問われています。 \\ \hline
+Ⓑ1 & 四酸化二窒素の解離平衡 & 式を順に導く形が多い大学です。気相の平衡定数を中心にした大問は3年分にありません。 \\ \hline
+Ⓑ2 & 糖類と酵素 & Ⓑの2題目は3年とも生命に関わる物質です。糖類を中心にした大問はありません。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item Ⓐ1を30分，Ⓐ2を25分，Ⓑ1を35分，Ⓑ2を25分で解き，残りを見直しにあてます。
+  \item 理由を問う問題は，「何が起こるか」と「なぜか」を2文で書く練習をします。
+  \item グラフは，通る点の値を書きこんでから線を引きます。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，お茶の水女子大学が公開している令和6～8年度の前期日程の試験問題と解答，2027年度の学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

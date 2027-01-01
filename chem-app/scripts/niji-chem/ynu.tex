@@ -1,0 +1,377 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{横浜国立大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{本番は理科2科目で150分（理工学部前期の理科は450点）です。化学の目安は\\
+\nijijikan 分，配点は\nijimanten 点です。募集要項で確認してください。}
+% 本番（前期・化学）は大問3題（有機・無機・理論）。空欄補充，反応式，構造式，計算過程，短い説明，描図
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+% 反応のエネルギー図。引数に触媒ありの曲線などを追加する
+\newcommand{\enezu}[1]{%
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.4pt,font=\small]
+  \draw[->] (0,0) -- (7.6,0) node[below left=1pt] {反応の進みぐあい};
+  \draw[->] (0,0) -- (0,4.1) node[right] {エネルギー};
+  \draw[line width=0.9pt] (0.3,2.1) -- (1.5,2.1) .. controls (2.4,2.1) and (2.9,3.7) .. (3.6,3.7)
+     .. controls (4.3,3.7) and (4.8,0.8) .. (5.8,0.8) -- (7.1,0.8);
+  \node[below] at (0.95,2.1) {\ce{2H2O2}};
+  \node[below] at (6.55,0.8) {\ce{2H2O + O2}};
+  #1
+\end{tikzpicture}}
+\binoppenalty=10000
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{75}{225}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要があれば次の数値を用いなさい。
+
+原子量：H 1.00　C 12.0　N 14.0　O 16.0　Na 23.0　S 32.1
+
+\hspace{4em}Cl 35.5　Ni 58.7　Cu 63.5　Ag 108
+
+気体定数：$R=8.31$ J/(K$\cdot$mol)　　ファラデー定数：$F=9.65\times10^{4}$ C/mol
+
+アボガドロ定数：$6.02\times10^{23}$ /mol　　$\ln 2=0.693$　　$3.61^{3}=47.0$
+
+字数を指定した問いでは，句読点，数字，記号もそれぞれ1字として数える。
+\end{suuchi}
+
+\daimon{1}{次の〔I〕，〔II〕を読み，以下の問い（問1～9）に答えなさい。}
+\begin{honbun}
+\chumidashi{I}化合物\textsf{A}，\textsf{B}，\textsf{C}は，同じ分子式をもつエステルである。\textsf{A} 25.5~mgを完全燃焼させると，二酸化炭素55.0~mgと水22.5~mgが生じた。\textsf{A}の分子量は102である。
+\end{honbun}
+\begin{jikken}
+\item \textsf{A}，\textsf{B}，\textsf{C}を水酸化ナトリウム水溶液で加水分解したのち酸性にすると，\textsf{A}からはカルボン酸\textsf{D}とアルコール\textsf{E}，\textsf{B}からはカルボン酸\textsf{F}とアルコール\textsf{G}，\textsf{C}からはカルボン酸\textsf{H}とアルコール\textsf{I}が得られた。
+\item \textsf{D}は銀鏡反応を示した。
+\item \textsf{E}，\textsf{G}，\textsf{I}は，いずれもヨードホルム反応を示した。
+\item \textsf{E}には不斉炭素原子があった。
+\item \textsf{I}を硫酸酸性の二クロム酸カリウム水溶液で十分に酸化すると，\textsf{F}が得られた。
+\end{jikken}
+\begin{toi}
+\item \textsf{A}の分子式を求めなさい。計算過程も示しなさい。
+\item この分子式をもつエステルの構造異性体は，全部で何種類あるか。
+\item \textsf{A}，\textsf{B}，\textsf{C}の構造式を書きなさい。
+\item \textsf{E}を濃硫酸と加熱して分子内で脱水すると，アルケンが生じる。考えられるアルケンの名称をすべて書きなさい。シス-トランス異性体は区別する。
+\item \textsf{G}を酸化すると化合物\textsf{J}が得られる。\textsf{J}の名称を書きなさい。また，\textsf{J}のヨードホルム反応を化学反応式で書きなさい。
+\end{toi}
+\clearpage
+\begin{honbun}
+\chumidashi{II}酢酸ビニル\ce{CH2=CHOCOCH3}を\kuran{ア}重合させると，ポリ酢酸ビニルが得られる。これを水酸化ナトリウム水溶液で\kuran{イ}すると，ポリビニルアルコールになる。ポリビニルアルコールは水に溶けやすいが，ホルムアルデヒドの水溶液で処理してヒドロキシ基の一部を\kuran{ウ}化すると，水に溶けない繊維であるビニロンになる。
+\end{honbun}
+\begin{toi}[resume]
+\item \kuran{ア}～\kuran{ウ}にあてはまる語句を答えなさい。
+\item ポリビニルアルコールは，ビニルアルコールを重合させてつくることができない。その理由を40字以内で説明しなさい。
+\item ポリ酢酸ビニル43.0~gを完全に\kuran{イ}するのに必要な水酸化ナトリウムの質量と，得られるポリビニルアルコールの質量を求めなさい。
+\item ポリビニルアルコール88.0~gのヒドロキシ基のうち30\,\%を\kuran{ウ}化した。得られるビニロンの質量と，反応に必要な質量パーセント濃度30\,\%のホルムアルデヒド水溶液の質量を求めなさい。
+\end{toi}
+
+\daimon{2}{銅に関する次の〔I〕～〔III〕を読み，以下の問い（問1～10）に答えなさい。}
+\begin{honbun}
+\chumidashi{I}黄銅鉱（主成分\ce{CuFeS2}）を溶鉱炉で加熱すると，硫化銅(I)が得られる。\ks{①}{硫化銅(I)を転炉に移して空気を吹き込むと，純度約99\,\%の粗銅が得られ，二酸化硫黄が発生する。}粗銅を\kuran{ア}極，純銅を\kuran{イ}極として，硫酸酸性の硫酸銅(II)水溶液を電気分解すると，純度の高い銅が得られる。この操作を\kuran{ウ}という。このとき\kuran{ア}極の下には\kuran{エ}がたまる。
+\end{honbun}
+\begin{toi}
+\item 下線部①で，硫化銅(I)から銅が生じる反応を化学反応式で書きなさい。
+\item \kuran{ア}～\kuran{エ}にあてはまる語句を答えなさい。
+\item 粗銅に含まれる不純物の亜鉛，銀，ニッケル，金，鉄のうち，\kuran{エ}に含まれる金属をすべて選び，それらが\kuran{エ}になる理由を30字以内で書きなさい。
+\end{toi}
+\begin{honbun}
+不純物としてニッケルと銀だけを含む粗銅板を用い，5.00~Aの一定の電流で電気分解した。純銅板の質量は31.75~g増加し，粗銅板の質量は32.73~g減少した。また，水溶液中の\ce{Cu^2+}は0.0200~mol減少した。流れた電流はすべて金属の溶解と析出に使われ，ニッケルはすべてイオンになったものとする。
+\end{honbun}
+\begin{toi}[resume]
+\item 電流を流した時間は何秒か。有効数字3桁で求めなさい。
+\item 粗銅板から溶け出したニッケルの物質量と，たまった銀の質量を，それぞれ有効数字2桁で求めなさい。計算過程も示しなさい。
+\end{toi}
+\begin{honbun}
+\chumidashi{II}銅の結晶は面心立方格子で，単位格子の一辺の長さは$3.61\times10^{-8}$~cmである。
+\end{honbun}
+\begin{toi}[resume]
+\item 単位格子に含まれる銅原子の数と，1個の銅原子に接している銅原子の数（配位数）を答えなさい。
+\item 銅の結晶の密度〔g/cm$^{3}$〕を有効数字2桁で求めなさい。計算過程も示しなさい。
+\end{toi}
+\begin{honbun}
+\chumidashi{III}硫酸銅(II)五水和物\ce{CuSO4*5H2O}の青色結晶12.48~gをゆっくり加熱すると，質量は段階的に減少して10.68~g，8.88~gを経て，7.98~gの白色粉末になった。この粉末を水に溶かした青色の水溶液に，アンモニア水を少量加えると青白色の沈殿が生じ，\ks{②}{さらに過剰に加えると沈殿が溶けて深青色の水溶液になった。}
+\end{honbun}
+\begin{toi}[resume]
+\item 質量が8.88~gのときの固体の化学式を書きなさい。
+\item 下線部②の反応をイオン反応式で書きなさい。また，深青色を示すイオンの立体的な形を答えなさい。
+\item 銅を濃硝酸に加えたときの反応を化学反応式で書きなさい。
+\end{toi}
+
+\daimon{3}{次の〔I〕，〔II〕を読み，以下の問い（問1～12）に答えなさい。}
+\begin{honbun}
+\chumidashi{I}過酸化水素水10.0~mLに少量の触媒を加え，温度を300~Kに保って分解させた。
+\end{honbun}
+\shiki{\ce{2H2O2 -> 2H2O + O2}}{1}
+\begin{honbun}
+過酸化水素の濃度の時間変化は次の表のようになった。水溶液の体積は変化しないものとする。
+\end{honbun}
+{\centering\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|}
+\hline 時間〔s〕 & 0 & 60 & 120 & 180 \\ \hline
+\ce{H2O2}の濃度〔mol/L〕 & 0.640 & 0.452 & 0.320 & 0.226 \\ \hline
+\end{tabular}\par}
+\vspace{2mm}
+\begin{toi}
+\item 0～60~sの平均の分解速度〔mol/(L$\cdot$s)〕を有効数字2桁で求めなさい。
+\item この反応の速度は，過酸化水素の濃度に比例する。0～60~sの平均の濃度と平均の速度を用いて，速度定数$k$〔/s〕を有効数字2桁で求めなさい。
+\item 0～120~sの間に発生した酸素の物質量は何molか。
+\item 過酸化水素の濃度が0.0800~mol/Lになるのは，反応開始から何秒後か。
+\item 解答用紙の図は，触媒を加えないときの反応の進みぐあいとエネルギーの関係を表している。触媒を加えたときの曲線を図にかき加えなさい。
+\item 温度を300~Kから310~Kに上げると，速度定数は2.0倍になった。速度定数が$k=Ae^{-E_{\mathrm a}/RT}$で表されるとして，活性化エネルギー$E_{\mathrm a}$〔kJ/mol〕を有効数字2桁で求めなさい。計算過程も示しなさい。
+\end{toi}
+\clearpage
+\begin{honbun}
+\chumidashi{II}図は，ある希薄水溶液をゆっくり冷却したときの温度変化を模式的に表したものである。水のモル凝固点降下は1.85~K$\cdot$kg/molである。
+\end{honbun}
+\zu{\begin{tikzpicture}[x=1cm,y=1cm,line width=0.4pt,font=\small]
+  \draw[->] (0,0) -- (7.8,0) node[below left=1pt] {冷却時間};
+  \draw[->] (0,0) -- (0,3.9) node[right] {温度};
+  \draw[line width=0.9pt] (0.3,3.6) -- (2.4,1.5) .. controls (2.65,1.25) and (2.85,1.05) .. (3.0,1.05)
+     .. controls (3.2,1.05) and (3.2,2.0) .. (3.5,2.0) -- (6.6,1.45);
+  \draw[dashed] (3.5,2.0) -- (1.555,2.345);
+  \draw[dotted] (0,2.345) node[left] {$T_{1}$} -- (1.555,2.345);
+  \draw[dotted] (0,2.0) node[left] {$T_{2}$} -- (3.5,2.0);
+  \draw[dotted] (0,1.45) node[left] {$T_{3}$} -- (6.6,1.45);
+  \draw[dotted] (0,1.05) node[left] {$T_{4}$} -- (3.0,1.05);
+\end{tikzpicture}}
+\begin{toi}[resume]
+\item この水溶液の凝固点は$T_{1}$～$T_{4}$のどれか。また，凝固点より低い温度になっても液体のままでいる現象の名称を答えなさい。
+\item 凝固が始まったあと，温度が一定にならずに少しずつ下がる理由を30字以内で説明しなさい。
+\item 尿素\ce{CO(NH2)2} 2.40~gを水100~gに溶かした水溶液の凝固点〔℃〕を，小数第2位まで求めなさい。
+\item 水100~gに塩化ナトリウムを何g溶かすと，問9の水溶液と同じ凝固点になるか。塩化ナトリウムは完全に電離するものとする。
+\item 酢酸1.20~gをベンゼン100~gに溶かした溶液の凝固点は，ベンゼンより0.563~K低かった。ベンゼンのモル凝固点降下を5.12~K$\cdot$kg/molとして，二量体をつくっている酢酸分子の割合（会合度）を有効数字2桁で求めなさい。計算過程も示しなさい。
+\item ベンゼン中の酢酸の二量体を構造式で書きなさい。水素結合は点線で示すこと。
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{9mm}
+\yoshiatama[\label{niji:yoshi}]{1}{問題1}
+\ranmidashi{問題1}
+\ranrow{\ran[30mm]{\shortstack{問1\\計算過程}}{.75\linewidth}\ran[30mm]{分子式}{.25\linewidth}}
+\ranrow{\ranu{問2}{\linewidth}{種類}}
+\ranrow{\ran[24mm]{問3 A}{.34\linewidth}\ran[24mm]{B}{.33\linewidth}\ran[24mm]{C}{.33\linewidth}}
+\ranrow{\ran[14mm]{問4}{\linewidth}}
+\ranrow{\ran{問5 J}{\linewidth}}
+\ranrow{\ran[14mm]{反応式}{\linewidth}}
+\ranrow{\ran{問6 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\masuran{問7}{40}
+\ranrow{\ranu{\shortstack{問8\\NaOH}}{.5\linewidth}{g}\ranu{PVA}{.5\linewidth}{g}}
+\ranrow{\ranu{\shortstack{問9\\ビニロン}}{.5\linewidth}{g}\ranu{水溶液}{.5\linewidth}{g}}
+\saiten{80}
+
+\yoshiatama{2}{問題2}
+\ranmidashi{問題2}
+\ranrow{\ran{問1}{\linewidth}}
+\ranrow{\ran{問2 ア}{.25\linewidth}\ran{イ}{.25\linewidth}\ran{ウ}{.25\linewidth}\ran{エ}{.25\linewidth}}
+\ranrow{\ran{問3 金属}{\linewidth}}
+\masuran{理由}{30}
+\ranrow{\ranu{問4}{\linewidth}{s}}
+\ranrow{\ran[34mm]{\shortstack{問5\\計算過程}}{\linewidth}}
+\ranrow{\ranu{\ce{Ni}}{.5\linewidth}{mol}\ranu{\ce{Ag}}{.5\linewidth}{g}}
+\ranrow{\ran{問6 原子数}{.5\linewidth}\ran{配位数}{.5\linewidth}}
+\ranrow{\ran[22mm]{\shortstack{問7\\計算過程}}{.72\linewidth}\ranu[22mm]{密度}{.28\linewidth}{g/cm$^{3}$}}
+\ranrow{\ran{問8}{\linewidth}}
+\ranrow{\ran{問9 式}{.75\linewidth}\ran{形}{.25\linewidth}}
+\ranrow{\ran{問10}{\linewidth}}
+\saiten{70}
+
+\yoshiatama{3}{問題3}
+\ranmidashi{問題3}
+\ranrow{\ran{問1}{.5\linewidth}\ran{問2}{.5\linewidth}}
+\ranrow{\ranu{問3}{.5\linewidth}{mol}\ranu{問4}{.5\linewidth}{秒後}}
+\zuran{問5}{\scalebox{0.86}{\enezu{}}}
+\ranrow{\ran[20mm]{\shortstack{問6\\計算過程}}{.75\linewidth}\ranu[20mm]{$E_{\mathrm a}$}{.25\linewidth}{kJ/mol}}
+\ranrow{\ran{問7 凝固点}{.4\linewidth}\ran{名称}{.6\linewidth}}
+\masuran{問8}{30}
+\ranrow{\ranu{問9}{.5\linewidth}{℃}\ranu{問10}{.5\linewidth}{g}}
+\ranrow{\ran[20mm]{\shortstack{問11\\計算過程}}{.75\linewidth}\ran[20mm]{会合度}{.25\linewidth}}
+\ranrow{\ran[22mm]{問12}{\linewidth}}
+\saiten{75}
+
+%================ 解答・解説
+\kaisetsustart
+\linespread{1.2}\selectfont
+\renewcommand{\kq}[1]{\par\vspace{1mm}\noindent{\sffamily\bfseries 問#1}\hspace{0.8em}}
+\kaisetsudai{1}{エステルの構造決定とビニロン}
+\begin{kotae}{問題1　解答（80点）}
+\kl{問1}{\ce{C5H10O2}（10点）}
+\kl{問2}{9種類（6点）}
+\kl{問3}{下の図（各6点）}
+\kl{問4}{1-ブテン，シス-2-ブテン，トランス-2-ブテン（6点）}
+\kl{問5}{アセトン（2点），反応式は下の解説（6点）}
+\kl{問6}{ア~付加　イ~けん化　ウ~アセタール（各3点）}
+\kl{問7}{例：ビニルアルコールは不安定で，すぐにアセトアルデヒドに変わるから。（7点）}
+\kl{問8}{\ce{NaOH} 20.0~g，ポリビニルアルコール22.0~g（各4点）}
+\kl{問9}{ビニロン91.6~g，水溶液30.0~g（各4点）}
+\end{kotae}
+\par\vspace{1mm}{\centering\setchemfig{atom sep=1.5em}\textsf{A}\ \vc{\chemfig{H-C(=[2]O)-O-CH(-[2]CH_3)-CH_2-CH_3}}\quad\textsf{B}\ \vc{\chemfig{H_3C-C(=[2]O)-O-CH(-[2]CH_3)-CH_3}}\par\vspace{2mm}
+\textsf{C}\ \vc{\chemfig{H_3C-CH_2-C(=[2]O)-O-CH_2-CH_3}}\par}\vspace{1mm}
+\kq{1}\ce{C}は$55.0\times\dfrac{12.0}{44.0}=15.0$~mg，\ce{H}は$22.5\times\dfrac{2.00}{18.0}=2.50$~mg，\ce{O}は残りの8.00~mgです。物質量の比\ce{C}:\ce{H}:\ce{O}は$1.25:2.50:0.500=5:10:2$で，式量は102です。
+
+\kq{2}酸の側の炭素数で数えます。ギ酸のエステル4種類，酢酸のエステル2種類，プロピオン酸のエステル1種類，酪酸とイソ酪酸のエステル2種類で，合計9種類です。
+
+\kq{3}\textsf{D}は銀鏡反応を示すのでギ酸です。\textsf{E}は炭素4個で不斉炭素をもつので2-ブタノールです。\textsf{I}はヨードホルム反応を示し，酸化するとカルボン酸になるのでエタノールです。したがって\textsf{F}は酢酸，\textsf{H}はプロピオン酸，\textsf{G}は2-プロパノールです。
+\point{ヨードホルム反応を示し，酸化してカルボン酸になるアルコールは，エタノールだけです。}
+
+\kq{4}脱水で\ce{OH}と一緒に抜ける\ce{H}は，両隣の炭素のどちらかです。主に生じるのは2-ブテンです。
+
+\kq{5}\ce{CH3COCH3 + 3I2 + 4NaOH -> CHI3 + CH3COONa + 3NaI + 3H2O}
+
+\kq{7}単量体になるはずのビニルアルコールは，すぐに異性体のアセトアルデヒドに変わります。そのため，酢酸ビニルを重合してからけん化します。
+
+\kq{8}繰り返し単位の式量は，ポリ酢酸ビニルが86.0，ポリビニルアルコールが44.0です。$\dfrac{43.0}{86.0}=0.500$~molなので，\ce{NaOH}は20.0~g，生成物は22.0~gです。
+
+\kq{9}ヒドロキシ基は2.00~molで，そのうち0.600~molが反応します。\ce{OH} 2個と\ce{HCHO} 1個から水1分子がとれるので，\ce{HCHO}は0.300~mol（9.00~g）です。\ce{HCHO} 1~molにつき12.0~g増え，$88.0+0.300\times12.0=91.6$~gになります。水溶液は$\dfrac{9.00}{0.30}=30.0$~gです。
+
+\clearpage
+\kaisetsudai{2}{銅の製錬・結晶・錯イオン}
+\begin{kotae}{問題2　解答（70点）}
+\kl{問1}{\ce{Cu2S + O2 -> 2Cu + SO2}（6点）}
+\kl{問2}{ア~陽　イ~陰　ウ~電解精錬　エ~陽極泥（各2点）}
+\kl{問3}{銀，金（4点）。例：銅よりイオン化傾向が小さく，単体のまま落ちるから。（6点）}
+\kl{問4}{$1.93\times10^{4}$秒（6点）}
+\kl{問5}{ニッケル0.020~mol（6点），銀1.1~g（6点）}
+\kl{問6}{原子数4，配位数12（各2点）}
+\kl{問7}{9.0~g/cm$^{3}$（7点）}
+\kl{問8}{\ce{CuSO4*H2O}（5点）}
+\kl{問9}{\ce{Cu(OH)2 + 4NH3 -> [Cu(NH3)4]^2+ + 2OH^-}（5点），正方形（3点）}
+\kl{問10}{\ce{Cu + 4HNO3 -> Cu(NO3)2 + 2NO2 + 2H2O}（4点）}
+\end{kotae}
+\kq{3}陽極では，銅より酸化されやすい亜鉛，鉄，ニッケルはイオンになって溶けます。銀と金は酸化されず，陽極の下にたまります。
+
+\kq{4}陰極では\ce{Cu^2+ + 2e^- -> Cu}です。析出した銅は$\dfrac{31.75}{63.5}=0.500$~molなので，電子は1.00~molです。時間は$\dfrac{9.65\times10^{4}}{5.00}=1.93\times10^{4}$秒です。
+
+\kq{5}陽極で溶けた銅を$x$~mol，ニッケルを$y$~molとします。電子の量から$x+y=0.500$です。溶液中の\ce{Cu^2+}は$0.500-x$だけ減るので，$y=0.0200$，$x=0.480$です。銀の質量は次のようになります。
+\[32.73-(0.480\times63.5+0.0200\times58.7)\fallingdotseq1.1\ \text{g}\]
+\point{減った\ce{Cu^2+}の量は，銅の代わりに溶けたニッケルの量と等しくなります。}
+
+\kq{7}$\dfrac{4\times63.5}{6.02\times10^{23}\times(3.61\times10^{-8})^{3}}\fallingdotseq9.0$~g/cm$^{3}$です。
+
+\kq{8}はじめの結晶は$\dfrac{12.48}{249.6}=0.0500$~molです。8.88~gの固体の式量は$\dfrac{8.88}{0.0500}=177.6$で，無水物159.6に水1分子を足した値です。
+
+\kq{9}青白色の沈殿は\ce{Cu(OH)2}です。過剰のアンモニア水で，テトラアンミン銅(II)イオンになって溶けます。このイオンは正方形です。\ce{[Zn(NH3)4]^2+}は正四面体形なので区別します。
+
+\kq{10}濃硝酸では\ce{NO2}，希硝酸では\ce{NO}が発生します。
+
+\clearpage
+\kaisetsudai{3}{反応速度と凝固点降下}
+\begin{kotae}{問題3　解答（75点）}
+\kl{問1}{\makebox[15em][l]{$3.1\times10^{-3}$~mol/(L$\cdot$s)（4点）}\textsf{問2}\hspace{0.8em}$5.7\times10^{-3}$ /s（6点）}
+\kl{問3}{\makebox[15em][l]{$1.60\times10^{-3}$~mol（5点）}\textsf{問4}\hspace{0.8em}360秒後（5点）}
+\kl{問5}{\makebox[15em][l]{下の図の破線（6点）}\textsf{問6}\hspace{0.8em}54~kJ/mol（8点）}
+\kl{問7}{$T_{1}$（3点），過冷却（3点）}
+\kl{問8}{例：水だけが凝固し，残った溶液の濃度が大きくなるから。（8点）}
+\kl{問9}{\makebox[15em][l]{$-0.74$℃（6点）}\textsf{問10}\hspace{0.5em}1.17~g（7点）}
+\kl{問11}{\makebox[15em][l]{0.90（9点）}\textsf{問12}\hspace{0.5em}下の図（5点）}
+\end{kotae}
+\par\vspace{1mm}\noindent\hfill\vc{\scalebox{0.66}{\enezu{\draw[dashed,line width=0.9pt] (1.5,2.1) .. controls (2.4,2.1) and (2.9,2.75) .. (3.6,2.75) .. controls (4.3,2.75) and (4.8,0.8) .. (5.8,0.8);
+\node at (3.6,2.45) {触媒あり};}}}\hfill\vc{\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,font=\small,every node/.style={inner sep=1.2pt}]
+  \node (ma) at (0,0) {\ce{H3C}}; \node (ca) at (1.15,0) {\ce{C}};
+  \node (oa) at (1.8,0.55) {\ce{O}}; \node (ha) at (2.85,0.55) {\ce{H}}; \node (ob) at (3.7,0.55) {\ce{O}};
+  \node (oc) at (1.8,-0.55) {\ce{O}}; \node (hb) at (2.65,-0.55) {\ce{H}}; \node (od) at (3.7,-0.55) {\ce{O}};
+  \node (cb) at (4.35,0) {\ce{C}}; \node (mb) at (5.5,0) {\ce{CH3}};
+  \draw (ma) -- (ca); \draw[double, double distance=1.4pt] (ca) -- (oa); \draw[dotted,line width=0.9pt] (oa) -- (ha);
+  \draw (ha) -- (ob); \draw (ob) -- (cb);
+  \draw (ca) -- (oc); \draw (oc) -- (hb); \draw[dotted,line width=0.9pt] (hb) -- (od);
+  \draw[double, double distance=1.4pt] (od) -- (cb); \draw (cb) -- (mb);
+\end{tikzpicture}}\hfill\null\par\vspace{1mm}
+\kq{2}平均の濃度は0.546~mol/L，平均の速度は$3.13\times10^{-3}$~mol/(L$\cdot$s)です。
+\[k=\frac{3.13\times10^{-3}}{0.546}\fallingdotseq5.7\times10^{-3}\ \text{/s}\]
+
+\kq{3}分解した過酸化水素は$(0.640-0.320)\times0.0100=3.20\times10^{-3}$~molで，酸素はその半分です。
+
+\kq{4}120秒ごとに濃度が半分になっています。0.0800は0.640の$\dfrac18$なので，$120\times3=360$秒後です。
+
+\kq{5}触媒は活性化エネルギーの小さい経路をつくります。反応物と生成物のエネルギーは変わらないので，両端は同じ高さにします。
+
+\kq{6}$\ln2=\dfrac{E_{\mathrm a}}{R}\left(\dfrac{1}{300}-\dfrac{1}{310}\right)$より，$E_{\mathrm a}=0.693\times8.31\times\dfrac{300\times310}{10}\fallingdotseq5.4\times10^{4}$~J/molです。
+
+\kq{7}過冷却がなかった場合を考え，右下がりの直線を左に延ばして冷却曲線と交わる温度を読みます。
+
+\kq{9}尿素は0.0400~molで，質量モル濃度は0.400~mol/kgです。$1.85\times0.400=0.740$~Kだけ下がります。
+
+\kq{10}粒子の濃度を同じにします。\ce{NaCl}は2個の粒子になるので0.200~mol/kg，水100~gでは$0.0200\times58.5=1.17$~gです。
+
+\kq{11}酢酸は0.200~mol/kgです。会合度を$\beta$とすると，粒子は$0.200\left(1-\dfrac{\beta}{2}\right)$~mol/kgになります。実測値は$\dfrac{0.563}{5.12}\fallingdotseq0.110$~mol/kgなので，$\beta=0.90$です。
+\point{二量体では2分子が1粒子になり，粒子の数は$\beta$の半分だけ減ります。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 理工学部の前期は，理科2科目を150分で解きます。配点は理科450点で，出題範囲は化学基礎と化学の全範囲です。
+  \item 化学は大問3題が基本で，有機，無機，理論がそれぞれ中心になります。
+  \item 空欄補充，反応式，構造式，計算に加えて，グラフや図をかく・選ぶ問いが出ることがあります。
+\end{itemize}\par}
+
+\komidashi{直近2年の大問（公開されている出題分析より）}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{14mm}|Y|Y|}
+\hline 大問 & 2025年度 & 2026年度 \\ \hline
+1 & 有機（構造決定，語句） & 有機（糖類，アミノ酸など） \\ \hline
+2 & 無機（語句，反応式） & アンモニア中心（アレニウスの式，密度） \\ \hline
+3 & 反応速度と化学平衡（グラフ） & 熱化学，乳酸の滴定と電離平衡 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & エステルの構造決定，ビニロン & 直近が糖類とアミノ酸だったため，脂肪族の構造決定と合成高分子を想定しました。 \\ \hline
+2 & 銅の製錬，結晶，錯イオン & 直近が窒素中心だったため，金属の単体と化合物を想定しました。 \\ \hline
+3 & 反応速度，凝固点降下 & 速度の扱いと，図を使う溶液の性質を想定しました。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 理科150分の配分を先に決めます。化学は75分が目安で，1題25分です。
+  \item 有機の語句と，無機の反応式は，取りこぼさないようにします。
+  \item 反応のエネルギー図と冷却曲線は，何も見ずにかけるようにします。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，大学が公開している令和9年度の学生募集要項と，公開されている2024～2026年度の出題分析をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

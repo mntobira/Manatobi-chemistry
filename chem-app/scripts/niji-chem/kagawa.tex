@@ -1,0 +1,399 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{香川大学}
+\renewcommand{\daimonsu}{5}
+\renewcommand{\chuijikan}{解答時間は\nijijikan 分です（令和9年度の要項の理科の時間割。医学部医学科は2科目180分）。満点は\nijimanten 点（創造工学部Aタイプで化学1科目の場合）で，大問ごとの配点は編集部の想定です。}
+% 本番の化学は〔Ⅰ〕～〔Ⅴ〕の5題・解答用紙5枚。「次の文章を読み，各問いに答えなさい」，計算過程も書かせ，20～30字の記述がある。
+\makeatletter
+\renewcommand{\daimon}[2]{%
+  \ifnum\value{niji@dm}>0 \clearpage\fi\stepcounter{niji@dm}%
+  \setcounter{toiban}{0}%
+  \par\noindent\hangindent=2.6em\hangafter=1
+  \makebox[2.6em][l]{\daimonbox{#1}}#2\par\vspace{2.5mm}}
+\makeatother
+\renewcommand{\daimonbox}[1]{{\sffamily\bfseries\large〔#1〕}}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\bu}[2]{\par\vspace{1.5mm}\noindent\hangindent=4.6em\hangafter=1\hspace*{2.6em}\makebox[2em][l]{\sffamily #1．}#2\par\vspace{0.5mm}}
+\newcommand{\kk}[1]{\mbox{（\hspace{0.7em}#1\hspace{0.7em}）}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kqq}[1]{\par\vspace{1.5mm}\noindent{\sffamily\bfseries #1}\hspace{0.8em}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\saiten}{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／60}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{90}{300}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要があれば，次の値を使うこと。
+
+原子量　H 1.0，C 12.0，N 14.0，O 16.0，Cl 35.5，Cu 63.6，Zn 65.4，Ag 107.9
+
+ファラデー定数　$F=9.65\times10^{4}$ C/mol
+
+0~℃，$1.013\times10^{5}$~Paにおける気体1~molの体積　22.4~L
+
+有機化合物の構造式は，次の例にならって示すこと。
+
+\vspace{1mm}
+\hspace{2em}\vc{\chemfig{CH_3-O-*6(=-=(-CH_2-C(=[2]O)-OH)-=-)}}
+\end{suuchi}
+
+\daimon{Ⅰ}{次の文章を読み，各問いに答えなさい。}
+\begin{honbun}
+図のように，亜鉛板を浸した硫酸亜鉛水溶液と，銅板を浸した硫酸銅(II)水溶液を素焼き板で仕切り，2枚の金属板を導線でモーターにつないだ電池を，ダニエル電池という。
+\end{honbun}
+\zu{\begin{tikzpicture}[x=1mm,y=1mm,line width=0.6pt,font=\small]
+  \fill[black!6] (0,0) rectangle (70,18);
+  \draw (0,25) -- (0,0) -- (70,0) -- (70,25);
+  \draw (0,18) -- (70,18);
+  \draw[densely dashed,line width=1.6pt] (35,0) -- (35,23);
+  \filldraw[fill=black!22] (9,4) rectangle (14,30);
+  \filldraw[fill=black!50] (56,4) rectangle (61,30);
+  \draw (11.5,30) -- (11.5,37) -- (31,37) (39,37) -- (58.5,37) -- (58.5,30);
+  \filldraw[fill=white] (35,37) circle (4); \node at (35,37) {M};
+  \node[left] at (-1,27) {亜鉛板}; \node[right] at (71,27) {銅板};
+  \draw[line width=0.3pt] (-1,27) -- (9,27) (71,27) -- (61,27);
+  \node[align=center] at (24.5,9) {硫酸亜鉛\\水溶液};
+  \node[align=center] at (45.5,9) {硫酸銅(II)\\水溶液};
+  \node[below] at (35,-1) {素焼き板};
+\end{tikzpicture}}
+\begin{toi}
+\item この電池について，次の反応式をそれぞれ示しなさい。
+\begin{sho}
+\item 亜鉛板で起こる反応の電子\ce{e-}を含んだ反応式
+\item 銅板で起こる反応の電子\ce{e-}を含んだ反応式
+\item (1)と(2)をまとめて，\ce{e-}を消去した1つのイオン反応式
+\end{sho}
+\item 素焼き板のはたらきを30字以内で説明しなさい。
+\item しばらく放電させたところ，亜鉛板の質量が0.654~g減少した。次の値を有効数字3桁で答えなさい。
+\begin{sho}
+\item 流れた電気量（C）
+\item 銅板の質量の増加量（g）
+\end{sho}
+\newpage
+\item この電池から長い時間電流を取り出すのに最も適した濃度の組合せを，次の(a)～(d)から一つ選びなさい。
+
+\vspace{1mm}
+{\centering\begin{tabular}{c|cccc}
+ & (a) & (b) & (c) & (d)\\ \hline
+硫酸亜鉛水溶液 & 濃い & 濃い & うすい & うすい\\
+硫酸銅(II)水溶液 & 濃い & うすい & 濃い & うすい
+\end{tabular}\par}
+\item 物質A～Dは，塩化カリウム，硫酸バリウム，スクロース（ショ糖），黒鉛のいずれかである。次の実験の結果から，A～Dはそれぞれ何か答えなさい。また，A～Dのうちイオン結晶であるものをすべて記号で答えなさい。
+\begin{jikken}
+\item 固体に電極を当てると，Aだけが電気を通した。
+\item B～Dをそれぞれ10~gずつ別のビーカーに入れ，水100~mLを加えてよくかき混ぜると，BとCはすべて溶けたが，Dはほとんど溶けなかった。
+\item BとCの水溶液の電気の通しやすさを調べると，Bの水溶液は電気をよく通したが，Cの水溶液はほとんど通さなかった。
+\end{jikken}
+\end{toi}
+
+\daimon{Ⅱ}{次の文章を読み，各問いに答えなさい。数値を解答する場合は，有効数字2桁で答えなさい。なお，25~℃でのアンモニアの電離定数は$1.8\times10^{-5}$ mol/L，水のイオン積は$1.0\times10^{-14}$ (mol/L)$^{2}$であるとする。必要があれば，$\sqrt{10}=3.16$，$\sqrt{37}=6.08$を使いなさい。}
+\begin{honbun}
+アンモニアは刺激臭のある無色の気体で，水に非常によく溶け，空気より\kk{ア}ので，\kk{イ}置換で捕集する。工業的には，四酸化三鉄を主成分とする触媒を用いて窒素と水素から直接合成され，この方法を\kk{ウ}法という。\ks{①}{アンモニアのような弱塩基とその塩の混合水溶液に少量の酸や塩基を加えても，pHはほぼ一定に保たれる}。このような作用を\kk{エ}作用という。
+\end{honbun}
+\begin{toi}
+\item \kk{ア}～\kk{エ}に適切な語句を答えなさい。
+\item アンモニアが水素イオンと配位結合してできるイオンの化学式と，その立体的な形を答えなさい。
+\item 25~℃において，0.20~mol/Lのアンモニア水の(1)電離度，(2)水酸化物イオン濃度（mol/L），(3)水素イオン濃度（mol/L）を答えなさい。
+\item 25~℃において，0.20~mol/Lのアンモニア水0.10~Lを，0.10~mol/Lの塩酸でちょうど中和した。中和後の水溶液の水素イオン濃度（mol/L）を答えなさい。ただし，中和後の水溶液の体積は0.30~Lとする。また，計算過程も示しなさい。
+\item 下線部①について，次の問いに答えなさい。温度は25~℃とし，物質を溶かしても水溶液の体積は変わらないものとする。
+\begin{sho}
+\item 0.20~molのアンモニアと0.36~molの塩化アンモニウムを含む1.0~Lの混合水溶液をつくった。この水溶液の水素イオン濃度（mol/L）を答えなさい。また，計算過程も示しなさい。
+\item (1)の水溶液に塩化水素0.040~molを溶かした。この水溶液の水素イオン濃度（mol/L）を答えなさい。また，計算過程も示しなさい。
+\item (2)で，水素イオン濃度があまり変化しない理由を30字以内で説明しなさい。
+\end{sho}
+\end{toi}
+
+\daimon{Ⅲ}{次の文章を読み，各問いに答えなさい。数値を解答する場合は，有効数字3桁で答えなさい。}
+\begin{honbun}
+周期表の3族～12族の元素を\kk{ア}元素という。銅は赤みを帯びた金属で，電気をよく通す。銅は希塩酸には溶けないが，酸化力のある硝酸には溶ける。亜鉛は酸の水溶液にも強塩基の水溶液にも溶ける\kk{イ}金属である。鉄の表面に亜鉛をめっきしたものを\kk{ウ}といい，スズをめっきしたものを\kk{エ}という。銅と亜鉛の合金は黄銅，銅と\kk{オ}の合金は青銅とよばれる。
+\end{honbun}
+\begin{toi}
+\item \kk{ア}～\kk{オ}に適切な語句を答えなさい。
+\item 亜鉛と水酸化ナトリウム水溶液の反応を化学反応式で示しなさい。
+\item 次の問いに答えなさい。
+\begin{sho}
+\item 銅と濃硝酸の反応を化学反応式で示しなさい。
+\item 銅6.36~gを濃硝酸にすべて溶かした。発生した気体は何Lか。0~℃，$1.013\times10^{5}$~Paにおける体積で答えなさい。ただし，気体はすべて二酸化窒素とする。また，計算過程も示しなさい。
+\item 黄銅10.0~gに希塩酸を十分に加えると，亜鉛だけがすべて溶け，0~℃，$1.013\times10^{5}$~Paで0.672~Lの水素が発生した。この黄銅に含まれる亜鉛の質量パーセントを答えなさい。また，計算過程も示しなさい。
+\end{sho}
+\item 金属イオン\ce{Ag+}，\ce{Cu^{2+}}，\ce{Al^{3+}}，\ce{Ba^{2+}}を含む混合水溶液Xを，次の手順で調べた。
+\begin{jikken}[label={\sffamily\bfseries 操作\arabic*}]
+\item 水溶液Xに希塩酸を加えると，沈殿Aが生じた。
+\item 沈殿Aをろ過した後，ろ液に硫化水素を通じると，沈殿Bが生じた。
+\item 沈殿Bをろ過した後，ろ液を煮沸してから，アンモニア水を過剰に加えると，沈殿Cが生じた。
+\item 沈殿Cをろ過した後，ろ液に炭酸アンモニウム水溶液を加えると，沈殿Dが生じた。
+\end{jikken}
+\begin{sho}
+\item 沈殿A～Dの化学式をそれぞれ答えなさい。
+\item 操作1で沈殿Aが生じるイオン反応式を示しなさい。
+\item 沈殿Aにアンモニア水を加えると溶ける。このとき生じる錯イオンの化学式と，その形を答えなさい。
+\item 操作3で，ろ液を煮沸するのはなぜか。理由を20字以内で答えなさい。
+\end{sho}
+\end{toi}
+
+\daimon{Ⅳ}{次の文章を読み，各問いに答えなさい。}
+\begin{honbun}
+分子式\ce{C4H8O2}をもつ化合物には，官能基の違いによっていくつもの異性体がある。このうち，カルボン酸とアルコールが脱水縮合してできる化合物を\kk{ア}といい，分子中に\kk{ア}結合をもつ。\kk{ア}に水酸化ナトリウム水溶液を加えて加熱すると，カルボン酸の塩とアルコールが生じる。この反応を\kk{イ}という。\ce{C4H8O2}の\kk{ア}には\kk{ウ}種類の構造異性体がある。
+\end{honbun}
+\begin{toi}
+\item \kk{ア}～\kk{ウ}に適切な語句または数字を答えなさい。
+\item \ce{C4H8O2}の\kk{ア}であるA～Dを，それぞれ加水分解して次の結果を得た。A～Dの構造式を示しなさい。
+
+\vspace{1mm}
+\begin{jikken}[label={\sffamily\bfseries 結果\arabic*}]
+\item AとBから得られたカルボン酸は，銀鏡反応を示した。
+\item Aから得られたアルコールを酸化するとケトンが生じ，Bから得られたアルコールを酸化するとアルデヒドが生じた。
+\item CとDから得られたカルボン酸は，銀鏡反応を示さなかった。
+\item Cから得られたアルコールはヨードホルム反応を示したが，Dから得られたアルコールは示さなかった。
+\end{jikken}
+\item Cに水酸化ナトリウム水溶液を加えて加熱したときの化学反応式を示しなさい。
+\item Cから得られたアルコールにヨウ素と水酸化ナトリウム水溶液を加えて温めると，黄色の沈殿が生じた。この沈殿の化学式を答えなさい。
+\item C 4.40~gを完全にけん化するには，1.00~mol/Lの水酸化ナトリウム水溶液が何mL必要か，有効数字3桁で答えなさい。また，計算過程も示しなさい。
+\item \ce{C4H8O2}のカルボン酸について，次の問いに答えなさい。
+\begin{sho}
+\item 炭素鎖に枝分かれのあるカルボン酸の構造式を示しなさい。
+\item このカルボン酸に炭酸水素ナトリウム水溶液を加えたときに発生する気体の化学式を答えなさい。
+\end{sho}
+\end{toi}
+
+\daimon{Ⅴ}{次の文章を読み，各問いに答えなさい。数値を解答する場合は，有効数字3桁で答えなさい。}
+\begin{honbun}
+デンプンは多数の\mbox{\kk{ア}-グルコース}が脱水縮合してできた高分子化合物で，直鎖状の\kk{ウ}と，枝分かれをもつ\kk{エ}からなる。一方，セルロースは多数の\mbox{\kk{イ}-グルコース}が脱水縮合してできている。デンプン水溶液にヨウ素ヨウ化カリウム水溶液を加えると青紫色になる。この反応を\kk{オ}反応という。デンプンをアミラーゼで加水分解すると，二糖の\kk{カ}が生じ，これをマルターゼで加水分解するとグルコースになる。グルコースは，酵母がもつ\kk{キ}とよばれる酵素群により，エタノールと二酸化炭素になる。この反応を\kk{ク}発酵という。
+\end{honbun}
+\begin{toi}
+\item \kk{ア}～\kk{ク}に適切な語句を答えなさい。
+\item 次の反応を化学反応式で示しなさい。
+\begin{sho}
+\item デンプン\ce{(C6H10O5)_{$n$}}が完全に加水分解してグルコースになる反応
+\item グルコースの\kk{ク}発酵
+\end{sho}
+\item デンプン32.4~gを完全に加水分解すると，グルコースは何g得られるか。また，計算過程も示しなさい。
+\item 問3のグルコースがすべて\kk{ク}発酵すると，エタノールは何g得られるか。また，計算過程も示しなさい。
+\item 平均分子量$4.05\times10^{5}$のセルロースの重合度を答えなさい。
+\item セルロースがヨウ素と反応して呈色しない理由を，分子の形に着目して30字以内で説明しなさい。
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{8mm}
+\yoshiatama[\label{niji:yoshi}]{1}{大問Ⅰ}
+\ranmidashi{〔Ⅰ〕}
+\ranrow{\ran{問1(1)}{\linewidth}}
+\ranrow{\ran{(2)}{\linewidth}}
+\ranrow{\ran{(3)}{\linewidth}}
+\masuran{問2}{30}
+\ranrow{\ranu{問3(1)}{.5\linewidth}{C}\ranu{(2)}{.5\linewidth}{g}}
+\ranrow{\ran{問4}{\linewidth}}
+\ranrow{\ran{問5 A}{.5\linewidth}\ran{B}{.5\linewidth}}
+\ranrow{\ran{C}{.5\linewidth}\ran{D}{.5\linewidth}}
+\ranrow{\ran{\shortstack{イオン\\結晶}}{\linewidth}}
+\saiten
+
+\yoshiatama{2}{大問Ⅱ}
+\ranmidashi{〔Ⅱ〕}
+\ranrow{\ran{問1 ア}{.5\linewidth}\ran{イ}{.5\linewidth}}
+\ranrow{\ran{ウ}{.5\linewidth}\ran{エ}{.5\linewidth}}
+\ranrow{\ran{\shortstack{問2\\化学式}}{.5\linewidth}\ran{形}{.5\linewidth}}
+\ranrow{\ran{問3(1)}{.5\linewidth}\ranu{(2)}{.5\linewidth}{mol/L}}
+\ranrow{\ranu{(3)}{\linewidth}{mol/L}}
+\ranrow{\ranu[28mm]{問4}{\linewidth}{mol/L}}
+\ranrow{\ranu[24mm]{問5(1)}{\linewidth}{mol/L}}
+\ranrow{\ranu[24mm]{(2)}{\linewidth}{mol/L}}
+\masuran{(3)}{30}
+\saiten
+
+\yoshiatama{3}{大問Ⅲ}
+\ranmidashi{〔Ⅲ〕}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{エ}{.5\linewidth}\ran{オ}{.5\linewidth}}
+\ranrow{\ran{問2}{\linewidth}}
+\ranrow{\ran{問3(1)}{\linewidth}}
+\ranrow{\ranu[22mm]{(2)}{\linewidth}{L}}
+\ranrow{\ranu[22mm]{(3)}{\linewidth}{\%}}
+\ranrow{\ran{問4(1)A}{.5\linewidth}\ran{B}{.5\linewidth}}
+\ranrow{\ran{C}{.5\linewidth}\ran{D}{.5\linewidth}}
+\ranrow{\ran{(2)}{\linewidth}}
+\ranrow{\ran{\shortstack{(3)\\化学式}}{.5\linewidth}\ran{形}{.5\linewidth}}
+\masuran{(4)}{20}
+\saiten
+
+\yoshiatama{4}{大問Ⅳ}
+\ranmidashi{〔Ⅳ〕}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran[24mm]{問2 A}{.5\linewidth}\ran[24mm]{B}{.5\linewidth}}
+\ranrow{\ran[24mm]{C}{.5\linewidth}\ran[24mm]{D}{.5\linewidth}}
+\ranrow{\ran[10mm]{問3}{\linewidth}}
+\ranrow{\ran{問4}{\linewidth}}
+\ranrow{\ranu[24mm]{問5}{\linewidth}{mL}}
+\ranrow{\ran[24mm]{問6(1)}{.5\linewidth}\ran[24mm]{(2)}{.5\linewidth}}
+\saiten
+
+\yoshiatama{5}{大問Ⅴ}
+\ranmidashi{〔Ⅴ〕}
+\ranrow{\ran{問1 ア}{.5\linewidth}\ran{イ}{.5\linewidth}}
+\ranrow{\ran{ウ}{.5\linewidth}\ran{エ}{.5\linewidth}}
+\ranrow{\ran{オ}{.5\linewidth}\ran{カ}{.5\linewidth}}
+\ranrow{\ran{キ}{.5\linewidth}\ran{ク}{.5\linewidth}}
+\ranrow{\ran[10mm]{問2(1)}{\linewidth}}
+\ranrow{\ran[10mm]{(2)}{\linewidth}}
+\ranrow{\ranu[22mm]{問3}{\linewidth}{g}}
+\ranrow{\ranu[22mm]{問4}{\linewidth}{g}}
+\ranrow{\ran{問5}{\linewidth}}
+\masuran{問6}{30}
+\saiten
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{Ⅰ}{ダニエル電池と物質の性質}
+\begin{kotae}{大問Ⅰ　解答（60点）}
+\kl{問1}{(1) \ce{Zn -> Zn^{2+} + 2e-}（4点）}
+\kl{}{(2) \ce{Cu^{2+} + 2e- -> Cu}（4点）}
+\kl{}{(3) \ce{Zn + Cu^{2+} -> Zn^{2+} + Cu}（4点）}
+\kl{問2}{2つの水溶液の混合を防ぎ，イオンは通す。（8点）}
+\kl{問3}{(1) $1.93\times10^{3}$~C　(2) 0.636~g（各6点）}
+\kl{問4}{(c)（6点）}
+\kl{問5}{A 黒鉛　B 塩化カリウム　C スクロース　D 硫酸バリウム（各4点）}
+\kl{}{イオン結晶 B，D（6点）}
+\end{kotae}
+\kq{3}溶けた亜鉛は$0.654\div65.4=0.0100$~molで，流れた電子は0.0200~molです。電気量は$0.0200\times9.65\times10^{4}=1.93\times10^{3}$~Cです。析出する銅は0.0100~molで，0.636~gです。
+
+\kq{4}放電すると\ce{Zn^{2+}}が増え，\ce{Cu^{2+}}が減ります。はじめに硫酸亜鉛をうすく，硫酸銅(II)を濃くしておくと，長く放電できます。
+
+\kq{5}硫酸バリウムは水に溶けにくいですが，イオン結晶です。
+\point{「水に溶けない」と「イオン結晶ではない」は別のことです。}
+
+\clearpage
+\kaisetsudai{Ⅱ}{アンモニアの電離平衡と緩衝液}
+\begin{kotae}{大問Ⅱ　解答（60点）}
+\kl{問1}{\mbox{ア~軽い}　\mbox{イ~上方}　\mbox{ウ~ハーバー・ボッシュ}　\mbox{エ~緩衝}（各2点）}
+\kl{問2}{\ce{NH4+}，正四面体形（各2点）}
+\kl{問3}{(1) $9.5\times10^{-3}$　(2) $1.9\times10^{-3}$~mol/L　(3) $5.3\times10^{-12}$~mol/L（各4点）}
+\kl{問4}{$6.1\times10^{-6}$~mol/L（10点）}
+\kl{問5}{(1) $1.0\times10^{-9}$~mol/L（8点）}
+\kl{}{(2) $1.4\times10^{-9}$~mol/L（10点）}
+\kl{}{(3) 加えた\ce{H+}は，多量にある\ce{NH3}と反応するから。（8点）}
+\end{kotae}
+\kq{3}電離度を$\alpha$とすると，$\alpha$は1に比べて十分小さいので，
+\[\alpha=\sqrt{\frac{K_{\mathrm b}}{c}}=\sqrt{\frac{1.8\times10^{-5}}{0.20}}=3\sqrt{10}\times10^{-3}=9.5\times10^{-3}\]
+\ce{[OH^-]}$=c\alpha=1.9\times10^{-3}$~mol/L，\ce{[H+]}$=\dfrac{1.0\times10^{-14}}{1.9\times10^{-3}}=5.3\times10^{-12}$~mol/Lです。
+
+\kq{4}塩化アンモニウムの濃度は$\dfrac{0.020}{0.30}=\dfrac{1}{15}$~mol/Lです。\ce{NH4+}の加水分解の定数は$\dfrac{K_{\mathrm w}}{K_{\mathrm b}}$なので，
+\[[\mathrm{H^+}]=\sqrt{c\,\frac{K_{\mathrm w}}{K_{\mathrm b}}}=\sqrt{\frac{1}{15}\times\frac{1.0\times10^{-14}}{1.8\times10^{-5}}}=\sqrt{37\times10^{-12}}=6.1\times10^{-6}\ \text{mol/L}\]
+
+\kq{5}(1) \ce{[OH^-]}$=K_{\mathrm b}\times\dfrac{0.20}{0.36}=1.0\times10^{-5}$~mol/Lなので，\ce{[H+]}$=1.0\times10^{-9}$~mol/Lです。
+
+(2) \ce{NH3}は0.16~mol，\ce{NH4+}は0.40~molになります。\par\noindent\ce{[OH^-]}$=1.8\times10^{-5}\times\dfrac{0.16}{0.40}=7.2\times10^{-6}$~mol/Lより，\ce{[H+]}$=1.4\times10^{-9}$~mol/Lです。
+\point{緩衝液では，反応したあとの物質量の比を電離定数の式に入れます。}
+
+\clearpage
+\kaisetsudai{Ⅲ}{銅・亜鉛と金属イオンの分離}
+\begin{kotae}{大問Ⅲ　解答（60点）}
+\kl{問1}{\mbox{ア~遷移}　\mbox{イ~両性}　\mbox{ウ~トタン}　\mbox{エ~ブリキ}　\mbox{オ~スズ}（各2点）}
+\kl{問2}{\ce{Zn + 2NaOH + 2H2O -> Na2[Zn(OH)4] + H2}（4点）}
+\kl{問3}{(1) \ce{Cu + 4HNO3 -> Cu(NO3)2 + 2NO2 + 2H2O}（4点）}
+\kl{}{(2) 4.48~L　(3) 19.6~\%（各8点）}
+\kl{問4}{(1) A \ce{AgCl}　B \ce{CuS}　C \ce{Al(OH)3}　D \ce{BaCO3}（各3点）}
+\kl{}{(2) \ce{Ag+ + Cl- -> AgCl}（4点）}
+\kl{}{(3) \ce{[Ag(NH3)2]+}，直線形（各2点）}
+\kl{}{(4) 溶けた硫化水素を追い出すため。（6点）}
+\end{kotae}
+\kq{3}(2) 銅は$6.36\div63.6=0.100$~molで，\ce{NO2}は$0.200\times22.4=4.48$~Lです。
+
+(3) 水素は$0.672\div22.4=0.0300$~molで，亜鉛も0.0300~molです。$0.0300\times65.4=1.96$~gなので，質量パーセントは19.6~\%です。
+\point{黄銅のうち，希塩酸に溶けるのは亜鉛だけです。}
+
+\clearpage
+\kaisetsudai{Ⅳ}{分子式\ce{C4H8O2}のエステル}
+\begin{kotae}{大問Ⅳ　解答（60点）}
+\kl{問1}{\mbox{ア~エステル}　\mbox{イ~けん化}　\mbox{ウ~4}（各3点）}
+\kl{問2}{（各6点）}
+\par\vspace{2mm}{\centering\begin{tabular}{@{}r@{~~}l@{\qquad\qquad}r@{~~}l@{}}
+A & \chemfig{H-C(=[2]O)-O-CH(-[6]CH_3)-CH_3} & B & \chemfig{H-C(=[2]O)-O-CH_2-CH_2-CH_3}\\[11mm]
+C & \chemfig{CH_3-C(=[2]O)-O-CH_2-CH_3} & D & \chemfig{CH_3-CH_2-C(=[2]O)-O-CH_3}
+\end{tabular}\par}\vspace{1mm}
+\kl{問3}{\ce{CH3COOC2H5 + NaOH -> CH3COONa + C2H5OH}（6点）}
+\kl{問4}{\ce{CHI3}（5点）}
+\kl{問5}{50.0~mL（8点）}
+\kl{問6}{(1)（4点）}
+\par\vspace{2mm}{\centering\vc{\chemfig{CH_3-CH(-[6]CH_3)-C(=[2]O)-OH}}\par}\vspace{1mm}
+\kl{}{(2) \ce{CO2}（4点）}
+\end{kotae}
+\kq{2}銀鏡反応を示すカルボン酸はギ酸なので，AとBはギ酸エステルです。アルコールは，Aが2-プロパノール，Bが1-プロパノールです。Cのアルコールはエタノール，Dのアルコールはメタノールです。
+
+\kq{5}\ce{C4H8O2}の分子量は88.0なので，Cは$4.40\div88.0=0.0500$~molです。水酸化ナトリウムも0.0500~mol必要で，50.0~mLです。
+\point{エステルは，加水分解でできる酸とアルコールの組で整理します。}
+
+\clearpage
+\kaisetsudai{Ⅴ}{デンプンとセルロース}
+\begin{kotae}{大問Ⅴ　解答（60点）}
+\kl{問1}{\mbox{ア~$\alpha$}　\mbox{イ~$\beta$}　\mbox{ウ~アミロース}　\mbox{エ~アミロペクチン}}
+\kl{}{\mbox{オ~ヨウ素デンプン}　\mbox{カ~マルトース}　\mbox{キ~チマーゼ}　\mbox{ク~アルコール}（各2点）}
+\kl{問2}{(1) \ce{(C6H10O5)_{$n$} + $n$H2O -> $n$C6H12O6}（6点）}
+\kl{}{(2) \ce{C6H12O6 -> 2C2H5OH + 2CO2}（6点）}
+\kl{問3}{36.0~g（8点）}
+\kl{問4}{18.4~g（8点）}
+\kl{問5}{$2.50\times10^{3}$（8点）}
+\kl{問6}{直線状の分子で，ヨウ素が入るらせん構造がないから。（8点）}
+\end{kotae}
+\kq{3}くり返し単位の式量は162なので，$32.4\div162=0.200$~molです。グルコースは$0.200\times180=36.0$~gです。
+
+\kq{4}エタノールは$0.200\times2=0.400$~molで，$0.400\times46.0=18.4$~gです。
+
+\kq{5}$4.05\times10^{5}\div162=2.50\times10^{3}$です。
+\point{重合度は，平均分子量をくり返し単位の式量で割ります。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 令和9年度の募集要項では，理科の試験時間は90分です（医学部医学科は2科目で3時間）。
+  \item 2026年度の化学は〔Ⅰ〕～〔Ⅴ〕の5題で，解答用紙は5枚でした。
+  \item 空欄の語句，反応式，構造式に加えて，計算過程を書かせる問いがあります。
+  \item 理由を20～30字で説明する問いがありました。
+\end{itemize}\par}
+
+\komidashi{2026年度の出題と，この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{42mm}|Y|}
+\hline 大問 & 2026年度 & この予想問題 \\ \hline
+Ⅰ & イオン化傾向，金属の析出，物質の性質 & ダニエル電池と結晶の性質。同じ題材を電池に広げました。 \\ \hline
+Ⅱ & カルボン酸，酢酸の電離平衡と緩衝液 & アンモニアの電離平衡と緩衝液。弱塩基に置きかえました。 \\ \hline
+Ⅲ & アルミニウムと鉄，金属イオンの分離 & 銅と亜鉛，金属イオンの分離。扱う金属を変えました。 \\ \hline
+Ⅳ & \ce{C4H10O}の異性体 & \ce{C4H8O2}のエステル。酸素が2個の化合物にしました。 \\ \hline
+Ⅴ & ナイロンとポリエステル & デンプンとセルロース。天然高分子に移しました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，香川大学が公開した2026年度入試の化学の問題と，令和9年度の学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

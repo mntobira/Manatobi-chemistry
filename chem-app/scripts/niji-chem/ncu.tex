@@ -1,0 +1,414 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{名古屋市立大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{医学部医学科の理科は，物理と化学の2科目で150分です。\\
+この冊子は化学だけで，目安は\nijijikan 分，\nijimanten 点です\\
+（時間と点数の分け方は編集部の想定です）。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{75}{200}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要なら，次の数値を用いよ。
+
+原子量：H＝1.0，C＝12.0，N＝14.0，O＝16.0，Na＝23.0，Cl＝35.5
+
+ファラデー定数　$F=9.65\times10^{4}$~C/mol
+
+標準状態（0~℃，$1.013\times10^{5}$~Pa）の気体のモル体積　22.4~L/mol
+
+$\log_{10}2=0.30$，$\log_{10}7=0.85$
+\end{suuchi}
+
+\daimon{1}{次の文章〔Ⅰ〕，〔Ⅱ〕を読み，以下の問1～問9に答えよ。（50点）}
+\begin{honbun}
+〔Ⅰ〕ヒトの血液のpHは約7.4に保たれている。その中心となるのが，二酸化炭素と炭酸水素イオンの緩衝作用である。水に溶けた二酸化炭素は次の電離平衡にあり，血しょう中の電離定数$K$は$8.0\times10^{-7}$~mol/Lとする。
+\par\vspace{1mm}{\centering \ce{CO2 + H2O <=> H^+ + HCO3^-}　　$K=\dfrac{[\mathrm{H^+}][\mathrm{HCO_3^-}]}{[\mathrm{CO_2}]}$\par}\vspace{1mm}
+ある血しょうでは，$[\mathrm{HCO_3^-}]=2.4\times10^{-2}$~mol/L，$[\mathrm{CO_2}]=1.2\times10^{-3}$~mol/Lである。以下，酸を加えても血しょうの体積は変わらないものとする。
+\end{honbun}
+\begin{toi}
+\item この緩衝液に少量の酸を加えたときと，少量の塩基を加えたときに起こる反応を，それぞれイオン反応式で記せ。
+\item この血しょうのpHを，小数第2位まで求めよ。
+\item この血しょうを密閉して二酸化炭素が逃げないようにし，1.0~Lあたり$3.0\times10^{-3}$~molの\ce{H^+}を加えた。pHを小数第2位まで求めよ。
+\item 問3と同じ量の\ce{H^+}を加えるが，増えた二酸化炭素はすべて外へ出て，$[\mathrm{CO_2}]$は$1.2\times10^{-3}$~mol/Lに保たれるとする。pHを小数第2位まで求めよ。
+\item 生体内では，問3の場合よりもpHの変化が小さい。その理由を60字程度で説明せよ。
+\end{toi}
+\clearpage
+\begin{honbun}
+〔Ⅱ〕弱酸の薬HA（電離定数$K_\mathrm{a}=1.0\times10^{-4}$~mol/L）を考える。水と混ざらない有機溶媒には，電離していない分子HAだけが溶け，イオン\ce{A^-}は移らない。分子HAの濃度の比（分配係数）は次の値で一定である。
+\par\vspace{1mm}{\centering $K_\mathrm{D}=\dfrac{[\mathrm{HA}]_\text{有}}{[\mathrm{HA}]_\text{水}}=100$\par}\vspace{1mm}
+ここで，水層に含まれるHAと\ce{A^-}をまとめた濃度に対する，有機層のHAの濃度の比を$D$とする。
+\par\vspace{1mm}{\centering $D=\dfrac{[\mathrm{HA}]_\text{有}}{[\mathrm{HA}]_\text{水}+[\mathrm{A^-}]_\text{水}}$\par}
+\end{honbun}
+\begin{toi}[resume]
+\item $D$を，$K_\mathrm{D}$，$K_\mathrm{a}$，水層の水素イオン濃度$[\mathrm{H^+}]$を用いて表せ。
+\item HAを溶かしたpH~4.0の緩衝液100~mLに，有機溶媒10~mLを加えてよく振り混ぜた。HAと\ce{A^-}の全体のうち，何\%が有機層に移るか。有効数字2桁で答えよ。
+\item 緩衝液をpH~7.0のものに変えて，問7と同じ操作をした。何\%が有機層に移るか。有効数字2桁で答えよ。
+\item 分子HAだけが通れる膜で，pH~2.0の胃液と，pH~7.4の血しょうを仕切ったと考える。平衡になったとき，HAと\ce{A^-}を合わせた濃度は，血しょう側が胃液側の何倍か。有効数字2桁で答えよ。
+\end{toi}
+
+\daimon{2}{次の文章〔Ⅰ〕，〔Ⅱ〕を読み，以下の問1～問11に答えよ。（50点）}
+\begin{honbun}
+〔Ⅰ〕塩化物イオンの濃度は，クロム酸カリウムを指示薬として，硝酸銀水溶液で滴定すると求められる（モール法）。滴定すると，はじめに塩化銀が沈殿し，塩化物イオンがほとんどなくなった後にクロム酸銀が沈殿し始める。溶解度積は次の値とする。
+\par\vspace{1mm}{\centering $[\mathrm{Ag^+}][\mathrm{Cl^-}]=1.8\times10^{-10}$ (mol/L)$^2$　　$[\mathrm{Ag^+}]^2[\mathrm{CrO_4^{2-}}]=4.0\times10^{-12}$ (mol/L)$^3$\par}\vspace{1mm}
+食塩水X（密度1.00~g/cm$^3$）を10.0~mLとり，水を加えて100~mLにした。このうち20.0~mLをとり，指示薬を加えて$5.00\times10^{-2}$~mol/Lの硝酸銀水溶液で滴定すると，終点までに6.16~mLを要した。食塩水Xに含まれる塩化物イオンは，すべて塩化ナトリウムに由来する。
+\end{honbun}
+\begin{toi}
+\item 塩化銀とクロム酸銀の沈殿の色をそれぞれ答えよ。
+\item 終点付近で$[\mathrm{CrO_4^{2-}}]=1.0\times10^{-2}$~mol/Lとする。クロム酸銀が沈殿し始めるときの$[\mathrm{Ag^+}]$を求めよ。過程も記せ。
+\item 問2のとき，溶液に残っている$[\mathrm{Cl^-}]$を求めよ。過程も記せ。
+\item 食塩水Xの塩化物イオンのモル濃度を有効数字3桁で，塩化ナトリウムの質量パーセント濃度を有効数字2桁で求めよ。過程も記せ。
+\item この滴定は中性に近い水溶液で行う。酸性が強いときに指示薬に起こる反応をイオン反応式で記せ。また，塩基性が強いときに生じる銀の化合物の沈殿を化学式で答えよ。
+\item 硝酸銀水溶液を褐色びんに保存する理由を，簡潔に記せ。
+\end{toi}
+\vspace{1mm}
+\begin{honbun}
+〔Ⅱ〕電解液にリン酸水溶液を用いた燃料電池では，負極に水素を，正極に酸素を送る。この電池を50.0~Aの一定の電流で1930秒間放電した。この間の平均の電圧は0.70~Vであった。また，液体の水が生じるときの水素の燃焼エンタルピーは$-286$~kJ/molである。電気エネルギー〔J〕は，電気量〔C〕×電圧〔V〕である。
+\end{honbun}
+\begin{toi}[resume]
+\item 負極と正極で起こる反応を，電子\ce{e^-}を用いた反応式でそれぞれ記せ。
+\item この放電で消費された水素は標準状態で何Lか。また，生じた水は何gか。
+\item 反応した水素の燃焼エンタルピーのうち，何\%が電気エネルギーになったか。過程とともに有効数字2桁で答えよ。
+\item 結合エネルギーを H－H 436，O＝O 498，O－H 463~kJ/mol として，水素1~molが燃焼して気体の水が生じるときの反応エンタルピーを求めよ。
+\item 問10の値が$-286$~kJ/molと異なる理由を，30字程度で説明せよ。
+\end{toi}
+
+\daimon{3}{次の文章〔Ⅰ〕，〔Ⅱ〕を読み，以下の問1～問11に答えよ。（50点）}
+\begin{honbun}
+〔Ⅰ〕化合物Aは，解熱鎮痛薬に使われる芳香族化合物で，炭素，水素，窒素，酸素からなり，分子量は151である。
+
+\noindent〔実験1〕Aを30.2~mg完全燃焼させると，二酸化炭素70.4~mgと水16.2~mgが生じ，含まれる窒素はすべて窒素\ce{N2}になって，その体積は標準状態に換算して2.24~mLであった。
+
+\noindent〔実験2〕Aの水溶液に塩化鉄(III)水溶液を加えると，青紫色になった。
+
+\noindent〔実験3〕Aに希塩酸を加えて加熱した後，中和すると，化合物Bと酢酸が得られた。
+
+\noindent〔実験4〕Aのベンゼン環の水素原子1個を臭素原子に置き換えた化合物は，2種類だけ考えられる。
+
+Bは次のようにして合成できる。フェノールに希硝酸を作用させて得られる2種類の異性体のうち，一方の$p$-ニトロフェノールを分け取り，還元する。このBに無水酢酸を作用させるとAが得られる。
+\end{honbun}
+\begin{toi}
+\item Aの分子式を，求める過程とともに記せ。
+\item 実験1では，燃焼で生じた気体を，塩化カルシウム管とソーダ石灰管に順に通す。この順を逆にしてはいけない理由を説明せよ。
+\item 化合物A，Bの構造式を記せ。
+\item Bに十分な量の無水酢酸を反応させて得られる化合物Cの構造式を記せ。
+\item $p$-ニトロフェノールの異性体である$o$-ニトロフェノールは，$p$体より沸点が低い。その理由を60字程度で説明せよ。
+\item 5.45~gのBから6.04~gのAが得られた。収率は何\%か。有効数字3桁で答えよ。
+\end{toi}
+\clearpage
+\begin{honbun}
+〔Ⅱ〕分子式\ce{C7H14O2}のエステルXを加水分解すると，カルボン酸YとアルコールZが得られた。
+
+\noindent〔実験5〕Yを0.370~gとり，0.500~mol/Lの水酸化ナトリウム水溶液で中和すると，10.0~mLを要した。Yは1価のカルボン酸である。
+
+\noindent〔実験6〕Zは不斉炭素原子をもち，ヨードホルム反応を示した。
+
+\noindent〔実験7〕Zを濃硫酸とともに加熱して分子内で脱水すると，互いに異性体である3種類のアルケンが得られた。
+\end{honbun}
+\begin{toi}[resume]
+\item Yの名称を答えよ。
+\item Zの構造式を記し，不斉炭素原子に＊印をつけよ。
+\item Xの構造式を記せ。
+\item 実験7の3種類のアルケンの構造式を，立体的なちがいがわかるように記せ。
+\item 実験6の反応で，黄色沈殿のほかに生じるカルボン酸のイオンを示性式で記せ。
+\end{toi}
+
+\daimon{4}{次の文章〔Ⅰ〕～〔Ⅲ〕を読み，以下の問1～問9に答えよ。（50点）}
+\begin{honbun}
+〔Ⅰ〕グリシンは水溶液中で，陽イオン\ce{G^+}，双性イオン\ce{G^\pm}，陰イオン\ce{G^-}の間の電離平衡にある。
+\par\vspace{1mm}{\centering $K_1=\dfrac{[\mathrm{H^+}][\mathrm{G^\pm}]}{[\mathrm{G^+}]}=4.0\times10^{-3}$~mol/L　　$K_2=\dfrac{[\mathrm{H^+}][\mathrm{G^-}]}{[\mathrm{G^\pm}]}=2.5\times10^{-10}$~mol/L\par}
+\end{honbun}
+\begin{toi}
+\item pH~1，pH~6，pH~12の水溶液中で，最も多く存在するグリシンのイオンの構造式をそれぞれ記せ。
+\item グリシンの等電点を小数第1位まで求めよ。過程も記せ。
+\item pH~7.4の水溶液中の$[\mathrm{G^-}]/[\mathrm{G^\pm}]$を有効数字2桁で求めよ。
+\end{toi}
+\vspace{1mm}
+\begin{honbun}
+〔Ⅱ〕ペプチドPは，表1の5種類の\smash{$\alpha$}-アミノ酸が1分子ずつ結合した鎖状の化合物である。結合には，側鎖の官能基は使われていない。
+\end{honbun}
+{\centering {\small 表1　アミノ酸 \ce{R-CH(NH2)-COOH}}\par\vspace{0.5mm}
+{\small\begin{tabular}{|c|c|c|c|}
+\hline 名称（略号） & 側鎖R & 分子量 & 等電点 \\ \hline
+グリシン（Gly） & \ce{H} & 75 & 6.0 \\ \hline
+アラニン（Ala） & \ce{CH3} & 89 & 6.0 \\ \hline
+チロシン（Tyr） & \ce{CH2C6H4OH} & 181 & 5.7 \\ \hline
+リシン（Lys） & \ce{(CH2)4NH2} & 146 & 9.7 \\ \hline
+グルタミン酸（Glu） & \ce{(CH2)2COOH} & 147 & 3.2 \\ \hline
+\end{tabular}}\par}
+\begin{honbun}
+\noindent〔実験1〕PのN末端は，酸性アミノ酸であった。
+
+\noindent〔実験2〕トリプシン（塩基性アミノ酸のカルボキシ基側のペプチド結合を切る酵素）でPを分解すると，ペプチドQとRが得られた。
+
+\noindent〔実験3〕Qはキサントプロテイン反応を示した。Rはビウレット反応を示さなかった。
+
+\noindent〔実験4〕Rを構成するアミノ酸の一方には鏡像異性体がなく，RのC末端のアミノ酸には鏡像異性体がある。
+\end{honbun}
+\begin{toi}[resume]
+\item Pのアミノ酸配列を，N末端から略号で記せ。（例：Ala－Gly）
+\item Pの分子量を求めよ。
+\item キモトリプシン（ベンゼン環をもつアミノ酸のカルボキシ基側を切る酵素）でPを分解して得られる2つのペプチドの配列を記せ。
+\item Pを完全に加水分解した液を，pH~6.0で電気泳動した。陽極側へ大きく移動するアミノ酸と，陰極側へ大きく移動するアミノ酸を，それぞれ名称で答えよ。
+\end{toi}
+\clearpage
+\begin{honbun}
+〔Ⅲ〕酵素Eは，基質Sと結合して複合体ESをつくり，生成物Pを与える（\ce{E + S <=> ES -> E + P}）。反応の初めの速度$v$は，基質の濃度[S]を用いて次の式で表されるとする。$V_\mathrm{max}$と$K_\mathrm{m}$は定数である。
+\par\vspace{1mm}{\centering $v=\dfrac{V_\mathrm{max}\,[\mathrm{S}]}{K_\mathrm{m}+[\mathrm{S}]}$\par}
+\end{honbun}
+\begin{toi}[resume]
+\item $[\mathrm{S}]=1.0$~mmol/Lのとき$v=2.0$~$\mu$mol/(L·s)，$[\mathrm{S}]=3.0$~mmol/Lのとき$v=3.0$~$\mu$mol/(L·s)であった。$K_\mathrm{m}$と$V_\mathrm{max}$を単位をつけて求めよ。
+\item 酵素反応の速度は，温度を上げるとはじめは大きくなるが，ある温度をこえると急に小さくなる。その理由を60字程度で説明せよ。
+\end{toi}
+
+%================ 解答用紙
+\yoshiatama[\label{niji:yoshi}]{1}{問題1}
+\ranmidashi{問題1}
+\ranrow{\ran{問1 酸}{.5\linewidth}\ran{塩基}{.5\linewidth}}
+\ranrow{\ran[14mm]{問2}{\linewidth}}
+\ranrow{\ran[20mm]{問3}{\linewidth}}
+\ranrow{\ran[20mm]{問4}{\linewidth}}
+\ranrow{\ran[24mm]{問5}{\linewidth}}
+\ranrow{\ran[16mm]{問6}{\linewidth}}
+\ranrow{\ran[20mm]{問7}{\linewidth}}
+\ranrow{\ran[18mm]{問8}{\linewidth}}
+\ranrow{\ran[20mm]{問9}{\linewidth}}
+\saiten{50}
+
+\yoshiatama{2}{問題2}
+\ranmidashi{問題2}
+\ranrow{\ran{問1 AgCl}{.5\linewidth}\ran{\ce{Ag2CrO4}}{.5\linewidth}}
+\ranrow{\ran[14mm]{問2}{\linewidth}}
+\ranrow{\ran[14mm]{問3}{\linewidth}}
+\ranrow{\ran[22mm]{問4}{\linewidth}}
+\ranrow{\ran[11mm]{問5 式}{.66\linewidth}\ran[11mm]{沈殿}{.34\linewidth}}
+\ranrow{\ran[11mm]{問6}{\linewidth}}
+\ranrow{\ran[11mm]{問7 負極}{\linewidth}}
+\ranrow{\ran[11mm]{正極}{\linewidth}}
+\ranrow{\ranu{問8 水素}{.5\linewidth}{L}\ranu{水}{.5\linewidth}{g}}
+\ranrow{\ran[18mm]{問9}{\linewidth}}
+\ranrow{\ranu[14mm]{問10}{\linewidth}{kJ/mol}}
+\ranrow{\ran[14mm]{問11}{\linewidth}}
+\saiten{50}
+
+\yoshiatama{3}{問題3}
+\ranmidashi{問題3}
+\ranrow{\ran[18mm]{問1}{\linewidth}}
+\ranrow{\ran[15mm]{問2}{\linewidth}}
+\ranrow{\ran[22mm]{問3 A}{.5\linewidth}\ran[22mm]{B}{.5\linewidth}}
+\ranrow{\ran[22mm]{問4 C}{\linewidth}}
+\ranrow{\ran[15mm]{問5}{\linewidth}}
+\ranrow{\ranu{問6}{.5\linewidth}{\%}\ran{問7}{.5\linewidth}}
+\ranrow{\ran[22mm]{問8 Z}{.5\linewidth}\ran[22mm]{問9 X}{.5\linewidth}}
+\ranrow{\ran[24mm]{問10}{\linewidth}}
+\ranrow{\ran{問11}{\linewidth}}
+\saiten{50}
+
+\yoshiatama{4}{問題4}
+\ranmidashi{問題4}
+\ranrow{\ran[15mm]{問1 pH1}{.34\linewidth}\ran[15mm]{pH6}{.33\linewidth}\ran[15mm]{pH12}{.33\linewidth}}
+\ranrow{\ran[18mm]{問2}{\linewidth}}
+\ranrow{\ran[14mm]{問3}{\linewidth}}
+\ranrow{\ran[12mm]{問4}{\linewidth}}
+\ranrow{\ran{問5}{\linewidth}}
+\ranrow{\ran[12mm]{問6}{.5\linewidth}\ran[12mm]{}{.5\linewidth}}
+\ranrow{\ran{問7 陽}{.5\linewidth}\ran{陰}{.5\linewidth}}
+\ranrow{\ran[20mm]{問8}{\linewidth}}
+\ranrow{\ran[22mm]{問9}{\linewidth}}
+\saiten{50}
+
+%================ 解答・解説
+\kaisetsustart
+\linespread{1.2}\selectfont
+\kaisetsudai{1}{緩衝液と分配平衡}
+\begin{kotae}{問題1　解答（50点）}
+\kl{問1}{酸：\ce{HCO3^- + H^+ -> CO2 + H2O}\newline 塩基：\ce{CO2 + OH^- -> HCO3^-}（各3点）}
+\kl{問2}{7.40（6点）}
+\kl{問3}{6.80（6点）}
+\kl{問4}{7.35（6点）}
+\kl{問5}{例：加えた\ce{H^+}からできた二酸化炭素が肺から出ていくため，$[\mathrm{CO_2}]$がふえず，$[\mathrm{HCO_3^-}]$との比があまり変わらないから。（6点）}
+\kl{問6}{$D=\dfrac{K_\mathrm{D}[\mathrm{H^+}]}{[\mathrm{H^+}]+K_\mathrm{a}}$（6点）}
+\kl{問7}{83~\%（5点）}
+\kl{問8}{0.99~\%（4点）}
+\kl{問9}{$2.5\times10^{3}$倍（5点）}
+\end{kotae}
+\kq{2}$[\mathrm{H^+}]=K\times\dfrac{[\mathrm{CO_2}]}{[\mathrm{HCO_3^-}]}$なので，次のようになります。
+\par{\centering $\mathrm{pH}=6.10+\log_{10}\dfrac{2.4\times10^{-2}}{1.2\times10^{-3}}=6.10+1.30=7.40$\par}
+
+\kq{3}$[\mathrm{HCO_3^-}]$は$2.1\times10^{-2}$，$[\mathrm{CO_2}]$は$4.2\times10^{-3}$~mol/Lになります。$\mathrm{pH}=6.10+\log_{10}5.0=6.80$です。
+
+\kq{4}$\mathrm{pH}=6.10+\log_{10}\dfrac{2.1\times10^{-2}}{1.2\times10^{-3}}=6.10+\log_{10}17.5=6.10+1.25=7.35$です。
+
+\kq{6}$[\mathrm{A^-}]=\dfrac{K_\mathrm{a}}{[\mathrm{H^+}]}[\mathrm{HA}]$を，$D$の式の分母に代入します。
+
+\kq{7}pH~4.0では$D=50$です。有機層に移る割合は$\dfrac{50\times10}{50\times10+100}=0.833$です。pH~7.0では$D=\dfrac{100}{1001}$なので，約0.99~\%です。
+
+\kq{9}分子HAの濃度は両側で等しくなります。全体の濃度は$[\mathrm{HA}]\left(1+\dfrac{K_\mathrm{a}}{[\mathrm{H^+}]}\right)$です。血しょうは$1+2500$，胃液は$1+0.010$なので，比は$2.5\times10^{3}$です。
+\point{弱酸は，塩基性側ではイオンになって有機層や膜を通りにくくなります。}
+
+\clearpage
+\kaisetsudai{2}{溶解度積と燃料電池}
+\begin{kotae}{問題2　解答（50点）}
+\kl{問1}{塩化銀：白色　クロム酸銀：赤褐色（各2点）}
+\kl{問2}{$2.0\times10^{-5}$~mol/L（5点）}
+\kl{問3}{$9.0\times10^{-6}$~mol/L（5点）}
+\kl{問4}{0.154~mol/L，0.90~\%（各4点）}
+\kl{問5}{\ce{2CrO4^{2-} + 2H^+ -> Cr2O7^{2-} + H2O}（4点）\newline \ce{Ag2O}（2点）}
+\kl{問6}{光で分解して銀が生じるのを防ぐため。（3点）}
+\kl{問7}{負極：\ce{H2 -> 2H^+ + 2e^-}\newline 正極：\ce{O2 + 4H^+ + 4e^- -> 2H2O}（各2点）}
+\kl{問8}{水素11.2~L，水9.0~g（各2点）}
+\kl{問9}{47~\%（4点）}
+\kl{問10}{$-241$~kJ/mol（4点）}
+\kl{問11}{例：水蒸気が液体になるときに，さらに熱が出るから。（3点）}
+\end{kotae}
+\kq{3}$[\mathrm{Cl^-}]=\dfrac{1.8\times10^{-10}}{2.0\times10^{-5}}=9.0\times10^{-6}$~mol/Lです。塩化物イオンはほぼすべて沈殿しています。
+
+\kq{4}もとの濃度は，希釈した分を10倍にもどして求めます。
+\par{\centering $5.00\times10^{-2}\times\dfrac{6.16}{20.0}\times10=0.154$~mol/L\par}
+\noindent 食塩水1~Lの質量は1000~gなので，質量パーセント濃度は次の値です。
+\par{\centering $\dfrac{0.154\times58.5}{1000}\times100=0.90$~\%\par}
+
+\kq{9}流れた電気量は$9.65\times10^{4}$~Cで，電子は1.00~molです。電気エネルギー，水素0.500~molの燃焼で出る熱，その割合は次のようになります。
+\par{\centering $9.65\times10^{4}\times0.70=6.8\times10^{4}$~J（67.6~kJ）\par}
+{\centering $286\times0.500=143$~kJ\par}
+{\centering $\dfrac{67.6}{143}\times100=47$~\%\par}
+
+\kq{10}$\Delta H=436+\dfrac{498}{2}-2\times463=-241$~kJ/molです。
+\point{滴定で求めた濃度は，希釈する前の濃度にもどすのを忘れないようにします。}
+
+\clearpage
+\kaisetsudai{3}{芳香族化合物とエステル}
+\begin{kotae}{問題3　解答（50点）}
+\kl{問1}{\ce{C8H9NO2}（6点）}
+\kl{問2}{例：ソーダ石灰は二酸化炭素と水の両方を吸収するので，それぞれの質量がわからなくなるから。（5点）}
+\kl{問3}{（各4点）\par\vspace{1mm}\noindent A~~\vc{\chemfig{[:30]*6(-=(-NHCOCH_3)-=-(-HO)=)}}\par\vspace{1mm}\noindent B~~\vc{\chemfig{[:30]*6(-=(-NH_2)-=-(-HO)=)}}}
+\kl{問4}{（4点）~~\vc{\chemfig{[:30]*6(-=(-NHCOCH_3)-=-(-CH_3COO)=)}}}
+\kl{問5}{例：分子内で水素結合をつくるので，分子間の水素結合が少なくなり，分子間にはたらく力が弱いから。（4点）}
+\kl{問6}{80.0~\%（4点）}
+\kl{問7}{プロピオン酸（プロパン酸）（3点）}
+\kl{問8}{（4点）~~\vc{\chemfig{CH_3-\chembelow{C}{*}H(-[2]OH)-CH_2-CH_3}}}
+\kl{問9}{（4点）~~\vc{\chemfig{CH_3-CH_2-C(=[2]O)-O-CH(-[2]CH_3)-CH_2-CH_3}}}
+\kl{問10}{（各2点）\newline \ce{CH2=CH-CH2-CH3}\par\vspace{1mm}\noindent シス形~\vc{\chemfig{C(-[3]H_3C)(-[5]H)=C(-[1]CH_3)(-[7]H)}}\hspace{1.5em}トランス形~\vc{\chemfig{C(-[3]H_3C)(-[5]H)=C(-[1]H)(-[7]CH_3)}}}
+\kl{問11}{\ce{C2H5COO^-}（2点）}
+\end{kotae}
+\kq{1}Cは19.2~mg，Hは1.8~mg，Nは2.8~mg，Oは残りの6.4~mgです。物質量の比はC：H：N：O＝8：9：1：2で，式量が151なので分子式も同じです。
+
+\kq{6}B 0.0500~molからA 0.0400~molができたので，収率は80.0~\%です。
+
+\kq{7}Yの分子量は$0.370\div(0.500\times0.0100)=74$です。Zは\ce{C4H10O}で，条件に合うのは2-ブタノールです。
+\point{ヨードホルム反応では，炭素が1つ少ないカルボン酸の塩ができます。}
+
+\clearpage
+\kaisetsudai{4}{アミノ酸・ペプチド・酵素}
+\begin{kotae}{問題4　解答（50点）}
+\kl{問1}{pH~1：\ce{H3N^+-CH2-COOH}\newline pH~6：\ce{H3N^+-CH2-COO^-}\newline pH~12：\ce{H2N-CH2-COO^-}（各2点）}
+\kl{問2}{6.0（6点）}
+\kl{問3}{$6.3\times10^{-3}$（4点）}
+\kl{問4}{Glu－Tyr－Lys－Gly－Ala（8点）}
+\kl{問5}{566（4点）}
+\kl{問6}{Glu－Tyr　と　Lys－Gly－Ala（各2点）}
+\kl{問7}{陽極側：グルタミン酸　陰極側：リシン（各2点）}
+\kl{問8}{$K_\mathrm{m}=1.0$~mmol/L，$V_\mathrm{max}=4.0$~$\mu$mol/(L·s)（各4点）}
+\kl{問9}{例：温度が高いと反応は速くなるが，高すぎると酵素のタンパク質が変性し，基質と結合できなくなるから。（6点）}
+\end{kotae}
+\kq{2}等電点では$[\mathrm{G^+}]=[\mathrm{G^-}]$です。$K_1K_2=[\mathrm{H^+}]^2$より，$[\mathrm{H^+}]=1.0\times10^{-6}$~mol/Lです。
+
+\kq{4}Rはジペプチドで，Qはトリペプチドです。鏡像異性体のないGlyがRにあるので，N末端のGluはQにあります。QはTyrを含み，末端がLysなので，Glu－Tyr－Lysです。RはC末端がAlaなので，Gly－Alaです。
+
+\kq{5}$75+89+181+146+147-18\times4=566$です。
+
+\kq{7}pH~6.0では，グルタミン酸は負に，リシンは正に帯電します。ほかの3種類は等電点がpH~6.0に近く，ほとんど移動しません。
+
+\kq{8}式に2組の値を入れると，次の2つの式になります。
+\par{\centering $2.0(K_\mathrm{m}+1.0)=V_\mathrm{max}$\qquad $3.0(K_\mathrm{m}+3.0)=3.0V_\mathrm{max}$\par}
+\point{配列の決定では，切れた断片の長さを呈色反応から読み取ります。}
+
+%================ 出題分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 医学科の化学は，直近3年とも大問4題です。理科は2科目で150分，400点です。
+  \item 長い文章で式や実験を示し，それを使って考える問題が出ます。
+  \item 字数の目安がある論述，装置の図，例にならった構造式が出ます。
+  \item 理学部も令和9年度の前期で化学を選べます（化学4問）。公開されている過去3年分に，理学部の前期の理科はありません。
+\end{itemize}\par}
+
+\komidashi{直近3年の大問（医学科）}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{8mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+1 & 電気陰性度，電気双極子モーメント & ハロゲン，結合エネルギー，イオン結晶 & ヘンリーの法則，実在気体 \\ \hline
+2 & 光と反応，酸化還元滴定，ケイ素 & 鉄の腐食，呼気の分析，分子の極性 & 二酸化炭素の性質，凝固点降下 \\ \hline
+3 & 酢酸エチルの合成，エステルの構造決定 & 芳香族化合物の分離，アルケンの構造決定 & 芳香族の構造決定，糖とアミノ酸 \\ \hline
+4 & 合成高分子，セルロース & ゴム，糖類，核酸 & エステル，高分子，界面活性剤，油脂 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{8mm}|G{32mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 緩衝液と分配平衡 & 電離平衡は直近3年の大問の中心になっていません。分配係数は2024年度の大問3の小問で出ています。 \\ \hline
+2 & 溶解度積と燃料電池 & どちらも直近3年の大問の中心になっていません。滴定と結合エネルギーは続けて出ています。 \\ \hline
+3 & 構造決定 & 大問3では毎年，有機化合物の構造を考えます。 \\ \hline
+4 & ペプチドと酵素 & 大問4は高分子や天然物です。公開されている範囲では，配列の決定は直近3年に見当たりません。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 初めて見る式は，文章の中の定義を確かめてから使います。
+  \item 論述は「原因，起こること，結果」の順で，字数に合わせて書きます。
+  \item 化学は大問1つを18分ほどで解く練習をします。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，名古屋市立大学が公開している令和6～8年度の前期日程の理科（化学）の試験問題と，令和9年度の一般選抜学生募集要項をもとにした，まなとび化学の見立てです。薬学部（中期日程）は対象にしていません。\par}
+
+\nijicolophon
+\end{document}

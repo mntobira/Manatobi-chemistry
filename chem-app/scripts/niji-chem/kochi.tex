@@ -1,0 +1,442 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{高知大学}
+\renewcommand{\daimonsu}{6}
+\renewcommand{\chuijikan}{本番の理科は，理工学部と農林海洋科学部が90分，\\
+医学部医学科が2科目で120分です。配点は学部で換算されます。\\
+この冊子は\nijijikan 分，\nijimanten 点です。募集要項で確認してください。}
+% 本番（前期・化学）は大問Ⅰ～Ⅵの6題・200点。小問は問1，問2…。解答用紙は6枚
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{90}{200}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+注意：必要であれば，次の値を用いよ。扱う気体はすべて理想気体とする。\\
+原子量は $\mathrm{H}=1.0$，$\mathrm{C}=12$，$\mathrm{N}=14$，$\mathrm{O}=16$，$\mathrm{Cu}=63.5$ とする。\\
+気体定数 $8.3\times10^{3}$~Pa$\cdot$L/(K$\cdot$mol)，ファラデー定数 $9.65\times10^{4}$~C/mol，アボガドロ定数 $6.0\times10^{23}$~/mol，$\log_{10}2=0.30$
+\end{suuchi}
+\daimon{Ⅰ}{次の文章を読んで，各問に答えよ。（35点）}
+\begin{honbun}
+物質を構成する粒子の結びつきには，\kuran{ア}結合，\kuran{イ}結合，金属結合などがある。塩化ナトリウムでは，ナトリウムイオンと塩化物イオンが\kuran{ア}結合で結びつき，結晶をつくる。水分子では，酸素原子と水素原子が電子を出し合う\kuran{イ}結合で結びついている。また，水分子の酸素原子がもつ非共有電子対が水素イオンに提供されてできる結合を\kuran{ウ}結合といい，生じたイオンを\kuran{エ}イオンとよぶ。金属では，\kuran{オ}電子が特定の原子に束縛されずに移動するので，電気や熱をよく伝える。\kasen{銅の結晶は，面心立方格子をつくる。}
+\end{honbun}
+\begin{toi}
+\item 空欄\kuran{ア}～\kuran{オ}に当てはまる適切な語句を記せ。
+\item 次の(a)～(f)の固体を，イオン結晶，共有結合の結晶，分子結晶，金属結晶に分類し，記号で記せ。\newline
+  (a) ドライアイス　　(b) ダイヤモンド　　(c) 塩化カリウム\newline
+  (d) ヨウ素　　　　　(e) 二酸化ケイ素　　(f) ナトリウム
+\item 下線部について，次の問いに答えよ。
+  \begin{sho}
+  \item 単位格子に含まれる銅原子の数と，配位数を記せ。
+  \item 単位格子の一辺の長さを$3.6\times10^{-8}$~cmとして，銅の原子半径〔cm〕を有効数字2桁で求めよ。ただし，$\sqrt{2}=1.41$とする。
+  \item 銅の結晶の密度〔g/cm$^3$〕を，計算過程とともに有効数字2桁で答えよ。ただし，$3.6^3=46.7$とする。
+  \end{sho}
+\item 塩化ナトリウムの結晶で，1個のナトリウムイオンに最も近い塩化物イオンは何個か。
+\item 塩化ナトリウムは，固体では電気を通さないが，融解液にすると電気を通す。その理由を簡潔に説明せよ。
+\end{toi}
+
+\daimon{Ⅱ}{各問に答えよ。（35点）}
+\begin{honbun}
+\chumidashi{1}図のように，容積3.0~Lの容器Aと容積2.0~Lの容器Bがコックでつながれている。Aには27~℃，$2.0\times10^{5}$~Paの窒素が，Bには27~℃，$3.0\times10^{5}$~Paの酸素が入っている。コックを開いて気体を完全に混合し，温度を27~℃に保った。ただし，コックの部分の容積は無視できる。
+\end{honbun}
+\zu{\begin{tikzpicture}[line width=0.6pt,font=\footnotesize]
+  \draw (0,0) circle[radius=0.92];
+  \node[align=center] at (0,0) {容器A\\3.0 L\\\ce{N2}};
+  \draw (3.6,0) circle[radius=0.8];
+  \node[align=center] at (3.6,0) {容器B\\2.0 L\\\ce{O2}};
+  \draw (0.92,0.06) -- (2.0,0.06) (0.92,-0.06) -- (2.0,-0.06);
+  \draw (2.3,0.06) -- (2.8,0.06) (2.3,-0.06) -- (2.8,-0.06);
+  \draw (2.15,0) circle[radius=0.16];
+  \draw (2.15,0.16) -- (2.15,0.5) (1.95,0.5) -- (2.35,0.5);
+  \node[above] at (2.15,0.52) {コック};
+\end{tikzpicture}}
+\begin{toi}
+\item 混合後の窒素の分圧と酸素の分圧〔Pa〕を求めよ。
+\item 混合後の気体の全物質量〔mol〕を，計算過程とともに有効数字2桁で答えよ。
+\item 混合後の気体の平均分子量を整数で求めよ。
+\end{toi}
+\begin{honbun}
+\chumidashi{2}沸騰している水に塩化鉄(III)水溶液を少しずつ加えると，赤褐色の水酸化鉄(III)のコロイド溶液が得られる。このコロイド粒子は正に帯電している。
+\end{honbun}
+\begin{toi}[resume]
+\item この反応を化学反応式で記せ。ただし，水酸化鉄(III)は\ce{Fe(OH)3}とする。
+\item このコロイド溶液をセロハンの袋に入れ，純水にひたした。この操作の名称と，袋の外へ出てくる主なイオン2種類の化学式を記せ。
+\item このコロイド溶液に直流電圧をかけると，コロイド粒子が移動する。この現象の名称と，移動する向き（陽極側か陰極側か）を記せ。
+\item 同じモル濃度の次の水溶液のうち，最も少ない量でこのコロイド粒子を沈殿させるものを選び，記号で記せ。また，このような沈殿の現象を何というか。\newline
+  (a) \ce{NaCl}　　(b) \ce{Na2SO4}　　(c) \ce{AlCl3}　　(d) \ce{Ca(NO3)2}
+\item このコロイド溶液に横から強い光を当てると，光の通路が明るく見える。この現象の名称を記せ。
+\end{toi}
+\begin{honbun}
+\chumidashi{3}ある非電解質0.90~gを水に溶かして100~mLにした水溶液の浸透圧は，27~℃で$1.25\times10^{5}$~Paであった。
+\end{honbun}
+\begin{toi}[resume]
+\item この非電解質の分子量を，計算過程とともに有効数字2桁で答えよ。
+\end{toi}
+
+\daimon{Ⅲ}{各問に答えよ。（30点）}
+\begin{honbun}
+\chumidashi{1}図のように，白金電極を用いて，0.100~mol/Lの硫酸銅(II)水溶液500~mLを2.00~Aの電流で32分10秒間電気分解した。
+\end{honbun}
+\zu{\begin{tikzpicture}[x=1.2cm,y=0.9cm,line width=0.5pt,font=\footnotesize]
+  \draw (0.3,2.0) -- (0.3,0) -- (4.7,0) -- (4.7,2.0);
+  \draw (0.32,1.6) -- (4.68,1.6);
+  \draw[line width=2.2pt] (1.0,0.35) -- (1.0,2.35);
+  \draw[line width=2.2pt] (4.0,0.35) -- (4.0,2.35);
+  \draw (1.0,2.35) -- (1.0,2.85) -- (2.35,2.85);
+  \draw (4.0,2.35) -- (4.0,2.85) -- (2.65,2.85);
+  \draw[line width=0.6pt] (2.35,2.5) -- (2.35,3.2);
+  \draw[line width=1.4pt] (2.65,2.67) -- (2.65,3.03);
+  \node[left] at (0.95,2.5) {陽極（Pt）};
+  \node[right] at (4.05,2.5) {陰極（Pt）};
+  \node at (2.5,3.45) {直流電源};
+  \node at (2.5,0.75) {\ce{CuSO4}水溶液};
+\end{tikzpicture}}
+\begin{toi}
+\item 陽極と陰極で起こる反応を，電子\ce{e^-}を含むイオン反応式でそれぞれ記せ。
+\item 流れた電子の物質量〔mol〕を，計算過程とともに有効数字2桁で答えよ。
+\item 陰極に析出する銅の質量〔g〕を有効数字2桁で求めよ。
+\item 陽極で発生する気体の0~℃，$1.013\times10^{5}$~Paでの体積〔L〕を有効数字2桁で求めよ。ただし，この条件で気体1~molの体積は22.4~Lとし，発生した気体は水に溶けないものとする。
+\item 電気分解後の水溶液のpHを小数第1位まで求めよ。ただし，水溶液の体積は変わらず，生じた硫酸は完全に電離するものとする。
+\end{toi}
+\begin{honbun}
+\chumidashi{2}工業的には，不純物を含む粗銅を陽極，純銅を陰極として，硫酸で酸性にした硫酸銅(II)水溶液を電気分解し，純度の高い銅を得る。
+\end{honbun}
+\begin{toi}[resume]
+\item この操作の間に陽極の下にたまる沈殿を何というか。また，粗銅に次の金属が含まれるとき，この沈殿に含まれるものをすべて選べ。\newline
+  亜鉛　　鉄　　銀　　ニッケル　　金
+\item 粗銅に含まれる亜鉛は，陰極に析出しない。その理由を，イオン化傾向という語句を用いて説明せよ。
+\end{toi}
+
+\daimon{Ⅳ}{次の文章を読んで，各問に答えよ。（30点）}
+\begin{honbun}
+窒素は，空気の体積の約\kuran{ア}\%を占める気体である。アンモニアは，工業的には，鉄を主成分とする触媒を用いて，窒素と水素から合成される。この方法を\kuran{イ}法という。硝酸は，アンモニアを原料として，次の①～③の反応でつくられる。この方法を\kuran{ウ}法という。
+\end{honbun}
+\begin{suuchi}
+① 白金を触媒として，アンモニアを空気中の酸素と約800～900~℃で反応させ，一酸化窒素にする。\\
+② 一酸化窒素を空気中の酸素で酸化して，二酸化窒素にする。\\
+③ 二酸化窒素を温水に吸収させて，硝酸にする。このとき生じる一酸化窒素は，②で再び利用する。
+\end{suuchi}
+\begin{toi}
+\item 空欄\kuran{ア}～\kuran{ウ}に当てはまる適切な数値または語句を記せ。
+\item ①～③の反応を，それぞれ化学反応式で記せ。
+\item ①～③を一つにまとめた化学反応式を記せ。
+\item アンモニア34~kgをすべて硝酸にするとき，質量パーセント濃度60\%の硝酸は何kg得られるか。計算過程とともに有効数字2桁で答えよ。
+\item 実験室では，塩化アンモニウムと水酸化カルシウムの混合物を加熱してアンモニアを発生させる。
+  \begin{sho}
+  \item この反応を化学反応式で記せ。
+  \item 発生したアンモニアの乾燥に，濃硫酸を使うことはできない。その理由を簡潔に説明せよ。
+  \item アンモニアの捕集方法の名称を記せ。
+  \end{sho}
+\end{toi}
+
+\daimon{Ⅴ}{次の文章を読んで，各問に答えよ。構造式は例にならって描け。（35点）}
+\begin{honbun}
+ベンゼンに濃硝酸と濃硫酸の混合物を作用させると，化合物Aが生じる。Aをスズと濃塩酸で還元した後，水酸化ナトリウム水溶液を加えると，化合物Bが得られる。Bを塩酸に溶かし，氷で冷やしながら亜硝酸ナトリウム水溶液を加えると，化合物Cが生じる。Cの水溶液にナトリウムフェノキシドの水溶液を加えると，橙赤色の化合物Dが得られる。一方，ナトリウムフェノキシドに高温・高圧で二酸化炭素を作用させた後，希硫酸を加えると，化合物Eが得られる。Eに無水酢酸と少量の濃硫酸を作用させると，解熱鎮痛剤に用いられる化合物Fが得られる。
+\end{honbun}
+\zu{\fbox{\parbox{38mm}{\centering 構造式の例\\[1mm]\chemfig{*6(=-=(-CH_3)-=-)}}}}
+\begin{toi}
+\item 化合物A，B，D，E，Fの構造式を描け。
+\item 化合物Cの名称を記せ。
+\item BからCが生じる反応と，CからDが生じる反応の名称をそれぞれ記せ。
+\item Cの水溶液を温めたときに起こる反応を，化学反応式で記せ。
+\item EとFのうち，塩化鉄(III)水溶液を加えると呈色するのはどちらか。記号で記せ。
+\item アニリン，フェノール，安息香酸，ニトロベンゼンを含むジエチルエーテル溶液を，図の操作で分離した。
+\end{toi}
+\zu{\begin{tikzpicture}[line width=0.5pt,font=\scriptsize,
+   hako/.style={draw,minimum height=7mm,inner xsep=3pt,align=center}]
+  \node[hako] (a) at (0,0) {混合溶液};
+  \node[hako] (b) at (3.5,0) {エーテル層};
+  \node[hako] (c) at (7.1,0) {エーテル層};
+  \node[hako] (d) at (10.7,0) {エーテル層\,エ};
+  \draw[->] (a) -- node[above] {希塩酸} (b);
+  \draw[->] (b) -- node[above] {\ce{NaHCO3}水溶液} (c);
+  \draw[->] (c) -- node[above] {\ce{NaOH}水溶液} (d);
+  \node[hako] (x) at (1.7,-1.3) {水層\,ア};
+  \node[hako] (y) at (5.3,-1.3) {水層\,イ};
+  \node[hako] (z) at (8.8,-1.3) {水層\,ウ};
+  \draw[->] (1.7,0) -- (x);
+  \draw[->] (5.3,0) -- (y);
+  \draw[->] (8.8,0) -- (z);
+\end{tikzpicture}}
+\begin{sho}[leftmargin=4.7em]
+\item 水層ア～ウに含まれる塩の名称と，エーテル層エに含まれる化合物の名称をそれぞれ記せ。
+\item 炭酸水素ナトリウム水溶液によって，安息香酸は水層に移るが，フェノールは移らない。その理由を，酸の強さに着目して説明せよ。
+\end{sho}
+
+\daimon{Ⅵ}{各問に答えよ。（35点）}
+\begin{honbun}
+\chumidashi{1}グルコースは，水溶液中では，$\alpha$型，鎖状構造，$\beta$型が平衡状態にある。鎖状構造は\kuran{ア}基をもつので還元性を示し，フェーリング液を加えて加熱すると，赤色の\kuran{イ}が沈殿する。スクロースは，グルコースと\kuran{ウ}が脱水縮合した二糖で，\kasen{還元性を示さない。}デンプンは，多数の$\alpha$-グルコースが縮合した多糖で，直鎖状の\kuran{エ}と，枝分かれの多い\kuran{オ}からなる。
+\end{honbun}
+\begin{toi}
+\item 空欄\kuran{ア}～\kuran{オ}に当てはまる適切な語句を記せ。
+\item 下線部の理由を簡潔に説明せよ。
+\item デンプン\ce{(C6H10O5)_{$n$}} 8.1~gを完全に加水分解して得られるグルコースは何gか。計算過程とともに有効数字2桁で答えよ。
+\end{toi}
+\begin{honbun}
+\chumidashi{2}アラニン\ce{CH3CH(NH2)COOH}は，分子内にアミノ基とカルボキシ基をもつアミノ酸である。アミノ酸は，水溶液のpHによって電荷の状態が変化する。
+\end{honbun}
+\begin{toi}[resume]
+\item 中性付近の水溶液で，アラニンは主に双性イオンとして存在する。その示性式を記せ。
+\item 強い酸性の水溶液中と，強い塩基性の水溶液中で，主に存在するアラニンのイオンの示性式をそれぞれ記せ。
+\item 等電点の水溶液に直流電圧をかけても，アラニンはどちらの電極にも移動しない。その理由を簡潔に説明せよ。
+\item タンパク質の水溶液に，水酸化ナトリウム水溶液と少量の硫酸銅(II)水溶液を加えると，赤紫色になる。この反応の名称を記せ。
+\item タンパク質の水溶液に濃硝酸を加えて加熱すると，黄色になる。この反応の名称と，この反応で検出される構造を記せ。
+\end{toi}
+
+%================ 解答用紙
+\yoshiatama[\label{niji:yoshi}]{1}{問題Ⅰ}
+\ranmidashi{問題Ⅰ}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{エ}{.34\linewidth}\ran{オ}{.66\linewidth}}
+\ranrow{\ran{\shortstack{問2\\イオン}}{.5\linewidth}\ran{共有結合}{.5\linewidth}}
+\ranrow{\ran{分子}{.5\linewidth}\ran{金属}{.5\linewidth}}
+\ranrow{\ranu{\shortstack{問3(1)\\原子の数}}{.5\linewidth}{個}\ran{配位数}{.5\linewidth}}
+\ranrow{\ranu{(2)}{\linewidth}{cm}}
+\ranrow{\ranu[42mm]{\shortstack{(3)\\計算過程}}{\linewidth}{g/cm$^3$}}
+\ranrow{\ranu{問4}{\linewidth}{個}}
+\ranrow{\ran[26mm]{問5}{\linewidth}}
+\saiten{35}
+
+\yoshiatama{2}{問題Ⅱ}
+\ranmidashi{問題Ⅱ}
+\ranrow{\ranu{問1 窒素}{.5\linewidth}{Pa}\ranu{酸素}{.5\linewidth}{Pa}}
+\ranrow{\ranu[32mm]{\shortstack{問2\\計算過程}}{\linewidth}{mol}}
+\ranrow{\ran{問3}{\linewidth}}
+\ranrow{\ran[13mm]{問4}{\linewidth}}
+\ranrow{\ran{問5 名称}{.4\linewidth}\ran{イオン}{.6\linewidth}}
+\ranrow{\ran{問6 名称}{.6\linewidth}\ran{向き}{.4\linewidth}}
+\ranrow{\ran{問7 記号}{.4\linewidth}\ran{現象}{.6\linewidth}}
+\ranrow{\ran{問8}{\linewidth}}
+\ranrow{\ran[32mm]{\shortstack{問9\\計算過程}}{\linewidth}}
+\saiten{35}
+
+\yoshiatama{3}{問題Ⅲ}
+\ranmidashi{問題Ⅲ}
+\ranrow{\ran[13mm]{問1 陽極}{\linewidth}}
+\ranrow{\ran[13mm]{陰極}{\linewidth}}
+\ranrow{\ranu[34mm]{\shortstack{問2\\計算過程}}{\linewidth}{mol}}
+\ranrow{\ranu{問3}{.5\linewidth}{g}\ranu{問4}{.5\linewidth}{L}}
+\ranrow{\ran{問5 pH}{\linewidth}}
+\ranrow{\ran{問6 名称}{.5\linewidth}\ran{金属}{.5\linewidth}}
+\ranrow{\ran[34mm]{問7}{\linewidth}}
+\saiten{30}
+
+\yoshiatama{4}{問題Ⅳ}
+\ranmidashi{問題Ⅳ}
+\ranrow{\ran{問1 ア}{.3\linewidth}\ran{イ}{.4\linewidth}\ran{ウ}{.3\linewidth}}
+\ranrow{\ran[13mm]{問2 ①}{\linewidth}}
+\ranrow{\ran[13mm]{②}{\linewidth}}
+\ranrow{\ran[13mm]{③}{\linewidth}}
+\ranrow{\ran[13mm]{問3}{\linewidth}}
+\ranrow{\ranu[34mm]{\shortstack{問4\\計算過程}}{\linewidth}{kg}}
+\ranrow{\ran[13mm]{問5(1)}{\linewidth}}
+\ranrow{\ran[20mm]{(2)}{\linewidth}}
+\ranrow{\ran{(3)}{\linewidth}}
+\saiten{30}
+
+\yoshiatama{5}{問題Ⅴ}
+\ranmidashi{問題Ⅴ}
+\ranrow{\ran[26mm]{問1 A}{.5\linewidth}\ran[26mm]{B}{.5\linewidth}}
+\ranrow{\ran[26mm]{D}{\linewidth}}
+\ranrow{\ran[28mm]{E}{.5\linewidth}\ran[28mm]{F}{.5\linewidth}}
+\ranrow{\ran{問2}{\linewidth}}
+\ranrow{\ran{問3 B→C}{.5\linewidth}\ran{C→D}{.5\linewidth}}
+\ranrow{\ran[13mm]{問4}{\linewidth}}
+\ranrow{\ran{問5}{\linewidth}}
+\ranrow{\ran{問6(1) ア}{.5\linewidth}\ran{イ}{.5\linewidth}}
+\ranrow{\ran{ウ}{.5\linewidth}\ran{エ}{.5\linewidth}}
+\ranrow{\ran[20mm]{(2)}{\linewidth}}
+\saiten{35}
+
+\yoshiatama{6}{問題Ⅵ}
+\ranmidashi{問題Ⅵ}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{エ}{.5\linewidth}\ran{オ}{.5\linewidth}}
+\ranrow{\ran[22mm]{問2}{\linewidth}}
+\ranrow{\ranu[28mm]{\shortstack{問3\\計算過程}}{\linewidth}{g}}
+\ranrow{\ran[13mm]{問4}{\linewidth}}
+\ranrow{\ran[13mm]{問5 酸性}{.5\linewidth}\ran[13mm]{塩基性}{.5\linewidth}}
+\ranrow{\ran[22mm]{問6}{\linewidth}}
+\ranrow{\ran{問7}{\linewidth}}
+\ranrow{\ran{問8 反応}{.5\linewidth}\ran{構造}{.5\linewidth}}
+\saiten{35}
+
+%================ 解答・解説
+\kaisetsustart
+\linespread{1.2}\selectfont
+\kaisetsudai{Ⅰ}{化学結合と結晶}
+\begin{kotae}{問題Ⅰ　解答（35点）}
+\kl{問1}{ア~イオン　イ~共有　ウ~配位　エ~オキソニウム　オ~自由（各2点）}
+\kl{問2}{イオン結晶 (c)　共有結合の結晶 (b)，(e)　分子結晶 (a)，(d)　金属結晶 (f)（各1点）}
+\kl{問3}{(1) 4個，配位数 12（各2点）\newline (2) $1.3\times10^{-8}$~cm（3点）\quad (3) 9.1~g/cm$^3$（6点）}
+\kl{問4}{6個（2点）}
+\kl{問5}{例：固体ではイオンが動けないが，融解液ではイオンが自由に移動できるようになるから。（4点）}
+\end{kotae}
+\kq{3}面心立方格子では，面の対角線の上で原子が接するので，$4r=\sqrt{2}\,a$です。$r=\dfrac{1.41\times3.6\times10^{-8}}{4}\fallingdotseq1.3\times10^{-8}$~cmです。\newline 密度は，$\dfrac{4\times63.5\div(6.0\times10^{23})}{46.7\times10^{-24}}\fallingdotseq9.1$~g/cm$^3$です。
+\point{単位格子の問題は，「原子が接する方向」を先に決めると解けます。}
+
+\kaisetsudai{Ⅱ}{気体の法則とコロイド・浸透圧}
+\begin{kotae}{問題Ⅱ　解答（35点）}
+\kl{問1}{窒素 $1.2\times10^{5}$~Pa，酸素 $1.2\times10^{5}$~Pa（各3点）}
+\kl{問2}{0.48~mol（4点）\qquad \textsf{問3}　30（3点）}
+\kl{問4}{\ce{FeCl3 + 3H2O -> Fe(OH)3 + 3HCl}（4点）}
+\kl{問5}{透析，\ce{H^+}と\ce{Cl^-}（各2点）}
+\kl{問6}{電気泳動（2点），陰極側（1点）}
+\kl{問7}{(b)，凝析（各2点）\qquad \textsf{問8}　チンダル現象（2点）}
+\kl{問9}{$1.8\times10^{2}$（5点）}
+\end{kotae}
+\kq{1}温度が一定なので，体積が5.0~Lになったときの圧力をボイルの法則で求めます。窒素は$2.0\times10^{5}\times\dfrac{3.0}{5.0}=1.2\times10^{5}$~Paです。
+
+\kq{2}全圧は$2.4\times10^{5}$~Paなので，$n=\dfrac{2.4\times10^{5}\times5.0}{8.3\times10^{3}\times300}\fallingdotseq0.48$~molです。
+
+\kq{3}物質量の比は1:1なので，平均分子量は$(28+32)\div2=30$です。
+
+\kq{9}$n=\dfrac{1.25\times10^{5}\times0.100}{8.3\times10^{3}\times300}\fallingdotseq5.0\times10^{-3}$~molです。\newline よって，分子量は$\dfrac{0.90}{5.0\times10^{-3}}=1.8\times10^{2}$です。
+\point{正に帯電したコロイドには，価数の大きい陰イオンが効きます。}
+
+\kaisetsudai{Ⅲ}{電気分解}
+\begin{kotae}{問題Ⅲ　解答（30点）}
+\kl{問1}{陽極 \ce{2H2O -> O2 + 4H^+ + 4e^-}（3点）\newline 陰極 \ce{Cu^2+ + 2e^- -> Cu}（3点）}
+\kl{問2}{$4.0\times10^{-2}$~mol（4点）}
+\kl{問3}{1.3~g（4点）\qquad \textsf{問4}　0.22~L（4点）\qquad \textsf{問5}　1.1（4点）}
+\kl{問6}{陽極泥（2点），銀と金（3点）}
+\kl{問7}{例：亜鉛は銅よりイオン化傾向が大きいので，\ce{Zn^2+}は陰極で還元されず，水溶液中に残るから。（3点）}
+\end{kotae}
+\kq{2}電気量は$2.00\times1930=3.86\times10^{3}$~Cです。\newline したがって，電子は$\dfrac{3.86\times10^{3}}{9.65\times10^{4}}=4.0\times10^{-2}$~molです。
+
+\kq{4}電子4~molで\ce{O2}が1~mol発生するので，$1.0\times10^{-2}\times22.4\fallingdotseq0.22$~Lです。
+
+\kq{5}\ce{H^+}は$4.0\times10^{-2}$~mol生じ，$[\ce{H^+}]=8.0\times10^{-2}$~mol/Lです。\newline よって，$\mathrm{pH}=2-3\log_{10}2=1.1$です。
+\point{電気分解の計算は，最初に電子の物質量を出します。}
+
+\kaisetsudai{Ⅳ}{窒素の化合物}
+\begin{kotae}{問題Ⅳ　解答（30点）}
+\kl{問1}{ア 78　イ~ハーバー・ボッシュ（ハーバー）　ウ~オストワルト（各2点）}
+\kl{問2}{① \ce{4NH3 + 5O2 -> 4NO + 6H2O}\newline ② \ce{2NO + O2 -> 2NO2}\newline ③ \ce{3NO2 + H2O -> 2HNO3 + NO}（各3点）}
+\kl{問3}{\ce{NH3 + 2O2 -> HNO3 + H2O}（3点）}
+\kl{問4}{$2.1\times10^{2}$~kg（5点）}
+\kl{問5}{(1) \ce{2NH4Cl + Ca(OH)2 -> CaCl2 + 2NH3 + 2H2O}（3点）\newline (2) 例：塩基性のアンモニアは硫酸と反応して吸収されるから。（2点）\newline (3) 上方置換法（2点）}
+\end{kotae}
+\kq{4}\ce{NH3} 34~kgは$2.0\times10^{3}$~molで，\ce{HNO3}も$2.0\times10^{3}$~mol（126~kg）できます。$126\div0.60=210$より，$2.1\times10^{2}$~kgです。
+\point{全体の式で，\ce{NH3}と\ce{HNO3}が1:1になることを使います。}
+
+\kaisetsudai{Ⅴ}{芳香族化合物}
+\begin{kotae}{問題Ⅴ　解答（35点）}
+\kl{問1}{（各2点）}
+\par\vspace{1mm}{\centering\setchemfig{atom sep=1.3em}%
+A \chemfig{*6(=-=(-NO_2)-=-)}\hspace{3mm}B \chemfig{*6(=-=(-NH_2)-=-)}\hspace{3mm}E \chemfig{*6(=-=(-COOH)-(-OH)=-)}\hspace{3mm}F \chemfig{*6(=-=(-COOH)-(-OCOCH_3)=-)}\par\vspace{1mm}
+D \chemfig{*6(-=-(-N=[::60]N-[::-60]*6(-=-(-OH)=-=))=-=)}\par}\vspace{1mm}
+\kl{問2}{塩化ベンゼンジアゾニウム（3点）}
+\kl{問3}{B→C ジアゾ化，C→D ジアゾカップリング（各2点）}
+\kl{問4}{\ce{C6H5N2Cl + H2O -> C6H5OH + N2 + HCl}（4点）}
+\kl{問5}{E（2点）}
+\kl{問6}{(1) ア~アニリン塩酸塩　イ~安息香酸ナトリウム　ウ~ナトリウムフェノキシド　エ~ニトロベンゼン（各2点）\newline (2) 例：酸の強さは，安息香酸，炭酸，フェノールの順なので，安息香酸だけが反応して塩になるから。（4点）}
+\end{kotae}
+\kq{5}Eのサリチル酸はフェノール性のヒドロキシ基をもちます。Fではこの基がアセチル化されているので，呈色しません。
+\point{分離の問題は，「酸の強さ」と「塩は水層に移る」の2点で考えます。}
+
+\kaisetsudai{Ⅵ}{糖類とアミノ酸・タンパク質}
+\begin{kotae}{問題Ⅵ　解答（35点）}
+\kl{問1}{ア~アルデヒド（ホルミル）　イ~酸化銅(I)　ウ~フルクトース　エ~アミロース　オ~アミロペクチン（各2点）}
+\kl{問2}{例：還元性を示す構造をつくる部分のヒドロキシ基どうしで縮合していて，鎖状構造になれないから。（4点）}
+\kl{問3}{9.0~g（5点）}
+\kl{問4}{\ce{CH3CH(NH3^+)COO^{-}}（3点）}
+\kl{問5}{酸性 \ce{CH3CH(NH3^+)COOH}\newline 塩基性 \ce{CH3CH(NH2)COO^{-}}（各2点）}
+\kl{問6}{例：正と負の電荷がつり合い，全体の電荷が0になるから。（3点）}
+\kl{問7}{ビウレット反応（2点）}
+\kl{問8}{キサントプロテイン反応，ベンゼン環（各2点）}
+\end{kotae}
+\kq{3}くり返し単位の式量は162なので，8.1~gは0.050~molです。グルコースは$0.050\times180=9.0$~gです。
+\point{アミノ酸は，酸性で\ce{H^+}を受け取り，塩基性で\ce{H^+}を放すと考えます。}
+
+%================ 出題分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問はⅠ～Ⅵの6題で，表示の合計は200点です。解答用紙は6枚です。
+  \item 理工学部と海洋生命科学コースは2倍，医学部医学科は0.75倍，フィールド科学コースはそのままで換算されます。
+  \item 語句を記号で選ぶ問いと，短い理由説明があります。
+  \item 計算は「計算過程とともに」と指定されるものが多くあります。
+\end{itemize}\par}
+
+\komidashi{直近2年の大問}
+{\footnotesize\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|Y|}
+\hline 大問 & 2025年度 & 2026年度 \\ \hline
+Ⅰ & 酸化還元，ハロゲン，滴定 & 周期律，極性，酸化物 \\ \hline
+Ⅱ & 同位体，炭素の同素体 & 電池，酸と塩基，電離平衡 \\ \hline
+Ⅲ & 反応速度，化学平衡 & 反応エンタルピー \\ \hline
+Ⅳ & 水溶液の識別，銅 & 鉄，硫化物の沈殿 \\ \hline
+Ⅴ & アルコール & エステルのけん化，乳化 \\ \hline
+Ⅵ & ポリビニルアルコール & イオン交換樹脂，ゴム，フェノール樹脂 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+Ⅰ & 結合，単位格子 & 直近2年に，単位格子を扱う大問がないためです。 \\ \hline
+Ⅱ & 気体，コロイド，浸透圧 & 直近2年に，気体の法則と浸透圧の問いがないためです。 \\ \hline
+Ⅲ & 電気分解 & 電池は出ましたが，電気分解がないためです。 \\ \hline
+Ⅳ & 窒素の化合物 & 直近2年の金属は，銅と鉄だったためです。 \\ \hline
+Ⅴ & 芳香族化合物 & 直近2年に，芳香族を中心にした大問がないためです。 \\ \hline
+Ⅵ & 糖類，アミノ酸 & 直近2年に，天然高分子の大問がないためです。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 6題を90分で解くので，1題を約15分で仕上げる練習をします。
+  \item 医学部医学科は2科目で120分なので，時間の配分を決めておきます。
+  \item 理由説明は，1～2文で書く練習をします。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，高知大学が公開している2025・2026年度の前期日程の化学の試験問題と，令和9年度の募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

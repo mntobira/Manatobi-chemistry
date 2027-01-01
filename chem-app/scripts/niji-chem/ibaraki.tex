@@ -1,0 +1,324 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{茨城大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{解答時間は\nijijikan 分です（令和9年度の要項では，理学部の理科は12:45～14:15）。満点は\nijimanten 点（理学部の理科の配点）で，大問ごとの配点は編集部の想定です。}
+% 本番（前期・化学）は大問3題。「次の文章を読み，以下の問いに答えよ」、下線部①②、空欄、
+% 「計算過程も記せ」、構造式。問の番号は大問ごと。解答用紙は大問ごとに1枚
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〈#1〉}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\bangou}[1]{\par\vspace{1mm}\noindent\hspace{1em}#1\par}
+\newcommand{\saiten}{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／100}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{90}{300}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要があれば，次の値を用いよ。
+
+原子量：H 1.0　C 12.0　N 14.0　O 16.0　Na 23.0　S 32.0　Cl 35.5
+
+水のモル凝固点降下：1.85 K・kg/mol
+
+$\log_{10}2=0.30$，$\log_{10}2.2=0.34$，$\log_{10}2.7=0.43$，$\sqrt{2.7}=1.64$
+
+構造式は，次の例にならって書け。\qquad\vc{\chemfig{CH_3-C(=[2]O)-CH_2-OH}}
+\end{suuchi}
+
+\daimon{1}{次の文章を読み，以下の問いに答えよ。なお，指示のない計算結果は有効数字3桁で答えよ。}
+\begin{honbun}
+硫黄は周期表の\kuran{ア}族の元素で，斜方硫黄，単斜硫黄，ゴム状硫黄などの\kuran{イ}がある。\ks{①}{硫黄を空気中で燃焼させると，二酸化硫黄が生じる}。工業的には，\ks{②}{二酸化硫黄を\kuran{ウ}を触媒として空気中の酸素と反応させ，三酸化硫黄にする}。これを濃硫酸に吸収させて\kuran{エ}とし，希硫酸で薄めて濃硫酸を得る。この製法を接触法という。濃硫酸は，\ks{③}{スクロースに加えると，これを炭化させる}。また，\ks{④}{塩化ナトリウムに濃硫酸を加えて加熱すると，塩化水素が発生する}。
+
+硫化水素は，腐卵臭をもつ有毒な気体で，\ks{⑤}{硫化鉄(II)に希硫酸を加えると発生する}。硫化水素は，水溶液中で次のように2段階で電離する。
+
+{\centering\ce{H2S <=> H+ + HS-}\qquad\qquad\ce{HS- <=> H+ + S^{2-}}\par}
+
+金属イオンを含む水溶液に硫化水素を通じるとき，\ks{⑥}{水溶液のpHによって，硫化物が沈殿するイオンと沈殿しないイオンがある}。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{エ}にあてはまる数字，語句，または物質の名称を答えよ。
+\item 下線部①で生じる二酸化硫黄を硫化水素の水溶液に通じると，水溶液が白く濁る。この反応の化学反応式を書け。また，この反応で二酸化硫黄は酸化剤，還元剤のどちらとしてはたらくか答えよ。
+\item 下線部②の反応は，次の式で表される。
+
+{\centering\ce{2SO2 + O2 <=> 2SO3}\qquad$\Delta H=-198$ kJ\par}
+
+\begin{sho}
+\item この反応が平衡状態にあるとき，次の(a)～(e)の操作を行う。再び平衡に達したとき，\ce{SO3}の物質量が増える操作をすべて選び，記号で答えよ。
+\begin{sentaku}
+\item 体積を一定に保って，温度を高くする。
+\item 温度を一定に保って，容器の体積を小さくする。
+\item 温度と体積を一定に保って，触媒を追加する。
+\item 温度と体積を一定に保って，アルゴンを加える。
+\item 温度と体積を一定に保って，酸素を加える。
+\end{sentaku}
+\item 工業的な製造で触媒を使う理由を，活性化エネルギーに触れて説明せよ。
+\item 容積10.0~Lの容器に\ce{SO2} 1.00~molと\ce{O2} 0.600~molを入れ，温度を一定に保ったところ，\ce{SO3}が0.800~mol生じて平衡状態になった。この温度での濃度平衡定数を，単位をつけて答えよ。計算過程も記せ。
+\end{sho}
+\item 接触法で，硫黄16.0~kgがすべて硫酸に変化するとすると，質量パーセント濃度98.0\,\%の濃硫酸は何kg得られるか。計算過程も記せ。
+\item 下線部③と④は，濃硫酸のどの性質によるか。最も適当なものを次の語群からそれぞれ選べ。また，下線部④の化学反応式を書け。
+
+{\centering［語群］脱水作用　　不揮発性　　酸化作用　　吸湿性\par}
+\item 下線部⑤の化学反応式を書け。
+\item 下線部⑥に関して，\ce{Cu^{2+}}と\ce{Zn^{2+}}をそれぞれ$1.0\times10^{-3}$ mol/L含む水溶液をpH 2.0に保ち，硫化水素を飽和させた。このとき，水溶液中の硫化水素の濃度は0.10~mol/Lであった。硫化水素の第一段階，第二段階の電離定数をそれぞれ$K_1=1.0\times10^{-7}$ mol/L，$K_2=1.0\times10^{-14}$ mol/Lとし，硫化銅(II)と硫化亜鉛の溶解度積をそれぞれ$6.5\times10^{-30}$ (mol/L)$^2$，$2.2\times10^{-18}$ (mol/L)$^2$とする。
+\begin{sho}
+\item 水溶液中の\ce{S^{2-}}のモル濃度を，有効数字2桁で答えよ。
+\item このとき沈殿する硫化物の化学式を答えよ。また，そのように判断した理由を，溶解度積の値を用いて説明せよ。
+\item 水溶液のpHがいくつより大きくなると硫化亜鉛が沈殿するか。小数第1位まで答えよ。計算過程も記せ。
+\end{sho}
+\end{toi}
+
+\daimon{2}{次の文章〈Ⅰ〉および〈Ⅱ〉を読み，以下の問いに答えよ。なお，指示のない計算結果は有効数字3桁で答えよ。}
+\begin{honbun}
+\chumidashi{Ⅰ}シュウ酸二水和物\ce{(COOH)2.2H2O} 0.630~gをはかりとって純水に溶かし，100~mLの\kuran{ア}に移して，標線まで純水を加えた。この水溶液10.0~mLを\kuran{イ}ではかりとってコニカルビーカーに入れ，指示薬を加えて，\kuran{ウ}に入れた\ks{①}{水酸化ナトリウム水溶液}で滴定したところ，中和点までに10.0~mLを要した。
+
+次に，食酢を純水で正確に10倍に薄め，その10.0~mLを同じ水酸化ナトリウム水溶液で\ks{②}{指示薬を用いて滴定した}ところ，中和点までに7.20~mLを要した。食酢に含まれる酸は酢酸のみとし，食酢の密度は1.02~g/cm$^{3}$とする。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{ウ}にあてはまるガラス器具の名称を答えよ。
+\item 下線部①の水溶液は，固体の水酸化ナトリウムの質量をはかっても，正確な濃度に調製できない。その理由を説明せよ。
+\item 下線部①の水酸化ナトリウム水溶液のモル濃度を求めよ。計算過程も記せ。
+\item 下線部②で用いる指示薬の名称を答えよ。また，その指示薬を選ぶ理由を説明せよ。
+\item 薄める前の食酢に含まれる酢酸の質量パーセント濃度を求めよ。計算過程も記せ。
+\item 酢酸の電離定数を$K_{\mathrm a}=2.7\times10^{-5}$ mol/Lとする。
+\begin{sho}
+\item 0.10~mol/Lの酢酸水溶液の電離度を，有効数字2桁で答えよ。
+\item (1)の水溶液のpHを，小数第1位まで答えよ。
+\item 0.20~mol/Lの酢酸水溶液100~mLと，0.20~mol/Lの酢酸ナトリウム水溶液50~mLを混ぜた水溶液のpHを，小数第1位まで答えよ。
+\end{sho}
+\end{toi}
+\clearpage
+\begin{honbun}
+\chumidashi{Ⅱ}溶液の凝固点は，純粋な溶媒の凝固点より低くなる。水100~gに非電解質Xを9.00~g溶かした水溶液の凝固点は，$-0.925$\,℃であった。図1は，この水溶液をゆっくり冷却したときの温度と時間の関係（冷却曲線）を表している。
+\end{honbun}
+\zu{\begin{tikzpicture}[x=11mm,y=9mm,line width=0.5pt,>={Stealth}]
+  \draw[->] (0,0.4) -- (7.5,0.4) node[below left=2pt] {冷却時間};
+  \draw[->] (0,0.4) -- (0,4.9) node[left] {温度};
+  \draw[line width=0.9pt] (0,4.4) -- (2.9,1.31) .. controls (3.05,1.15) and (3.2,1.1) .. (3.28,1.5) .. controls (3.35,2.0) and (3.45,2.18) .. (3.6,2.18) -- (7,1.6);
+  \draw[densely dashed] (3.6,2.18) -- (1.79,2.49);
+  \foreach \t/\x/\lab in {2.49/1.79/{$T_1$},2.18/3.6/{$T_2$},1.18/3.08/{$T_3$}}{
+    \draw[dotted,line width=0.6pt] (0,\t) -- (\x,\t);
+    \node[left,inner sep=2pt] at (0,\t) {\lab};}
+\end{tikzpicture}\\[1mm] 図1\quad 水溶液の冷却曲線}
+\begin{toi}
+\setcounter{toii}{6}
+\item Xの分子量を求めよ。計算過程も記せ。
+\item 図1について，次の(1)，(2)に答えよ。
+\begin{sho}
+\item この水溶液の凝固点にあたる温度はどれか。$T_1$～$T_3$から選べ。
+\item 凝固が進むにつれて，温度がしだいに下がっていく理由を説明せよ。
+\end{sho}
+\item 水100~gに塩化ナトリウム1.17~gを溶かした水溶液の凝固点〔℃〕を求めよ。ただし，塩化ナトリウムは完全に電離するものとする。
+\end{toi}
+
+\daimon{3}{次の文章〈Ⅰ〉および〈Ⅱ〉を読み，以下の問いに答えよ。なお，指示のない計算結果は有効数字3桁で答えよ。}
+\begin{honbun}
+\chumidashi{Ⅰ}分子式が\ce{C4H8O2}のエステルA，B，Cがある。それぞれを水酸化ナトリウム水溶液で加水分解したのち，希塩酸で酸性にして，生じたカルボン酸とアルコールを調べたところ，次の結果が得られた。
+\end{honbun}
+\begin{jikken}
+\item AとBからは，同じカルボン酸Dが得られた。\ks{①}{Dは銀鏡反応を示した}。
+\item Aから得られたアルコールEは\ks{②}{ヨードホルム反応}を示したが，Bから得られたアルコールFは示さなかった。
+\item Cから得られたアルコールGはヨードホルム反応を示し，Gを硫酸酸性の二クロム酸カリウム水溶液で十分に酸化すると，Cから得られたカルボン酸Hになった。
+\end{jikken}
+\begin{toi}
+\item 分子式\ce{C4H8O2}のエステルには，構造異性体が何種類あるか答えよ。また，そのうちA，B，Cのいずれでもないものの構造式を書け。
+\item A，B，Cの構造式をそれぞれ書け。
+\item 下線部①のようにDが銀鏡反応を示す理由を，Dの構造に着目して説明せよ。
+\item 下線部②で生じる黄色沈殿の化学式を答えよ。また，Eを酸化して得られる化合物の名称を答えよ。
+\item Fを濃硫酸とともに約170\,℃で加熱すると生じる炭化水素の構造式を書け。
+\item GとHからCが生じる反応の化学反応式を書け。
+\item 酢酸6.00~gに十分な量のエタノールと少量の濃硫酸を加えて加熱したところ，酢酸エチル6.60~gが得られた。反応した酢酸がすべて酢酸エチルになる場合の量を100\,\%とすると，収率は何\%か。
+\end{toi}
+\clearpage
+\begin{honbun}
+\chumidashi{Ⅱ}アミノ酸は，分子内にアミノ基とカルボキシ基をもつ。アミノ酸の結晶中や中性に近い水溶液中では，多くの分子が正と負の両方の電荷をもつ\kuran{エ}イオンになっている。グリシンの陽イオン，\kuran{エ}イオン，陰イオンをそれぞれ\ce{X+}，\ce{Y}，\ce{Z-}とすると，水溶液中では次の電離平衡が成り立つ。
+
+{\centering\ce{X+ <=> Y + H+}\quad$K_1=4.0\times10^{-3}$ mol/L\qquad\ce{Y <=> Z- + H+}\quad$K_2=2.5\times10^{-10}$ mol/L\par}
+\end{honbun}
+\begin{toi}
+\setcounter{toii}{7}
+\item \kuran{エ}にあてはまる語句を答えよ。また，グリシンの\kuran{エ}イオンの構造式を書け。
+\item グリシンの等電点のpHを，小数第1位まで求めよ。計算過程も記せ。
+\item グリシン，アラニン，チロシン各1分子が縮合してできる鎖状のトリペプチドについて，次の(1)～(3)に答えよ。ただし，立体異性体は考えない。
+\begin{sho}
+\item 構成するアミノ酸の結合順序が異なるトリペプチドは何種類あるか。
+\item このトリペプチドの水溶液に，水酸化ナトリウム水溶液と少量の硫酸銅(II)水溶液を加えると何色になるか。
+\item このトリペプチドは，キサントプロテイン反応を示す。その原因となるアミノ酸の名称と，原因となる構造を答えよ。
+\end{sho}
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{8.4mm}
+\yoshiatama[\label{niji:yoshi}]{1}{大問1}
+\ranmidashi{\fbox{1}}
+\ranrow{\ran{問1 ア}{.25\linewidth}\ran{イ}{.25\linewidth}\ran{ウ}{.25\linewidth}\ran{エ}{.25\linewidth}}
+\ranrow{\ran{問2 式}{.72\linewidth}\ran{\shortstack{はたらき}}{.28\linewidth}}
+\ranrow{\ran{問3 (1)}{\linewidth}}
+\ranrow{\ran[16mm]{(2)}{\linewidth}}
+\ranrow{\ran[28mm]{\shortstack{(3)\\計算過程}}{\linewidth}}
+\ranrow{\ranu[26mm]{\shortstack{問4\\計算過程}}{\linewidth}{kg}}
+\ranrow{\ran{問5 ③}{.5\linewidth}\ran{④}{.5\linewidth}}
+\ranrow{\ran{④の式}{\linewidth}}
+\ranrow{\ran{問6}{\linewidth}}
+\ranrow{\ranu{問7 (1)}{.5\linewidth}{mol/L}\ran{(2) 化学式}{.5\linewidth}}
+\ranrow{\ran[20mm]{理由}{\linewidth}}
+\ranrow{\ranu[22mm]{\shortstack{(3)\\計算過程}}{\linewidth}{pH}}
+\saiten
+
+\yoshiatama{2}{大問2}
+\ranmidashi{\fbox{2}}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran[16mm]{問2}{\linewidth}}
+\ranrow{\ranu[20mm]{\shortstack{問3\\計算過程}}{\linewidth}{mol/L}}
+\ranrow{\ran{問4 指示薬}{\linewidth}}
+\ranrow{\ran[15mm]{理由}{\linewidth}}
+\ranrow{\ranu[22mm]{\shortstack{問5\\計算過程}}{\linewidth}{\%}}
+\ranrow{\ran{問6 (1)}{.34\linewidth}\ran{(2)}{.33\linewidth}\ran{(3)}{.33\linewidth}}
+\ranrow{\ran[20mm]{\shortstack{問7\\計算過程}}{\linewidth}}
+\ranrow{\ran{問8 (1)}{\linewidth}}
+\ranrow{\ran[18mm]{(2)}{\linewidth}}
+\ranrow{\ranu{問9}{\linewidth}{℃}}
+\saiten
+
+\yoshiatama{3}{大問3}
+\ranmidashi{\fbox{3}}
+\ranrow{\ranu[16mm]{問1}{.3\linewidth}{種類}\ran[16mm]{構造式}{.7\linewidth}}
+\ranrow{\ran[18mm]{問2 A}{.34\linewidth}\ran[18mm]{B}{.33\linewidth}\ran[18mm]{C}{.33\linewidth}}
+\ranrow{\ran[14mm]{問3}{\linewidth}}
+\ranrow{\ran{問4 沈殿}{.5\linewidth}\ran{化合物}{.5\linewidth}}
+\ranrow{\ran[14mm]{問5}{.4\linewidth}\ran[14mm]{問6}{.6\linewidth}}
+\ranrow{\ranu{問7}{\linewidth}{\%}}
+\ranrow{\ran[18mm]{問8 エ}{.35\linewidth}\ran[18mm]{構造式}{.65\linewidth}}
+\ranrow{\ranu[22mm]{\shortstack{問9\\計算過程}}{\linewidth}{pH}}
+\ranrow{\ranu{問10 (1)}{.5\linewidth}{種類}\ran{(2)}{.5\linewidth}}
+\ranrow{\ran{(3) 名称}{.5\linewidth}\ran{構造}{.5\linewidth}}
+\saiten
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{硫黄の化合物・接触法・硫化物の沈殿}
+\begin{kotae}{大問1　解答（100点）}
+\kl{問1}{ア 16　イ~同素体　ウ~酸化バナジウム(V)　エ~発煙硫酸（各4点）}
+\kl{問2}{\ce{SO2 + 2H2S -> 3S + 2H2O}（5点），酸化剤（3点）}
+\kl{問3}{(1) (b)，(e)（8点）}
+\kl{}{(2) 活性化エネルギーの小さい経路で反応が進むようになり，反応が速くなるから。（6点）}
+\kl{}{(3) $8.00\times10^{2}$ L/mol（12点）}
+\kl{問4}{50.0~kg（10点）}
+\kl{問5}{③ 脱水作用　④ 不揮発性（各4点）}
+\kl{}{④の式　\ce{NaCl + H2SO4 -> NaHSO4 + HCl}（6点）}
+\kl{問6}{\ce{FeS + H2SO4 -> FeSO4 + H2S}（6点）}
+\kl{問7}{(1) $1.0\times10^{-18}$ mol/L（6点）}
+\kl{}{(2) \ce{CuS}。$[\ce{Cu^{2+}}][\ce{S^{2-}}]=1.0\times10^{-21}$ は\ce{CuS}の溶解度積より大きいので沈殿するが，\ce{ZnS}の溶解度積より小さいので\ce{ZnS}は沈殿しない。（8点）}
+\kl{}{(3) 3.7（6点）}
+\end{kotae}
+\kq{3}(1) 正反応は発熱反応で，気体の分子数が減る反応です。体積を小さくすると平衡は右に移動します。\ce{O2}を加えても右に移動します。触媒は平衡を移動させず，体積一定でアルゴンを加えても各気体の濃度は変わりません。
+
+(3) 平衡時の濃度は，\ce{SO2} 0.0200~mol/L，\ce{O2} 0.0200~mol/L，\ce{SO3} 0.0800~mol/Lです。
+\[K=\frac{[\ce{SO3}]^2}{[\ce{SO2}]^2[\ce{O2}]}=\frac{0.0800^2}{0.0200^2\times0.0200}=8.00\times10^{2}\ \text{L/mol}\]
+
+\kq{4}\ce{S} 1~molから\ce{H2SO4} 1~molができます。$\dfrac{16.0}{32.0}\times98.0=49.0$~kgの\ce{H2SO4}ができるので，濃硫酸は$49.0\div0.980=50.0$~kgです。
+
+\kq{7}(1) $K_1K_2=\dfrac{[\ce{H+}]^2[\ce{S^{2-}}]}{[\ce{H2S}]}$より，$[\ce{S^{2-}}]=\dfrac{1.0\times10^{-21}\times0.10}{(1.0\times10^{-2})^2}=1.0\times10^{-18}$ mol/Lです。
+
+(3) \ce{ZnS}が沈殿し始める$[\ce{S^{2-}}]$は$2.2\times10^{-15}$ mol/Lです。このとき$[\ce{H+}]^2=\dfrac{1.0\times10^{-22}}{2.2\times10^{-15}}$なので，$\mathrm{pH}=\dfrac12(22-15+0.34)=3.67$です。
+\point{$K_1$と$K_2$をかけると，\ce{HS-}を消去して$[\ce{S^{2-}}]$をpHだけで表せます。}
+
+\clearpage
+\kaisetsudai{2}{中和滴定・電離平衡・凝固点降下}
+\begin{kotae}{大問2　解答（100点）}
+\kl{問1}{ア~メスフラスコ　イ~ホールピペット　ウ~ビュレット（各4点）}
+\kl{問2}{固体の水酸化ナトリウムは潮解して水分を吸収し，空気中の二酸化炭素とも反応するので，正確な質量をはかりとれないから。（8点）}
+\kl{問3}{0.100~mol/L（8点）}
+\kl{問4}{フェノールフタレイン（3点）。生じる酢酸ナトリウムの水溶液は弱い塩基性を示すので，変色域が塩基性側にある指示薬が適するから。（5点）}
+\kl{問5}{4.24\,\%（10点）}
+\kl{問6}{(1) $1.6\times10^{-2}$（8点）　(2) 2.8（6点）　(3) 4.3（8点）}
+\kl{問7}{180（8点）}
+\kl{問8}{(1) $T_1$（6点）}
+\kl{}{(2) 溶媒の水だけが先に凝固するため，残った水溶液の濃度がしだいに大きくなり，凝固点がさらに下がるから。（10点）}
+\kl{問9}{$-0.740$\,℃（8点）}
+\end{kotae}
+\kq{3}シュウ酸は2価の酸で，式量は126です。濃度は0.0500~mol/Lなので，$2\times0.0500\times10.0=c\times10.0$より，$c=0.100$ mol/Lです。
+
+\kq{5}薄めた食酢の濃度は$0.100\times\dfrac{7.20}{10.0}=0.0720$ mol/Lで，原液は0.720~mol/Lです。
+\[\frac{0.720\times60.0}{1000\times1.02}\times100=4.24\,\%\]
+
+\kq{6}(1) $\alpha=\sqrt{K_{\mathrm a}/c}=\sqrt{2.7\times10^{-4}}=1.6\times10^{-2}$です。
+
+(2) $[\ce{H+}]=\sqrt{cK_{\mathrm a}}=\sqrt{2.7\times10^{-6}}$ mol/Lより，$\mathrm{pH}=\frac12(6-0.43)=2.79$です。
+
+(3) \ce{CH3COOH}は0.020~mol，\ce{CH3COO-}は0.010~molです。$[\ce{H+}]=K_{\mathrm a}\times2=5.4\times10^{-5}$ mol/Lより，$\mathrm{pH}=5-(0.30+0.43)=4.27$です。
+
+\kq{7}$0.925=1.85\times\dfrac{9.00/M}{0.100}$より，$M=180$です。
+
+\kq{9}\ce{NaCl}は0.0200~molで，イオン全体の質量モル濃度は0.400~mol/kgです。$1.85\times0.400=0.740$~Kだけ下がります。
+\point{冷却曲線の凝固点は，過冷却のあとの直線部分を左に延長して求めます。}
+
+\clearpage
+\kaisetsudai{3}{エステルの構造決定・アミノ酸とペプチド}
+\begin{kotae}{大問3　解答（100点）}
+\kl{問1}{4種類（4点）}
+\par\vspace{2mm}{\centering \vc{\chemfig{CH_3-CH_2-C(=[2]O)-O-CH_3}}（6点）\par}\vspace{1mm}
+\kl{問2}{（各6点）}
+\par\vspace{2mm}{\centering A \vc{\chemfig{H-C(=[2]O)-O-CH(-[6]CH_3)-CH_3}}\qquad B \vc{\chemfig{H-C(=[2]O)-O-CH_2-CH_2-CH_3}}\par
+\vspace{2mm}C \vc{\chemfig{CH_3-C(=[2]O)-O-CH_2-CH_3}}\par}\vspace{1mm}
+\kl{問3}{Dはギ酸で，分子内にホルミル（アルデヒド）基をもち，還元性があるから。（8点）}
+\kl{問4}{\ce{CHI3}，アセトン（各4点）}
+\kl{問5}{\ce{CH2=CH-CH3}（6点）}
+\kl{問6}{\ce{CH3COOH + C2H5OH -> CH3COOC2H5 + H2O}（6点）}
+\kl{問7}{75.0\,\%（8点）}
+\kl{問8}{エ~双性（4点）}
+\par\vspace{2mm}{\centering\vc{\chemfig{CH_2(-[6]NH_3^{+})-C(=[2]O)-O^{-}}}（6点）\par}\vspace{1mm}
+\kl{問9}{6.0（8点）}
+\kl{問10}{(1) 6種類　(2) 赤紫色　(3) チロシン，ベンゼン環（各6点）}
+\end{kotae}
+\kq{1}ギ酸プロピル，ギ酸イソプロピル，酢酸エチル，プロピオン酸メチルの4種類です。
+
+\kq{2}Dはギ酸なので，AとBのアルコールの炭素数は3です。ヨードホルム反応を示すEは2-プロパノール，示さないFは1-プロパノールです。Gを酸化してHになるので，GとHの炭素数は同じ2で，Cは酢酸エチルです。
+
+\kq{7}酢酸は0.100~molなので，酢酸エチル（分子量88）は最大8.80~gです。$6.60\div8.80\times100=75.0\,\%$です。
+
+\kq{9}等電点では$[\ce{X+}]=[\ce{Z-}]$です。$K_1K_2=\dfrac{[\ce{H+}]^2[\ce{Z-}]}{[\ce{X+}]}=[\ce{H+}]^2$より，$[\ce{H+}]=\sqrt{1.0\times10^{-12}}=1.0\times10^{-6}$ mol/Lです。
+\point{エステルは，加水分解で生じる酸とアルコールの性質から，炭素数の分け方を決めます。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 令和9年度の募集要項で化学の個別テストがあるのは理学部（化学コースは必須，生物科学・地球環境科学・総合理学の各コースは選択）です。90分，300点です。
+  \item 大問数は，2025年度が4題（教育・理・工・農学部），2026年度が3題（教育・理学部）でした。
+  \item 文章中の下線部や空欄について問う形式で，計算は「計算過程も記せ」と指定されます。
+  \item 構造式，化学反応式，理由の説明が多く出ます。
+\end{itemize}\par}
+
+\komidashi{直近2年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|Y|Y|}
+\hline 大問 & 2025年度 & 2026年度 \\ \hline
+1 & 金属イオンの分離，溶解度積，硫化物の結晶格子 & 酸素とオゾン，過マンガン酸カリウム滴定，イオン交換膜法 \\ \hline
+2 & アンモニア，結合エネルギー，化学平衡，水素結合 & アルカリ金属と2族元素，塩の液性，水和物，浸透圧 \\ \hline
+3 & カルボン酸，サリチル酸の誘導体 & 分子式\ce{C8H10}の芳香族炭化水素 \\ \hline
+4 & 糖類 & （大問は3題） \\ \hline
+\end{tabularx}\par}
+
+\vspace{2mm}
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 接触法，硫化物の沈殿 & 平衡定数と溶解度積は2025年度に出ています。非金属元素を軸に，あらためて組み合わせました。 \\ \hline
+2 & 中和滴定，緩衝液，凝固点降下 & 2026年度は酸化還元滴定と浸透圧でした。同じ分野の中で，中和滴定と凝固点降下を選びました。 \\ \hline
+3 & エステル，アミノ酸 & 2026年度は芳香族炭化水素だったので，脂肪族の構造決定と天然有機化合物にしました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，茨城大学が公開した2025・2026年度入試の化学の問題と解答例，令和9年度の学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

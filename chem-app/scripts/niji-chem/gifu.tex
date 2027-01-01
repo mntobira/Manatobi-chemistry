@@ -1,0 +1,486 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{岐阜大学}
+\renewcommand{\daimonsu}{5}
+\renewcommand{\chuijikan}{解答時間は\nijijikan 分です（募集要項の理科の時間13:00～15:00）。医学科の受験生は2科目をこの時間で解くので，大問1～4を60分で解いてください。配点比率は本番の表示にならい，このセットは大問1題20点，\nijimanten 点満点で採点します。}
+% 本番は大問5題（医学部は1～4）。「次の文章を読み，以下の問1から問○に答えよ」，大問ごとに配点比率を表示。
+% 空欄はア・イ・ウ，下線部(a)(b)，2択は〔　｜　〕，理由説明は20字前後のマス目，「計算過程も示せ」
+\tooshibango
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\haiten}[1]{\par\vspace{-2mm}\noindent\hfill{\small （配点比率　#1）}\par\vspace{2mm}}
+\newcommand{\zenin}{医：25％，教育・工・応生：20％}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{(#1)}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\saiten}{\par\vspace{3mm}\noindent\hfill\ranu[10mm]{得点}{46mm}{／20}\par}
+% 解答用紙は本番と同じく大問ごとに1枚
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{2mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙（その#2）}\\[0.5mm]{\small （#3）}\end{center}\vspace{1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+4mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{120}{100}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要があれば，次の数値を用いよ。計算結果は，指定がない限り有効数字2桁で示せ。
+
+原子量：H = 1.0，C = 12.0，O = 16.0，Na = 23.0，Cl = 35.5，Fe = 56.0
+
+気体定数：$R=8.31\times10^{3}$ Pa$\cdot$L/(mol$\cdot$K)\quad $\sqrt{2}=1.41$，$\sqrt{3}=1.73$
+
+気体は，指定がない限り理想気体としてふるまうものとする。
+
+構造式は，特に指定がない限り，次の例にならって簡略に記せ。
+
+\vspace{1mm}{\centering（例）\quad\vc{\chemfig{HO-[,,2]*6(=-=(-C(=[2]O)-O-CH_2-CH(-[2]OH)-CH_3)-=-)}}\par}
+\end{suuchi}
+
+\daimon{1}{次の文章を読み，以下の問1から問7に答えよ。}
+\haiten{\zenin}
+\begin{honbun}
+鉄は，地殻中に酸素，ケイ素，\kuran{ア}に次いで多く存在する元素である。鉄の単体は，溶鉱炉に赤鉄鉱（主成分\ce{Fe2O3}）などの鉄鉱石，コークス，石灰石を入れ，下から熱風を送って製造する。主にコークスから生じる\kuran{イ}によって，\ks{a}{酸化鉄(III)が段階的に還元される}。溶鉱炉で得られる鉄は\kuran{ウ}とよばれ，炭素を約4\,\%含み，硬くてもろい。\kuran{ウ}を転炉に移して酸素を吹き込み，炭素の割合を小さくしたものを\kuran{エ}という。鉄鉱石に含まれる二酸化ケイ素などの不純物は，石灰石と反応して\kuran{オ}となり，分離される。
+
+鉄は希硫酸に水素を発生しながら溶けて，\ks{b}{淡緑色の水溶液}になる。一方，濃硝酸には，表面に緻密な酸化物の被膜ができて溶けない。このような状態を\kuran{カ}という。\ks{c}{淡緑色の水溶液に水酸化ナトリウム水溶液を加えると，緑白色の沈殿が生じる}。\ks{d}{この沈殿を空気中に放置すると，しだいに赤褐色に変化する}。また，\ks{e}{塩化鉄(III)の濃い水溶液を沸騰水に加えると，赤褐色のコロイド溶液が得られる}。
+
+鉄の単体は，常温では体心立方格子の結晶をつくり，約910\,℃以上では面心立方格子に変化する。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{カ}にあてはまる適切な語句を答えよ。
+\item 下線部(a)について，酸化鉄(III)が一酸化炭素によって鉄にまで還元されるときの化学反応式を示せ。
+\item \ce{Fe2O3}を質量で80\,\%含む鉄鉱石1.0 t（$1.0\times10^{3}$ kg）から，炭素を4.0\,\%含み，残りが鉄である\kuran{ウ}は最大で何kg得られるか。鉄鉱石中の鉄はすべて\kuran{ウ}に含まれるものとする。計算過程も示せ。
+\item 下線部(b)の水溶液に，ヘキサシアニド鉄(III)酸カリウム水溶液を加えたときの変化を，次の①～④のうちから一つ選び，番号で答えよ。
+  \par\vspace{1mm}① 濃青色の沈殿が生じる\quad ② 血赤色の溶液になる
+  \par ③ 白色の沈殿が生じる\quad ④ 黒色の沈殿が生じる
+\item 下線部(c)，(d)について，以下の(1)と(2)の問いに答えよ。
+  \begin{sho}
+  \item 下線部(c)で起こる反応を，イオン反応式で示せ。
+  \item 下線部(d)の変化で，鉄の酸化数はいくつからいくつに変化するか。
+  \end{sho}
+\item 下線部(e)について，以下の(1)から(3)の問いに答えよ。
+  \begin{sho}
+  \item このコロイド溶液に横から強い光を当てると，光の通路が明るく見える。この現象の名称を答えよ。
+  \item このコロイド粒子は正に帯電している。最も少ない物質量で凝析させることができる塩を，次の①～⑤のうちから一つ選び，理由を20字以内で答えよ。
+    \par\vspace{1mm}① \ce{NaCl}\quad ② \ce{Na2SO4}\quad ③ \ce{Na3PO4}\quad ④ \ce{MgCl2}\quad ⑤ \ce{AlCl3}
+  \item このコロイド溶液をセロハンの袋に入れて純水に浸すと，袋の外に出ていくイオンがある。そのイオンのイオン式を2つ答えよ。
+  \end{sho}
+\item 鉄の結晶について，以下の(1)から(3)の問いに答えよ。
+  \begin{sho}
+  \item 体心立方格子の単位格子に含まれる原子は何個か。
+  \item 単位格子の一辺が$2.9\times10^{-8}$ cmのとき，鉄原子の半径は何cmか。
+  \item 体心立方格子から面心立方格子に変化すると，密度は何倍になるか。原子の半径は変化しないものとする。計算過程も示せ。
+  \end{sho}
+\end{toi}
+
+\daimon{2}{次の文章を読み，以下の問1から問8に答えよ。}
+\haiten{\zenin}
+\begin{honbun}
+過酸化水素の水溶液は，常温ではゆっくりとしか分解しないが，少量の塩化鉄(III)水溶液を加えると，\ks{a}{速やかに分解して酸素を発生する}。このときの鉄(III)イオンのように，反応の前後で自身は変化せず，反応速度を大きくする物質を\kuran{ア}という。化学反応が起こるとき，反応物はエネルギーの高い不安定な状態を経て生成物になる。この状態を\kuran{イ}という。\kuran{ア}を加えると，活性化エネルギーの\kuran{ウ}〔大きい｜小さい〕反応経路ができるため，反応は速くなる。このとき，反応エンタルピーは\kuran{エ}〔変化する｜変化しない〕。鉄(III)イオンのように，反応物と均一に混じり合ってはたらくものを\kuran{オ}〔均一｜不均一〕\kuran{ア}という。
+\end{honbun}
+\begin{chu}{［実験］}
+0.800 mol/Lの過酸化水素水に塩化鉄(III)水溶液を少量加え（体積の変化は無視できる），温度を27\,℃に保った。一定の時間ごとに反応液を5.00 mLずつ取り出し，希硫酸を加えて冷やすことで反応を止め，\ks{b}{0.0400 mol/Lの過マンガン酸カリウム水溶液で滴定した}。結果から求めた過酸化水素の濃度を表1に示す。
+
+\vspace{1mm}{\centering\small 表1\quad 過酸化水素の濃度の変化\\[1mm]
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+反応時間〔min〕 & 0 & 2 & 4 & 6 & 8 \\ \hline
+\ce{[H2O2]}〔mol/L〕 & 0.800 & $x$ & 0.400 & 0.283 & 0.200 \\ \hline
+\end{tabular}\par}
+\end{chu}
+\begin{toi}
+\item \kuran{ア}～\kuran{オ}にあてはまる語句を答えよ。ただし，\kuran{ウ}～\kuran{オ}には〔　　〕内から適切な語句を選び，答えよ。
+\item 下線部(a)の変化を，化学反応式で示せ。
+\item 下線部(b)の滴定で起こる反応を，イオン反応式で示せ。
+\item 反応開始から2分後の反応液の滴定には，過マンガン酸カリウム水溶液が28.3 mL必要であった。表1の$x$の値を有効数字3桁で求めよ。
+\item 0～2分の間と，2～4分の間の，過酸化水素の平均の分解速度〔mol/(L$\cdot$min)〕をそれぞれ求めよ。
+\item 過酸化水素の分解速度$v$は，$v=k\ce{[H2O2]}$と表される。問5の2つの区間について，平均の分解速度と平均の濃度から速度定数を求め，$k$の値を単位とともに答えよ。
+\item この反応について，以下の(1)から(3)の問いに答えよ。
+  \begin{sho}
+  \item 過酸化水素の濃度が0.100 mol/Lになるのは，反応開始の何分後か。
+  \item 反応液100 mLを取り分けずにそのまま反応させると，反応開始から8分間で発生する酸素は何molか。
+  \item (2)の酸素の体積は，27\,℃，$1.0\times10^{5}$ Paで何Lか。
+  \end{sho}
+\end{toi}
+\clearpage
+\begin{toi}
+\item 図1は，\kuran{ア}を加えないときの反応の進行とエネルギーの関係を表している。以下の(1)から(3)の問いに答えよ。ただし，数値は過酸化水素1 molあたりの値とする。
+  \zu{\begin{tikzpicture}[line width=0.6pt,>={Stealth},font=\small]
+    \draw[->] (0,0) -- (8.6,0) node[below left=1pt]{反応の進行};
+    \draw[->] (0,0) -- (0,4.8) node[above]{エネルギー};
+    \draw (0.4,2.6) -- (2.0,2.6) .. controls (2.9,2.6) and (3.1,4.2) .. (3.9,4.2) .. controls (4.8,4.2) and (5.0,0.6) .. (6.0,0.6) -- (7.8,0.6);
+    \draw[dashed,line width=0.4pt] (2.0,2.6) -- (7.8,2.6); \draw[dashed,line width=0.4pt] (2.4,4.2) -- (3.9,4.2);
+    \draw[<->] (2.6,2.6) -- node[left]{75 kJ} (2.6,4.2);
+    \draw[<->] (6.9,0.6) -- node[right]{95 kJ} (6.9,2.6);
+    \node[below] at (1.1,2.6) {\ce{H2O2}};
+    \node[below] at (6.9,0.6) {\ce{H2O} + $\frac{1}{2}$\ce{O2}};
+  \end{tikzpicture}\\[1mm] 図1\quad 反応の進行とエネルギー}
+  \begin{sho}
+  \item 逆反応の活性化エネルギーは何kJか。
+  \item 温度が10 K上がるごとに反応速度が2.0倍になるとする。温度を27\,℃から57\,℃に上げると，反応速度は何倍になるか。
+  \item 温度を上げると反応が速くなる主な理由を，「活性化エネルギー」という語を用いて30字以内で答えよ。
+  \end{sho}
+\end{toi}
+
+\daimon{3}{次の文章を読み，以下の問1から問6に答えよ。}
+\haiten{\zenin}
+\begin{honbun}
+溶液の凝固点が純粋な溶媒の凝固点より低くなる現象を\kuran{ア}という。希薄溶液では，凝固点の差$\Delta t$は，溶質の種類に関係なく，溶液の\kuran{イ}$m$〔mol/kg〕に比例し，$\Delta t=K_{f}m$と表される。$K_{f}$はモル凝固点降下とよばれ，溶媒の種類で決まる定数である。ただし，電解質の場合，$m$には電離で生じたすべての粒子の\kuran{イ}を用いる。水の$K_{f}$は1.85 K$\cdot$kg/mol，ベンゼンの$K_{f}$は5.12 K$\cdot$kg/molとする。
+
+図1は，ある水溶液をゆっくり冷却したときの温度の変化を表した冷却曲線である。
+\end{honbun}
+\zu{\begin{tikzpicture}[x=8.6mm,y=8.6mm,line width=0.6pt,>={Stealth},font=\small]
+  \draw[->] (0,-0.6) -- (9.6,-0.6) node[below left=1pt]{冷却時間};
+  \draw[->] (0,-0.6) -- (0,4.6) node[above]{温度};
+  \draw[line width=0.9pt] (0,4) -- (4.0,0.8) .. controls (4.15,0.68) and (4.25,1.6) .. (4.5,1.6) -- (7.5,1.0) -- (8.8,-0.3);
+  \draw[dashed,line width=0.5pt] (2.5,2.0) -- (4.5,1.6);
+  \foreach \p/\x/\y/\pos in {a/2.5/2.0/above right,b/4.0/0.8/below,c/4.5/1.6/above,d/7.5/1.0/above right}
+    {\fill (\x,\y) circle (1.6pt); \node[\pos] at (\x,\y) {\p};}
+\end{tikzpicture}\\[1mm] 図1\quad 水溶液の冷却曲線}
+\begin{toi}
+\item \kuran{ア}，\kuran{イ}にあてはまる語句を答えよ。
+\item 図1について，以下の(1)から(3)の問いに答えよ。
+  \begin{sho}
+  \item 液体の状態のまま凝固点より低い温度になっている区間を，図の記号を2つ用いて答えよ。また，この状態の名称を答えよ。
+  \item この水溶液の凝固点を示す点はa～dのどれか。
+  \item c～dの区間で温度が下がり続ける理由を，30字以内で答えよ。
+  \end{sho}
+\end{toi}
+\clearpage
+\begin{toi}
+\item［実験I］水100 gにグルコース（分子量180）3.60 gを溶かした。この水溶液の凝固点は何℃か。有効数字3桁で答えよ。
+\item［実験II］水100 gに非電解質Xを3.00 g溶かすと，凝固点は$-0.925$\,℃であった。Xのモル質量〔g/mol〕を求めよ。計算過程も示せ。
+\item 次の①～③の水溶液を，凝固点の高いものから順に番号で答えよ。電解質は完全に電離するものとする。
+  \par\vspace{1mm}① 0.10 mol/kgの塩化ナトリウム水溶液
+  \par ② 0.10 mol/kgの塩化カルシウム水溶液
+  \par ③ 0.10 mol/kgのグルコース水溶液
+\item［実験III］ベンゼン100 gに酢酸1.20 gを溶かすと，凝固点は純粋なベンゼンより0.563 K低くなった。これは，ベンゼン中で酢酸分子の一部が2分子で会合し，\ks{a}{二量体}をつくるためである。以下の(1)から(3)の問いに答えよ。
+  \begin{sho}
+  \item 2つの酢酸分子を結びつけている結合の名称を答えよ。
+  \item 下線部(a)の二量体の構造を，(1)の結合を点線（$\cdots$）で表して示せ。
+  \item はじめに溶かした酢酸分子のうち，二量体になっている分子の割合を有効数字2桁で求めよ。計算過程も示せ。
+  \end{sho}
+\end{toi}
+
+\daimon{4}{次の文章を読み，以下の問1から問8に答えよ。}
+\haiten{\zenin}
+\begin{honbun}
+化合物A，B，C，D，Eは，いずれも同じ分子式をもつエステルで，分子量は102である。\ks{a}{A 10.2 mgを完全に燃焼させると，二酸化炭素22.0 mgと水9.0 mgが生じた}。A～Eをそれぞれ水酸化ナトリウム水溶液とともに加熱し，反応後の溶液を酸性にして，カルボン酸とアルコールを取り出して，次の結果を得た。
+\end{honbun}
+\begin{jikken}
+\item AとBからは，同じカルボン酸Pが得られた。\ks{b}{Pは銀鏡反応を示した}。
+\item Aから得られたアルコールQには，不斉炭素原子があった。
+\item Bから得られたアルコールRは，硫酸酸性の二クロム酸カリウム水溶液で酸化されなかった。
+\item Cから得られたアルコールSは，ヨードホルム反応を示し，酸化するとアセトンになった。
+\item Dから得られたアルコールTは，\ks{c}{ヨードホルム反応を示し}，濃硫酸を加えて160～170\,℃に加熱するとエチレンになった。
+\item Eから得られたアルコールUは，ヨードホルム反応を示さなかった。Eから得られたカルボン酸は，メチル基を2つもっていた。
+\end{jikken}
+\begin{toi}
+\item 下線部(a)の結果と分子量から，Aの分子式を求めよ。計算過程も示せ。
+\item 下線部(b)について，Pの名称を答えよ。また，Pが銀鏡反応を示す理由を20字以内で答えよ。
+\item 化合物AとBの構造式を示せ。
+\item アルコールQに濃硫酸を加えて加熱し，分子内で脱水すると，3種類のアルケンが生じる。それらの構造式を，立体異性体を区別して示せ。
+\item 下線部(c)の反応で生じる黄色沈殿の化学式を答えよ。
+\item 化合物C，D，Eの構造式を示せ。
+\item A～Eと同じ分子式のエステルは，立体異性体を区別しないと全部で何種類か。
+\item D 5.10 gを完全にけん化するのに必要な，1.0 mol/Lの水酸化ナトリウム水溶液は何mLか。
+\end{toi}
+
+\daimon{5}{次の文章を読み，以下の問1から問8に答えよ。}
+\haiten{教育・工・応生：20％}
+\begin{honbun}
+グルコースは，水溶液中では図1の$\alpha$-グルコース，鎖状構造，$\beta$-グルコースが平衡の状態にある。このうち鎖状構造は\kuran{ア}基をもつので，グルコースの水溶液は還元性を示す。
+
+デンプンは，多数の$\alpha$-グルコースが縮合重合した多糖で，直鎖状の\kuran{イ}と，枝分かれの多い\kuran{ウ}からなる。デンプンの水溶液にヨウ素ヨウ化カリウム水溶液を加えると青～青紫色になる。この反応を\kuran{エ}反応という。一方，セルロースは$\beta$-グルコースが縮合重合した直鎖状の多糖で，平行に並んだ分子の間に多くの\kuran{オ}結合ができるため，丈夫な繊維になる。
+\end{honbun}
+\zu{\begin{tikzpicture}[x=9.5mm,y=9.5mm,line width=0.6pt,font=\small]
+  \coordinate (C4) at (0,0); \coordinate (C5) at (0.9,0.95); \coordinate (O) at (2.5,0.95);
+  \coordinate (C1) at (3.4,0); \coordinate (C2) at (2.5,-0.95); \coordinate (C3) at (0.9,-0.95);
+  \draw (C4) -- (C5) -- (O) -- (C1);
+  \draw[line width=2.6pt,line cap=round] (C1) -- (C2) -- (C3) -- (C4);
+  \node[fill=white,inner sep=1.2pt] at (O) {\ce{O}};
+  \foreach \p in {C1,C2,C4} {\draw (\p) -- ++(0,0.55) node[above,inner sep=1pt]{\ce{H}}; \draw (\p) -- ++(0,-0.55) node[below,inner sep=1pt]{\ce{OH}};}
+  \draw (C3) -- ++(0,0.55) node[above,inner sep=1pt]{\ce{OH}}; \draw (C3) -- ++(0,-0.55) node[below,inner sep=1pt]{\ce{H}};
+  \draw (C5) -- ++(0,0.55) node[above,inner sep=1pt]{\ce{CH2OH}}; \draw (C5) -- ++(0,-0.55) node[below,inner sep=1pt]{\ce{H}};
+  \node[font=\sffamily\scriptsize] at (2.98,0) {1}; \node[font=\sffamily\scriptsize] at (2.32,-0.6) {2};
+  \node[font=\sffamily\scriptsize] at (1.08,-0.6) {3}; \node[font=\sffamily\scriptsize] at (0.42,0) {4};
+  \node[font=\sffamily\scriptsize] at (1.08,0.6) {5};
+\end{tikzpicture}\\[1mm] 図1\quad $\alpha$-グルコース（数字は炭素の番号）}
+\begin{toi}
+\item \kuran{ア}～\kuran{オ}にあてはまる語句を答えよ。
+\item 図1について，以下の(1)から(3)の問いに答えよ。
+  \begin{sho}
+  \item $\beta$-グルコースと立体配置が異なる炭素の番号を答えよ。
+  \item $\alpha$-グルコース1分子にある不斉炭素原子の数を答えよ。
+  \item 鎖状構造のグルコース1分子にある不斉炭素原子の数を答えよ。
+  \end{sho}
+\end{toi}
+\clearpage
+\begin{toi}
+\item 次の二糖①～④のうち，水溶液が還元性を示さないものを一つ選び，番号で答えよ。また，その理由を30字以内で答えよ。
+  \par\vspace{1mm}① マルトース\quad ② セロビオース\quad ③ スクロース\quad ④ ラクトース
+\item グルコースは，酵母のはたらきでアルコール発酵し，エタノールと二酸化炭素になる。この変化を化学反応式で示せ。
+\item デンプン32.4 gを完全に加水分解すると，グルコースは何g得られるか。
+\item 問5で得られるグルコースをすべてアルコール発酵させると，エタノールは何g得られるか。また，発生する二酸化炭素は27\,℃，$1.0\times10^{5}$ Paで何Lか。
+\item セルロース16.2 gをすべてトリアセチルセルロース\ce{[C6H7O2(OCOCH3)3]_{n}}にすると，何g得られるか。
+\item 平均分子量$4.05\times10^{5}$の\kuran{ウ}のヒドロキシ基をすべてメチル化してから加水分解すると，枝分かれの部分のグルコースから生じる2,3-ジ-$O$-メチルグルコースが，生成物全体の物質量の4.0\,\%を占めた。この\kuran{ウ}1分子には，枝分かれは平均何か所あるか。計算過程も示せ。
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{11mm}
+\yoshiatama[\label{niji:yoshi}]{1}{医学部・教育学部・工学部・応用生物科学部}
+\ranmidashi{\fbox{1}}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{エ}{.34\linewidth}\ran{オ}{.33\linewidth}\ran{カ}{.33\linewidth}}
+\ranrow{\ran[13mm]{問2}{\linewidth}}
+\ranrow{\ranu[34mm]{\shortstack{問3\\計算過程}}{\linewidth}{kg}}
+\ranrow{\ran{問4}{.3\linewidth}\ran[\rantakasa]{問5(1)}{.7\linewidth}}
+\ranrow{\ran{(2)}{.5\linewidth}\ran{問6(1)}{.5\linewidth}}
+\ranrow{\ran{(2) 番号}{.3\linewidth}\ran{(3) 2つ}{.7\linewidth}}
+\masuran{(2) 理由}{20}
+\ranrow{\ranu{問7(1)}{.4\linewidth}{個}\ranu{(2)}{.6\linewidth}{cm}}
+\ranrow{\ranu[32mm]{\shortstack{(3)\\計算過程}}{\linewidth}{倍}}
+\saiten
+
+\yoshiatama{2}{医学部・教育学部・工学部・応用生物科学部}
+\ranmidashi{\fbox{2}}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{エ}{.5\linewidth}\ran{オ}{.5\linewidth}}
+\ranrow{\ran[17mm]{問2}{\linewidth}}
+\ranrow{\ran[17mm]{問3}{\linewidth}}
+\ranrow{\ran[20mm]{問4 $x$}{\linewidth}}
+\ranrow{\ran{問5 0～2}{.5\linewidth}\ran{2～4}{.5\linewidth}}
+\ranrow{\ran[20mm]{問6}{\linewidth}}
+\ranrow{\ranu{問7(1)}{.33\linewidth}{分後}\ranu{(2)}{.34\linewidth}{mol}\ranu{(3)}{.33\linewidth}{L}}
+\ranrow{\ranu{問8(1)}{.5\linewidth}{kJ}\ranu{(2)}{.5\linewidth}{倍}}
+\masuran{(3)}{30}
+\saiten
+
+\yoshiatama{3}{医学部・教育学部・工学部・応用生物科学部}
+\ranmidashi{\fbox{3}}
+\ranrow{\ran{問1 ア}{.5\linewidth}\ran{イ}{.5\linewidth}}
+\ranrow{\ran{問2(1)}{.35\linewidth}\ran{名称}{.35\linewidth}\ran{(2)}{.3\linewidth}}
+\masuran{(3)}{30}
+\ranrow{\ranu{問3}{.5\linewidth}{℃}\ran{問5}{.5\linewidth}}
+\ranrow{\ranu[34mm]{\shortstack{問4\\計算過程}}{\linewidth}{g/mol}}
+\ranrow{\ran{問6(1)}{\linewidth}}
+\ranrow{\ran[30mm]{(2)}{\linewidth}}
+\ranrow{\ran[36mm]{\shortstack{(3)\\計算過程}}{\linewidth}}
+\saiten
+
+\yoshiatama{4}{医学部・教育学部・工学部・応用生物科学部}
+\ranmidashi{\fbox{4}}
+\ranrow{\ran[30mm]{\shortstack{問1\\計算過程}}{\linewidth}}
+\ranrow{\ran{問2 P}{\linewidth}}
+\masuran{理由}{20}
+\ranrow{\ran[25mm]{問3 A}{.5\linewidth}\ran[25mm]{B}{.5\linewidth}}
+\ranrow{\ran[30mm]{問4}{\linewidth}}
+\ranrow{\ran{問5}{.5\linewidth}\ranu{問7}{.5\linewidth}{種類}}
+\ranrow{\ran[25mm]{問6 C}{.5\linewidth}\ran[25mm]{D}{.5\linewidth}}
+\ranrow{\ran[22mm]{E}{.5\linewidth}\ranu[22mm]{問8}{.5\linewidth}{mL}}
+\saiten
+
+\yoshiatama{5}{教育学部・工学部・応用生物科学部}
+\ranmidashi{\fbox{5}}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{エ}{.5\linewidth}\ran{オ}{.5\linewidth}}
+\ranrow{\ran{問2(1)}{.34\linewidth}\ranu{(2)}{.33\linewidth}{個}\ranu{(3)}{.33\linewidth}{個}}
+\ranrow{\ran{問3 番号}{\linewidth}}
+\masuran{理由}{30}
+\ranrow{\ran[14mm]{問4}{\linewidth}}
+\ranrow{\ranu{問5}{.5\linewidth}{g}\ranu{問7}{.5\linewidth}{g}}
+\ranrow{\ranu{\shortstack{問6\\エタノール}}{.5\linewidth}{g}\ranu{\ce{CO2}}{.5\linewidth}{L}}
+\ranrow{\ranu[46mm]{\shortstack{問8\\計算過程}}{\linewidth}{か所}}
+\saiten
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{鉄の製錬・鉄イオン・コロイド・結晶格子}
+\begin{kotae}{大問1　解答（20点）}
+\kl{問1}{ア：アルミニウム　イ：一酸化炭素　ウ：銑鉄}
+\kl{}{エ：鋼　オ：スラグ　カ：不動態（各1点）}
+\kl{問2}{\ce{Fe2O3 + 3CO -> 2Fe + 3CO2}（2点）}
+\kl{問3}{$5.8\times10^{2}$ kg（2点）}
+\kl{問4}{①（1点）}
+\kl{問5}{(1) \ce{Fe^{2+} + 2OH- -> Fe(OH)2}（1点）　(2) $+2$から$+3$（1点）}
+\kl{問6}{(1) チンダル現象（1点）}
+\kl{}{(2) ③　理由：価数が最も大きい陰イオンを含むから。（2点）}
+\kl{}{(3) \ce{H+}，\ce{Cl-}（1点）}
+\kl{問7}{(1) 2個（1点）　(2) $1.3\times10^{-8}$ cm（1点）　(3) 1.1倍（1点）}
+\end{kotae}
+\kq{3}鉄鉱石$1.0\times10^{3}$ kg中の\ce{Fe2O3}は800 kgです。\ce{Fe2O3}（160）1個に\ce{Fe}（56）が2個あるので，鉄は
+\[800\times\frac{112}{160}=560\ \text{kg}\]
+銑鉄のうち鉄は96\,\%なので，$560\div0.96\fallingdotseq5.8\times10^{2}$ kgです。
+
+\kq{4}\ce{Fe^{2+}}とヘキサシアニド鉄(III)酸カリウム，\ce{Fe^{3+}}とヘキサシアニド鉄(II)酸カリウムの組み合わせで，濃青色の沈殿が生じます。血赤色の溶液は，\ce{Fe^{3+}}にチオシアン酸カリウムを加えたときの色です。
+
+\kq{6}(2) 正の電荷をもつコロイドは，陰イオンの価数が大きい塩ほど少ない量で凝析します。\ce{PO4^{3-}}は3価です。
+(3) \ce{FeCl3 + 3H2O -> Fe(OH)3 + 3HCl}で水酸化鉄(III)のコロイドができ，同時に生じた\ce{H+}と\ce{Cl-}はセロハンを通ります。
+
+\kq{7}(2) 体心立方格子では，立方体の対角線$\sqrt{3}a$が原子半径$r$の4倍です。
+\[r=\frac{\sqrt{3}}{4}a=\frac{1.73\times2.9\times10^{-8}}{4}\fallingdotseq1.3\times10^{-8}\ \text{cm}\]
+(3) 面心立方格子の一辺は$a'=2\sqrt{2}r$，体心立方格子は$a=\dfrac{4r}{\sqrt{3}}$で，原子は4個と2個です。
+\[\frac{4/a'^{3}}{2/a^{3}}=2\left(\frac{a}{a'}\right)^{3}=2\left(\frac{\sqrt{2}}{\sqrt{3}}\right)^{3}\fallingdotseq1.1\]
+\point{密度の比は，充填率の比（74\,\%と68\,\%）からも確かめられます。原子半径が同じという条件があるときだけ使える方法です。}
+
+\clearpage
+\kaisetsudai{2}{過酸化水素の分解と反応速度}
+\begin{kotae}{大問2　解答（20点）}
+\kl{問1}{ア：触媒　イ：遷移状態（活性化状態）　ウ：小さい}
+\kl{}{エ：変化しない　オ：均一（各1点）}
+\kl{問2}{\ce{2H2O2 -> 2H2O + O2}（1点）}
+\kl{問3}{\ce{2MnO4- + 5H2O2 + 6H+ -> 2Mn^{2+} + 5O2 + 8H2O}（2点）}
+\kl{問4}{0.566（2点）}
+\kl{問5}{0～2分：0.12 mol/(L$\cdot$min)　2～4分：0.083 mol/(L$\cdot$min)（各1点）}
+\kl{問6}{$k=0.17$ /min（1点）}
+\kl{問7}{(1) 12分後（1点）　(2) $3.0\times10^{-2}$ mol（1点）　(3) 0.75 L（1点）}
+\kl{問8}{(1) 170 kJ（1点）　(2) 8.0倍（1点）}
+\kl{}{(3) 活性化エネルギー以上のエネルギーをもつ分子が増えるから。（2点）}
+\end{kotae}
+\kq{4}滴定では\ce{MnO4-}と\ce{H2O2}が$2:5$で反応します。
+\[x\times\frac{5.00}{1000}\times2=0.0400\times\frac{28.3}{1000}\times5\qquad x=0.566\]
+
+\kq{6}0～2分の平均の濃度は0.683 mol/Lなので$k=0.117\div0.683\fallingdotseq0.17$，2～4分は$0.083\div0.483\fallingdotseq0.17$です。2つが一致するので，$v=k\ce{[H2O2]}$が成り立っています。
+
+\kq{7}(1) 濃度は4分ごとに半分になっています（0.800，0.400，0.200）。0.100 mol/Lは12分後です。
+(2) 分解した\ce{H2O2}は$(0.800-0.200)\times0.100=0.060$ molで，\ce{O2}はその半分の0.030 molです。
+(3) $V=\dfrac{0.030\times8.31\times10^{3}\times300}{1.0\times10^{5}}\fallingdotseq0.75$ L
+
+\kq{8}(1) 逆反応の活性化エネルギーは$75+95=170$ kJです。(2) 30 K上がるので$2.0^{3}=8.0$倍です。
+\point{温度を上げても活性化エネルギーは変わりません。変わるのは，それを超えられる分子の割合です。触媒は逆に，活性化エネルギーのほうを変えます。}
+
+\clearpage
+\kaisetsudai{3}{凝固点降下と酢酸の会合}
+\begin{kotae}{大問3　解答（20点）}
+\kl{問1}{ア：凝固点降下　イ：質量モル濃度（各1点）}
+\kl{問2}{(1) a～b，過冷却（各1点）　(2) a（1点）}
+\kl{}{(3) 溶媒の水だけが凝固し，残った溶液の濃度が大きくなるから。（3点）}
+\kl{問3}{$-0.370$\,℃（2点）}
+\kl{問4}{60 g/mol（3点）}
+\kl{問5}{③，①，②（2点）}
+\kl{問6}{(1) 水素結合（1点）　(3) 0.90（2点）}
+\kl{}{(2)（2点）\quad\vc{\begin{tikzpicture}[font=\small,line width=0.5pt,x=7.2mm,y=7.2mm]
+  \node[inner sep=1.5pt] (m1) at (-1.4,0) {\ce{CH3}}; \node[inner sep=1.5pt] (c1) at (0,0) {\ce{C}};
+  \node[inner sep=1.5pt] (o1) at (0.8,0.7) {\ce{O}}; \node[inner sep=1.5pt] (o2) at (0.8,-0.7) {\ce{O}};
+  \node[inner sep=1.5pt] (h2) at (1.8,-0.7) {\ce{H}}; \node[inner sep=1.5pt] (h1) at (2.4,0.7) {\ce{H}};
+  \node[inner sep=1.5pt] (o3) at (3.4,0.7) {\ce{O}}; \node[inner sep=1.5pt] (o4) at (3.4,-0.7) {\ce{O}};
+  \node[inner sep=1.5pt] (c2) at (4.2,0) {\ce{C}}; \node[inner sep=1.5pt] (m2) at (5.6,0) {\ce{CH3}};
+  \draw (m1)--(c1) (c1)--(o2) (o2)--(h2) (h1)--(o3) (o3)--(c2) (c2)--(m2);
+  \draw[double,double distance=1.4pt] (c1)--(o1); \draw[double,double distance=1.4pt] (c2)--(o4);
+  \draw[dotted,line width=1pt] (o1)--(h1) (h2)--(o4);
+\end{tikzpicture}}}
+\end{kotae}
+\kq{2}冷却曲線の後半（c～d）の直線を左に延ばし，前半の曲線と交わる点aが，過冷却が起こらなかったとしたときの凝固点です。
+
+\kq{4}$\Delta t=0.925$ Kなので$m=0.925\div1.85=0.500$ mol/kgです。水0.100 kg中では0.0500 molなので，モル質量は$3.00\div0.0500=60$ g/molです。
+
+\kq{5}粒子の質量モル濃度は，①0.20，②0.30，③0.10 mol/kgです。濃いほど凝固点は低くなります。
+
+\kq{6}酢酸は$1.20\div60=0.0200$ molで，はじめの質量モル濃度は0.200 mol/kgです。二量体になった割合を$\alpha$とすると，粒子の濃度は$0.200\times\left(1-\dfrac{\alpha}{2}\right)$です。
+\[5.12\times0.200\times\left(1-\frac{\alpha}{2}\right)=0.563\qquad\alpha\fallingdotseq0.90\]
+\point{「二量体2個ぶんで分子4個」ではなく，「分子$\alpha$個が二量体$\alpha/2$個になる」と数えます。}
+
+\clearpage
+\kaisetsudai{4}{\ce{C5H10O2}のエステルの構造決定}
+\begin{kotae}{大問4　解答（20点）}
+\kl{問1}{\ce{C5H10O2}（2点）}
+\kl{問2}{P：ギ酸（1点）　理由：ホルミル基の構造をもつから。（2点）}
+\kl{問3}{（各2点）}
+\par\vspace{1mm}{\centering A \vc{\chemfig{H-C(=[2]O)-O-CH(-[6]CH_3)-CH_2-CH_3}}\qquad B \vc{\chemfig{H-C(=[2]O)-O-C(-[2]CH_3)(-[6]CH_3)-CH_3}}\par}
+\kl{問4}{（2点）}
+\par\vspace{1mm}{\centering\vc{\chemfig{CH_2=CH-CH_2-CH_3}}\qquad\vc{\chemfig{C(-[3]H_3C)(-[5]H)=C(-[1]CH_3)(-[7]H)}}\qquad\vc{\chemfig{C(-[3]H_3C)(-[5]H)=C(-[1]H)(-[7]CH_3)}}\par}
+\kl{問5}{\ce{CHI3}（1点）}
+\kl{問6}{（各2点）}
+\par\vspace{1mm}{\centering C \vc{\chemfig{CH_3-C(=[2]O)-O-CH(-[6]CH_3)-CH_3}}\qquad D \vc{\chemfig{CH_3-CH_2-C(=[2]O)-O-CH_2-CH_3}}\par\vspace{1mm}
+E \vc{\chemfig{CH_3-CH(-[6]CH_3)-C(=[2]O)-O-CH_3}}\par}
+\kl{問7}{9種類（1点）}
+\kl{問8}{50 mL（1点）}
+\end{kotae}
+\kq{1}A 10.2 mg（0.100 mmol）から，\ce{CO2} 0.500 mmolと\ce{H2O} 0.500 mmolが生じます。分子1個に\ce{C}が5個，\ce{H}が10個で，残りの質量$102-70=32$は\ce{O} 2個です。
+
+\kq{3}Pは銀鏡反応を示すのでギ酸です。相手のアルコールは\ce{C4H10O}で，不斉炭素原子をもつのは2-ブタノール，酸化されないのは第三級の2-メチル-2-プロパノールです。
+
+\kq{6}Sは2-プロパノールなのでCは酢酸イソプロピル，Tはエタノールなので Dはプロピオン酸エチルです。Eは，メチル基を2つもつ酸が2-メチルプロパン酸なので，相手はメタノールです。
+
+\kq{7}ギ酸エステル4種類，酢酸エステル2種類，プロピオン酸エステル1種類，酪酸の仲間のメチルエステル2種類で，合わせて9種類です。
+\point{カルボン酸の炭素数で場合を分けて数えると，もれと重複がなくなります。}
+
+\clearpage
+\kaisetsudai{5}{糖類}
+\begin{kotae}{大問5　解答（20点）}
+\kl{問1}{ア：ホルミル（アルデヒド）　イ：アミロース　ウ：アミロペクチン　エ：ヨウ素デンプン　オ：水素（各1点）}
+\kl{問2}{(1) 1　(2) 5個　(3) 4個（各1点）}
+\kl{問3}{③　理由：還元性を示す部分どうしで結合し，鎖状構造になれないから。（3点）}
+\kl{問4}{\ce{C6H12O6 -> 2C2H5OH + 2CO2}（2点）}
+\kl{問5}{36 g（1点）}
+\kl{問6}{エタノール：18 g（1点）　\ce{CO2}：10 L（1点）}
+\kl{問7}{29 g（2点）}
+\kl{問8}{100か所（2点）}
+\end{kotae}
+\kq{6}グルコース36.0 gは0.200 molなので，エタノールと\ce{CO2}は0.400 molずつできます。エタノールは$0.400\times46\fallingdotseq18$ gです。\ce{CO2}の体積は次のようになります。
+\[V=\frac{0.400\times8.31\times10^{3}\times300}{1.0\times10^{5}}\fallingdotseq10\ \text{L}\]
+
+\kq{7}繰り返し単位は，セルロースが162，トリアセチルセルロース\ce{C12H16O8}が288です。$16.2\times\dfrac{288}{162}\fallingdotseq29$ g
+
+\kq{8}アミロペクチン1分子のグルコース単位は$4.05\times10^{5}\div162=2500$個です。その4.0\,\%の100個が，枝分かれの位置のグルコースです。
+\point{2,3,4,6-テトラメチル体は非還元末端，2,3,6-トリメチル体は鎖の中，2,3-ジメチル体は枝分かれの位置から生じます。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問は5題です。医学部は大問1～4の4題，教育学部・工学部・応用生物科学部は5題すべてに解答します。大問ごとに配点比率が表示されます。
+  \item 理科の試験時間は13:00～15:00の120分です。医学科はこの時間で2科目を解きます。
+  \item 説明文を読んで，空欄ア，イ，ウ…と下線部(a)，(b)…に答える形式が中心です。〔　｜　〕から選ぶ空欄もあります。
+  \item 計算は特に指定がなければ有効数字2桁で，「計算過程も示せ」という問いがあります。
+  \item 解答用紙は大問ごとに1枚です。
+\end{itemize}\par}
+
+\komidashi{直近2年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|Y|Y|}
+\hline 大問 & 2025年度 & 2026年度 \\ \hline
+1 & アルミニウムの製錬と性質，結晶格子 & 銀・マンガンなどの金属，酸化還元 \\ \hline
+2 & 鉛蓄電池とリチウムイオン電池 & ベンゼンの安定化エネルギー，シクロアルカンのひずみ \\ \hline
+3 & フェノールと医薬品 & 中和滴定の実験 \\ \hline
+4 & 合成高分子とイオン交換樹脂 & 弱酸の電離平衡と分配平衡 \\ \hline
+5 & 気体の法則と溶解度 & 油脂とコレステロール \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 鉄の製錬とイオン，コロイド，結晶格子 & 金属の性質を通して無機と理論を問う形が続いています。アルミニウム，銀・マンガンの次として鉄を選びました。 \\ \hline
+2 & 過酸化水素の分解と反応速度 & 直近2年は電池，熱化学，平衡が中心でした。反応速度を実験の表から問います。 \\ \hline
+3 & 凝固点降下と酢酸の会合 & 溶液の性質のうち，凝固点降下は直近2年に出ていません。 \\ \hline
+4 & エステルの構造決定 & 芳香族の医薬品，油脂に続く有機として，脂肪族の構造決定にしました。 \\ \hline
+5 & グルコース，デンプン，セルロース & 合成高分子，油脂と続いたので，天然の糖類を選びました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，岐阜大学が公開している2025・2026年度前期日程の化学の問題と，令和9年度の一般選抜学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

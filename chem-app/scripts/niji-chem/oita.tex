@@ -1,0 +1,304 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{大分大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{医学部の化学の予想問題です。本番は医学科が理科2科目で120分，\\
+先進医療科学科が1科目で90分で，化学はどちらも100点です。\\
+この冊子は\nijijikan 分，\nijimanten 点です。大問ごとの配点は編集部の想定です。}
+% 本番（医学部，前期・化学）は大問3題。大問の中が問1，問2…，その下が(1)(2)
+% 理工学部は令和9年度から前期の個別試験に理科がないので，医学部版にしている
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{60}{100}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要があれば，次の値を用いなさい。
+
+原子量：H＝1.0，C＝12，O＝16，Na＝23，Cu＝64
+
+ファラデー定数　$F=9.65\times10^{4}$ C/mol
+
+0\,℃，$1.013\times10^{5}$~Paの気体のモル体積　22.4~L/mol
+
+$\log_{10}2=0.30$，$\log_{10}3=0.48$，$\log_{10}7=0.85$
+
+計算値は，指示がなければ有効数字2桁で答えなさい。
+\end{suuchi}
+
+\daimon{1}{次の文章を読んで，以下の問いに答えなさい。}
+\begin{honbun}
+電解質の水溶液などに外部から直流の電圧を加えて，酸化還元反応を起こすことを電気分解という。電源の正極につないだ電極を陽極，負極につないだ電極を陰極という。陽極では\kuran{A}反応が起こり，陰極では\kuran{B}反応が起こる。電極で変化する物質の量は，流れた電気量に\kuran{C}する。これを\kuran{D}の法則という。
+
+電気分解は工業にも利用されている。純度の高い銅は，\ks{①}{粗銅を陽極，純銅を陰極として，硫酸酸性の硫酸銅(II)水溶液を電気分解してつくる}。水酸化ナトリウムは，\ks{②}{陽イオン交換膜で仕切った容器で塩化ナトリウム水溶液を電気分解してつくる}。また，\ks{③}{アルミニウムは，酸化アルミニウムを融解した氷晶石に溶かして電気分解してつくる}。
+\end{honbun}
+\begin{toi}
+\item 空欄A～Dにあてはまる語句を答えなさい。
+\item 次の電気分解で，陽極と陰極で起こる反応を，それぞれ電子\ce{e^-}を含むイオン反応式で示しなさい。
+\begin{sho}
+\item 白金電極を用いた硫酸銅(II)水溶液の電気分解
+\item 陽極に炭素，陰極に鉄を用いた塩化ナトリウム水溶液の電気分解
+\end{sho}
+\item 白金電極を用いて硫酸銅(II)水溶液を，2.0~Aの電流で16分5秒間電気分解した。計算過程も示しなさい。
+\begin{sho}
+\item 流れた電子の物質量は何molか。
+\item 陰極の質量は何g増加するか。
+\item 陽極で発生する気体は，0\,℃，$1.013\times10^{5}$~Paで何Lか。
+\end{sho}
+\end{toi}
+\clearpage
+\begin{toi}[resume]
+\item 下線部①で，粗銅に亜鉛，鉄，銀，金が含まれるとき，陽極の下に単体のまま沈殿する金属をすべて元素記号で答えなさい。また，そのようになる理由を説明しなさい。
+\item 下線部②について，次の図を参考にして，下の問いに答えなさい。
+\par\vspace{2mm}{\centering
+\begin{tikzpicture}[x=1mm,y=1mm,line width=0.6pt,font=\footnotesize]
+  \draw (0,0) rectangle (64,27);
+  \draw (0,23) -- (64,23);
+  \draw[dashed,line width=0.9pt] (32,0) -- (32,27);
+  \filldraw[fill=black!45] (9,7) rectangle (12,32);
+  \filldraw[fill=black!15] (52,7) rectangle (55,32);
+  \draw (10.5,32) -- (10.5,39) -- (30.5,39);
+  \draw (53.5,32) -- (53.5,39) -- (33.5,39);
+  \draw (30.5,35.5) -- (30.5,42.5);
+  \draw[line width=1.8pt] (33.5,37) -- (33.5,41);
+  \node at (27.5,42.5) {$+$}; \node at (36.5,42.5) {$-$};
+  \node at (32,46.5) {直流電源};
+  \draw[->] (21,27) -- (21,32) node[above] {気体};
+  \draw[->] (43,27) -- (43,32) node[above] {気体};
+  \node at (10.5,3.5) {陽極（炭素）};
+  \node at (53.5,3.5) {陰極（鉄）};
+  \draw[->] (-11,6) -- (0,6); \node[left] at (-11,6) {\shortstack{飽和NaCl\\水溶液}};
+  \draw[->] (0,18) -- (-11,18); \node[left] at (-11,18) {\shortstack{薄くなった\\NaCl水溶液}};
+  \draw[->] (75,6) -- (64,6); \node[right] at (75,6) {水};
+  \draw[->] (64,18) -- (75,18); \node[right] at (75,18) {\shortstack{NaOH\\水溶液}};
+  \node at (32,-4) {陽イオン交換膜};
+\end{tikzpicture}\par}\vspace{1mm}
+\begin{sho}
+\item 陽イオン交換膜を通って，陽極側から陰極側へ移動する主なイオンをイオン式で答えなさい。
+\item $9.65\times10^{3}$~Cの電気量が流れたとき，陰極側で生じる水酸化ナトリウムは何gか。
+\end{sho}
+\item 下線部③に関して，アルミニウムの塩の水溶液を電気分解しても，アルミニウムの単体は得られない。その理由を説明しなさい。
+\end{toi}
+
+\daimon{2}{次の文章を読んで，以下の問いに答えなさい。}
+\begin{honbun}
+ヒトの血液のpHは，約7.4に保たれている。このはたらきに大きく関わるのが，二酸化炭素と炭酸水素イオンである。血液に溶けた二酸化炭素は，水と反応して炭酸になり，次のように電離する。
+\par{\centering\ce{CO2 + H2O <=> H^+ + HCO3^-}\quad（式1）\par}
+\noindent この反応の電離定数を
+\par{\centering$K=\dfrac{[\ce{H^+}][\ce{HCO3^-}]}{[\ce{CO2}]}$\par}
+\noindent とする。ここで$[\ce{CO2}]$は，溶けている二酸化炭素（炭酸を含む）のモル濃度である。また，体温では$\mathrm{p}K=-\log_{10}K=6.1$とする。
+
+血液に少量の酸が加わると，式1の平衡は\kuran{ア}向きに移動し，少量の塩基が加わると\kuran{イ}向きに移動する。このように，少量の酸や塩基が加わってもpHがほぼ一定に保たれる溶液を\kuran{ウ}という。血液中の二酸化炭素の量は，\kuran{エ}での呼吸によって調節されている。
+\end{honbun}
+\begin{toi}
+\item 空欄ア～エにあてはまる語句を答えなさい。
+\item 次の式が成り立つことを，電離定数$K$の式から導きなさい。
+\par\vspace{1mm}{\centering$\mathrm{pH}=\mathrm{p}K+\log_{10}\dfrac{[\ce{HCO3^-}]}{[\ce{CO2}]}$\par}
+\item pHが7.4の血液では，$\dfrac{[\ce{HCO3^-}]}{[\ce{CO2}]}$の値はいくらか。
+\item pHが7.4の血液で$[\ce{HCO3^-}]$が$2.4\times10^{-2}$~mol/Lであるとき，$[\ce{CO2}]$は何mol/Lか。
+\item 問4の血液1.0~Lに，\ce{H^+}を$1.6\times10^{-3}$~mol加えた。\ce{H^+}はすべて\ce{HCO3^-}と反応し，体積は一定とする。pHは小数第1位まで求め，計算過程も示しなさい。
+\begin{sho}
+\item 生じた二酸化炭素が血液の外に出ないとき，pHはいくらになるか。
+\item 二酸化炭素が肺から出されて，$[\ce{CO2}]$が問4の値に保たれるとき，pHはいくらになるか。
+\item (1)と(2)の結果から，呼吸の役割を説明しなさい。
+\end{sho}
+\item 呼吸が十分にできなくなり，問4の血液の$[\ce{CO2}]$が2倍になった。$[\ce{HCO3^-}]$は変化しないものとすると，pHはいくらになるか。小数第1位まで答えなさい。
+\end{toi}
+
+\daimon{3}{次の文章を読んで，以下の問いに答えなさい。なお，構造式は記入例にならって記しなさい。}
+\zu{（記入例）\hspace{1.5em}\chemfig{CH_3-CH_2-C(=[2]O)-H}}
+\begin{honbun}
+A，B，Cは，同じ分子式をもつ分子量88のエステルである。\ks{①}{A 22.0~mgを完全に燃焼させると，二酸化炭素44.0~mgと水18.0~mgが生じた}。
+
+A，B，Cをそれぞれ水酸化ナトリウム水溶液で加水分解したのち，反応液を酸性にすると，Aからはカルボン酸DとアルコールEが，Bからはカルボン酸FとアルコールGが，Cからはカルボン酸HとアルコールIが得られた。
+
+Eを硫酸酸性の二クロム酸カリウム水溶液で十分に酸化すると，Dになった。Fは銀鏡反応を示した。Gはヨードホルム反応を示し，酸化すると中性の化合物Jになった。Iを酸化すると還元性をもつ化合物Kになり，Kをさらに酸化するとFになった。
+\end{honbun}
+\begin{toi}
+\item 下線部①の結果から，Aの組成式と分子式を求めなさい。計算過程も示しなさい。
+\item A，B，Cの名称と構造式を，それぞれ記しなさい。
+\item J，Kの名称を答えなさい。
+\item E，G，I，Jのうち，ヨードホルム反応を示すものをすべて選び，記号で答えなさい。
+\item Fがカルボン酸でありながら還元性を示す理由を，構造に着目して説明しなさい。
+\item Aと水酸化ナトリウム水溶液の反応を化学反応式で記しなさい。また，このような反応を何というか答えなさい。
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{10mm}
+\yoshiatama[\label{niji:yoshi}]{1}{問題1}
+\ranmidashi{問題1}
+\ranrow{\ran{問1 A}{.28\linewidth}\ran{B}{.24\linewidth}\ran{C}{.24\linewidth}\ran{D}{.24\linewidth}}
+\ranrow{\ran[13mm]{問2 (1)陽}{\linewidth}}
+\ranrow{\ran[13mm]{(1)陰}{\linewidth}}
+\ranrow{\ran[13mm]{(2)陽}{\linewidth}}
+\ranrow{\ran[13mm]{(2)陰}{\linewidth}}
+\ranrow{\ranu[24mm]{問3 (1)}{.34\linewidth}{mol}\ranu[24mm]{(2)}{.33\linewidth}{g}\ranu[24mm]{(3)}{.33\linewidth}{L}}
+\ranrow{\ran[20mm]{問4 金属}{.3\linewidth}\ran[20mm]{理由}{.7\linewidth}}
+\ranrow{\ran[13mm]{問5 (1)}{.4\linewidth}\ranu[13mm]{(2)}{.6\linewidth}{g}}
+\ranrow{\ran[22mm]{問6}{\linewidth}}
+\saiten{30}
+
+\yoshiatama{2}{問題2}
+\ranmidashi{問題2}
+\ranrow{\ran{問1 ア}{.26\linewidth}\ran{イ}{.22\linewidth}\ran{ウ}{.3\linewidth}\ran{エ}{.22\linewidth}}
+\ranrow{\ran[34mm]{問2}{\linewidth}}
+\ranrow{\ran[14mm]{問3}{.5\linewidth}\ranu[14mm]{問4}{.5\linewidth}{mol/L}}
+\ranrow{\ran[30mm]{問5 (1)}{\linewidth}}
+\ranrow{\ran[30mm]{(2)}{\linewidth}}
+\ranrow{\ran[20mm]{(3)}{\linewidth}}
+\ranrow{\ran[14mm]{問6}{\linewidth}}
+\saiten{40}
+
+\yoshiatama{3}{問題3}
+\ranmidashi{問題3}
+\ranrow{\ran[34mm]{問1 過程}{\linewidth}}
+\ranrow{\ran{組成式}{.5\linewidth}\ran{分子式}{.5\linewidth}}
+\ranrow{\ran[24mm]{問2 A}{\linewidth}}
+\ranrow{\ran[24mm]{B}{\linewidth}}
+\ranrow{\ran[24mm]{C}{\linewidth}}
+\ranrow{\ran{問3 J}{.5\linewidth}\ran{K}{.5\linewidth}}
+\ranrow{\ran{問4}{\linewidth}}
+\ranrow{\ran[16mm]{問5}{\linewidth}}
+\ranrow{\ran[14mm]{問6 式}{.72\linewidth}\ran[14mm]{名称}{.28\linewidth}}
+\saiten{30}
+
+%================ 解答・解説
+\kaisetsustart
+\linespread{1.2}\selectfont
+\kaisetsudai{1}{電気分解とその利用}
+\begin{kotae}{問題1　解答（30点）}
+\kl{問1}{A~酸化　B~還元　C~比例　D~ファラデー（各1点）}
+\kl{問2}{(1) 陽極 \ce{2H2O -> O2 + 4H^+ + 4e^-}\newline \phantom{(1) }陰極 \ce{Cu^2+ + 2e^- -> Cu}\newline (2) 陽極 \ce{2Cl^- -> Cl2 + 2e^-}\newline \phantom{(2) }陰極 \ce{2H2O + 2e^- -> H2 + 2OH^-}（各2点）}
+\kl{問3}{(1) $2.0\times10^{-2}$~mol（2点）　(2) 0.64~g（3点）\newline (3) 0.11~L（3点）}
+\kl{問4}{Ag，Au（完答2点）\newline 理由の例：銅よりイオン化傾向が小さく，イオンにならないから。（2点）}
+\kl{問5}{(1) \ce{Na^+}（1点）　(2) 4.0~g（2点）}
+\kl{問6}{例：アルミニウムはイオン化傾向が大きく，水溶液では\ce{Al^3+}ではなく水が還元されて水素が発生するから。（3点）}
+\end{kotae}
+\kq{2}白金や炭素の電極は，ふつう反応しません。硫酸イオンは酸化されにくいので，(1)の陽極では水が酸化されます。(2)では\ce{Na^+}が還元されにくいので，陰極で水が還元されます。
+
+\kq{3}電気量は$2.0\times965=1930$~Cで，電子は0.020~molです。銅は電子2~molで1~molが析出するので，0.010~mol（0.64~g）です。酸素は電子4~molで1~molが発生するので，0.0050~molで0.11~Lになります。
+
+\kq{4}亜鉛と鉄は銅よりイオンになりやすく，陽極で溶け出します。銀と金は溶けずに下に落ちます。これが陽極泥です。
+
+\kq{5}陰極では水が還元されて\ce{OH^-}が生じます。そこへ\ce{Na^+}が移動するので，陰極側で\ce{NaOH}が得られます。電子は0.100~molで，\ce{NaOH}も0.100~mol（4.0~g）です。
+\point{電気分解は，まず電子の物質量を出し，反応式の係数の比を使います。}
+
+\clearpage
+\kaisetsudai{2}{炭酸の電離平衡と血液の緩衝作用}
+\begin{kotae}{問題2　解答（40点）}
+\kl{問1}{ア~左　イ~右　ウ~緩衝液　エ~肺（各2点）}
+\kl{問2}{例：$K=[\ce{H^+}]\times\dfrac{[\ce{HCO3^-}]}{[\ce{CO2}]}$の両辺の常用対数をとると，\newline $\log_{10}K=\log_{10}[\ce{H^+}]+\log_{10}\dfrac{[\ce{HCO3^-}]}{[\ce{CO2}]}$。\newline 両辺の符号を変えて整理すると，与えられた式になる。（6点）}
+\kl{問3}{20（4点）}
+\kl{問4}{$1.2\times10^{-3}$~mol/L（4点）}
+\kl{問5}{(1) 7.0（5点）　(2) 7.4（5点）\newline (3) 例：呼吸で余分な二酸化炭素を出すことで，酸が加わってもpHの低下が小さくおさえられる。（4点）}
+\kl{問6}{7.1（4点）}
+\end{kotae}
+\kq{3}$7.4=6.1+\log_{10}x$より$\log_{10}x=1.3=1+0.30$なので，$x=20$です。
+
+\kq{5}(1) \ce{HCO3^- + H^+ -> CO2 + H2O}の反応で，$[\ce{HCO3^-}]=2.4\times10^{-2}-0.16\times10^{-2}=2.24\times10^{-2}$~mol/L，$[\ce{CO2}]=1.2\times10^{-3}+1.6\times10^{-3}=2.8\times10^{-3}$~mol/Lになります。比は8.0なので，$\mathrm{pH}=6.1+3\times0.30=7.0$です。
+
+(2) $[\ce{CO2}]$が$1.2\times10^{-3}$~mol/Lなので，比は$\dfrac{2.24\times10^{-2}}{1.2\times10^{-3}}=\dfrac{56}{3}=\dfrac{8\times7}{3}$です。$\mathrm{pH}=6.1+0.90+0.85-0.48=7.37$より，7.4です。
+
+\kq{6}比が20から10になるので，$\mathrm{pH}=6.1+1.0=7.1$です。
+\point{緩衝液のpHは，酸を加えた後の「比」を求めてから計算します。途中の値は丸めません。}
+
+\clearpage
+\kaisetsudai{3}{エステルの構造決定}
+\begin{kotae}{問題3　解答（30点）}
+\kl{問1}{組成式\ce{C2H4O}，分子式\ce{C4H8O2}（過程を含めて6点）}
+\kl{問2}{（名称と構造式がそろって1つ3点）\par\vspace{1mm}\noindent A 酢酸エチル~\vc{\chemfig{CH_3-C(=[2]O)-O-CH_2-CH_3}}\par\vspace{1mm}\noindent B ギ酸イソプロピル~\vc{\chemfig{H-C(=[2]O)-O-CH(-[6]CH_3)-CH_3}}\par\vspace{1mm}\noindent C プロピオン酸メチル~\vc{\chemfig{CH_3-CH_2-C(=[2]O)-O-CH_3}}}
+\kl{問3}{J アセトン　K ホルムアルデヒド（各2点）}
+\kl{問4}{E，G，J（完答3点）}
+\kl{問5}{例：分子内にホルミル基（アルデヒド基）の構造をもつから。（4点）}
+\kl{問6}{\ce{CH3COOC2H5 + NaOH -> CH3COONa + C2H5OH}（3点）\newline 名称：けん化（1点）}
+\end{kotae}
+\kq{1}Cは$44.0\times\dfrac{12}{44}=12.0$~mg，Hは$18.0\times\dfrac{2.0}{18}=2.0$~mg，Oは$22.0-12.0-2.0=8.0$~mgです。物質量の比はC：H：O＝2：4：1なので，組成式は\ce{C2H4O}（式量44）で，分子量88から分子式は\ce{C4H8O2}です。
+
+\kq{2}Eを酸化するとDになるので，DとEの炭素数は同じ2で，Aは酢酸エチルです。Fは銀鏡反応を示すのでギ酸で，Gは炭素数3でヨードホルム反応を示す2-プロパノールです。Iは酸化を重ねるとギ酸になるのでメタノールで，Hはプロピオン酸です。
+\point{エステルの構造決定は，還元性をもつ酸（ギ酸）とヨードホルム反応を手がかりにします。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴（医学部の化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問は3題です。文章を読み，問1，問2…に答える形が中心です。
+  \item 計算過程を示させる問題と，構造式を書く問題があります。
+  \item 電離平衡では，常用対数の値が与えられて$\mathrm{pH}$などを計算します。
+  \item 医学科は理科2科目で120分，先進医療科学科は1科目で90分です。
+\end{itemize}\par}
+
+\komidashi{直近2年の大問}
+{\footnotesize\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|Y|}
+\hline 大問 & 2025年度 & 2026年度 \\ \hline
+1 & 気体の体積，硫酸と塩，酸化還元の反応式，溶解度と再結晶 & 熱化学と化学発光，イオン化傾向，鉛蓄電池 \\ \hline
+2 & 水の電離，リン酸の電離平衡と緩衝液 & アミノ酸の電離平衡と電気泳動，酵素反応の速度 \\ \hline
+3 & アニリンと医薬品，サリチル酸，元素分析 & 炭素数3の有機化合物の構造決定 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{36mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 電気分解 & 直近は電池が出ていて，電気分解は出ていないためです。 \\ \hline
+2 & 血液の緩衝作用 & 大問2は2年続けて，電離定数を使う計算が出ているためです。 \\ \hline
+3 & エステルの構造決定 & 大問3は2年続けて有機で，元素分析や構造の推定が出ているためです。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 化学1科目を60分で解き切る練習をします。
+  \item 緩衝液は，$\mathrm{pH}$の式を自分で導いてから数値を入れます。
+  \item 有機は，分子式を出してから反応の手がかりで構造を絞ります。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，大分大学が公開している令和7・8年度の医学部の理科（化学）の試験問題と，令和9年度の一般選抜学生募集要項をもとにした，まなとび化学の見立てです。令和9年度は，理工学部の前期日程の個別試験に理科はありません。\par}
+
+\nijicolophon
+\end{document}

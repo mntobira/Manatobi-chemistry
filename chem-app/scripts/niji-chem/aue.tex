@@ -1,0 +1,356 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{愛知教育大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{試験時間の目安は\nijijikan 分，配点は\nijimanten 点です\\（理科専修の前期日程で，理科は1科目を選びます。大問の配点は編集部の想定です）。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+% グラフの枠（解答用紙と解説で共用）。#1=かき込む内容
+\newcommand{\grafM}[1]{\begin{tikzpicture}[x=42mm,y=0.043mm,line width=0.35pt,font=\sffamily\scriptsize]
+  \foreach \x in {0.3,0.6,0.9,1.2,1.5,1.8} {\draw[gray!55] (\x,0)--(\x,1400);}
+  \foreach \y in {200,400,600,800,1000,1200,1400} {\draw[gray!55] (0,\y)--(2.1,\y);}
+  \draw[line width=0.7pt] (0,1480)--(0,0)--(2.15,0);
+  #1
+\end{tikzpicture}}
+\nijicover{2027}{1}{120}{400}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+計算に必要ならば，次の数値を用いよ。気体はすべて理想気体とし，標準状態（0~℃，$1.013\times10^{5}$~Pa）の気体のモル体積は22.4~L/molとする。
+
+原子量：H＝1.0，C＝12，N＝14，O＝16，Mg＝24，S＝32，Cl＝35.5，\newline\hspace*{4em}Ca＝40，Cu＝63.5，Br＝80
+
+気体定数：$8.31\times10^{3}$~Pa·L/(mol·K)　　ファラデー定数：$9.65\times10^{4}$~C/mol
+\end{suuchi}
+
+\daimon{1}{次の各問いに答えよ。（配点100）}
+\begin{toi}
+\item ある2価の金属M（仮の元素記号）の塩化物\ce{MCl2}に含まれる塩素の割合（質量百分率）を調べたところ，$b$（\%）であった。
+\begin{sho}
+\item Mの原子量を，$b$を用いた文字式で表せ。
+\item Mの硫酸塩\ce{MSO4}の式量を，$b$を用いた文字式で表せ。
+\end{sho}
+\item 硫酸銅(II)五水和物\ce{CuSO4.5H2O}を純水に溶かして，質量パーセント濃度8.00\,\%の硫酸銅(II)水溶液を100~mLつくりたい。この水溶液の密度は1.08~g/cm$^{3}$，純水の密度は1.00~g/cm$^{3}$とする。必要な硫酸銅(II)五水和物の質量（g）と純水の体積（mL）を，それぞれ有効数字3桁で求めよ。計算の過程も示せ。
+\item シュウ酸二水和物\ce{(COOH)2.2H2O}を用いて，0.0500~mol/Lのシュウ酸水溶液を正確に500~mLつくりたい。
+\begin{sho}
+\item 必要なシュウ酸二水和物は何gか。有効数字3桁で求めよ。
+\item この水溶液をつくる手順を，実験器具の名称と注意点を含めて記せ。
+\item この操作で最後に液の体積を合わせる器具は，内側がぬれたまま使ってもよい。その理由を30字以内で記せ。
+\end{sho}
+\end{toi}
+
+\daimon{2}{マグネシウムと塩酸の反応に関する次の文章を読み，以下の問いに答えよ。（配点100）}
+\begin{honbun}
+不純物を含むマグネシウムの粉末を用意した。\ks{(a)}{マグネシウムを塩酸に加えると，水素が発生する}。濃度がわからない塩酸50.0~mLを入れた三角フラスコを6個用意し，それぞれに質量$a$（g）のマグネシウムの粉末を加えた。反応が終わるまで待ち，発生した水素の体積$V$（mL，標準状態に換算した値）を測定すると，下の表の結果が得られた。不純物は塩酸と反応せず，どの実験でも粉末中の不純物の割合は同じであるとする。
+
+\par{\centering\small
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 実験 & ① & ② & ③ & ④ & ⑤ & ⑥ \\
+\hline $a$（g） & 0.30 & 0.60 & 0.90 & 1.20 & 1.50 & 1.80 \\
+\hline $V$（mL） & 252 & 504 & 756 & 1008 & 1120 & 1120 \\
+\hline
+\end{tabular}\par}
+\end{honbun}
+\begin{toi}
+\item 下線部(a)の変化を，化学反応式で記せ。
+\item 表の結果をもとに，横軸に$a$（g），縦軸に$V$（mL）をとったグラフを解答欄にかけ。軸の数値も記入せよ。
+\item 実験で用いた塩酸のモル濃度は何mol/Lか。有効数字2桁で求め，過程も示せ。
+\item このマグネシウムの粉末の純度（質量\%）を有効数字2桁で求め，過程も示せ。
+\item マグネシウムの粉末と塩酸50.0~mLが過不足なく反応するのは，$a$が何gのときか。有効数字2桁で求めよ。
+\item 実験⑤と⑥で$V$が同じ値になる理由を，30字以内で記せ。
+\item 別の実験で，発生した水素を水上置換で捕集した。容器の内側と外側の水面の高さをそろえて体積をはかると，27~℃で249~mLであった。大気圧は$1.013\times10^{5}$~Pa，27~℃の水蒸気圧は$3.6\times10^{3}$~Paである。捕集した水素の物質量を有効数字2桁で求めよ。
+\end{toi}
+
+\daimon{3}{気体A～Cに関する次の文章を読み，以下の問いに答えよ。（配点100）}
+\begin{honbun}
+白金電極を用いて硫酸銅(II)水溶液を電気分解すると，\ks{(a)}{一方の電極には銅が析出し，他方の電極からは気体Aが発生した}。また，白金電極を用いて希硫酸を電気分解すると，陰極から気体Bが発生した。
+
+気体Bと窒素の混合気体を，鉄を主成分とする触媒を用いて高温・高圧で反応させると，気体Cが生じた。\ks{(b)}{気体Cは刺激臭があり，濃塩酸をつけたガラス棒を近づけると白煙を生じる}。
+\end{honbun}
+\begin{toi}
+\item 気体A～Cを実験室で発生させる方法を，1)～6)からそれぞれ一つ選べ。
+
+\par\vspace{1mm}\noindent\parbox{\linewidth}{\small 1) 塩化アンモニウムに水酸化カルシウムを加えて加熱する。\\
+2) 硫化鉄(II)に希硫酸を加える。\\
+3) 過酸化水素水に酸化マンガン(IV)を加える。\\
+4) 亜鉛に希硫酸を加える。\\
+5) 銅に濃硫酸を加えて加熱する。\\
+6) 石灰石に希塩酸を加える。}\par
+\item 下線部(a)の陽極と陰極で起こる変化を，電子e$^{-}$を含むイオン反応式で記せ。
+\item 下線部(a)の電気分解を，1.93~Aの電流で1000秒間行った。析出する銅の質量（g）と，発生する気体Aの標準状態での体積（mL）を，それぞれ有効数字3桁で求めよ。硫酸銅(II)は十分にあるものとする。
+\item 気体Cを捕集する方法の名称を記せ。また，その方法を選ぶ理由を記せ。
+\item 下線部(b)の白煙が生じる変化を，化学反応式で記せ。
+\item 気体Cを実験室で発生させて捕集する装置を，薬品名を示して図にかけ。
+\item 気体Cの乾燥に適する乾燥剤の名称を一つ記せ。また，塩化カルシウムが適さない理由を30字以内で記せ。
+\item 問6の装置で標準状態の気体Cを2.24~L発生させるとき，反応する2種類の薬品の名称と質量をそれぞれ記せ。質量は有効数字2桁とする。
+\end{toi}
+
+\daimon{4}{有機化合物に関する次の問いに答えよ。構造式は，原子のつながりと二重結合がわかるように記せ。（配点100）}
+\begin{toi}
+\item 分子式\ce{C4H8}の鎖状の炭化水素A，B，C，Dについて，次の実験を行った。
+\begin{honbun}
+（実験1）A，B，Cに，触媒を用いてそれぞれ水素を付加させると，いずれからも化合物Eが得られた。Dに水素を付加させると，Eとは異なる化合物Fが得られた。
+
+（実験2）BとCは互いにシス-トランス異性体で，Bは2個のメチル基が二重結合の同じ側にある。
+
+（実験3）A，B，Cに，酸を触媒にして水を付加させると，いずれからも主に，不斉炭素原子をもつ化合物Gが生じた。
+
+（実験4）Gを酸化すると化合物Hが得られた。Hにヨウ素と水酸化ナトリウム水溶液を加えて温めると，黄色の沈殿が生じた。
+\end{honbun}
+\begin{sho}
+\item 化合物A～Dの構造式を記せ。
+\item 化合物E，Fの名称をそれぞれ記せ。
+\item 化合物Hの名称を記せ。
+\item 実験4で生じた黄色の沈殿の化学式を記せ。
+\item Gと同じように鏡像異性体をもつ化合物を次から一つ選び，構造式を記して，不斉炭素原子に＊をつけよ。
+
+\eraberu{エタノール，乳酸，グリシン，1-プロパノール，酢酸エチル}
+\item 5.6~gのAに臭素を完全に付加させるのに必要な臭素は何gか。有効数字2桁で求めよ。
+\end{sho}
+\item 次の文章を読み，下の(1)～(3)に答えよ。
+\begin{honbun}
+アセチレンに酢酸を\kuran{ア}させると，酢酸ビニルが得られる。酢酸ビニルを付加重合させてポリ酢酸ビニルとし，水酸化ナトリウム水溶液で\kuran{イ}すると，ポリビニルアルコールになる。ポリビニルアルコールをホルムアルデヒドの水溶液で処理することを\kuran{ウ}といい，この操作で得られる繊維がビニロンである。
+\end{honbun}
+\begin{sho}
+\item 文中の\kuran{ア}～\kuran{ウ}にあてはまる語を記せ。
+\item 酢酸ビニルの構造式を記せ。
+\item ビニロンは適度な吸湿性をもつ。その理由を40字以内で記せ。
+\end{sho}
+\end{toi}
+
+%================ 解答用紙
+\yoshiatama[\label{niji:yoshi}]{1}{第1問}
+\ranrow{\ran[16mm]{問1(1)}{.5\linewidth}\ran[16mm]{(2)}{.5\linewidth}}
+\ranrow{\ran[44mm]{問2}{\linewidth}}
+\ranrow{\ranu[10mm]{五水和物}{.5\linewidth}{g}\ranu[10mm]{純水}{.5\linewidth}{mL}}
+\ranrow{\ranu[10mm]{問3(1)}{\linewidth}{g}}
+\ranrow{\ran[72mm]{(2)}{\linewidth}}
+\masuran{(3)}{30}
+\saiten{100}
+
+\yoshiatama{2}{第2問}
+\ranrow{\ran[10mm]{問1}{\linewidth}}
+\zuran{問2}{\grafM{\node[right] at (2.15,0) {$a$ (g)};\node[above] at (0,1480) {$V$ (mL)};}}
+\ranrow{\ran[22mm]{問3}{\linewidth}}
+\ranrow{\ran[22mm]{問4}{\linewidth}}
+\ranrow{\ranu[10mm]{問5}{\linewidth}{g}}
+\masuran{問6}{30}
+\ranrow{\ranu[18mm]{問7}{\linewidth}{mol}}
+\saiten{100}
+
+\yoshiatama{3}{第3問}
+\ranrow{\ran[9mm]{問1 A}{.34\linewidth}\ran[9mm]{B}{.33\linewidth}\ran[9mm]{C}{.33\linewidth}}
+\ranrow{\ran[11mm]{問2 陽極}{\linewidth}}
+\ranrow{\ran[11mm]{陰極}{\linewidth}}
+\ranrow{\ranu[12mm]{問3 銅}{.5\linewidth}{g}\ranu[12mm]{気体A}{.5\linewidth}{mL}}
+\ranrow{\ran[11mm]{問4 名称}{\linewidth}}
+\ranrow{\ran[13mm]{理由}{\linewidth}}
+\ranrow{\ran[11mm]{問5}{\linewidth}}
+\ranrow{\ran[61mm]{問6}{\linewidth}}
+\ranrow{\ran[9mm]{問7 名称}{\linewidth}}
+\masuran{理由}{30}
+\ranrow{\ran[14mm]{問8}{\linewidth}}
+\saiten{100}
+
+\yoshiatama{4}{第4問}
+\ranrow{\ran[24mm]{問1(1)A}{.5\linewidth}\ran[24mm]{B}{.5\linewidth}}
+\ranrow{\ran[24mm]{C}{.5\linewidth}\ran[24mm]{D}{.5\linewidth}}
+\ranrow{\ran[9mm]{(2) E}{.5\linewidth}\ran[9mm]{F}{.5\linewidth}}
+\ranrow{\ran[9mm]{(3)}{.5\linewidth}\ran[9mm]{(4)}{.5\linewidth}}
+\ranrow{\ran[22mm]{(5)}{.6\linewidth}\ranu[22mm]{(6)}{.4\linewidth}{g}}
+\ranrow{\ran[9mm]{問2(1)ア}{.34\linewidth}\ran[9mm]{イ}{.33\linewidth}\ran[9mm]{ウ}{.33\linewidth}}
+\ranrow{\ran[22mm]{(2)}{\linewidth}}
+\masuran{(3)}{40}
+\saiten{100}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{化学の基本と溶液の調製}
+\begin{kotae}{第1問 解答（100点）}
+\kl{問1}{(1) $\dfrac{7100}{b}-71$（15点）　(2) $\dfrac{7100}{b}+25$（10点）}
+\kl{問2}{五水和物 13.5~g，純水 94.5~mL（過程を含めて各15点）}
+\kl{問3}{(1) 3.15~g（10点）\newline (2) 下の解説を参照（25点）\newline (3) 後で純水を標線まで加えるので，溶質の物質量が変わらないから。（10点）}
+\end{kotae}
+\kq{1}Mの原子量を$x$とすると，次の式が成り立ちます。
+
+\par{\centering $\dfrac{71}{x+71}=\dfrac{b}{100}$　　よって　$x=\dfrac{7100}{b}-71$\par}
+
+\noindent \ce{MSO4}の式量は$x+96$です。
+\kq{2}水溶液の質量は$1.08\times100=108$~gで，溶けている\ce{CuSO4}は$108\times0.0800=8.64$~gです。\ce{CuSO4}の式量は159.5，五水和物の式量は249.5なので，
+
+\par{\centering $8.64\times\dfrac{249.5}{159.5}\fallingdotseq13.5$~g\par}
+
+\noindent 純水は$108-13.5=94.5$~g，つまり94.5~mLです。
+\kq{3}(1) $0.0500\times0.500\times126=3.15$~gです。
+
+\noindent (2) 次の順に書きます。
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*},leftmargin=2.2em,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item 電子てんびんで，シュウ酸二水和物3.15~gをはかり取る。
+\item ビーカーに入れ，少量の純水で完全に溶かす。
+\item 500~mLのメスフラスコに移す。ビーカーとガラス棒を純水で洗い，洗液も入れる。
+\item 純水を加え，液面の底を標線に合わせる。最後の数滴は駒込ピペットなどで加える。
+\item 栓をして，よく振り混ぜる。
+\end{enumerate}
+\point{「洗液も入れる」「標線に合わせる」「混ぜる」の3つを落とすと，濃度が正確にならないので減点されます。}
+
+\clearpage
+\kaisetsudai{2}{マグネシウムと塩酸の量的関係}
+\begin{kotae}{第2問 解答（100点）}
+\kl{問1}{\ce{Mg + 2HCl -> MgCl2 + H2}（8点）}
+\kl{問2}{下の図（18点）}
+\kl{問3}{2.0~mol/L（過程を含めて18点）}
+\kl{問4}{90\,\%（過程を含めて18点）}
+\kl{問5}{1.3~g（10点）}
+\kl{問6}{塩化水素がすべて反応し，不足しているから。（10点）}
+\kl{問7}{$9.8\times10^{-3}$~mol（18点）}
+\end{kotae}
+\kq{2}はじめは原点を通る直線で，$a\fallingdotseq1.33$~gから先は$V=1120$~mLで水平になります。
+\zu{\grafM{\draw[line width=1.1pt] (0,0)--(1.3333,1120)--(1.95,1120);
+  \foreach \x/\y in {0.3/252,0.6/504,0.9/756,1.2/1008,1.5/1120,1.8/1120} {\fill (\x,\y) circle (1.4pt);}
+  \draw[dashed] (1.3333,0)--(1.3333,1120);
+  \foreach \x/\t in {0.3/0.30,0.6/0.60,0.9/0.90,1.2/1.20,1.5/1.50,1.8/1.80} {\node[below] at (\x,0) {\t};}
+  \foreach \y in {200,400,600,800,1000,1200,1400} {\node[left] at (0,\y) {\y};}
+  \node[below left] at (0,0) {0};
+  \node[right] at (2.15,0) {$a$ (g)};\node[above] at (0,1480) {$V$ (mL)};}}
+\kq{3}塩酸がすべて使われると，水素は1120~mL，つまり0.0500~molです。反応した\ce{HCl}は0.100~molです。塩酸は0.0500~Lなので，$0.100\div0.0500=2.0$~mol/Lです。
+\kq{4}実験④ではマグネシウムがすべて反応しています。\ce{Mg}の物質量は水素と同じで$1008\div22400=0.0450$~mol，質量は1.08~gです。よって$1.08\div1.20=0.90$です。
+\kq{5}直線の部分は$V=840a$です。$840a=1120$より$a\fallingdotseq1.3$~gです。
+\kq{7}水素の分圧は$1.013\times10^{5}-3.6\times10^{3}=9.77\times10^{4}$~Paです。
+
+\par{\centering $n=\dfrac{9.77\times10^{4}\times0.249}{8.31\times10^{3}\times300}\fallingdotseq9.8\times10^{-3}$~mol\par}
+\point{過不足の問題は，グラフの「折れ曲がる点」で考えます。そこより左は金属が，右は酸が，全部反応しています。}
+
+\clearpage
+\kaisetsudai{3}{電気分解と気体の製法}
+\begin{kotae}{第3問 解答（100点）}
+\kl{問1}{A~3)　B~4)　C~1)（各4点）}
+\kl{問2}{陽極 \ce{2H2O -> O2 + 4H+ + 4e-}\newline 陰極 \ce{Cu^{2+} + 2e- -> Cu}（各8点）}
+\kl{問3}{銅 0.635~g，気体A 112~mL（各10点）}
+\kl{問4}{上方置換。水に非常に溶けやすく，空気より軽いから。（10点）}
+\kl{問5}{\ce{NH3 + HCl -> NH4Cl}（9点）}
+\kl{問6}{下の図（16点）}
+\kl{問7}{ソーダ石灰（3点）。塩化カルシウムは気体Cを吸収してしまうから。（5点）}
+\kl{問8}{塩化アンモニウム 5.4~g（5点），水酸化カルシウム 3.7~g（4点）}
+\end{kotae}
+\kq{3}流れた電子は$1.93\times1000\div(9.65\times10^{4})=0.0200$~molです。\ce{Cu}は0.0100~mol（0.635~g），\ce{O2}は0.00500~mol（112~mL）生じます。
+\kq{6}固体どうしを加熱する装置です。\ce{NH3}は，下向きの乾いた試験管に集めます。生じた水が加熱部に流れると試験管が割れるので，口を少し下げます。
+\zu{\begin{tikzpicture}[line width=0.6pt,font=\scriptsize,line join=round]
+  \draw (3.9,2.22)--(0.35,2.45) arc (93.7:273.7:0.34) --(3.9,1.54);
+  \draw[fill=white] (3.78,1.54) rectangle (4.12,2.22);
+  \foreach \x/\y in {0.35/1.96,0.55/1.9,0.75/1.95,0.95/1.86,1.15/1.9,0.45/2.08,0.68/2.1,0.9/2.04,1.32/1.82,0.3/1.86} {\draw (\x,\y) circle (1.6pt);}
+  \draw (4.12,1.94)--(5.3,1.94)--(5.3,4.25) (4.12,1.82)--(5.42,1.82)--(5.42,4.25);
+  \draw (5.0,2.75)--(5.0,4.3) arc (180:0:0.36) --(5.72,2.75);
+  \draw (0.82,0.1) rectangle (1.02,0.85) (0.55,0.1)--(1.29,0.1);
+  \draw (0.92,0.9) .. controls (0.62,1.12) and (0.86,1.32) .. (0.92,1.5) .. controls (0.98,1.32) and (1.22,1.12) .. (0.92,0.9);
+  \node[align=left,anchor=south west] at (-0.1,2.75) {塩化アンモニウムと\\水酸化カルシウムの混合物};
+  \draw[->] (0.7,2.75)--(0.75,2.18);
+  \node[anchor=west] at (1.4,0.7) {ガスバーナー};
+  \node[anchor=north] at (3.0,1.45) {口を少し下げる};
+  \node[anchor=west,align=left] at (5.9,3.6) {乾いた試験管\\（上方置換）};
+\end{tikzpicture}}
+\kq{8}\ce{2NH4Cl + Ca(OH)2 -> CaCl2 + 2NH3 + 2H2O}より，\ce{NH4Cl}と\ce{NH3}の物質量は同じです。$0.100\times53.5\fallingdotseq5.4$~gです。\ce{Ca(OH)2}は0.0500~molで，3.7~gです。
+\point{装置の図では，「試験管の口を下げる」「捕集の試験管を下向きにする」「ガラス管を奥まで入れる」の3点がかかれているかを確かめます。}
+
+\clearpage
+\kaisetsudai{4}{アルケンの構造決定と合成繊維}
+\begin{kotae}{第4問 解答（100点）}
+\kl{問1}{(1) A~\vc{\chemfig{CH_2=CH-CH_2-CH_3}}（各8点）\\[1mm]
+B~\vc{\chemfig{C(-[:120,,,2]H_3C)(-[:240]H)=C(-[:60]CH_3)(-[:300]H)}}\quad C~\vc{\chemfig{C(-[:120,,,2]H_3C)(-[:240]H)=C(-[:60]H)(-[:300]CH_3)}}\\[1mm]
+D~\vc{\chemfig{CH_2=C(-[:60]CH_3)(-[:300]CH_3)}}}
+\kl{}{(2) E~ブタン　F~2-メチルプロパン（各4点）\newline (3) エチルメチルケトン（8点）　(4) \ce{CHI3}（6点）\newline (5) \vc{\chemfig{CH_3-C^{*}H(-[2,,1]OH)-COOH}}（10点）\newline (6) 16~g（8点）}
+\kl{問2}{(1) ア~付加　イ~けん化　ウ~アセタール化（各4点）\newline (2) \vc{\chemfig{CH_2=CH-O-C(=[2]O)-CH_3}}（8点）\newline (3) 親水性のヒドロキシ基が一部残っていて，水と水素結合をつくるから。（8点）}
+\end{kotae}
+\kq{1}\ce{C4H8}の鎖状の異性体は，1-ブテン，シス-2-ブテン，トランス-2-ブテン，2-メチルプロペンの4つです。水素を付加すると，前の3つはブタン，最後の1つは2-メチルプロパンになります。BとCがシス-トランス異性体なので，残るAは1-ブテンです。
+\par\noindent 水を付加して主に生じるGは2-ブタノールで，酸化するとエチルメチルケトンになります。
+\par\noindent (6) Aは$5.6\div56=0.10$~molで，同じ物質量の\ce{Br2}（160）が付加するので16~gです。
+\kq{2}ポリビニルアルコールのヒドロキシ基は，一部だけをアセタール化します。残ったヒドロキシ基が吸湿性のもとになります。
+\point{構造決定は，まず異性体をすべて書き出してから，実験の結果で一つずつ決めていきます。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 理科専修の前期日程では，理科を1科目選びます。120分・400点です。
+  \item 令和8年度の化学は大問4題で，解答用紙は4枚でした。
+  \item 実験の手順の記述，グラフの作成，装置の図示が出ています。
+  \item 内容は基本が中心で，考え方や計算の過程まで書かせます。
+\end{itemize}\par}
+
+\komidashi{令和8年度の大問}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|}
+\hline 大問 & 内容 \\ \hline
+1 & 酸化物の原子量と式量の文字式，水和物を使う溶液の調製，濃硫酸の希釈 \\ \hline
+2 & 炭酸カルシウムと塩酸の量的関係（グラフの作成，濃度と純度） \\ \hline
+3 & 気体の製法と性質，水溶液の電気分解，装置の図示 \\ \hline
+4 & 炭化水素の構造決定と異性体，ゴム \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{33mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 溶液の調製 & 器具名と手順を書く練習を，標準溶液で行います。 \\ \hline
+2 & 量的関係とグラフ & 令和8年度と同じ形の実験を，気体の体積の測定に変えます。 \\ \hline
+3 & 電気分解と気体 & 装置の図示を，固体を加熱して気体をつくる場合で扱います。 \\ \hline
+4 & アルケンと合成繊維 & 異性体の整理と高分子の組み合わせを残し，題材を変えます。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問1題を25分で解き，残りの時間で図と記述を見直します。
+  \item 基本の実験装置は，何も見ずに図がかけるようにします。
+  \item 溶液の調製の手順は，器具名を入れて文章で書いて確かめます。
+\end{itemize}\par}
+
+{\scriptsize\linespread{1.3}\selectfont
+この分析は，大学が公開している令和8年度の前期日程の理科（化学）の問題と解答例，2027年度の学生募集要項をもとにした，まなとび化学の見立てです。公開されている1年分だけを見ているため，出題の傾向は参考程度にしてください。\par}
+
+\nijicolophon
+\end{document}

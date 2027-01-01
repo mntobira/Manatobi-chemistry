@@ -207,11 +207,9 @@ export default function App() {
   const [battleActive, setBattleActive] = useState(false);
   const [mockRunning, setMockRunning] = useState(false);
   const [mockInitialKind, setMockInitialKind] = useState<'written' | 'listening'>('written');
-  const [mockBackTo, setMockBackTo] = useState<'study' | 'chapters'>('study');
   const [writingInitialTaskKey, setWritingInitialTaskKey] = useState<string | null>(null);
-  const [writingBackTo, setWritingBackTo] = useState<'study' | 'chapters'>('study');
   const [pastAnalysisTab, setPastAnalysisTab] = useState<'pdfs' | 'traps' | 'timeline' | 'tactics' | 'coverage'>('pdfs');
-  const [pastAnalysisBackTo, setPastAnalysisBackTo] = useState<'study' | 'chapters' | 'mock'>('study');
+  const [pastAnalysisBackTo, setPastAnalysisBackTo] = useState<'study' | 'mock'>('study');
   const [growthPage, setGrowthPage] = useState<GrowthPage>('overview');
   // 対戦 → 演習 → 対戦に戻る導線とスクロール位置は hooks/useBattleReturn.ts
   const { battleReturnActive, setBattleReturnActive, battleScrollRef, returnToBattle, rememberBattleScroll } = useBattleReturn(appState, setAppState);
@@ -328,10 +326,9 @@ export default function App() {
   const openStudyContent = (content: import('./data/studyCatalog').StudyContent) => {
     setStudyLastContent(content.id);
     safeSetItem(STORAGE_KEYS.studyCatalogLast, content.id);
-    if (content.action.kind === 'writing') { setWritingInitialTaskKey(null); setWritingBackTo('study'); setAppState('writing'); return; }
+    if (content.action.kind === 'writing') { setWritingInitialTaskKey(null); setAppState('writing'); return; }
     if (content.action.kind === 'mock') {
       setMockInitialKind('written');
-      setMockBackTo('study');
       setAppState('mock');
       return;
     }
@@ -772,18 +769,17 @@ export default function App() {
                 }}
               />
             </React.Suspense>}
-            {appState === 'writing' && <React.Suspense fallback={<ScreenLoading />}><ChemLabWriting key={auth.currentUser?.uid || 'guest'} uid={auth.currentUser?.uid || 'guest'} grade={selectedSubject as import('./chemistry/config').ChemCourseId} onGrade={setSelectedSubject} initialTaskKey={writingInitialTaskKey} onBack={() => setAppState(writingBackTo)} /></React.Suspense>}
-            {appState === 'mock' && <React.Suspense fallback={<ScreenLoading />}><ChemMockExam key={auth.currentUser?.uid || 'guest'} uid={auth.currentUser?.uid || 'guest'} grade={selectedSubject as import('./chemistry/config').ChemCourseId} onGrade={setSelectedSubject} initialExamKind={mockInitialKind} backLabel={mockBackTo === 'chapters' ? '単元一覧へ' : '学習へ'} onBack={() => setAppState(mockBackTo)} onRunningChange={setMockRunning} onOpenGacha={() => { setGrowthPage('gacha'); navigateMain('growth'); }} /></React.Suspense>}
+            {appState === 'writing' && <React.Suspense fallback={<ScreenLoading />}><ChemLabWriting key={auth.currentUser?.uid || 'guest'} uid={auth.currentUser?.uid || 'guest'} grade={selectedSubject as import('./chemistry/config').ChemCourseId} onGrade={setSelectedSubject} initialTaskKey={writingInitialTaskKey} onBack={() => setAppState('study')} /></React.Suspense>}
+            {appState === 'mock' && <React.Suspense fallback={<ScreenLoading />}><ChemMockExam key={auth.currentUser?.uid || 'guest'} uid={auth.currentUser?.uid || 'guest'} grade={selectedSubject as import('./chemistry/config').ChemCourseId} onGrade={setSelectedSubject} initialExamKind={mockInitialKind} backLabel="学習へ" onBack={() => setAppState('study')} onRunningChange={setMockRunning} onOpenGacha={() => { setGrowthPage('gacha'); navigateMain('growth'); }} /></React.Suspense>}
             {appState === 'past_analysis' && (
               <React.Suspense fallback={<ScreenLoading />}>
                 <ChemPastAnalysisStudio
                   onOpenGacha={() => { setGrowthPage('gacha'); navigateMain('growth'); }}
                   initialTab={pastAnalysisTab}
-                  backLabel={pastAnalysisBackTo === 'chapters' ? '単元一覧へ' : pastAnalysisBackTo === 'mock' ? '実戦模試へ' : '学習へ'}
+                  backLabel={pastAnalysisBackTo === 'mock' ? '実戦模試へ' : '学習へ'}
                   onBack={() => setAppState(pastAnalysisBackTo)}
                   onOpenMock={() => {
                     setMockInitialKind('written');
-                    setMockBackTo('study');
                     setAppState('mock');
                   }}
                   onStartUnit={(course, chapterId) => {

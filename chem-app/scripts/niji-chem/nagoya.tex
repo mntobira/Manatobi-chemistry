@@ -1,0 +1,433 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{名古屋大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{理科は工学部などで2科目150分です（令和9年度の学生募集要項）。化学の時間の目安\nijijikan 分と満点\nijimanten 点は，編集部の想定です。}
+% 本番は大問Ⅰ・Ⅱ・Ⅲ（Ⅲは問1と問2）。「設問(1)：下線①に関して」の形，字数指定の論述，正しいものをすべて選ぶ問いが出る
+\newlist{setsu}{enumerate}{1}
+\setlist[setsu]{label={\sffamily\bfseries 設問(\arabic*)\,：},labelwidth=4.4em,labelsep=0.2em,leftmargin=4.6em,align=left,itemsep=6pt,topsep=6pt,parsep=0pt,listparindent=1em}
+\newlist{ko}{enumerate}{1}
+\setlist[ko]{label=(\roman*),labelwidth=1.8em,labelsep=0.4em,leftmargin=2.2em,align=left,itemsep=4pt,topsep=3pt,parsep=0pt}
+% 下線と番号（番号は下線の始めの下に置く）
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+% 字数指定の解答欄：\masu{ラベル}{字数}{1行の字数}{行数}
+\newcommand{\masugrid}[2]{\begin{tikzpicture}[x=6.3mm,y=7mm,line width=0.25pt]
+  \foreach \k in {1,...,#1} {%
+    \pgfmathtruncatemacro{\mc}{mod(\k-1,#2)}%
+    \pgfmathtruncatemacro{\mr}{(\k-1)/#2}%
+    \draw (\mc,-\mr) rectangle ++(1,-1);
+    \pgfmathtruncatemacro{\mt}{mod(\k,10)}%
+    \ifnum\mt=0 \node[anchor=south east,inner sep=0.3mm,font=\sffamily\fontsize{5}{6}\selectfont] at (\mc+1,-\mr-1) {\k};\fi}
+\end{tikzpicture}}
+\newcommand{\masu}[4]{\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \dimexpr 7mm*#4+3mm\relax{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule
+  \kern1.5mm\vbox to \dimexpr 7mm*#4+3mm\relax{\vss\hbox{\masugrid{#2}{#3}}\vss}\hfil}}}\kern-\fboxrule}}
+% 計算過程つきの解答欄：\keisan[高さ]{ラベル}{幅}{単位}
+\newcommand{\keisan}[4][24mm]{{\fboxsep0pt\fbox{\hbox to \dimexpr#3-\fboxrule\relax{%
+  \vbox to #1{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #2\hss}\vss}\vrule\kern1mm
+  \vbox to #1{\kern1.2mm\hbox{\sffamily\fontsize{6.5}{8}\selectfont 計算}\vss}\hfil
+  \vbox to #1{\vss\hbox{\begin{tikzpicture}[line width=0.4pt]
+     \draw[dashed] (0,0) rectangle (32mm,8mm);
+     \node[anchor=south east,inner sep=1mm,font=\sffamily\fontsize{7.5}{9}\selectfont] at (32mm,0) {#4};
+   \end{tikzpicture}\kern1mm}\kern1mm}}}}\kern-\fboxrule}
+\newcommand{\saiten}[2]{\par\vspace{2mm}\noindent\hfill\ranu[9mm]{\shortstack{採点欄\\#1}}{46mm}{／#2}\par}
+\newcommand{\kl}[2]{\par\noindent\hangindent=4em\hangafter=1\makebox[4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+% 大問の見出し「化学　問題Ⅰ」
+\makeatletter
+\renewcommand{\daimon}[2]{%
+  \ifnum\value{niji@dm}>0 \clearpage\fi\stepcounter{niji@dm}%
+  \par\noindent{\sffamily\bfseries\large 化学　問題\,#1}\par\vspace{4mm}
+  #2\par\vspace{2mm}}
+\makeatother
+% 記入例のます目
+\newcommand{\masurei}[1]{\begin{tikzpicture}[x=5.8mm,y=6mm,line width=0.25pt]
+  \foreach \k in {0,...,19} {\draw (\k,0) rectangle ++(1,1);}
+  \foreach \c [count=\k from 0] in {#1} {\node[font=\small] at (\k+0.5,0.5) {\c};}
+\end{tikzpicture}}
+% 化学の扉（本番と同じ並びの注意）
+\renewcommand{\mondaistart}{%
+  \label{niji:mondai}%
+  \vspace*{2mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{4em}学}\end{center}
+  \vspace{-2mm}{\centering\rule{46mm}{0.6pt}\par}
+  \vspace{6mm}
+  \begin{enumerate}[leftmargin=2.2em,label={(\arabic*)},itemsep=4mm,topsep=2mm,parsep=1mm]
+    \item 問題は，次のページから書かれていて，Ⅰ，Ⅱ，およびⅢの3題ある。3題すべてに解答せよ。
+    \item 解答は，解答用紙の所定の欄に書き入れよ。文字や記号はまぎらわしくないように，はっきりとていねいに記せ。
+    \item 字数を指定している設問の解答では，解答欄の1マスに一つの文字を書くこと。句読点，数字，アルファベット，記号は全て1字とみなせ。\par
+      例）25℃，\ce{Cu(OH)2}，青色，2.0 × $10^{-3}$ mol。\par\vspace{1mm}
+      {\centering\offinterlineskip
+        \hbox{\masurei{2,5,°,C,{，},C,u,{(},O,H,{)},$_{2}$,{，},青,色,{，},2,.,0,×}}%
+        \vskip-0.25pt
+        \hbox{\masurei{1,0,$^{-}$,$^{3}$,m,o,l,。}}\par}
+    \item 必要なときは次の値を用いよ。\par
+      原子量：H = 1.00，C = 12.0，N = 14.0，O = 16.0，P = 31.0，Ni = 58.7，Cu = 63.5\par
+      アボガドロ定数：$6.02\times10^{23}$ /mol\par
+      気体定数：$8.31\times10^{3}$ Pa$\cdot$L/(K$\cdot$mol)\par
+      ファラデー定数：$9.65\times10^{4}$ C/mol\par
+      平方根：$\sqrt{2}=1.41$，$\sqrt{3}=1.73$，$\sqrt{5}=2.24$
+  \end{enumerate}
+  \clearpage}
+% リボースとデオキシリボース（ハース式）
+\newcommand{\furanose}[5]{% #1=C1上 #2=C1下 #3=C2下 #4=C3下 #5=C4上
+\begin{tikzpicture}[x=9mm,y=9mm,line width=0.5pt,font=\sffamily\small]
+  \coordinate (O) at (0,0.95); \coordinate (A) at (1.35,0.25); \coordinate (B) at (0.75,-0.55);
+  \coordinate (C) at (-0.75,-0.55); \coordinate (D) at (-1.35,0.25);
+  \draw (O)--(A) (D)--(O);
+  \draw[line width=2pt] (A)--(B)--(C)--(D);
+  \node[fill=white,inner sep=1pt] at (O) {O};
+  \draw (A)--++(0,0.55) node[above,inner sep=1pt] {#1};
+  \draw (A)--++(0,-0.55) node[below,inner sep=1pt] {#2};
+  \draw (B)--++(0,0.45) node[above,inner sep=1pt] {H};
+  \draw (B)--++(0,-0.55) node[below,inner sep=1pt] {#3};
+  \draw (C)--++(0,0.45) node[above,inner sep=1pt] {H};
+  \draw (C)--++(0,-0.55) node[below,inner sep=1pt] {#4};
+  \draw (D)--++(0,0.55) node[above,inner sep=1pt] {#5};
+  \draw (D)--++(0,-0.55) node[below,inner sep=1pt] {H};
+\end{tikzpicture}}
+\begin{document}
+\setchemfig{atom sep=1.9em,bond offset=1pt}
+\nijicover{2027}{1}{75}{250}
+
+%================ 問題
+\mondaistart
+%---- Ⅰ
+\daimon{Ⅰ}{次の文章を読んで，設問(1)～(7)に答えよ。ただし，気体はすべて理想気体とみなし，反応の前後で水溶液の体積は変化しないものとする。}
+過酸化水素\ce{H2O2}は，消毒薬や漂白剤の成分として利用される。\ce{H2O2}は酸化剤としてはたらくことが多いが，\ks{①}{相手の物質によっては還元剤としてもはたらく}。\ce{H2O2}の水溶液は室温ではゆっくりと分解するだけであるが，\ks{②}{酸化マンガン(IV)}を加えると激しく分解して酸素を発生する。この反応は次の反応1で表される。
+\[\text{反応1}\qquad\ce{2H2O2\,\text{（aq）} -> 2H2O\,\text{（液）} + O2\,\text{（気）}}\]
+反応の速さは，\ks{③}{反応物の濃度}，\ks{④}{温度}，触媒の有無などによって変化する。また，反応1は\ks{⑤}{発熱反応}である。
+
+27℃で，0.800 mol/Lの\ce{H2O2}水溶液50.0 mLに少量の触媒を加え，温度を一定に保ちながら，発生した酸素を\ks{⑥}{水上置換で捕集した}。反応開始からの時間と，それまでに発生した酸素の物質量の関係を表1に示す。
+\begin{center}\small
+表1\par\vspace{1mm}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|}\hline
+時間〔min〕 & 0 & 1.0 & 2.0 & 3.0 \\\hline
+発生した\ce{O2}〔$10^{-3}$ mol〕 & 0 & 5.00 & 8.75 & 11.6 \\\hline
+\end{tabular}
+\end{center}
+\begin{setsu}
+  \item 下線①に関して，硫酸で酸性にした過マンガン酸カリウム水溶液に\ce{H2O2}水溶液を加えたときに起こる反応の化学反応式を記せ。
+  \item 下線②に関して，次の(a)～(d)の記述のうち，正しいものをすべて選び，記号で記せ。正しいものがなければ「なし」と記せ。
+  \begin{sentaku}
+    \item 酸化マンガン(IV)の中のマンガン原子の酸化数は$+4$である。
+    \item 反応1では，反応の前後で酸化マンガン(IV)の物質量は変化しない。
+    \item 酸化マンガン(IV)を濃塩酸とともに加熱して塩素を発生させる反応では，酸化マンガン(IV)は還元剤としてはたらく。
+    \item 酸化マンガン(IV)は，マンガン乾電池の負極活物質として用いられる。
+  \end{sentaku}
+  \item 下線③に関して，以下の問いに答えよ。
+  \begin{ko}
+    \item 反応開始後1.0分から2.0分の間の，\ce{H2O2}の平均の分解速度〔mol/(L$\cdot$min)〕を有効数字2桁で求めよ。
+    \item \ce{H2O2}の分解速度$v$が，そのときの\ce{H2O2}のモル濃度$c$を用いて$v=kc$と表されるとする。反応開始後1.0分から2.0分の間の平均の分解速度と平均の濃度を用いて，速度定数$k$〔/min〕を有効数字2桁で求めよ。
+    \item このような反応では，反応物の濃度が半分になるまでの時間$t$は，$t=\dfrac{0.69}{k}$と表される。$t$は何分か。有効数字2桁で求めよ。
+    \item はじめの\ce{H2O2}の濃度だけを2倍にして同じ実験を行うと，反応開始直後の分解速度と，反応が完全に終わるまでに発生する酸素の物質量は，それぞれ何倍になるか。
+  \end{ko}
+  \item 下線④に関して，温度を上げると反応速度が大きくなる理由を，「分子」と「活性化エネルギー」の2語を用いて60字以内で説明せよ。
+  \item 下線⑤に関して，以下の問いに答えよ。\ce{H2O2}(aq)の生成エンタルピーは$-191$ kJ/mol，\ce{H2O}(液)の生成エンタルピーは$-286$ kJ/molとする。
+  \begin{ko}
+    \item 反応1の反応エンタルピー$\Delta H$〔kJ〕を整数で求めよ。
+    \item 0.800 mol/Lの\ce{H2O2}水溶液50.0 mLが断熱容器の中ですべて分解すると，水溶液の温度は何K上昇するか。有効数字2桁で求めよ。ただし，水溶液の質量は50.0 g，比熱容量は4.2 J/(g$\cdot$K)とし，発生した熱はすべて水溶液の温度上昇に使われるものとする。
+  \end{ko}
+  \item 下線⑥に関して，反応開始から2.0分後までに捕集した気体の体積〔L〕を有効数字2桁で求めよ。ただし，大気圧は$1.013\times10^{5}$ Pa，27℃の水の飽和蒸気圧は$3.6\times10^{3}$ Paとし，捕集容器の内外の水面の高さは同じであるとする。酸素の水への溶解は無視せよ。
+  \item 表1と同じ条件で反応させ，2.0分後に反応液を10.0 mLとり出して，ただちに触媒を除いた。この液に希硫酸を加えて酸性にした後，0.100 mol/Lの過マンガン酸カリウム水溶液で滴定すると，終点までに何mLを要するか。有効数字2桁で求めよ。
+\end{setsu}
+
+%---- Ⅱ
+\daimon{Ⅱ}{次の文章を読んで，設問(1)～(7)に答えよ。}
+銅\ce{Cu}は周期表の第4周期11族に属する遷移元素である。銅の単体は，黄銅鉱（主成分\ce{CuFeS2}）を製錬して得られる粗銅を，さらに\ks{①}{電解精錬}してつくられる。銅の単体の結晶は\ks{②}{面心立方格子}をとる。銅は塩酸や希硫酸には溶けないが，\ks{③}{硝酸や熱濃硫酸には溶ける}。
+
+硫酸銅(II)水溶液に少量のアンモニア水を加えると，青白色の沈殿\kuran{ア}が生じる。さらに\ks{④}{過剰のアンモニア水を加えると沈殿は溶け，深青色の水溶液になる}。また，銅(II)イオンを含む水溶液に\ks{⑤}{硫化水素を通じると，黒色の沈殿が生じる}。銅と亜鉛を電極に用いると，\ks{⑥}{ダニエル電池}をつくることができる。
+\begin{setsu}
+  \item \kuran{ア}にあてはまる物質の名称と化学式を記せ。
+  \item 下線①に関して，以下の問いに答えよ。銅，ニッケル，銀だけからなる粗銅を陽極，純銅を陰極として，硫酸で酸性にした硫酸銅(II)水溶液中で，5.00 Aの一定の電流を流して電気分解した。その結果，陰極の質量は6.35 g増加し，陽極の質量は6.50 g減少した。陽極の下には銀だけが沈殿し，水溶液中の銅(II)イオンは$2.0\times10^{-3}$ mol減少した。流れた電流はすべて金属の溶解と析出に使われたものとする。
+  \begin{ko}
+    \item 電流を流した時間は何秒か。有効数字2桁で求めよ。
+    \item 陽極から溶け出したニッケルの質量〔g〕を有効数字2桁で求めよ。
+    \item 陽極の下に沈殿した銀の質量〔g〕を有効数字2桁で求めよ。
+    \item 粗銅に不純物として亜鉛が含まれている場合，亜鉛は陽極から溶け出すが，陰極には析出しない。析出しない理由を40字以内で説明せよ。
+  \end{ko}
+  \item 下線②に関して，以下の問いに答えよ。銅の単位格子の一辺の長さは$3.61\times10^{-8}$ cm（$3.61^{3}=47.0$）とする。
+  \begin{ko}
+    \item 1個の銅原子に接している銅原子は何個か。
+    \item 銅原子の半径は何nmか。有効数字2桁で求めよ。
+    \item 銅の結晶の密度〔g/cm$^{3}$〕を有効数字2桁で求めよ。
+  \end{ko}
+  \item 下線③に関して，銅と希硝酸の反応の化学反応式を記せ。また，0.381 gの銅が希硝酸にすべて溶けたときに発生する一酸化窒素の物質量〔mol〕を有効数字2桁で求めよ。
+  \item 下線④に関して，以下の問いに答えよ。
+  \begin{ko}
+    \item 沈殿が溶けるときの変化を化学反応式で記せ。
+    \item このとき生じる錯イオンの形として最も適切なものを，次の(a)～(d)から1つ選び，記号で記せ。
+    \par (a) 直線形\quad (b) 正方形\quad (c) 正四面体形\quad (d) 正八面体形
+  \end{ko}
+  \item 下線⑤に関して，銅(II)イオンと亜鉛イオンをそれぞれ0.010 mol/L含む水溶液に硫化水素を通じて飽和させた。硫化水素の濃度は0.10 mol/Lとし，次の関係が成り立つものとする。水溶液のpHは一定に保たれるものとする。
+  \[\frac{[\ce{H+}]^{2}[\ce{S^2-}]}{[\ce{H2S}]}=1.2\times10^{-21}\ (\text{mol/L})^{2}\]
+  また，\ce{CuS}の溶解度積は$6.0\times10^{-30}$ (mol/L)$^{2}$，\ce{ZnS}の溶解度積は$1.2\times10^{-18}$ (mol/L)$^{2}$とする。
+  \begin{ko}
+    \item pHが1.0のとき，水溶液中に残る銅(II)イオンの濃度〔mol/L〕を有効数字2桁で求めよ。
+    \item pHがいくつより大きいと硫化亜鉛が沈殿するか。小数第1位まで求めよ。
+  \end{ko}
+  \item 下線⑥に関して，以下の問いに答えよ。素焼き板で仕切った容器の一方に亜鉛板と硫酸亜鉛水溶液を，他方に銅板と硫酸銅(II)水溶液を入れて，ダニエル電池をつくった。
+  \begin{ko}
+    \item 放電するとき，正極で起こる反応を電子\ce{e-}を含む反応式で記せ。
+    \item 次の(a)～(d)の記述のうち，正しいものをすべて選び，記号で記せ。正しいものがなければ「なし」と記せ。
+    \begin{sentaku}
+      \item 放電すると，亜鉛板の質量は減少する。
+      \item 素焼き板をガラス板に取りかえても，放電は続く。
+      \item 亜鉛板と硫酸亜鉛水溶液を，ニッケル板と硫酸ニッケル(II)水溶液に取りかえると，起電力は大きくなる。
+      \item 亜鉛板が十分にあるとき，硫酸銅(II)水溶液の濃度を大きくすると，より長い時間放電できる。
+    \end{sentaku}
+  \end{ko}
+\end{setsu}
+
+%---- Ⅲ
+\daimon{Ⅲ}{問1と問2に答えよ。構造式は，次の例にならって記せ。不斉炭素原子がある場合は，その炭素原子に\ce{^{*}}を付けよ。\par\vspace{2mm}
+  \noindent\hspace{2em}（例）\quad\vc{\chemfig{*6(=-(-[0]CH_2-[0]\mathsf{C}^{*}H(-[6]NH_2)-[0]COOH)=-=-)}}}
+\noindent{\sffamily\bfseries 問1}\quad 次の文章を読んで，設問(1)～(7)に答えよ。\par\vspace{1mm}
+化合物Aは分子式\ce{C17H17NO3}で表される芳香族化合物で，分子中にエステル結合とアミド結合を一つずつもつ。Aの構造を調べるために，次の実験を行った。
+\begin{jikken}
+  \item Aに水酸化ナトリウム水溶液を加えて加熱し，完全に加水分解した。冷却後，ジエチルエーテルを加えてよく振り混ぜ，エーテル層と水層に分けた。
+  \item 実験1のエーテル層からジエチルエーテルを蒸発させると，中性の化合物B（分子式\ce{C8H10O}）が得られた。Bは不斉炭素原子をもち，ヨードホルム反応を示した。
+  \item Bに濃硫酸を加えて加熱すると，分子内で脱水が起こり，化合物Cが生じた。
+  \item 実験1の水層に希塩酸を少しずつ加えて弱酸性にすると，化合物Dが析出した。Dは塩酸にも水酸化ナトリウム水溶液にも溶けた。Dのベンゼン環の水素原子1個を塩素原子に置きかえた化合物は，2種類考えられる。
+  \item 実験4で得られたろ液から，酸性の有機化合物Eを分離した。Eは銀鏡反応を示さなかった。
+\end{jikken}
+\begin{setsu}
+  \item 化合物Bの構造式を記せ。
+  \item Bの構造異性体でベンゼン環をもつ化合物について，以下の問いに答えよ。
+  \begin{ko}
+    \item 単体のナトリウムを加えても水素が発生しないものは何種類あるか。
+    \item フェノール類に分類されるものは何種類あるか。
+  \end{ko}
+  \item 化合物Cの名称を記せ。また，Cを付加重合させて得られる高分子化合物の構造式を記せ。
+  \clearpage
+  \item 化合物Dの構造式を記せ。
+  \item Dを希塩酸に溶かし，氷冷しながら亜硝酸ナトリウム水溶液を加えた。この液をナトリウムフェノキシドの水溶液に加えてから酸性にすると，橙赤色の化合物Fが得られた。Fの構造式を記せ。
+  \item 化合物Aの構造式を記せ。
+  \item 以下の問いに答えよ。
+  \begin{ko}
+    \item 実験1で，1.0 molのAを完全に加水分解するとき，反応する水酸化ナトリウムは何molか。
+    \item 5.66 gのAを用いて実験1と実験4を行ったところ，2.19 gのDが得られた。Aがすべて分解したときに理論上得られるDの質量に対して，得られた質量は何\%か。整数で答えよ。
+  \end{ko}
+\end{setsu}
+\clearpage
+\noindent{\sffamily\bfseries 問2}\quad 次の文章を読んで，設問(1)～(7)に答えよ。\par\vspace{2mm}
+核酸は，遺伝やタンパク質の合成にかかわる高分子化合物で，DNAとRNAがある。核酸は，\ks{①}{糖，塩基，リン酸が結合した}\kuran{ア}を単量体とし，これが縮合重合した構造をもつ。DNAの糖はデオキシリボースで，塩基にはアデニン(A)，グアニン(G)，シトシン(C)，チミン(T)の4種類がある。RNAの糖はリボースで，塩基にはチミンの代わりに\kuran{イ}が含まれる。
+
+DNAでは2本の分子鎖が，塩基どうしの\kuran{ウ}結合によって対をつくり，全体として\kuran{エ}構造をとっている。このとき，\ks{②}{AはTと2本，GはCと3本の\kuran{ウ}結合をつくって対になる}。
+\begin{center}
+\begin{tabular}{c@{\hspace{16mm}}c}
+\furanose{OH}{H}{OH}{OH}{\ce{CH2OH}} & \furanose{OH}{H}{\fbox{\hbox to 6mm{\hss a\hss}}}{OH}{\ce{CH2OH}}\\[1mm]
+\small リボース & \small デオキシリボース
+\end{tabular}\par\vspace{1mm}
+{\small 図1}
+\end{center}
+\begin{setsu}
+  \item \kuran{ア}～\kuran{エ}にあてはまる語句を記せ。
+  \item 図1の\fbox{\,a\,}にあてはまる原子または原子団を記せ。また，デオキシリボースの分子式を記せ。
+  \item 核酸に関して，次の(a)～(d)の記述のうち，正しいものをすべて選び，記号で記せ。正しいものがなければ「なし」と記せ。
+  \begin{sentaku}
+    \item \kuran{ア}どうしは，一方の糖のヒドロキシ基と他方のリン酸の部分との間で脱水して結合している。
+    \item DNAは主に細胞の核に存在し，RNAは核と細胞質の両方に存在する。
+    \item 核酸を完全に加水分解すると，α--アミノ酸が得られる。
+    \item RNAは，DNAと同じように2本の分子鎖からなる二重らせん構造をとるのがふつうである。
+  \end{sentaku}
+  \clearpage
+  \item 下線①に関して，アデニン（分子式\ce{C5H5N5}），デオキシリボース，リン酸\ce{H3PO4}が1分子ずつ結合し，水2分子がとれてできる\kuran{ア}の分子量を整数で求めよ。
+  \item 下線②に関して，$3.0\times10^{3}$塩基対からなる2本鎖のDNAがあり，全塩基の数の22\%がアデニンである。このDNA 1分子中で，塩基対をつくる\kuran{ウ}結合は全部で何本か。有効数字2桁で求めよ。
+  \item 設問(5)のDNAが図2のような\kuran{エ}構造をとるとき，全体の長さは何µmか。有効数字2桁で求めよ。ただし，10塩基対あたりの長さを3.4 nmとする。
+  \begin{center}
+  \begin{tikzpicture}[x=1mm,y=1mm,line width=0.6pt]
+    \draw plot[domain=0:80,samples=160] (\x,{5*sin(\x*9)});
+    \draw plot[domain=0:80,samples=160] (\x,{-5*sin(\x*9)});
+    \foreach \k in {0,...,19} {\pgfmathsetmacro{\px}{\k*4+2}\pgfmathsetmacro{\py}{5*sin(\px*9)}\draw[line width=0.3pt] (\px,\py)--(\px,-\py);}
+    \draw[<->,>={Stealth[length=1.5mm]},line width=0.4pt] (0,-9)--node[below,font=\sffamily\scriptsize]{10塩基対で3.4 nm}(40,-9);
+    \draw[line width=0.3pt] (0,-10.5)--(0,0) (40,-10.5)--(40,0);
+  \end{tikzpicture}\par
+  {\small 図2（模式図）}
+  \end{center}
+  \item 2本鎖のDNAの水溶液を加熱すると，2本の鎖が離れる。GとCの塩基対の割合が大きいDNAほど，離れる温度が高い。その理由を40字以内で説明せよ。
+\end{setsu}
+
+%================ 解答用紙
+\yoshistart{250}
+\setlength{\rantakasa}{10mm}
+\ranmidashi{問題Ⅰ}
+\ranrow{\ran[14mm]{設問(1)}{\linewidth}}
+\ranrow{\ran{設問(2)}{\linewidth}}
+\ranrow{\keisan[21mm]{(3) (i)}{.5\linewidth}{mol/(L$\cdot$min)}\keisan[21mm]{(ii)}{.5\linewidth}{/min}}
+\ranrow{\keisan[19mm]{(iii)}{.5\linewidth}{分}\ran[19mm]{\shortstack{(iv)\\速度}}{.25\linewidth}\ran[19mm]{\shortstack{\ce{O2}の\\量}}{.25\linewidth}}
+\masu{設問(4)}{60}{20}{3}
+\ranrow{\keisan[21mm]{(5) (i)}{.5\linewidth}{kJ}\keisan[21mm]{(ii)}{.5\linewidth}{K}}
+\ranrow{\keisan[24mm]{設問(6)}{\linewidth}{L}}
+\ranrow{\keisan[24mm]{設問(7)}{\linewidth}{mL}}
+\saiten{Ⅰ}{84}
+
+\clearpage
+\ranmidashi{問題Ⅱ}
+\ranrow{\ran{\shortstack{(1)\\名称}}{.5\linewidth}\ran{化学式}{.5\linewidth}}
+\ranrow{\keisan[17mm]{(2) (i)}{.5\linewidth}{秒}\keisan[17mm]{(ii)}{.5\linewidth}{g}}
+\ranrow{\keisan[17mm]{(iii)}{\linewidth}{g}}
+\masu{(iv)}{40}{20}{2}
+\ranrow{\ranu[17mm]{(3) (i)}{.28\linewidth}{個}\keisan[17mm]{(ii)}{.36\linewidth}{}\keisan[17mm]{(iii)}{.36\linewidth}{}}
+\ranrow{\ran[13mm]{\shortstack{(4)\\反応式}}{\linewidth}}
+\ranrow{\keisan[15mm]{NO}{\linewidth}{mol}}
+\ranrow{\ran[13mm]{(5) (i)}{.75\linewidth}\ran[13mm]{(ii)}{.25\linewidth}}
+\ranrow{\keisan[20mm]{(6) (i)}{.5\linewidth}{mol/L}\keisan[20mm]{(ii)}{.5\linewidth}{}}
+\ranrow{\ran{(7) (i)}{.65\linewidth}\ran{(ii)}{.35\linewidth}}
+\saiten{Ⅱ}{84}
+
+\clearpage
+\ranmidashi{問題Ⅲ　問1}
+\ranrow{\ran[30mm]{(1) B}{.5\linewidth}\ran[30mm]{(4) D}{.5\linewidth}}
+\ranrow{\ranu{(2) (i)}{.5\linewidth}{種類}\ranu{(ii)}{.5\linewidth}{種類}}
+\ranrow{\ran[30mm]{\shortstack{(3) C\\の名称}}{.4\linewidth}\ran[30mm]{高分子}{.6\linewidth}}
+\ranrow{\ran[34mm]{(5) F}{\linewidth}}
+\ranrow{\ran[42mm]{(6) A}{\linewidth}}
+\ranrow{\ranu[13mm]{(7) (i)}{.4\linewidth}{mol}\keisan[20mm]{(ii)}{.6\linewidth}{\%}}
+\saiten{問1}{44}
+
+\clearpage
+\ranmidashi{問題Ⅲ　問2}
+\ranrow{\ran{(1) ア}{.5\linewidth}\ran{イ}{.5\linewidth}}
+\ranrow{\ran{ウ}{.5\linewidth}\ran{エ}{.5\linewidth}}
+\ranrow{\ran{(2) a}{.5\linewidth}\ran{分子式}{.5\linewidth}}
+\ranrow{\ran{(3)}{\linewidth}}
+\ranrow{\keisan[24mm]{(4)}{\linewidth}{}}
+\ranrow{\keisan[28mm]{(5)}{\linewidth}{本}}
+\ranrow{\keisan[24mm]{(6)}{\linewidth}{µm}}
+\masu{(7)}{40}{20}{2}
+\saiten{問2}{38}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{Ⅰ}{過酸化水素の分解（反応速度・熱化学・気体）}
+\begin{kotae}{解答（\mbox{84点}）}
+\kl{設問(1)}{\ce{2KMnO4 + 5H2O2 + 3H2SO4 -> 2MnSO4 + K2SO4 + 5O2 + 8H2O}（\mbox{6点}）}
+\kl{設問(2)}{a，b（完答\mbox{6点}）}
+\kl{設問(3)}{(i) 0.15 mol/(L$\cdot$min)（\mbox{8点}）　(ii) 0.29 /min（\mbox{8点}）}
+\kl{}{(iii) 2.4分（\mbox{8点}）　(iv) 速度：2倍，酸素の物質量：2倍（各\mbox{4点}）}
+\kl{設問(4)}{（例）温度が高いほど，活性化エネルギー以上の運動エネルギーをもつ分子の割合が増えるから。（\mbox{10点}）}
+\kl{設問(5)}{(i) $-190$ kJ（\mbox{6点}）　(ii) 18 K（\mbox{8点}）}
+\kl{設問(6)}{0.22 L（\mbox{8点}）　　設問(7)　18 mL（\mbox{8点}）}
+\end{kotae}
+\kq{(1)}\ce{H2O2 -> O2 + 2H+ + 2e-} と \ce{MnO4^- + 8H+ + 5e- -> Mn^2+ + 4H2O} から，電子の数をそろえて足し合わせます。
+\kq{(2)}(c)の\ce{MnO2}は相手の塩化物イオンから電子を受けとる酸化剤です。(d)の\ce{MnO2}は正極活物質です。
+\kq{(3)}発生した\ce{O2}の2倍の物質量の\ce{H2O2}が分解します。濃度は $c=0.800-\dfrac{2n(\ce{O2})}{0.0500}$ で，1.0分後は0.600 mol/L，2.0分後は0.450 mol/Lです。
+
+(i) $\dfrac{0.600-0.450}{1.0}=0.15$ mol/(L$\cdot$min)
+
+(ii) 平均の濃度は0.525 mol/Lなので，$k=\dfrac{0.15}{0.525}\fallingdotseq0.29$ /min
+
+(iii) $t=\dfrac{0.69}{0.286}\fallingdotseq2.4$分
+
+(iv) $v=kc$なので速度は2倍。\ce{H2O2}の物質量が2倍なので，\ce{O2}も2倍です。
+\kq{(5)}(i) $\Delta H=2\times(-286)-2\times(-191)=-190$ kJ
+
+(ii) \ce{H2O2}は0.0400 molで，反応1は0.0200 mol分進むから，発熱量は3.8 kJ。$\dfrac{3.8\times10^{3}}{50.0\times4.2}\fallingdotseq18$ K
+\kq{(6)}酸素の分圧は $1.013\times10^{5}-3.6\times10^{3}=9.77\times10^{4}$ Pa。
+\[V=\frac{8.75\times10^{-3}\times8.31\times10^{3}\times300}{9.77\times10^{4}}\fallingdotseq0.22\ \text{L}\]
+\kq{(7)}\ce{H2O2}は $0.450\times0.0100=4.5\times10^{-3}$ mol。\ce{KMnO4}はその$\dfrac{2}{5}$倍の$1.8\times10^{-3}$ molなので，18 mLです。
+\point{(6)では水蒸気の分圧を引くのを忘れないこと。(3)はまず「\ce{O2}の量」を「残っている\ce{H2O2}の濃度」に直します。}
+
+\clearpage
+\kaisetsudai{Ⅱ}{銅の製錬・結晶・錯イオン・沈殿・電池}
+\begin{kotae}{解答（\mbox{84点}）}
+\kl{設問(1)}{水酸化銅(II)，\ce{Cu(OH)2}（完答\mbox{4点}）}
+\kl{設問(2)}{(i) $3.9\times10^{3}$秒　(ii) 0.12 g　(iii) 0.16 g（各\mbox{6点}）}
+\kl{}{(iv)（例）亜鉛は銅よりイオン化傾向が大きく，銅(II)イオンが先に還元されるから。（\mbox{8点}）}
+\kl{設問(3)}{(i) 12個（\mbox{3点}）　(ii) 0.13 nm（\mbox{5点}）　(iii) 9.0 g/cm$^{3}$（\mbox{6点}）}
+\kl{設問(4)}{\ce{3Cu + 8HNO3 -> 3Cu(NO3)2 + 2NO + 4H2O}（\mbox{5点}）}
+\kl{}{一酸化窒素：$4.0\times10^{-3}$ mol（\mbox{5点}）}
+\kl{設問(5)}{(i) \ce{Cu(OH)2 + 4NH3 -> [Cu(NH3)4](OH)2}（\mbox{5点}）　(ii) (b)（\mbox{3点}）}
+\kl{設問(6)}{(i) $5.0\times10^{-10}$ mol/L（\mbox{6点}）　(ii) 3.0（\mbox{8点}）}
+\kl{設問(7)}{(i) \ce{Cu^2+ + 2e- -> Cu}（\mbox{4点}）　(ii) a，d（完答\mbox{4点}）}
+\end{kotae}
+\kq{(2)}陰極に析出した銅は0.100 molなので，流れた電子は0.200 molです。
+
+(i) $\dfrac{0.200\times9.65\times10^{4}}{5.00}=3.86\times10^{3}$秒
+
+(ii) 陽極から溶けた\ce{Cu}を$x$ mol，\ce{Ni}を$y$ molとすると，電子の数から$x+y=0.100$。水溶液の\ce{Cu^2+}は$0.100-x=y$だけ減るので，$y=2.0\times10^{-3}$ molです。
+\[2.0\times10^{-3}\times58.7\fallingdotseq0.12\ \text{g}\]
+
+(iii) $6.50-0.0980\times63.5-0.117\fallingdotseq0.16$ g
+\kq{(3)}(ii) $4r=\sqrt{2}\,a$より，$r=\dfrac{1.41\times0.361}{4}\fallingdotseq0.13$ nm
+
+(iii) $\dfrac{4\times63.5}{6.02\times10^{23}\times4.70\times10^{-23}}\fallingdotseq9.0$ g/cm$^{3}$
+\kq{(4)}銅0.381 gは$6.00\times10^{-3}$ molで，\ce{NO}はその$\dfrac{2}{3}$倍です。
+\kq{(6)}(i) pH 1.0では$[\ce{S^2-}]=\dfrac{1.2\times10^{-21}\times0.10}{(0.10)^{2}}=1.2\times10^{-20}$ mol/Lです。よって，
+\[[\ce{Cu^2+}]=\frac{6.0\times10^{-30}}{1.2\times10^{-20}}=5.0\times10^{-10}\ \text{mol/L}\]
+
+(ii) 沈殿し始めるのは$[\ce{S^2-}]=\dfrac{1.2\times10^{-18}}{0.010}=1.2\times10^{-16}$ mol/Lのとき。$[\ce{H+}]^{2}=\dfrac{1.2\times10^{-22}}{1.2\times10^{-16}}$より$[\ce{H+}]=1.0\times10^{-3}$ mol/L
+\kq{(7)}(b)ガラス板はイオンを通さないので電流が流れません。(c)ニッケルは亜鉛よりイオン化傾向が小さく，起電力は小さくなります。
+\point{(2)は「電子の数」と「\ce{Cu^2+}の増減」の2本の式を立てれば解けます。}
+
+\clearpage
+\kaisetsudai{Ⅲ}{エステルとアミドの構造決定／核酸}
+\begin{kotae}{問1の解答（\mbox{44点}）}
+\kl{設問(1)}{\vc{\chemfig{*6(=-(-[0]\mathsf{C}^{*}H(-[2]OH)-[0]CH_3)=-=-)}}\quad（\mbox{5点}）}
+\kl{設問(2)}{(i) 5種類　(ii) 9種類（各\mbox{4点}）}
+\kl{設問(3)}{スチレン\quad$\bigl[\,\ce{CH2-CH(C6H5)}\,\bigr]_{n}$（完答\mbox{5点}）}
+\kl{設問(4)}{\vc{\chemfig{*6(=-(-[0]COOH)=-=(-[4]H_2N)-)}}\quad（\mbox{5点}）}
+\vspace{1.5mm}
+\kl{設問(5)}{\vc{\chemfig{*6(=-(-[0]N=[0]N-[0]*6(=-=(-[0]OH)-=-))=-=(-[4]HOOC)-)}}\quad（\mbox{6点}）}
+\vspace{1.5mm}
+\kl{設問(6)}{}
+\par\noindent\hfill\chemfig{CH_3-[0]C(=[2]O)-[0]NH-[0]*6(=-=(-[0]C(=[2]O)-[0]O-[0]\mathsf{C}^{*}H(-[6]CH_3)-[0]*6(=-=-=-))-=-)}\hfill（\mbox{8点}）\par
+\kl{設問(7)}{(i) 2.0 mol（\mbox{3点}）　(ii) 80\%（\mbox{4点}）}
+\end{kotae}
+\kq{(1)}Bは分子式\ce{C8H10O}の中性の化合物で，ヨードホルム反応を示し，不斉炭素原子をもつので，1--フェニルエタノールです。
+\kq{(2)}(i) ナトリウムと反応しないのはエーテルです。エチルフェニルエーテル，ベンジルメチルエーテル，メチル基とメトキシ基をもつもの（\textit{o}，\textit{m}，\textit{p}の3種類）で，計5種類です。
+
+(ii) ベンゼン環にヒドロキシ基が直接結合したものです。エチルフェノール3種類とジメチルフェノール6種類で，計9種類です。
+\kq{(4)}Dは酸にも塩基にも溶け，置換体が2種類なので，\textit{p}--アミノ安息香酸です。
+\kq{(6)}残りの酸Eは\ce{C2H4O2}で，銀鏡反応を示さないので酢酸です。Dのカルボキシ基がBとエステルを，アミノ基がEとアミドをつくっています。
+\kq{(7)}(ii) Aは$\dfrac{5.66}{283}=0.0200$ molで，Dは理論上$0.0200\times137=2.74$ g。$\dfrac{2.19}{2.74}\times100\fallingdotseq80\%$
+\clearpage
+\begin{kotae}{問2の解答（\mbox{38点}）}
+\kl{設問(1)}{ア：ヌクレオチド　イ：ウラシル　ウ：水素　エ：二重らせん（各\mbox{2点}）}
+\kl{設問(2)}{a：\ce{H}　分子式：\ce{C5H10O4}（各\mbox{2点}）}
+\kl{設問(3)}{a，b（完答\mbox{4点}）}
+\kl{設問(4)}{331（\mbox{5点}）　　設問(5)　$7.7\times10^{3}$本（\mbox{5点}）}
+\kl{設問(6)}{1.0 µm（\mbox{4点}）}
+\kl{設問(7)}{（例）GとCの対は水素結合が3本あり，AとTの対より引き離しにくいから。（\mbox{8点}）}
+\end{kotae}
+\kq{(4)}$135+134+98-2\times18=331$
+\kq{(5)}Aが22\%ならTも22\%で，GとCは28\%ずつです。塩基対$3.0\times10^{3}$組のうち，AとTの対は1320組，GとCの対は1680組なので，$1320\times2+1680\times3=7680$本
+\kq{(6)}$\dfrac{3.0\times10^{3}}{10}\times3.4=1.02\times10^{3}$ nm $\fallingdotseq1.0$ µm
+
+%================ 出題分析
+\clearpage
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 2024～2026年度は，いずれも大問Ⅰ～Ⅲの3題で，すべて解答します。Ⅲは問1（有機化合物）と問2（天然の高分子化合物など）に分かれています。
+  \item 理科は工学部などで2科目150分です。化学に75分を使うと，大問1題あたり25分です。
+  \item 長いリード文の下線部から設問を出す形です。有効数字を指定した計算，字数を指定した論述，構造式を書く問い，正しい記述をすべて選ぶ問いが出ています。
+\end{itemize}\par}
+
+\komidashi{直近3年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+Ⅰ & 水と硫黄の状態図，結晶 & 炭酸ナトリウム（熱分解，平衡，中和滴定） & 接触法による硫酸の製造（平衡，熱化学） \\ \hline
+Ⅱ & アンモニアの合成と利用 & 硫化カドミウム（コロイド，結晶，浸透圧） & マンガンの化合物（酸化還元，沈殿） \\ \hline
+Ⅲ問1 & 不飽和炭化水素の構造決定 & アルコールの構造決定 & ベンゼンと芳香族化合物 \\ \hline
+Ⅲ問2 & アミノ酸と環状ペプチド & 糖（グルコース，デンプン） & ペプチドの配列決定 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|G{32mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+Ⅰ & 過酸化水素の分解，反応速度，熱化学，気体 & 直近3年の大問には，反応速度を主題にしたものがありませんでした。熱化学と気体の計算を組み合わせました。 \\ \hline
+Ⅱ & 銅の電解精錬，結晶，錯イオン，沈殿，電池 & 電気分解と電池は，直近3年の大問の中心になっていません。2025・2026年度の大問Ⅱと同じく，一つの物質を軸にした総合問題にしました。 \\ \hline
+Ⅲ問1 & エステルとアミドの構造決定 & 3年とも構造や性質から化合物を考える問いが出ています。窒素を含む芳香族化合物を扱いました。 \\ \hline
+Ⅲ問2 & 核酸（DNA） & 直近3年はアミノ酸と糖が中心でした。天然の高分子化合物のうち，直近3年で主題になっていない核酸を選びました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，名古屋大学が公開している2024～2026年度前期日程の化学の問題と出題の意図，令和9（2027）年度の学生募集要項をもとにした，まなとび化学の見立てです。試験時間と配点は，必ず募集要項で確認してください。\par}
+
+\nijicolophon
+\end{document}

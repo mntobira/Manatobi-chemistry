@@ -1,0 +1,350 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{公立鳥取環境大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{試験時間の目安は\nijijikan 分，配点は\nijimanten 点です\\（環境学部A方式の配点です。B方式は150点です。大問の配点は編集部の想定です）。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{90}{200}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+計算に必要ならば，次の数値を用いよ。気体はすべて理想気体とし，標準状態（0~℃，$1.013\times10^{5}$~Pa）の気体のモル体積は22.4~L/molとする。
+
+原子量：H＝1.0，C＝12，O＝16，Na＝23，Al＝27，S＝32，\newline\hspace*{4em}Cl＝35.5，Ca＝40
+
+ファラデー定数：$9.65\times10^{4}$~C/mol　　$\log_{10}2=0.30$　　$\log_{10}1.26=0.10$
+\end{suuchi}
+
+\daimon{1}{大気と水に関する次の問いに答えよ。（配点50）}
+\begin{toi}
+\item 大気について，次の(1)～(4)に答えよ。
+\begin{sho}
+\item 乾燥した空気に体積で3番目に多く含まれる気体の名称を記せ。
+\item 酸素\ce{O2}とオゾン\ce{O3}のような関係にある物質を何というか。
+\item \ce{CO2}，\ce{H2O}，\ce{CH4}，\ce{NH3}の分子の形を，下から一つずつ選べ。
+\eraberu{ア~直線形　イ~折れ線形　ウ~三角錐形　エ~正四面体形}
+\item 二酸化炭素の分子は，C=Oの結合に極性があるのに無極性分子である。その理由を30字以内で記せ。
+\end{sho}
+\item ある地点の空気には，二酸化炭素が体積の割合で430~ppm（1~ppmは100万分の1）含まれていた。標準状態の空気1.0~m$^{3}$に含まれる二酸化炭素の物質量と質量を，それぞれ有効数字2桁で求めよ。
+\item 10~℃で$1.0\times10^{5}$~Paの二酸化炭素は，水1.0~Lに$5.3\times10^{-2}$~mol溶ける。次の(1)～(3)に答えよ。
+\begin{sho}
+\item 一定の温度で，一定量の溶媒に溶ける気体の物質量は，その気体の圧力に比例する。この法則の名称を記せ。
+\item 10~℃で$4.0\times10^{5}$~Paの二酸化炭素を水500~mLに接触させると，何gの二酸化炭素が溶けるか。有効数字2桁で求めよ。
+\item 圧力が同じとき，水の温度が高くなると，二酸化炭素の溶ける量はどうなるか。
+\end{sho}
+\item 海水について，次の(1)～(3)に答えよ。
+\begin{sho}
+\item 塩化ナトリウムを質量パーセント濃度で2.7\,\%含む海水（密度1.02~g/cm$^{3}$）がある。この海水の塩化ナトリウムのモル濃度を有効数字2桁で求めよ。
+\item 海水が純水よりも低い温度で凍る現象を何というか。
+\item 海水を沸騰させ，生じた水蒸気を冷やして水を得る操作を何というか。
+\end{sho}
+\end{toi}
+
+\daimon{2}{水の環境と化学反応に関する次の問いに答えよ。（配点50）}
+\begin{toi}
+\item 湖の水の汚れを調べるために，COD（化学的酸素要求量）を測定した。CODは，水1~Lに含まれる有機物などを酸化するのに必要な酸化剤の量を，酸素\ce{O2}の質量（mg）に換算した値である。
+\begin{honbun}
+【操作】試料水100~mLに硫酸を加えて酸性にし，$5.0\times10^{-3}$~mol/Lの過マンガン酸カリウム水溶液10.0~mLを加えて加熱し，有機物を酸化した。次に，$1.25\times10^{-2}$~mol/Lのシュウ酸ナトリウム\ce{Na2C2O4}水溶液10.0~mLを加えて，残った過マンガン酸カリウムを還元した。最後に，余ったシュウ酸イオンを$5.0\times10^{-3}$~mol/Lの過マンガン酸カリウム水溶液で滴定すると，3.0~mLで終点になった。
+\end{honbun}
+\begin{sho}
+\item 酸性の水溶液中で，\ce{MnO4-}と\ce{C2O4^{2-}}に起こる変化を，電子e$^{-}$を含むイオン反応式でそれぞれ記せ。
+\item 試料水中の有機物の酸化に使われた電子は何molか。計算の過程も示せ。
+\item この湖の水のCODは何mg/Lか。有効数字2桁で求めよ。空試験の補正はしなくてよい。
+\item 試料水に塩化物イオンが多く含まれると，CODの値が正しく求められない。その理由を40字以内で記せ。
+\end{sho}
+\item 0.90~mol/Lの過酸化水素水10~mLに，触媒の酸化マンガン(IV)を加えると，60秒後の濃度は0.66~mol/Lになった。
+\begin{sho}
+\item 過酸化水素が分解する反応の化学反応式を記せ。
+\item この60秒間の過酸化水素の平均の分解速度は何mol/(L$\cdot$s)か。
+\item (2)の値と平均の濃度から，反応速度定数を有効数字2桁で求めよ。反応速度は過酸化水素の濃度に比例する。
+\item この60秒間に発生した酸素は，標準状態で何mLか。有効数字2桁で求めよ。水への溶解は無視する。
+\end{sho}
+\item 雨水や海水には二酸化炭素が溶けている。次の(1)，(2)に答えよ。
+\begin{sho}
+\item 炭酸は \ce{H2CO3 <=> H+ + HCO3-} のように電離し，電離定数は$4.0\times10^{-7}$~mol/Lである。平衡状態で$[\ce{H2CO3}]=1.0\times10^{-5}$~mol/Lの雨水のpHを，小数第1位まで求めよ。第2段階の電離と水の電離は無視する。考え方も示せ。
+\item 海水のpHが8.2から8.1に下がると，水素イオン濃度は何倍になるか。有効数字2桁で求めよ。
+\end{sho}
+\end{toi}
+
+\daimon{3}{金属と資源の利用に関する次の問いに答えよ。（配点50）}
+\begin{toi}
+\item アルミニウムは，ボーキサイトから得た酸化アルミニウムを，融解した氷晶石に溶かして電気分解してつくる。
+\begin{sho}
+\item 陰極で起こる反応を，電子e$^{-}$を含むイオン反応式で記せ。
+\item アルミニウム5.4~kgを得るのに必要な電気量は何Cか。有効数字2桁で求めよ。
+\item アルミニウムは，アルミニウムイオンを含む水溶液の電気分解では得られない。その理由を30字以内で記せ。
+\end{sho}
+\item 火力発電所では，排ガス中の二酸化硫黄を石灰石と反応させて，セッコウ\ce{CaSO4.2H2O}として回収している。
+\begin{sho}
+\item 次の化学反応式の(a)～(c)にあてはまる係数を記せ。
+
+\par{\centering 2\ce{CaCO3} ＋ 2\ce{SO2} ＋ (a)\,\ce{O2} ＋ (b)\,\ce{H2O} → 2\,\ce{CaSO4.2H2O} ＋ (c)\,\ce{CO2}\par}
+
+\item 二酸化硫黄6.4~kgをすべて回収すると，セッコウは何kg得られるか。有効数字2桁で求めよ。
+\end{sho}
+\item \ce{Ag+}，\ce{Cu^{2+}}，\ce{Fe^{3+}}，\ce{Zn^{2+}}，\ce{Ca^{2+}}を含む水溶液に，次の操作を順に行った。
+\begin{honbun}
+操作① 希塩酸を加えると沈殿アが生じたので，ろ過した。
+
+操作② ろ液に硫化水素を通じると沈殿イが生じたので，ろ過した。
+
+操作③ ろ液を煮沸して硫化水素を追い出し，希硝酸を加えた。さらにアンモニア水を十分に加えると沈殿ウが生じたので，ろ過した。
+
+操作④ ろ液に硫化水素を通じると沈殿エが生じたので，ろ過した。
+
+操作⑤ ろ液に炭酸アンモニウム水溶液を加えると沈殿オが生じた。
+\end{honbun}
+\begin{sho}
+\item 沈殿ア～オの化学式をそれぞれ記せ。
+\item 操作③で希硝酸を加える理由を記せ。
+\item 沈殿エの色を記せ。
+\item 沈殿オを塩酸に溶かして炎色反応を調べると，何色になるか。
+\end{sho}
+\end{toi}
+
+\daimon{4}{有機化合物と高分子化合物に関する次の問いに答えよ。（配点50）}
+\begin{toi}
+\item 炭素，水素，酸素からなる化合物X（分子量60）30.0~mgを完全に燃焼させると，二酸化炭素44.0~mgと水18.0~mgが生じた。
+\begin{sho}
+\item Xの分子式を求めよ。考え方も示せ。
+\item Xの分子式をもつ化合物のうち，Aは炭酸水素ナトリウム水溶液に加えると気体を発生し，Bはエステルである。A，Bの構造式をそれぞれ記せ。
+\item Aと炭酸水素ナトリウムの反応を化学反応式で記せ。
+\end{sho}
+\item 油脂のトリオレイン（\ce{(C17H33COO)3C3H5}，分子量884）について，次の(1)～(3)に答えよ。
+\begin{sho}
+\item トリオレイン4.42~gを完全にけん化するのに必要な水酸化ナトリウムは何gか。有効数字3桁で求めよ。
+\item トリオレイン4.42~gに水素を完全に付加させるには，標準状態の水素が何mL必要か。有効数字3桁で求めよ。
+\item けん化で得られるセッケンは，硬水中では泡立ちにくい。その理由を40字以内で記せ。
+\end{sho}
+\item プラスチックについて，次の(1)～(4)に答えよ。
+\begin{sho}
+\item ポリエチレン（PE）とポリエチレンテレフタラート（PET）をつくる重合を，それぞれ何というか。
+\item PETの原料となる2種類の単量体の名称を記せ。
+\item ポリエチレン14~kgを完全燃焼させると，二酸化炭素は何kg生じるか。
+\item ポリ乳酸などの生分解性プラスチックが，環境への負担が小さいと考えられる理由を40字以内で記せ。
+\end{sho}
+\end{toi}
+
+%================ 解答用紙
+\yoshiatama[\label{niji:yoshi}]{1}{第1問}
+\ranrow{\ran[9mm]{問1(1)}{.5\linewidth}\ran[9mm]{(2)}{.5\linewidth}}
+\ranrow{\ran[9mm]{(3)\,\ce{CO2}}{.5\linewidth}\ran[9mm]{\ce{H2O}}{.5\linewidth}}
+\ranrow{\ran[9mm]{\ce{CH4}}{.5\linewidth}\ran[9mm]{\ce{NH3}}{.5\linewidth}}
+\masuran{(4)}{30}
+\ranrow{\ranu[20mm]{問2}{.5\linewidth}{mol}\ranu[20mm]{}{.5\linewidth}{g}}
+\ranrow{\ran[9mm]{問3(1)}{\linewidth}}
+\ranrow{\ranu[20mm]{(2)}{\linewidth}{g}}
+\ranrow{\ran[9mm]{(3)}{\linewidth}}
+\ranrow{\ranu[20mm]{問4(1)}{\linewidth}{mol/L}}
+\ranrow{\ran[9mm]{(2)}{.5\linewidth}\ran[9mm]{(3)}{.5\linewidth}}
+\saiten{50}
+
+\yoshiatama{2}{第2問}
+\ranrow{\ran[11mm]{問1(1)}{\linewidth}}
+\ranrow{\ran[11mm]{}{\linewidth}}
+\ranrow{\ranu[26mm]{(2)}{\linewidth}{mol}}
+\ranrow{\ranu[18mm]{(3)}{\linewidth}{mg/L}}
+\masuran{(4)}{40}
+\ranrow{\ran[10mm]{問2(1)}{\linewidth}}
+\ranrow{\ranu[14mm]{(2)}{.55\linewidth}{mol/(L$\cdot$s)}\ranu[14mm]{(3)}{.45\linewidth}{/s}}
+\ranrow{\ranu[14mm]{(4)}{\linewidth}{mL}}
+\ranrow{\ran[24mm]{問3(1)}{.65\linewidth}\ranu[24mm]{(2)}{.35\linewidth}{倍}}
+\saiten{50}
+
+\yoshiatama{3}{第3問}
+\ranrow{\ran[10mm]{問1(1)}{\linewidth}}
+\ranrow{\ranu[20mm]{(2)}{\linewidth}{C}}
+\masuran{(3)}{30}
+\ranrow{\ran[10mm]{問2(1)\,a}{.34\linewidth}\ran[10mm]{b}{.33\linewidth}\ran[10mm]{c}{.33\linewidth}}
+\ranrow{\ranu[20mm]{(2)}{\linewidth}{kg}}
+\ranrow{\ran[10mm]{問3\,ア}{.5\linewidth}\ran[10mm]{イ}{.5\linewidth}}
+\ranrow{\ran[10mm]{ウ}{.5\linewidth}\ran[10mm]{エ}{.5\linewidth}}
+\ranrow{\ran[10mm]{オ}{\linewidth}}
+\ranrow{\ran[20mm]{(2)}{\linewidth}}
+\ranrow{\ran[9mm]{(3)}{.5\linewidth}\ran[9mm]{(4)}{.5\linewidth}}
+\saiten{50}
+
+\yoshiatama{4}{第4問}
+\ranrow{\ran[28mm]{問1(1)}{\linewidth}}
+\ranrow{\ran[22mm]{(2)\,A}{.5\linewidth}\ran[22mm]{B}{.5\linewidth}}
+\ranrow{\ran[10mm]{(3)}{\linewidth}}
+\ranrow{\ranu[20mm]{問2(1)}{.5\linewidth}{g}\ranu[20mm]{(2)}{.5\linewidth}{mL}}
+\masuran{(3)}{40}
+\ranrow{\ran[10mm]{問3\,PE}{.5\linewidth}\ran[10mm]{PET}{.5\linewidth}}
+\ranrow{\ran[12mm]{(2)}{\linewidth}}
+\ranrow{\ranu[14mm]{(3)}{\linewidth}{kg}}
+\masuran{(4)}{40}
+\saiten{50}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{大気と水の化学}
+\begin{kotae}{第1問 解答（50点）}
+\kl{問1}{(1) アルゴン　(2) 同素体（各3点）}
+\kl{}{(3) \ce{CO2}~ア　\ce{H2O}~イ　\ce{CH4}~エ　\ce{NH3}~ウ（各2点）}
+\kl{}{(4) 直線形で，2つの結合の極性が打ち消し合うから。（6点）}
+\kl{問2}{$1.9\times10^{-2}$~mol，0.84~g（各4点）}
+\kl{問3}{(1) ヘンリーの法則（3点）　(2) 4.7~g（6点）\newline (3) 少なくなる（3点）}
+\kl{問4}{(1) 0.47~mol/L（5点）　(2) 凝固点降下（3点）\newline (3) 蒸留（2点）}
+\end{kotae}
+\kq{2}1.0~m$^{3}$は1000~Lなので，二酸化炭素は $1000\times430\times10^{-6}=0.430$~Lです。
+\par{\centering $0.430\div22.4\fallingdotseq1.9\times10^{-2}$~mol\par}
+\noindent 質量は，丸める前の値に44を掛けて0.84~gです。
+\kq{3(2)}圧力が4.0倍，水が0.50倍なので，次のようになります。
+\par{\centering $5.3\times10^{-2}\times4.0\times0.50\times44\fallingdotseq4.7$~g\par}
+\kq{4(1)}海水1~L（1020~g）に含まれる\ce{NaCl}は $1020\times0.027\fallingdotseq27.5$~gです。
+\par{\centering $27.5\div58.5\fallingdotseq0.47$~mol\par}
+\point{溶液のモル濃度は，まず溶液1~Lの質量を密度から求めます。}
+
+\clearpage
+\kaisetsudai{2}{水質の測定と反応の速さ}
+\begin{kotae}{第2問 解答（50点）}
+\kl{問1}{(1) \ce{MnO4- + 8H+ + 5e- -> Mn^{2+} + 4H2O}\newline \phantom{(1) }\ce{C2O4^{2-} -> 2CO2 + 2e-}（各4点）}
+\kl{}{(2) $7.5\times10^{-5}$~mol（過程を含めて6点）}
+\kl{}{(3) 6.0~mg/L（6点）}
+\kl{}{(4) 塩化物イオンも酸化されて，CODが実際より大きくなるから。（6点）}
+\kl{問2}{(1) \ce{2H2O2 -> 2H2O + O2}（3点）}
+\kl{}{(2) $4.0\times10^{-3}$~mol/(L$\cdot$s)　(3) $5.1\times10^{-3}$/s\newline (4) 27~mL（各4点）}
+\kl{問3}{(1) 5.7（考え方を含めて5点）　(2) 1.3倍（4点）}
+\end{kotae}
+\kq{1(2)}過マンガン酸カリウムは合わせて13.0~mLで，受け取る電子は次の量です。
+\par{\centering $5.0\times10^{-3}\times\dfrac{13.0}{1000}\times5=3.25\times10^{-4}$~mol\par}
+\noindent シュウ酸イオンが与える電子は $1.25\times10^{-2}\times\dfrac{10.0}{1000}\times2=2.50\times10^{-4}$~molです。差の$7.5\times10^{-5}$~molが有機物の与えた電子です。
+\kq{1(3)}\ce{O2}は1~molで電子4~molを受け取ります。
+\par{\centering $\dfrac{7.5\times10^{-5}}{4}\times32\times10^{3}=0.60$~mg\par}
+\noindent これは100~mLあたりの値なので，1~Lでは6.0~mgです。
+\kq{2(3)}平均の濃度は$(0.90+0.66)\div2=0.78$~mol/Lです。
+\par{\centering $k=4.0\times10^{-3}\div0.78\fallingdotseq5.1\times10^{-3}$/s\par}
+\kq{2(4)}分解した\ce{H2O2}は $0.24\times0.010=2.4\times10^{-3}$~molです。
+\par\noindent \ce{O2}はその半分の$1.2\times10^{-3}$~molです。
+\kq{3(1)}$[\ce{H+}]=[\ce{HCO3-}]$なので，
+\par{\centering $[\ce{H+}]^{2}=4.0\times10^{-7}\times1.0\times10^{-5}$，$[\ce{H+}]=2.0\times10^{-6}$~mol/L\par}
+\noindent よって，$\mathrm{pH}=6-\log_{10}2=5.7$です。
+\kq{3(2)}$10^{-8.1}\div10^{-8.2}=10^{0.10}=1.26$なので，約1.3倍です。
+
+\clearpage
+\kaisetsudai{3}{金属と資源}
+\begin{kotae}{第3問 解答（50点）}
+\kl{問1}{(1) \ce{Al^{3+} + 3e- -> Al}（4点）　(2) $5.8\times10^{7}$~C（6点）}
+\kl{}{(3) イオン化傾向が大きく，水のほうが先に還元されるから。（6点）}
+\kl{問2}{(1) a~1　b~4　c~2（すべて正しくて4点）}
+\kl{}{(2) 17~kg（6点）}
+\kl{問3}{(1) ア~\ce{AgCl}　イ~\ce{CuS}　ウ~\ce{Fe(OH)3}\newline \phantom{(1) }エ~\ce{ZnS}　オ~\ce{CaCO3}（各3点）}
+\kl{}{(2) 硫化水素で還元されて生じた\ce{Fe^{2+}}を，\ce{Fe^{3+}}にもどすため。（5点）}
+\kl{}{(3) 白色　(4) 橙赤色（各2点）}
+\end{kotae}
+\kq{1(2)}\ce{Al}は $5.4\times10^{3}\div27=200$~molで，電子は600~mol必要です。
+\par{\centering $600\times9.65\times10^{4}\fallingdotseq5.8\times10^{7}$~C\par}
+\kq{2(2)}\ce{SO2}は $6.4\times10^{3}\div64=100$~molです。セッコウ（式量172）も100~molで，17~kgになります。
+\kq{3}\ce{Zn^{2+}}は，アンモニア水を十分に加えると\ce{[Zn(NH3)4]^{2+}}となって溶けたままになります。そのため操作③では沈殿せず，操作④で\ce{ZnS}になります。
+\point{金属イオンの分離は，各操作で「何が沈殿し，何が溶けたままか」を書き出して確かめます。}
+
+\clearpage
+\kaisetsudai{4}{有機化合物と高分子化合物}
+\begin{kotae}{第4問 解答（50点）}
+\kl{問1}{(1) \ce{C2H4O2}（考え方を含めて6点）}
+\kl{}{(2) A~\ce{CH3COOH}　B~\ce{HCOOCH3}（各4点）}
+\kl{}{(3) \ce{CH3COOH + NaHCO3 -> CH3COONa + H2O + CO2}（4点）}
+\kl{問2}{(1) 0.600~g（6点）　(2) 336~mL（5点）}
+\kl{}{(3) \ce{Ca^{2+}}や\ce{Mg^{2+}}と反応して，水に溶けにくい塩ができるから。（6点）}
+\kl{問3}{(1) PE~付加重合　PET~縮合重合（各2点）}
+\kl{}{(2) テレフタル酸，エチレングリコール（各2点）}
+\kl{}{(3) 44~kg（3点）}
+\kl{}{(4) 微生物のはたらきで，水や二酸化炭素などに分解されるから。（4点）}
+\end{kotae}
+\kq{1(1)}Cは12.0~mg，Hは2.0~mg，Oは残りの16.0~mgです。
+\par{\centering C：H：O＝$\dfrac{12.0}{12}:\dfrac{2.0}{1.0}:\dfrac{16.0}{16}=1:2:1$\par}
+\noindent 組成式\ce{CH2O}の式量は30なので，分子式は\ce{C2H4O2}です。
+\kq{2}トリオレインは $4.42\div884=5.00\times10^{-3}$~molです。エステル結合が3個なので，\ce{NaOH}は$1.50\times10^{-2}$~mol必要です。C=C結合も3個あるので，\ce{H2}も$1.50\times10^{-2}$~mol付加します。
+\kq{3(3)}繰り返し単位\ce{CH2}（式量14）が1000~mol分あります。
+\par\noindent \ce{CO2}は1000~molで，44~kgです。
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 化学（化学基礎・化学）は90分で，令和6～8年度は大問4題でした。
+  \item 第1・2問が理論，第3問が無機中心，第4問が有機・高分子という並びです。
+  \item 火山ガス，下水と海水，焼却灰など，環境にかかわる題材がよく使われます。
+  \item 金属イオンの分離は，3年とも出ています。
+\end{itemize}\par}
+
+\komidashi{直近3か年の大問}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{7mm}|Y|Y|Y|}
+\hline 順 & 令和6年度 & 令和7年度 & 令和8年度 \\ \hline
+1 & 気体の法則，分子の極性，濃度，原子量 & コロイド，イオン半径，分圧，凝固点降下 & 火山ガス，気体の密度，中和滴定，同素体 \\ \hline
+2 & 反応速度と平衡，電気分解，二酸化硫黄 & 水素の製造と平衡，酸とpH，鉛蓄電池 & 熱化学と燃料電池，酸化還元，浸透圧 \\ \hline
+3 & アンモニアと硝酸，気体の発生，イオン分離 & セシウム，二酸化炭素の固定，イオン分離 & 金属，ハロゲン，イオン分離 \\ \hline
+4 & 元素分析，アニリン，高分子 & リンゴ酸，質量分析，アミノ酸 & 元素分析，芳香族，高分子 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{33mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 大気と水の基礎 & 第1問の基本事項の集合を，二酸化炭素と海水の題材で組みました。 \\ \hline
+2 & CODと反応速度 & 直近3年に出ていない水質の指標を，酸化還元で扱います。 \\ \hline
+3 & 製錬・脱硫・分離 & 資源と排ガスの題材に，毎年出るイオン分離を合わせます。 \\ \hline
+4 & 元素分析・油脂・樹脂 & 元素分析を残し，油脂とプラスチックを扱います。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問1題を20分で解き，見直しの時間を残します。
+  \item 15～80字の説明を書く練習をします。
+  \item 金属イオンの分離は，表にして覚え直します。
+\end{itemize}\par}
+
+{\scriptsize\linespread{1.3}\selectfont
+この分析は，大学が公開している令和6～8年度の前期日程の化学の問題と解答例，2027年度の学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

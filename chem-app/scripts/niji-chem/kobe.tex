@@ -1,0 +1,378 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{神戸大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{解答時間の目安は\nijijikan 分です（理科は2科目選択で120分、1科目選択で60分）。満点は\nijimanten 点です（化学の素点。学部ごとの配点は傾斜配点で換算されます）。}
+% 本番は大問Ⅰ～Ⅳ、各大問の中で問1から。配点は 19・19・19・18 点。字数指定の記述、グラフの描図がある
+% 字数制限の解答欄：\masu{ラベル}{字数}{1行の字数}{行数}
+\newcommand{\masugrid}[2]{\begin{tikzpicture}[x=6.3mm,y=7mm,line width=0.25pt]
+  \foreach \k in {1,...,#1} {%
+    \pgfmathtruncatemacro{\mc}{mod(\k-1,#2)}%
+    \pgfmathtruncatemacro{\mr}{(\k-1)/#2}%
+    \draw (\mc,-\mr) rectangle ++(1,-1);
+    \pgfmathtruncatemacro{\mt}{mod(\k,10)}%
+    \ifnum\mt=0 \node[anchor=south east,inner sep=0.3mm,font=\sffamily\fontsize{5}{6}\selectfont] at (\mc+1,-\mr-1) {\k};\fi}
+\end{tikzpicture}}
+\newcommand{\masu}[4]{\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \dimexpr 7mm*#4+3mm\relax{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule
+  \kern1.5mm\vbox to \dimexpr 7mm*#4+3mm\relax{\vss\hbox{\masugrid{#2}{#3}}\vss}\hfil}}}\kern-\fboxrule}}
+% 計算過程つきの解答欄：\keisan[高さ]{ラベル}{幅}{単位}
+\newcommand{\keisan}[4][24mm]{{\fboxsep0pt\fbox{\hbox to \dimexpr#3-\fboxrule\relax{%
+  \vbox to #1{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #2\hss}\vss}\vrule\kern1mm
+  \vbox to #1{\kern1.2mm\hbox{\sffamily\fontsize{6.5}{8}\selectfont 計算過程}\vss}\hfil
+  \vbox to #1{\vss\hbox{\begin{tikzpicture}[line width=0.4pt]
+     \draw[dashed] (0,0) rectangle (34mm,8mm);
+     \node[anchor=south east,inner sep=1mm,font=\sffamily\fontsize{7.5}{9}\selectfont] at (34mm,0) {#4};
+   \end{tikzpicture}\kern1mm}\kern1mm}}}}\kern-\fboxrule}
+\newcommand{\saiten}[2]{\par\vspace{2mm}\noindent\hfill\ranu[9mm]{\shortstack{採点欄\\#1}}{46mm}{／#2}\par}
+\newcommand{\shou}[1]{\par\vspace{1.5mm}\noindent\hangindent=2.6em\hangafter=1\hspace{1.2em}{\sffamily\bfseries (#1)}\hspace{0.5em}}
+\newcommand{\yonretsu}[4]{\par\vspace{0.5mm}\noindent\hspace{1em}\makebox[31mm][l]{①\,\,#1}\makebox[31mm][l]{②\,\,#2}\makebox[31mm][l]{③\,\,#3}\makebox[31mm][l]{④\,\,#4}\par}
+% 冷却曲線の軸：\reikyakuzu{幅}{高さ}{曲線}（問題・解答欄・解説で同じ座標を使う）
+\newcommand{\reikyakuzu}[3]{\begin{tikzpicture}
+  \begin{axis}[width=#1,height=#2,scale only axis,xmin=0,xmax=14.6,ymin=-1.35,ymax=1.1,
+    xtick=\empty,ytick={0},yticklabels={0},xlabel={冷却時間},ylabel={温度〔℃〕},
+    tick label style={font=\scriptsize\sffamily},label style={font=\scriptsize\sffamily},axis lines=left,clip=false]
+    \addplot[black,line width=0.3pt,dotted] coordinates {(0,0) (14,0)};
+    #3
+  \end{axis}
+\end{tikzpicture}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3em\hangafter=1\makebox[3em][l]{\sffamily #1}#2\par}
+% ハース構造式：\haworth{C1の上}{C1の下}{追加の描画（番号など）}
+\newcommand{\haworth}[3]{\begin{tikzpicture}[x=10mm,y=10mm,line width=0.5pt,font=\sffamily\small]
+  \coordinate (c1) at (2.5,0); \coordinate (c2) at (1.65,-0.62); \coordinate (c3) at (-0.05,-0.62);
+  \coordinate (c4) at (-0.8,0); \coordinate (c5) at (0.4,0.62); \coordinate (o) at (1.65,0.62);
+  \draw (c4) -- (c5) -- ($(o)+(-0.2,0)$) ($(o)+(0.18,-0.08)$) -- (c1);
+  \node at (o) {O};
+  \draw[line width=2.6pt,line cap=round] (c2) -- (c3);
+  \fill (c1) -- ($(c2)+(0.02,0.07)$) -- ($(c2)+(-0.02,-0.05)$) -- cycle;
+  \fill (c4) -- ($(c3)+(-0.02,0.07)$) -- ($(c3)+(0.02,-0.05)$) -- cycle;
+  \foreach \p in {c1,c2,c3,c4,c5} {\draw ($(\p)+(0,0.27)$) -- ($(\p)+(0,-0.27)$);}
+  \foreach \p/\u/\d in {c2/H/OH,c3/OH/H,c4/H/OH} {
+    \node[inner sep=0.3pt] at ($(\p)+(0,0.43)$) {\u}; \node[inner sep=0.3pt] at ($(\p)+(0,-0.43)$) {\d};}
+  \node[inner sep=0.3pt] at ($(c1)+(0,0.43)$) {#1}; \node[inner sep=0.3pt] at ($(c1)+(0,-0.43)$) {#2};
+  \node[inner sep=0.3pt] at ($(c5)+(0,0.45)$) {CH\textsubscript{2}OH}; \node[inner sep=0.3pt] at ($(c5)+(0,-0.43)$) {H};
+  #3
+\end{tikzpicture}}
+% 構造式をラベルの行の中央にそろえる
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\begin{document}
+\setchemfig{atom sep=2.1em,bond offset=1pt}
+\nijicover{2027}{1}{60}{75}
+
+%================ 問題
+\mondaistart
+\noindent\begin{tcolorbox}[colback=white,colframe=black,boxrule=0.6pt,sharp corners,left=3mm,right=3mm,top=1mm,bottom=1mm]
+\small 計算のために必要であれば、次の値を用いなさい。\par
+原子量：H 1.0　　C 12　　N 14　　O 16　　Na 23　　S 32　　Cl 35.5\par
+気体定数：$8.3\times10^{3}$ Pa$\cdot$L/(K$\cdot$mol)　　0 ℃、$1.013\times10^{5}$ Paの気体のモル体積：22.4 L/mol
+\end{tcolorbox}
+\vspace{1mm}
+
+%---- Ⅰ
+\daimon{Ⅰ}{次の文章を読んで、問1～問7に答えなさい。数値は有効数字2桁で答えなさい。（配点19点）}
+不揮発性の物質を溶かした希薄溶液では、純粋な溶媒と比べて蒸気圧が\kuran{ア}、沸点が\kuran{イ}、凝固点が\kuran{ウ}。このうち\kasen{蒸気圧が変化する}$_{\text{(a)}}$ことは、他の二つの現象が起こる原因になっている。非電解質の希薄溶液の凝固点降下度$\Delta t$〔K〕は、溶質の種類に関係なく、質量モル濃度$m$〔mol/kg〕に比例し、$\Delta t=K_{\mathrm{f}}\,m$と表される。水のモル凝固点降下$K_{\mathrm{f}}$は1.85 K$\cdot$kg/molである。
+
+水100 gに非電解質の化合物Xを3.6 g溶かした水溶液を、かき混ぜながらゆっくり冷却したところ、温度の時間変化は図1のようになった。点Aは、凝固が始まった後の直線的な部分を左に延長して、冷却曲線と交わる点である。点A、B、Cの温度は、それぞれ$-0.37$ ℃、$-0.75$ ℃、$-0.45$ ℃であった。
+\begin{center}
+\reikyakuzu{92mm}{44mm}{%
+  \addplot[black,line width=0.9pt] coordinates {(0,1.00) (5.48,-0.37) (7,-0.75)};
+  \addplot[black,line width=0.9pt] coordinates {(7,-0.75) (7.35,-0.60) (7.7,-0.47) (8,-0.446) (14,-0.626)};
+  \addplot[black,line width=0.6pt,dashed] coordinates {(5.48,-0.37) (8,-0.446)};
+  \node[circle,fill=black,inner sep=1.2pt,label={[font=\small\sffamily]above right:A}] at (axis cs:5.48,-0.37) {};
+  \node[circle,fill=black,inner sep=1.2pt,label={[font=\small\sffamily]below:B}] at (axis cs:7,-0.75) {};
+  \node[circle,fill=black,inner sep=1.2pt,label={[font=\small\sffamily]above right:C}] at (axis cs:8,-0.446) {};}
+\end{center}
+\zu{図1　化合物Xの水溶液の冷却曲線}
+\begin{toi}
+  \item 空欄\kuran{ア}～\kuran{ウ}にあてはまる語句の組み合わせを、次の①～⑥から選び、番号で答えなさい。
+  \begin{center}\small
+  \begin{tabular}{|c|c|c|c|@{\hspace{5mm}}|c|c|c|c|}\hline
+    & ア & イ & ウ & & ア & イ & ウ\\\hline
+    ① & 上がり & 上がる & 下がる & ④ & 下がり & 上がる & 下がる\\
+    ② & 上がり & 下がる & 上がる & ⑤ & 下がり & 下がる & 上がる\\
+    ③ & 上がり & 下がる & 下がる & ⑥ & 下がり & 上がる & 上がる\\\hline
+  \end{tabular}
+  \end{center}
+  \item 下線部(a)の変化が起こる理由を、「溶媒分子」という語を用いて、30字以上40字以内で答えなさい。ただし、句読点も字数に含める。
+  \item 次の(1)、(2)に答えなさい。
+  \shou{1}この水溶液の凝固点はどの点の温度か。A～Cから選び、記号で答えなさい。
+  \shou{2}化合物Xの分子量を求めなさい。
+  \item 図1の点Cより後では、凝固が進むにつれて温度が下がり続ける。この理由を30字以上40字以内で答えなさい（句読点も字数に含める）。
+  \item 化合物Xの質量モル濃度を2倍にした水溶液を、同じ条件で冷却する。このときの冷却曲線の概形を、解答欄の図に実線で描きなさい。解答欄の図の点線は、図1の冷却曲線である。
+  \item 水500 gに塩化ナトリウムを溶かして、図1の水溶液と同じ凝固点をもつ水溶液をつくりたい。必要な塩化ナトリウムは何gか。ただし、塩化ナトリウムは水溶液中で完全に電離するものとする。
+  \item ある非電解質の高分子化合物Y 0.50 gを水に溶かして100 mLの水溶液をつくり、27 ℃で浸透圧を測定すると$2.5\times10^{2}$ Paであった。次の(1)、(2)に答えなさい。
+  \shou{1}化合物Yの分子量を求めなさい。
+  \shou{2}この水溶液の凝固点降下度は何Kになると計算されるか。ただし、この水溶液の質量モル濃度〔mol/kg〕は、モル濃度〔mol/L〕と同じ値とみなす。
+\end{toi}
+
+%---- Ⅱ
+\daimon{Ⅱ}{次の文章を読んで、問1～問7に答えなさい。（配点19点）}
+硫黄は周期表の\kuran{ア}族に属する元素で、斜方硫黄、単斜硫黄、ゴム状硫黄などの\kuran{イ}がある。硫黄を燃焼させると二酸化硫黄\ce{SO2}が生じる。\ce{SO2}は還元剤としてはたらくことが多いが、\kasen{硫化水素との反応では酸化剤としてはたらく}$_{\text{(a)}}$。
+
+工業的な硫酸の製造では、\ce{SO2}を、\kuran{ウ}を主成分とする触媒を用いて酸素と反応させ、三酸化硫黄\ce{SO3}とする。これを濃硫酸に吸収させて\kuran{エ}とし、希硫酸で薄めて濃硫酸を得る。この工業的製法を接触法という。濃硫酸は吸湿性や脱水作用をもち、\kasen{加熱した濃硫酸は銅を溶かす}$_{\text{(b)}}$。また、\kasen{濃硫酸を薄めるときは、水に濃硫酸を少しずつ加える}$_{\text{(c)}}$。
+
+硫化水素\ce{H2S}は弱い酸で、水溶液中では次のように2段階で電離する。25 ℃での電離定数は、$K_1=1.0\times10^{-7}$ mol/L、$K_2=1.0\times10^{-14}$ mol/Lとする。
+\[\ce{H2S <=> H+ + HS-}\qquad\qquad\ce{HS- <=> H+ + S^2-}\]
+このため、水溶液中の硫化物イオンの濃度はpHによって大きく変わり、\kasen{金属イオンの混合水溶液から、特定の金属イオンだけを硫化物として沈殿させる}$_{\text{(d)}}$ことができる。
+
+また、硫酸は\kasen{鉛蓄電池}$_{\text{(e)}}$の電解液に用いられる。鉛蓄電池は、負極に鉛\ce{Pb}、正極に酸化鉛(IV) \ce{PbO2}、電解液に希硫酸を用いた二次電池である。
+\begin{toi}
+  \item 空欄\kuran{ア}～\kuran{エ}にあてはまる数値、語句または物質名を答えなさい。
+  \item 下線部(a)の反応を化学反応式で示しなさい。
+  \item 下線部(b)の反応を化学反応式で示しなさい。
+  \item 硫黄16 kgを原料として、接触法で質量パーセント濃度98\%の濃硫酸をつくると、最大で何kg得られるか。有効数字2桁で答えなさい。
+  \item 下線部(c)に関して、濃硫酸に水を加えてはいけない理由を30字以上40字以内で答えなさい（句読点も字数に含める）。
+  \clearpage
+  \item 下線部(d)に関して、\ce{Cu^2+}と\ce{Zn^2+}をそれぞれ$1.0\times10^{-2}$ mol/L含む水溶液に、pHを一定に保ちながら硫化水素を通じて飽和させた。飽和水溶液中の\ce{H2S}の濃度は0.10 mol/Lとする。また、\ce{CuS}と\ce{ZnS}の溶解度積は、それぞれ$6.0\times10^{-36}$ (mol/L)$^{2}$、$2.2\times10^{-18}$ (mol/L)$^{2}$とする。次の(1)～(3)に答えなさい。必要ならば$\log_{10}2.2=0.34$を用いなさい。
+  \shou{1}pHが1.0のとき、\ce{S^2-}の濃度は何mol/Lか。有効数字2桁で答えなさい。
+  \shou{2}pHが1.0のとき、生じる沈殿の化学式をすべて答えなさい。
+  \shou{3}\ce{ZnS}が沈殿し始めるときのpHを、小数第1位まで求めなさい。
+  \item 下線部(e)に関して、質量パーセント濃度35.0\%の希硫酸500 gを電解液とする鉛蓄電池を放電させたところ、0.50 molの電子が流れた。次の(1)～(3)に答えなさい。
+  \shou{1}放電で負極に起こる反応を、電子\ce{e-}を含むイオン反応式で示しなさい。
+  \shou{2}放電の後、負極の質量は何g増加するか。有効数字2桁で答えなさい。
+  \shou{3}放電の後、電解液の硫酸の質量パーセント濃度は何\%になるか。有効数字2桁で答えなさい。
+\end{toi}
+
+%---- Ⅲ
+\daimon{Ⅲ}{次の文章を読んで、問1～問7に答えなさい。なお、構造式は下の例にならって書きなさい。（配点19点）}
+\begin{center}
+{\small 構造式の記入例（$\ast$は不斉炭素原子を示す。）}\par\vspace{1mm}
+\chemfig{*6(=-=(-[0]CH_2-[0]\chemabove{C}{\ast}H(-[6]NH_2)-[0]COOH)-=-)}
+\end{center}
+\vspace{1mm}
+不斉炭素原子を1つもつエステルAがある。次の(1)～(5)の実験を行った。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=3pt,topsep=4pt,parsep=0pt]
+  \item A 9.60 mgを完全燃焼させると、二酸化炭素26.4 mgと水7.20 mgが生じた。また、Aの分子量は192であった。
+  \item Aに水酸化ナトリウム水溶液を加えて加熱した後、塩酸を加えて酸性にすると、芳香族カルボン酸Bと、アルコールCが得られた。
+  \item Cにヨウ素と水酸化ナトリウム水溶液を加えて温めると、黄色の沈殿が生じた。
+  \item Cを濃硫酸とともに加熱して脱水すると、分子式が同じ3種類のアルケンD、E、Fが得られた。EとFは互いにシス-トランス異性体（幾何異性体）であり、Eはシス形、Fはトランス形であった。
+  \item Bを過マンガン酸カリウム水溶液で酸化した後、酸性にすると、分子式\ce{C8H6O4}の2価カルボン酸Gが得られた。Gを加熱すると、分子内で水がとれて化合物Hになった。
+\end{enumerate}
+\clearpage
+\begin{toi}
+  \item Aの分子式を答えなさい。
+  \item Cの構造式を示しなさい。不斉炭素原子には$\ast$をつけなさい。
+  \item 次の①～④の化合物のうち、実験(3)と同じ条件で黄色の沈殿を生じるものをすべて選び、番号で答えなさい。
+  \yonretsu{エタノール}{1-プロパノール}{アセトン}{酢酸}
+  \item D、E、Fの構造式を示しなさい。EとFは、シス形とトランス形の違いがわかるように書きなさい。
+  \item BとHの構造式を示しなさい。
+  \item Aの構造式を示しなさい。不斉炭素原子には$\ast$をつけなさい。
+  \item 次の(1)、(2)に答えなさい。
+  \shou{1}G 1 molとC 2 molが反応して2か所がエステルになった化合物には、立体異性体は全部で何種類あるか。ただし、Cは鏡像異性体の両方を含むものを用いる。
+  \shou{2}芳香族ジカルボン酸のうちテレフタル酸は、加熱しても分子内で脱水した酸無水物になりにくい。この理由を30字以上40字以内で答えなさい（句読点も字数に含める）。
+\end{toi}
+
+%---- Ⅳ
+\daimon{Ⅳ}{次の文章を読んで、問1～問6に答えなさい。（配点18点）}
+グルコース\ce{C6H12O6}は、結晶中では環状構造をとっている。図1のα-グルコースの1位の炭素は、\kuran{ア}構造をつくっている。α-グルコースを水に溶かすと、一部は別の構造に変わり、やがて平衡状態になる。この\kasen{水溶液は還元性を示す}$_{\text{(a)}}$。
+\begin{center}
+\haworth{H}{OH}{%
+  \foreach \p/\k/\dx/\dy in {c1/1/0.22/0,c2/2/0.24/-0.08,c3/3/-0.24/-0.08,c4/4/-0.22/0,c5/5/-0.22/0.1}
+    {\node[font=\sffamily\scriptsize] at ($(\p)+(\dx,\dy)$) {\k};}
+  \node[font=\sffamily\scriptsize] at ($(c5)+(-0.6,0.45)$) {6};}
+\end{center}
+\zu{図1　α-グルコースの構造式（数字は炭素原子の番号）}
+デンプンは、多数のα-グルコースが縮合重合した多糖である。デンプンには、1位と4位の間の結合だけでできた直鎖状の\kuran{イ}と、1位と6位の間の結合による枝分かれをもつ\kuran{ウ}がある。\kasen{\kuran{ウ}の枝分かれの割合は、ヒドロキシ基をすべてメチル化してから加水分解すると調べられる}$_{\text{(b)}}$。
+
+一方、綿の主成分であるセルロースは、多数のβ-グルコースが縮合重合した多糖で、分子内に多くのヒドロキシ基をもつ。日本で開発された合成繊維のビニロンは、ポリビニルアルコールのヒドロキシ基の一部をホルムアルデヒドと反応させてつくる。ヒドロキシ基が残っているので、綿のように適度な吸湿性をもつ。原料の\kasen{ポリビニルアルコール}$_{\text{(c)}}$は、ポリ酢酸ビニルを水酸化ナトリウム水溶液で\kuran{エ}してつくる。
+\begin{toi}
+  \item 空欄\kuran{ア}～\kuran{エ}にあてはまる語句を答えなさい。
+  \item β-グルコースの構造式を、図1にならって示しなさい。
+  \item 下線部(a)の理由を30字以上40字以内で答えなさい（句読点も字数に含める）。
+  \item 次の①～⑤の二糖のうち、水溶液が還元性を示さないものをすべて選び、番号で答えなさい。\par
+  \hspace{1em}\makebox[34mm][l]{①\,\,マルトース}\makebox[34mm][l]{②\,\,スクロース}③\,\,セロビオース\par
+  \hspace{1em}\makebox[34mm][l]{④\,\,ラクトース}⑤\,\,トレハロース
+  \clearpage
+  \item 下線部(b)に関して、平均分子量$4.86\times10^{5}$の\kuran{ウ}8.10 gのヒドロキシ基をすべてメチル化（\ce{-OH -> -OCH3}）した後、希硫酸で完全に加水分解した。このとき1位の\ce{-OCH3}は\ce{-OH}にもどる。その結果、化合物P、Q、Rが、それぞれ9.99 g、0.590 g、0.520 g得られた。P、Q、Rの分子量は、順に222、236、208である。次の(1)～(3)に答えなさい。
+  \shou{1}枝分かれ位置のグルコース単位から生じる化合物はP～Rのどれか。記号で答え、その化合物で\ce{-OCH3}が結合している炭素原子の番号もすべて答えなさい。
+  \shou{2}この\kuran{ウ}は、平均してグルコース単位何個あたり1か所の枝分かれをもつか。整数で答えなさい。
+  \shou{3}この\kuran{ウ}1分子には、枝分かれが平均して何か所あるか。有効数字2桁で答えなさい。
+  \item 下線部(c)に関して、次の(1)～(3)に答えなさい。
+  \shou{1}ポリビニルアルコールは、ビニルアルコールを付加重合させてつくることができない。その理由を、物質名を1つ挙げて40字以内で答えなさい。
+  \shou{2}ポリビニルアルコール88 gのヒドロキシ基のうち40\%をホルムアルデヒドと反応させてビニロンにした。反応したホルムアルデヒドは何gか。有効数字2桁で答えなさい。
+  \shou{3}(2)で得られるビニロンは何gか。有効数字2桁で答えなさい。
+\end{toi}
+
+%================ 解答用紙（大問ごとに1枚）
+\yoshistart{75}
+\setlength{\rantakasa}{9mm}
+\ranmidashi{Ⅰ}
+\ranrow{\ran{問1}{.3\linewidth}}
+\masu{問2}{40}{20}{2}
+\ranrow{\ran{\shortstack{問3\\(1)}}{.3\linewidth}\ranu{(2)}{.4\linewidth}{}}
+\masu{問4}{40}{20}{2}
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to 52mm{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont 問5\hss}\vss}\vrule\hss
+  \vbox to 52mm{\vss\hbox{\reikyakuzu{96mm}{42mm}{%
+    \addplot[black,line width=0.6pt,densely dotted] coordinates {(0,1.00) (5.48,-0.37) (7,-0.75) (7.35,-0.60) (7.7,-0.47) (8,-0.446) (14,-0.626)};}}\vss}\hss}}}\kern-\fboxrule}
+\ranrow{\keisan[18mm]{問6}{\linewidth}{g}}
+\ranrow{\keisan[18mm]{問7 (1)}{\linewidth}{}}
+\ranrow{\keisan[15mm]{(2)}{\linewidth}{K}}
+\saiten{Ⅰ}{19}
+
+\clearpage
+\ranmidashi{Ⅱ}
+\ranrow{\ran{問1 ア}{.5\linewidth}\ran{イ}{.5\linewidth}}
+\ranrow{\ran{ウ}{.5\linewidth}\ran{エ}{.5\linewidth}}
+\ranrow{\ran[11mm]{問2}{\linewidth}}
+\ranrow{\ran[11mm]{問3}{\linewidth}}
+\ranrow{\keisan[21mm]{問4}{\linewidth}{kg}}
+\masu{問5}{40}{20}{2}
+\ranrow{\keisan[19mm]{問6 (1)}{\linewidth}{mol/L}}
+\ranrow{\ran{(2)}{\linewidth}}
+\ranrow{\keisan[21mm]{(3)}{\linewidth}{}}
+\ranrow{\ran[11mm]{問7 (1)}{\linewidth}}
+\ranrow{\keisan[18mm]{(2)}{\linewidth}{g}}
+\ranrow{\keisan[21mm]{(3)}{\linewidth}{\%}}
+\saiten{Ⅱ}{19}
+
+\clearpage
+\ranmidashi{Ⅲ}
+\ranrow{\ran{問1}{.5\linewidth}\ran{問3}{.5\linewidth}}
+\ranrow{\ran[28mm]{問2}{\linewidth}}
+\ranrow{\ran[30mm]{問4 D}{.333\linewidth}\ran[30mm]{E}{.333\linewidth}\ran[30mm]{F}{.334\linewidth}}
+\ranrow{\ran[34mm]{問5 B}{.5\linewidth}\ran[34mm]{H}{.5\linewidth}}
+\ranrow{\ran[36mm]{問6}{\linewidth}}
+\ranrow{\ran{問7 (1)}{.5\linewidth}}
+\masu{(2)}{40}{20}{2}
+\saiten{Ⅲ}{19}
+
+\clearpage
+\ranmidashi{Ⅳ}
+\ranrow{\ran{問1 ア}{.5\linewidth}\ran{イ}{.5\linewidth}}
+\ranrow{\ran{ウ}{.5\linewidth}\ran{エ}{.5\linewidth}}
+\ranrow{\ran[40mm]{問2}{\linewidth}}
+\masu{問3}{40}{20}{2}
+\ranrow{\ran{問4}{.5\linewidth}}
+\ranrow{\ran{\shortstack{問5 (1)\\記号}}{.4\linewidth}\ran{\shortstack{炭素の\\番号}}{.6\linewidth}}
+\ranrow{\keisan[18mm]{(2)}{\linewidth}{個}}
+\ranrow{\keisan[18mm]{(3)}{\linewidth}{か所}}
+\masu{問6 (1)}{40}{20}{2}
+\ranrow{\keisan[18mm]{(2)}{\linewidth}{g}}
+\ranrow{\keisan[18mm]{(3)}{\linewidth}{g}}
+\saiten{Ⅳ}{18}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{Ⅰ}{希薄溶液の性質と冷却曲線}
+\begin{kotae}{解答（\mbox{19点）}}
+\kl{問1}{④（\mbox{2点）}}
+\kl{問2}{（例）液面に並ぶ溶媒分子の割合が減るので、単位時間に蒸発する分子の数が少なくなるから。（\mbox{3点）}}
+\kl{問3}{(1) A（\mbox{1点）}　(2) 180（\mbox{2点）}}
+\kl{問4}{（例）水だけが凝固していくので、残った水溶液の濃度が大きくなり、凝固点が下がるから。（\mbox{3点）}}
+\kl{問5}{下の図の実線（\mbox{2点）}　　問6　2.9 g（\mbox{2点）}}
+\kl{問7}{(1) $5.0\times10^{4}$　(2) $1.9\times10^{-4}$ K（各\mbox{2点）}}
+\end{kotae}
+\kq{3}過冷却がなければ、凝固はAの温度で始まるはずなので、凝固点は$-0.37$ ℃。$m=0.37\div1.85=0.20$ mol/kg だから、水100 gに溶けたXは0.020 mol。分子量は $3.6\div0.020=180$。
+\kq{5}凝固点降下度は2倍になり、延長して交わる点は$-0.74$ ℃。凝固が始まった後は、濃度が大きいぶん温度の下がり方も急になる（傾きは約2倍）。
+\begin{center}
+\reikyakuzu{80mm}{34mm}{%
+  \addplot[black,line width=0.6pt,densely dotted] coordinates {(0,1.00) (5.48,-0.37) (7,-0.75) (7.35,-0.60) (7.7,-0.47) (8,-0.446) (14,-0.626)};
+  \addplot[black,line width=0.9pt] coordinates {(0,1.00) (8.48,-1.12) (8.83,-0.98) (9.18,-0.90) (9.48,-0.891) (14,-1.162)};
+  \addplot[black,line width=0.5pt,dashed] coordinates {(6.96,-0.74) (9.48,-0.891)};
+  \node[font=\scriptsize\sffamily,anchor=east] at (axis cs:6.7,-0.79) {$-0.74$ ℃};
+  \draw[black,line width=0.4pt] (axis cs:6.8,-0.76) -- (axis cs:6.96,-0.74);}
+\end{center}
+\kq{6}\ce{NaCl}は電離して粒子が2倍になるので、同じ凝固点にする\ce{NaCl}の質量モル濃度は0.10 mol/kg。水500 gでは0.050 molで、$58.5\times0.050\fallingdotseq2.9$ g。
+\kq{7}$\varPi=cRT$ より $c=\dfrac{2.5\times10^{2}}{8.3\times10^{3}\times300}\fallingdotseq1.0\times10^{-4}$ mol/L。100 mL中には$1.0\times10^{-5}$ molあるので、分子量は $0.50\div(1.0\times10^{-5})=5.0\times10^{4}$。凝固点降下度は $1.85\times1.0\times10^{-4}\fallingdotseq1.9\times10^{-4}$ K。
+\point{高分子の凝固点降下は小さすぎて測れませんが、浸透圧なら測れます。(1)と(2)を並べると理由がわかります。}
+
+\clearpage
+\kaisetsudai{Ⅱ}{硫黄と硫酸}
+\begin{kotae}{解答（\mbox{19点）}}
+\kl{問1}{ア：16　イ：同素体　ウ：酸化バナジウム(V)　エ：発煙硫酸（各\mbox{1点）}}
+\kl{問2}{\ce{SO2 + 2H2S -> 3S + 2H2O}（\mbox{2点）}}
+\kl{問3}{\ce{Cu + 2H2SO4 -> CuSO4 + SO2 + 2H2O}（\mbox{2点）}}
+\kl{問4}{50 kg（\mbox{2点）}}
+\kl{問5}{（例）溶解による発熱がとても大きく、加えた水が沸騰して、硫酸が飛び散る危険があるから。（\mbox{2点）}}
+\kl{問6}{(1) $1.0\times10^{-20}$ mol/L（\mbox{1点）}　(2) \ce{CuS}（\mbox{1点）}　(3) 3.2（\mbox{2点）}}
+\kl{問7}{(1) \ce{Pb + SO4^2- -> PbSO4 + 2e-}　(2) 24 g　(3) 27\%（各\mbox{1点）}}
+\end{kotae}
+\kq{4}硫黄1 molから硫酸1 molができる。硫黄16 kgは500 molなので、硫酸（分子量98）は49 kg。98\%の濃硫酸では $49\div0.98=50$ kg。
+\kq{6}2つの電離定数をかけると
+\[K_1K_2=\frac{[\ce{H+}]^{2}[\ce{S^2-}]}{[\ce{H2S}]}=1.0\times10^{-21}\ (\text{mol/L})^{2}\]
+pH 1.0では$[\ce{H+}]=0.10$ mol/L、$[\ce{H2S}]=0.10$ mol/Lなので、
+\[[\ce{S^2-}]=\frac{1.0\times10^{-21}\times0.10}{(0.10)^{2}}=1.0\times10^{-20}\ \text{mol/L}\]
+このとき$[\ce{M^2+}][\ce{S^2-}]=1.0\times10^{-22}$なので、溶解度積を超える\ce{CuS}だけが沈殿する。\ce{ZnS}が沈殿し始めるのは、$[\ce{S^2-}]=2.2\times10^{-16}$ mol/Lのときである。
+\[[\ce{H+}]^{2}=\frac{1.0\times10^{-6}}{2.2},\qquad\text{pH}=\frac{6+0.34}{2}\fallingdotseq3.2\]
+\kq{7}電子2 molが流れると、負極は\ce{SO4}の分（96 g）増え、硫酸が2 mol減って水が2 mol増える。0.50 molでは、負極は24 g増加。硫酸は $175-49=126$ g、電解液全体は $500-49+9.0=460$ g となり、$126\div460\fallingdotseq0.27$。
+\point{鉛蓄電池の濃度は、溶質の減少と、電解液全体の質量の変化の両方を書き出します。分母を500 gのままにしないこと。}
+
+\clearpage
+\kaisetsudai{Ⅲ}{エステルの構造決定}
+\begin{kotae}{解答（\mbox{19点）}}
+\kl{問1}{\ce{C12H16O2}（\mbox{2点）}}
+\vspace{1.5mm}
+\kl{問2}{\vc{\chemfig{CH_3-\chemabove{C}{\ast}H(-[6]OH)-CH_2-CH_3}}\quad（\mbox{2点）}}
+\vspace{1.5mm}
+\kl{問3}{①、③（完答\mbox{2点）}}
+\vspace{1.5mm}
+\kl{問4}{D　\vc{\chemfig{CH_2=CH-CH_2-CH_3}}\hfill
+E　\vc{\chemfig{C(-[3]H_3C)(-[5]H)=C(-[1]CH_3)(-[7]H)}}\hfill
+F　\vc{\chemfig{C(-[3]H_3C)(-[5]H)=C(-[1]H)(-[7]CH_3)}}\hspace{1mm}（各\mbox{1点）}}
+\vspace{2mm}
+\kl{問5}{B　\vc{\chemfig{*6(-=-(-CH_3)=(-COOH)-=)}}\hspace{14mm}
+H　\vc{\chemfig{*6(=-*5(-(=O)-O-(=O)-)=-=-)}}\quad（各\mbox{2点）}}
+\vspace{2mm}
+\kl{問6}{\vc{\chemfig{*6(=-(-CH_3)=(-[0]C(=[2]O)-[0]O-[0]\chemabove{C}{\ast}H(-[6]CH_3)-[0]CH_2-[0]CH_3)-=-)}}\quad（\mbox{2点）}}
+\vspace{1.5mm}
+\kl{問7}{(1) 3種類（\mbox{2点）}}
+\kl{}{(2)（例）二つのカルボキシ基がベンゼン環の反対側にあり、遠く離れていて脱水できないから。（\mbox{2点）}}
+\end{kotae}
+\kq{1}炭素は $26.4\times\frac{12}{44}=7.20$ mg、水素は $7.20\times\frac{2.0}{18}=0.80$ mg、酸素は残りの1.60 mg。原子数の比は $\mathrm{C:H:O}=6:8:1$ で、分子量192から\ce{C12H16O2}。
+\kq{2〜6}Cはヨードホルム反応が陽性で、脱水すると3種類のアルケンができるので2-ブタノール。Bは\ce{C12H16O2 + H2O - C4H10O = C8H8O2}。酸化で2価カルボン酸になり、その酸が分子内で脱水するので、置換基はオルト位にある。
+\kq{7}(1) 不斉炭素原子が2つできる。分子に対称性があるので、$(R,S)$と$(S,R)$は同じ化合物（メソ体）になり、$(R,R)$、$(S,S)$と合わせて3種類。
+\point{「脱水でアルケンが3種類」は2-ブタノールの目印です。\mbox{1-ブテン}と、シス・トランスの\mbox{2-ブテン}を数えます。}
+
+\clearpage
+\kaisetsudai{Ⅳ}{糖類と合成高分子}
+\begin{kotae}{解答（\mbox{18点）}}
+\kl{問1}{ア：ヘミアセタール　イ：アミロース　ウ：アミロペクチン　エ：けん化（各\mbox{1点）}}
+\kl{問2}{下の図（\mbox{2点）}}
+\noindent\hspace{3em}\haworth{OH}{H}{}\par
+\kl{問3}{（例）水溶液中では環が開いて、ホルミル基をもつ鎖状構造のグルコースが生じるから。（\mbox{2点）}}
+\kl{問4}{②、⑤（完答\mbox{2点）}}
+\kl{問5}{(1) R、2と3（\mbox{1点）}　(2) 20個（\mbox{2点）}　(3) $1.5\times10^{2}$か所（\mbox{1点）}}
+\kl{問6}{(1)（例）ビニルアルコールは不安定で、すぐに異性体のアセトアルデヒドに変化するから。（\mbox{2点）}}
+\kl{}{(2) 12 g　(3) 93 g（各\mbox{1点）}}
+\end{kotae}
+\kq{5}物質量は、Pが $9.99\div222=0.0450$ mol、QとRがそれぞれ0.00250 mol。合計0.0500 molは、$8.10\div162$ と一致する。\ce{-OCH3}が2個のR（2・3位）は、4位と6位の両方が結合に使われていた枝分かれの単位である。枝分かれは $0.00250\div0.0500=\frac{1}{20}$ だから、20単位に1か所。1分子の単位数は $4.86\times10^{5}\div162=3000$ なので、$3000\div20=150$か所。
+\kq{6}(2) 繰り返し単位（式量44）は $88\div44=2.0$ mol。反応する\ce{-OH}は0.80 molで、ホルムアルデヒド1分子が2個と反応するから0.40 mol、12 g。(3) 1回の反応で炭素原子1個分だけ質量が増えるので、$88+0.40\times12\fallingdotseq93$ g。
+\point{メチル化の問題は、「\ce{-OCH3}にならなかった位置＝結合に使われていた位置」と読みます。}
+
+%================ 出題分析
+\clearpage
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 化学は大問4題（Ⅰ～Ⅳ）で、すべて解答します。直近3年の配点は19点・19点・19点・18点の計75点です。
+  \item 理科は1科目なら60分、2科目なら120分です。化学にかけられる時間は約60分、大問1題あたり約15分です。
+  \item 空欄補充や番号選択の知識の問いから、計算、字数を指定した記述、グラフの描図、構造式まで幅広く出ます。
+  \item 字数指定の問題では、句読点を数えるかどうかが年度で違います。指示を必ず読みます。
+\end{itemize}\par}
+
+\komidashi{直近3年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{8mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+Ⅰ & アンモニアの合成と圧平衡定数、アンモニア水のpH & 水と二酸化炭素の状態図、水の生成と蒸気圧 & 可逆反応の反応速度と平衡定数、触媒 \\ \hline
+Ⅱ & アルカリ金属の性質、反応熱、融解塩電解 & 二酸化炭素の溶解、ヘンリーの法則、アンモニアソーダ法 & 水酸化カルシウムと不純物の定量、水素結合 \\ \hline
+Ⅲ & エステル\ce{C10H12O2}の構造決定 & 化合物\ce{C5H6O4}などの構造推定 & 化合物\ce{C9H10O3}の構造決定、立体異性体 \\ \hline
+Ⅳ & アミノ酸の性質、滴定曲線、等電点 & 天然繊維と化学繊維 & アミノ酸とタンパク質、アレニウスの式 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{8mm}|G{32mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+Ⅰ & 希薄溶液の性質、冷却曲線 & 直近3年で大問の中心になっていない理論分野です。グラフの描図と字数指定の記述を組み合わせました。 \\ \hline
+Ⅱ & 硫黄と硫酸、溶解度積、鉛蓄電池 & ナトリウム（2024年度）、炭素（2025年度）、カルシウム（2026年度）に続く無機として16族を選び、電離平衡と電池の計算を加えました。 \\ \hline
+Ⅲ & エステルの構造決定 & 構造の推定は毎年出ています。元素分析からの分子式、立体異性体の数え方まで通して練習します。 \\ \hline
+Ⅳ & 糖類、ビニロン & 直近3年はアミノ酸と繊維が中心でした。糖の構造を正面から問う形と、高分子の量の計算を選びました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent 参考にした公開情報：神戸大学が公開している2024～2026年度前期日程の化学の問題、2025・2026年度の「出題の意図・評価ポイント」、2026年度の解答例、令和9（2027）年度の入学者選抜要項。分析の整理と予想はまなとび化学の見立てです。学部・学科ごとの科目の指定と配点は、要項で確認してください。\par}
+
+\nijicolophon
+\end{document}

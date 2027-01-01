@@ -1,0 +1,403 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{三重大学}
+\renewcommand{\daimonsu}{5}
+\renewcommand{\chuijikan}{解答時間は\nijijikan 分です（募集要項の理科の時間12:30～14:00）。医学部医学科は2科目を150分で解くので，75分を目安にしてください。配点は編集部の想定で，\nijimanten 点満点です。}
+% 本番（前期・化学）は大問5題。「次の文章を読み，問1～問○に答えよ」、空欄は枠に(ア)、下線部(a)、
+% ①②③から番号で選ぶ、20～40字の論述、「計算過程も記入せよ」
+\tooshibango
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{(#1)}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\bangou}[1]{\par\vspace{1mm}\noindent\hspace{1em}#1\par}
+\newcommand{\saiten}{\par\vspace{2mm}\noindent\hfill\ranu[9mm]{得点}{46mm}{／20}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{90}{100}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+［注意］計算のために必要な場合には，以下の数値を使用せよ。
+
+原子量：H = 1.00，C = 12.0，N = 14.0，O = 16.0，Na = 23.0，Cl = 35.5
+
+ファラデー定数：$9.65\times10^{4}$ C/mol\qquad $\log_{10}2=0.30$，$\log_{10}2.7=0.43$
+
+0\,℃，$1.013\times10^{5}$ Paにおける気体1~molの体積：22.4~L
+
+また，構造式は次の例にならって記せ。
+
+\vspace{1mm}{\centering\vc{\chemfig{CH_2=CH-[,,,]*6(=-=(-CH(-[6]OH)-C(=[2]O)-CH_3)-=-)}}\par}
+\end{suuchi}
+
+\daimon{1}{次の文章を読み，問1～問8に答えよ。}
+\begin{honbun}
+ブレンステッドとローリーの定義では，酸は水素イオンを\kuran{(ア)}物質であり，塩基は水素イオンを\kuran{(イ)}物質である。酢酸のように，水溶液中で一部の分子だけが電離している酸を\kuran{(ウ)}という。水に溶かした酸の物質量に対する，電離した酸の物質量の割合を\kuran{(エ)}という。
+
+市販の食酢に含まれる酸の濃度を調べるために，次の実験を行った。ただし，食酢中の酸はすべて酢酸とし，食酢の密度は1.00~g/cm$^{3}$とする。
+\end{honbun}
+\begin{jikken}
+\item シュウ酸二水和物\ce{(COOH)2*2H2O}を6.30~gはかりとり，水に溶かして\ks{a}{正確に1000~mLの水溶液にした}。
+\item 実験1の水溶液10.0~mLをコニカルビーカーにとり，指示薬を加えて水酸化ナトリウム水溶液で滴定したところ，中和点までに9.80~mLを要した。
+\item 食酢を正確に10倍に薄めた。\ks{b}{この水溶液10.0~mLを正確にはかりとり}，実験2の水酸化ナトリウム水溶液で滴定したところ，中和点までに7.14~mLを要した。
+\end{jikken}
+\clearpage
+\begin{toi}
+\item \kuran{(ア)}～\kuran{(エ)}に当てはまる適切な語句を答えよ。
+\item 下線部(a)の操作と，下線部(b)の操作で用いるガラス器具の名称を，それぞれ答えよ。
+\item 水酸化ナトリウム水溶液の濃度は，固体の質量からは正確に決められないため，実験2のようにシュウ酸の水溶液で滴定して決める。固体の水酸化ナトリウムを正確にはかりとることが難しい理由を，40字以内で説明せよ。
+\item 実験2で用いる指示薬の名称と，中和点での色の変化を答えよ。
+\item 実験2の水酸化ナトリウム水溶液のモル濃度を有効数字3桁で求めよ。
+\item もとの食酢に含まれる酢酸の質量パーセント濃度を有効数字2桁で求めよ。計算過程も記入せよ。
+\item 実験3の中和点の水溶液は塩基性を示す。原因となる反応をイオン反応式で記せ。
+\item 0.10~mol/Lの酢酸水溶液のpHを，小数第1位まで求めよ。ただし，酢酸の電離定数は$K_{\mathrm a}=2.7\times10^{-5}$~mol/Lとし，酢酸の電離度は1に比べて十分に小さいものとする。
+\end{toi}
+
+\daimon{2}{次の文章［1］と［2］を読み，問1～問6に答えよ。}
+\begin{honbun}
+\noindent\makebox[2em][l]{［1］}化学反応に伴って出入りする熱量は，圧力が一定の条件では反応エンタルピー$\Delta H$で表される。$\Delta H$が負の値になる反応は\kuran{(ア)}反応である。反応エンタルピーは，反応の経路によらず，反応のはじめの状態と終わりの状態で決まる。これを\kuran{(イ)}の法則という。
+
+黒鉛，水素，プロパンの燃焼エンタルピーは，それぞれ$-394$~kJ/mol，$-286$~kJ/mol，$-2219$~kJ/molである。また，メタンの燃焼エンタルピーは$-891$~kJ/molである。ただし，燃焼で生じる水は液体とする。
+
+\vspace{2mm}
+\noindent\makebox[2em][l]{［2］}水酸化ナトリウムは，塩化ナトリウム水溶液の電気分解によって工業的に製造されている。陽極には炭素，陰極には鉄などを用い，両極の間を\kuran{(ウ)}交換膜で仕切る。電流を流すと，陽極では\kuran{(エ)}が，陰極では\kuran{(オ)}が発生する。陰極側では水酸化物イオンが生じ，\kuran{(ウ)}交換膜を通って移動してきた\kuran{(カ)}イオンとともに，水酸化ナトリウムの水溶液が得られる。
+
+図1の装置で，陰極側にごく少量の水酸化ナトリウムを含む水500~mL（はじめの水酸化物イオンは無視できる）を入れ，5.00 Aの電流を32分10秒間流した。ただし，発生した気体は水に溶けず，電気分解の前後で陰極側の液体の体積は変化しないものとする。
+\end{honbun}
+\zu{\begin{tikzpicture}[line width=0.6pt,>={Stealth},font=\small,x=9mm,y=9mm]
+  \draw (0,3.2) -- (0,0) -- (8,0) -- (8,3.2);
+  \draw[line width=0.3pt] (0,2.55) -- (8,2.55);
+  \draw[dashed,line width=1pt] (4,0) -- (4,3.2);
+  \fill[black!70] (1.1,0.5) rectangle (1.4,3.6);
+  \draw (6.6,0.5) rectangle (6.9,3.6);
+  \draw (1.25,3.6) -- (1.25,4.4) -- (3.85,4.4); \draw (6.75,3.6) -- (6.75,4.4) -- (4.15,4.4);
+  \draw[line width=0.6pt] (3.85,4.0) -- (3.85,4.8); \draw[line width=1.8pt] (4.15,4.2) -- (4.15,4.6);
+  \node[above] at (3.45,4.5) {＋}; \node[above] at (4.55,4.5) {－};
+  \node[right] at (1.45,3.0) {陽極（炭素）}; \node[left] at (6.55,3.0) {陰極（鉄）};
+  \node at (2.55,0.55) {食塩水}; \node at (5.35,0.55) {水};
+  \node[fill=white,inner sep=1.5pt] at (4,1.55) {\kuran{(ウ)}交換膜};
+\end{tikzpicture}\\[1mm] 図1\quad 塩化ナトリウム水溶液の電気分解}
+\clearpage
+\begin{toi}
+\item \kuran{(ア)}～\kuran{(カ)}に当てはまる適切な語句を答えよ。
+\item プロパンが黒鉛と水素から生成する反応を，反応エンタルピー$\Delta H$を付した化学反応式で記せ。ただし，物質の状態も示せ。
+\item 0\,℃，$1.013\times10^{5}$ Paで11.2~Lを占めるメタンとプロパンの混合気体を完全燃焼させたところ，711~kJの熱が発生した。混合気体に含まれていたメタンの物質量は何molか。有効数字2桁で求めよ。計算過程も記入せよ。
+\item ［2］の電気分解で，陽極と陰極で起こる反応を，それぞれ電子\ce{e-}を含むイオン反応式で記せ。
+\item 陰極で発生した気体の体積は，0\,℃，$1.013\times10^{5}$ Paで何Lか。有効数字2桁で求めよ。
+\item 電気分解後の陰極側の水溶液のpHを，小数第1位まで求めよ。
+\end{toi}
+
+\daimon{3}{次の文章を読み，問1～問7に答えよ。}
+\begin{honbun}
+炭酸ナトリウムは，ガラスの原料などに大量に使われる物質であり，工業的には次のようにして製造される。この方法は\kuran{(ア)}法（ソルベー法）とよばれる。
+
+飽和食塩水に\kuran{(イ)}を十分に吸収させたのち，\kuran{(ウ)}を吹き込むと，\ks{a}{比較的溶解度の小さい\kuran{(エ)}が沈殿する}。この沈殿を取り出し，\ks{b}{加熱すると炭酸ナトリウムが得られる}。このとき生じる\kuran{(ウ)}は，ふたたび利用する。不足する\kuran{(ウ)}は，石灰石を加熱して得る。このとき同時に生じる酸化カルシウムを水と反応させて\kuran{(オ)}とし，\ks{c}{これを塩化アンモニウムと反応させて\kuran{(イ)}を回収する}。
+
+炭酸ナトリウムの水溶液を濃縮して冷やすと，十水和物\ce{Na2CO3*10H2O}の無色の結晶が得られる。この結晶を空気中に放置すると，水和水の一部を失って白色の粉末になる。
+\end{honbun}
+\begin{toi}
+\item \kuran{(ア)}～\kuran{(オ)}に当てはまる適切な語句を答えよ。
+\item 下線部(a)，(b)，(c)で起こる反応を，それぞれ化学反応式で記せ。
+\item この製法では，\kuran{(ウ)}より先に\kuran{(イ)}を飽和食塩水に吸収させる。その理由を30字以内で説明せよ。
+\end{toi}
+\clearpage
+\begin{toi}
+\item この製法で起こる反応全体を，一つの化学反応式にまとめて記せ。
+\item 塩化ナトリウム117~kgがすべてこの製法で使われたとき，理論上得られる炭酸ナトリウムは何kgか。有効数字2桁で求めよ。
+\item 文章の最後の文のように，結晶が空気中で自然に水和水を失う現象の名称を答えよ。
+\item 炭酸ナトリウムの水溶液を白金線につけてガスバーナーの外炎に入れると，炎は何色になるか。
+\end{toi}
+
+\daimon{4}{次の文章を読み，問1～問7に答えよ。}
+\begin{honbun}
+炭素原子間に二重結合を1個もつ鎖式の不飽和炭化水素を\kuran{(ア)}といい，三重結合を1個もつものを\kuran{(イ)}という。エチレン（エテン）とアセチレン（エチン）は，有機化学工業の重要な原料である。図1は，これらから種々の化合物をつくる経路を示したものである。
+
+エチレンに水を付加させると化合物Aが得られる。また，塩化パラジウム(II)と塩化銅(II)を触媒としてエチレンを酸素で酸化すると化合物Bが得られ，Bを酸化すると化合物Cになる。AとCの混合物に少量の濃硫酸を加えて温めると，果実のような芳香をもつ化合物Dが生じる。この反応を\kuran{(ウ)}化という。
+
+アセチレンは，\ks{a}{炭化カルシウムに水を加える}と得られる。触媒を用いてアセチレンに水を付加させると，不安定な化合物Eを経てBが生じる。また，アセチレンにCを付加させると化合物Fが，塩化水素を付加させると化合物Gが得られる。FとGは，いずれも付加重合して高分子化合物になる。
+\end{honbun}
+\zu{\begin{tikzpicture}[line width=0.6pt,>={Stealth},font=\small,
+  k/.style={draw,minimum width=13mm,minimum height=7mm,inner sep=2pt},
+  l/.style={font=\sffamily\scriptsize,inner sep=1.5pt}]
+  \node[k] (et) at (0,2.6) {エチレン};
+  \node[k] (a) at (3.6,3.5) {A}; \node[k] (b) at (3.6,1.7) {B};
+  \node[k] (c) at (6.6,1.7) {C}; \node[k] (d) at (9.4,2.6) {D};
+  \node[k] (ac) at (0,0) {アセチレン};
+  \node[k] (e) at (2.4,0.55) {E}; \node[k] (f) at (6.6,0) {F}; \node[k] (g) at (6.6,-1.1) {G};
+  \draw[->] (et) -- node[l,above]{水} (a);
+  \draw[->] (et) -- node[l,below]{酸素} (b);
+  \draw[->] (b) -- node[l,above]{酸化} (c);
+  \draw[->] (a) -| node[l,above,pos=0.25]{C，濃硫酸} (d);
+  \draw[->] (ac) -- node[l,above]{水} (e);
+  \draw[->] (e) -- (b);
+  \draw[->] (ac) -- node[l,above]{C} (f);
+  \draw[->] (ac) |- node[l,above,pos=0.75]{塩化水素} (g);
+\end{tikzpicture}\\[1mm] 図1\quad エチレンとアセチレンからの反応経路}
+\clearpage
+\begin{toi}
+\item \kuran{(ア)}～\kuran{(ウ)}に当てはまる適切な語句を答えよ。
+\item 化合物A～Gの構造式を記せ。
+\item 下線部(a)の反応を化学反応式で記せ。
+\item 化合物Bの性質として正しいものを，次の①～④から一つ選び，番号で答えよ。
+  \bangou{① 銀鏡反応を示すが，ヨードホルム反応は示さない。}
+  \bangou{② ヨードホルム反応を示すが，銀鏡反応は示さない。}
+  \bangou{③ 銀鏡反応もヨードホルム反応も示す。}
+  \bangou{④ 銀鏡反応もヨードホルム反応も示さない。}
+\item 化合物Dに水酸化ナトリウム水溶液を加えて加熱したときに起こる反応を，化学反応式で記せ。また，このような塩基による加水分解の名称を答えよ。
+\item 化合物Gを付加重合させて，平均分子量$5.0\times10^{4}$の高分子化合物を得た。この高分子化合物の平均重合度を有効数字2桁で求めよ。
+\item 化合物Fを付加重合させた高分子化合物を，水酸化ナトリウム水溶液で加水分解すると得られる高分子化合物の名称を答えよ。
+\end{toi}
+
+\daimon{5}{次の文章を読み，問1～問6に答えよ。}
+\begin{honbun}
+タンパク質は，多数の$\alpha$-アミノ酸が\kuran{(ア)}結合で連なった高分子化合物である。アミノ酸は，分子内に酸性を示す\kuran{(イ)}基と塩基性を示す\kuran{(ウ)}基をもち，結晶中では分子内に正と負の両方の電荷をもつ\kuran{(エ)}イオンになっている。グリシンを除く$\alpha$-アミノ酸には\kuran{(オ)}炭素原子があり，鏡像異性体が存在する。\ks{a}{水溶液中のアミノ酸は，pHによって異なるイオンの形をとる}。
+
+タンパク質の水溶液を加熱すると凝固する。これをタンパク質の\kuran{(カ)}という。タンパク質のうち，生体内で起こる反応の触媒としてはたらくものを\kuran{(キ)}という。図1は，ヒトのだ液に含まれるアミラーゼによるデンプンの分解について，反応速度と温度の関係を調べた結果である。
+\end{honbun}
+\zu{\begin{tikzpicture}[line width=0.6pt,>={Stealth},font=\small,x=1.05mm,y=9mm]
+  \draw[->] (0,0) -- (78,0) node[right]{温度〔℃〕};
+  \draw[->] (0,0) -- (0,4) node[above]{反応速度};
+  \foreach \t in {10,20,30,40,50,60,70} {\draw (\t,0) -- (\t,-0.08) node[below]{\t};}
+  \node[below left] at (0,0) {0};
+  \draw[line width=1pt] plot[smooth,tension=0.55] coordinates {(5,0.45) (15,0.95) (25,1.85) (32,2.7) (38,3.25) (43,3.0) (48,1.9) (54,0.7) (62,0.15) (70,0.03)};
+  \draw[dashed,line width=0.4pt] (38,0) -- (38,3.25);
+\end{tikzpicture}\\[1mm] 図1\quad アミラーゼの反応速度と温度の関係}
+\clearpage
+\begin{toi}
+\item \kuran{(ア)}～\kuran{(キ)}に当てはまる適切な語句を答えよ。
+\item 下線部(a)について，アラニン\ce{CH3CH(NH2)COOH}が，強い酸性の水溶液中と，強い塩基性の水溶液中で主にとるイオンの構造式を，それぞれ記せ。
+\item 次の①～③の呈色反応の名称を，それぞれ答えよ。
+  \bangou{① ニンヒドリン水溶液を加えて温めると，赤紫～青紫色になる。}
+  \bangou{② 水酸化ナトリウム水溶液と少量の硫酸銅(II)水溶液を加えると，赤紫色になる。}
+  \bangou{③ 濃硝酸を加えて熱すると黄色になり，アンモニア水を加えると橙黄色になる。}
+\item グリシン\ce{CH2(NH2)COOH}とアラニンが1分子ずつ縮合してできる鎖状のジペプチドの構造式を，すべて記せ。ただし，鏡像異性体は区別しない。
+\item 図1で，温度が約40\,℃を超えると反応速度が急に小さくなる理由を，30字以内で説明せよ。
+\item ある食品2.00~gを分解して，含まれる窒素をすべてアンモニアにしたところ，0\,℃，$1.013\times10^{5}$ Paで44.8~mLのアンモニアが得られた。この食品に含まれるタンパク質の質量パーセントを有効数字2桁で求めよ。ただし，食品中の窒素はすべてタンパク質に含まれ，タンパク質の窒素の含有率は質量で16.0\,\%とする。
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{9.5mm}
+\yoshiatama[\label{niji:yoshi}]{1}{大問1・大問2}
+\ranmidashi{\fbox{1}}
+\ranrow{\ran{問1(ア)}{.25\linewidth}\ran{(イ)}{.25\linewidth}\ran{(ウ)}{.25\linewidth}\ran{(エ)}{.25\linewidth}}
+\ranrow{\ran{問2(a)}{.5\linewidth}\ran{(b)}{.5\linewidth}}
+\masuran{問3}{40}
+\ranrow{\ran{問4 名称}{.45\linewidth}\ran{色}{.55\linewidth}}
+\ranrow{\ranu{問5}{.5\linewidth}{mol/L}\ran{問8}{.5\linewidth}}
+\ranrow{\ranu[20mm]{\shortstack{問6\\計算過程}}{\linewidth}{\%}}
+\ranrow{\ran{問7}{\linewidth}}
+\saiten
+\ranmidashi{\fbox{2}}
+\ranrow{\ran{問1(ア)}{.34\linewidth}\ran{(イ)}{.33\linewidth}\ran{(ウ)}{.33\linewidth}}
+\ranrow{\ran{(エ)}{.34\linewidth}\ran{(オ)}{.33\linewidth}\ran{(カ)}{.33\linewidth}}
+\ranrow{\ran[10mm]{問2}{\linewidth}}
+\ranrow{\ranu[18mm]{\shortstack{問3\\計算過程}}{\linewidth}{mol}}
+\ranrow{\ran{問4 陽極}{.5\linewidth}\ran{陰極}{.5\linewidth}}
+\ranrow{\ranu{問5}{.5\linewidth}{L}\ran{問6}{.5\linewidth}}
+\saiten
+
+\yoshiatama{2}{大問3・大問4}
+\setlength{\rantakasa}{9mm}
+\ranmidashi{\fbox{3}}
+\ranrow{\ran{問1(ア)}{.34\linewidth}\ran{(イ)}{.33\linewidth}\ran{(ウ)}{.33\linewidth}}
+\ranrow{\ran{(エ)}{.5\linewidth}\ran{(オ)}{.5\linewidth}}
+\ranrow{\ran{問2(a)}{\linewidth}}
+\ranrow{\ran{(b)}{\linewidth}}
+\ranrow{\ran{(c)}{\linewidth}}
+\masuran{問3}{30}
+\ranrow{\ran{問4}{\linewidth}}
+\ranrow{\ranu{問5}{.34\linewidth}{kg}\ran{問6}{.33\linewidth}\ranu{問7}{.33\linewidth}{色}}
+\saiten
+\ranmidashi{\fbox{4}}
+\ranrow{\ran{問1(ア)}{.34\linewidth}\ran{(イ)}{.33\linewidth}\ran{(ウ)}{.33\linewidth}}
+\ranrow{\ran[15.5mm]{問2 A}{.25\linewidth}\ran[15.5mm]{B}{.25\linewidth}\ran[15.5mm]{C}{.25\linewidth}\ran[15.5mm]{D}{.25\linewidth}}
+\ranrow{\ran[15.5mm]{E}{.33\linewidth}\ran[15.5mm]{F}{.34\linewidth}\ran[15.5mm]{G}{.33\linewidth}}
+\ranrow{\ran{問3}{.72\linewidth}\ran{問4}{.28\linewidth}}
+\ranrow{\ran[10mm]{問5}{.72\linewidth}\ran[10mm]{名称}{.28\linewidth}}
+\ranrow{\ran{問6}{.45\linewidth}\ran{問7}{.55\linewidth}}
+\saiten
+
+\yoshiatama{3}{大問5}
+\setlength{\rantakasa}{11mm}
+\ranmidashi{\fbox{5}}
+\ranrow{\ran{問1(ア)}{.34\linewidth}\ran{(イ)}{.33\linewidth}\ran{(ウ)}{.33\linewidth}}
+\ranrow{\ran{(エ)}{.25\linewidth}\ran{(オ)}{.25\linewidth}\ran{(カ)}{.25\linewidth}\ran{(キ)}{.25\linewidth}}
+\ranrow{\ran[28mm]{問2 酸性}{.5\linewidth}\ran[28mm]{塩基性}{.5\linewidth}}
+\ranrow{\ran{問3①}{\linewidth}}
+\ranrow{\ran{②}{\linewidth}}
+\ranrow{\ran{③}{\linewidth}}
+\ranrow{\ran[40mm]{問4}{\linewidth}}
+\masuran{問5}{30}
+\ranrow{\ranu[18mm]{問6}{\linewidth}{\%}}
+\saiten
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{中和滴定と酢酸の電離}
+\begin{kotae}{大問1　解答（20点）}
+\kl{問1}{(ア) 与える（放出する）　(イ) 受け取る　(ウ) 弱酸　(エ) 電離度（各1点）}
+\kl{問2}{(a) メスフラスコ　(b) ホールピペット（各1点）}
+\kl{問3}{空気中の水分を吸収し，二酸化炭素とも反応して質量が変わるから。（3点）}
+\kl{問4}{フェノールフタレイン，無色から薄い赤色に変わる。（各1点）}
+\kl{問5}{0.102 mol/L（2点）}
+\kl{問6}{4.4\,\%（3点）}
+\kl{問7}{\ce{CH3COO- + H2O <=> CH3COOH + OH-}（2点）}
+\kl{問8}{2.8（2点）}
+\end{kotae}
+\kq{3}水酸化ナトリウムには潮解性があり，空気中の\ce{CO2}を吸収して炭酸ナトリウムにもなります。このため，はかった質量がそのまま\ce{NaOH}の質量になりません。
+
+\kq{5}シュウ酸は2価の酸で，濃度は$6.30\div126=0.0500$~mol/Lです。
+\[2\times0.0500\times10.0=c\times9.80\qquad c\fallingdotseq0.102\ \text{mol/L}\]
+
+\kq{6}薄めた食酢の濃度は$0.102\times7.14\div10.0\fallingdotseq0.0729$~mol/L，もとの食酢は0.729~mol/Lです。1~L（1000~g）中の酢酸は$0.729\times60.0\fallingdotseq43.7$~gなので，4.4\,\%です。
+
+\kq{8}$[\ce{H+}]=\sqrt{cK_{\mathrm a}}=\sqrt{2.7\times10^{-6}}$~mol/Lより，
+\[\mathrm{pH}=-\tfrac{1}{2}(\log_{10}2.7-6)=3-0.215\fallingdotseq2.8\]
+\point{弱酸と強塩基の中和点は塩基性です。変色域が塩基性側にあるフェノールフタレインを使い，メチルオレンジは使えません。}
+
+\clearpage
+\kaisetsudai{2}{反応エンタルピーと食塩水の電気分解}
+\begin{kotae}{大問2　解答（20点）}
+\kl{問1}{(ア) 発熱　(イ) ヘス（総熱量保存）　(ウ) 陽イオン}
+\kl{}{(エ) 塩素　(オ) 水素　(カ) ナトリウム（各1点）}
+\kl{問2}{\ce{3C}（黒鉛）＋\ce{4H2}（気）$\rightarrow$\ce{C3H8}（気）\quad$\Delta H=-107$~kJ（3点）}
+\kl{問3}{0.30 mol（3点）}
+\kl{問4}{陽極：\ce{2Cl- -> Cl2 + 2e-}　陰極：\ce{2H2O + 2e- -> H2 + 2OH-}（各2点）}
+\kl{問5}{1.1 L（2点）}
+\kl{問6}{13.3（2点）}
+\end{kotae}
+\kq{2}生成物と反応物の燃焼エンタルピーを使います。
+\[\Delta H=3\times(-394)+4\times(-286)-(-2219)=-107\ \text{kJ}\]
+\kq{3}混合気体は0.500~molです。メタンを$x$~molとすると，
+\[891x+2219(0.500-x)=711\qquad x\fallingdotseq0.30\]
+\kq{5}流れた電子は$5.00\times1930\div(9.65\times10^{4})=0.100$~molです。\ce{H2}はその半分の0.050~molで，$0.050\times22.4\fallingdotseq1.1$~Lです。
+
+\kq{6}\ce{OH-}は0.100~mol生じるので，$[\ce{OH-}]=0.200$~mol/L，$\mathrm{pOH}=1-0.30=0.70$，$\mathrm{pH}=14-0.70=13.3$です。
+\point{陽イオン交換膜は\ce{Na+}を通し，\ce{OH-}や\ce{Cl-}を通しません。そのため，陰極側で塩化ナトリウムの混じりにくい水酸化ナトリウムが得られます。}
+
+\clearpage
+\kaisetsudai{3}{アンモニアソーダ法}
+\begin{kotae}{大問3　解答（20点）}
+\kl{問1}{(ア) アンモニアソーダ　(イ) アンモニア　(ウ) 二酸化炭素}
+\kl{}{(エ) 炭酸水素ナトリウム　(オ) 水酸化カルシウム（各1点）}
+\kl{問2}{(a) \ce{NaCl + H2O + NH3 + CO2 -> NaHCO3 + NH4Cl}}
+\kl{}{(b) \ce{2NaHCO3 -> Na2CO3 + H2O + CO2}}
+\kl{}{(c) \ce{2NH4Cl + Ca(OH)2 -> CaCl2 + 2H2O + 2NH3}（各2点）}
+\kl{問3}{アンモニアで塩基性にすると，二酸化炭素がよく溶けるから。（3点）}
+\kl{問4}{\ce{2NaCl + CaCO3 -> Na2CO3 + CaCl2}（2点）}
+\kl{問5}{$1.1\times10^{2}$~kg（2点）}
+\kl{問6}{風解（1点）}
+\kl{問7}{黄色（1点）}
+\end{kotae}
+\kq{3}\ce{CO2}は水に少ししか溶けません。先に\ce{NH3}を溶かして塩基性にしておくと，酸性の\ce{CO2}が多く溶け，\ce{HCO3-}が十分にできます。
+
+\kq{4}(a)を2倍し，(b)，(c)と，石灰石の熱分解\ce{CaCO3 -> CaO + CO2}，\ce{CaO + H2O -> Ca(OH)2}を足し合わせると，\ce{NH3}などの中間の物質が消えます。
+
+\kq{5}\ce{NaCl}は$117\div58.5=2.00$~kmolです。\ce{NaCl} 2~molから\ce{Na2CO3} 1~molができるので，$1.00\times106=106$~kg，有効数字2桁で$1.1\times10^{2}$~kgです。
+\point{沈殿するのは炭酸ナトリウムではなく炭酸水素ナトリウムです。全体の式の反応は，そのままでは進みません。水溶液中ではむしろ逆向きに，炭酸カルシウムが沈殿します。アンモニアを使い，段階に分けて実現しています。}
+
+\clearpage
+\kaisetsudai{4}{エチレン・アセチレンからの反応経路}
+\begin{kotae}{大問4　解答（20点）}
+\kl{問1}{(ア) アルケン　(イ) アルキン　(ウ) エステル（各1点）}
+\kl{問2}{（各1点）}
+\par\vspace{2mm}{\centering A \vc{\chemfig{CH_3-CH_2-OH}}\qquad B \vc{\chemfig{CH_3-C(=[2]O)-H}}\qquad C \vc{\chemfig{CH_3-C(=[2]O)-OH}}\par
+\vspace{3mm}D \vc{\chemfig{CH_3-C(=[2]O)-O-CH_2-CH_3}}\qquad E \vc{\chemfig{CH_2=CH-OH}}\par
+\vspace{3mm}F \vc{\chemfig{CH_2=CH-O-C(=[2]O)-CH_3}}\qquad G \vc{\chemfig{CH_2=CH-Cl}}\par}
+\vspace{1mm}\kl{問3}{\ce{CaC2 + 2H2O -> C2H2 + Ca(OH)2}（2点）}
+\kl{問4}{③（2点）}
+\kl{問5}{\ce{CH3COOC2H5 + NaOH -> CH3COONa + C2H5OH}（2点），けん化（1点）}
+\kl{問6}{$8.0\times10^{2}$（2点）}
+\kl{問7}{ポリビニルアルコール（1点）}
+\end{kotae}
+\kq{2}Eのビニルアルコールは，二重結合の炭素にヒドロキシ基がついた不安定な形で，すぐにアセトアルデヒドに変わります。
+
+\kq{4}アセトアルデヒドはホルミル基をもつので銀鏡反応を示し，\ce{CH3CO-}の構造をもつのでヨードホルム反応も示します。
+
+\kq{6}繰り返し単位\ce{[CH2-CHCl]}の式量は62.5なので，$5.0\times10^{4}\div62.5=8.0\times10^{2}$です。
+\point{ポリビニルアルコールは，ビニルアルコールを重合させてつくれません。酢酸ビニルを重合させてから，けん化します。}
+
+\clearpage
+\kaisetsudai{5}{アミノ酸・タンパク質・酵素}
+\begin{kotae}{大問5　解答（20点）}
+\kl{問1}{(ア) ペプチド　(イ) カルボキシ　(ウ) アミノ　(エ) 双性}
+\kl{}{(オ) 不斉　(カ) 変性　(キ) 酵素（各1点）}
+\kl{問2}{（各1点）}
+\par\vspace{1mm}{\centering 酸性 \vc{\chemfig{CH_3-CH(-[6]NH_3^{+})-COOH}}\qquad 塩基性 \vc{\chemfig{CH_3-CH(-[6]NH_2)-COO^{-}}}\par}
+\vspace{1mm}\kl{問3}{① ニンヒドリン反応　② ビウレット反応　③ キサントプロテイン反応（各1点）}
+\kl{問4}{（各1点）}
+\par\vspace{1mm}{\centering \vc{\chemfig{H_2N-CH_2-C(=[2]O)-NH-CH(-[6]CH_3)-COOH}}\par
+\vspace{1mm}\vc{\chemfig{H_2N-CH(-[6]CH_3)-C(=[2]O)-NH-CH_2-COOH}}\par}
+\vspace{2.5mm}\kl{問5}{熱で酵素のタンパク質が変性し，触媒のはたらきを失うから。（3点）}
+\kl{問6}{8.8\,\%（3点）}
+\end{kotae}
+\kq{4}アミノ基側（N末端）がどちらかで，2種類の構造異性体ができます。
+
+\kq{6}\ce{NH3}は$44.8\div(22.4\times10^{3})=2.00\times10^{-3}$~molです。窒素は$2.00\times10^{-3}\times14.0=0.0280$~g，タンパク質は$0.0280\div0.160=0.175$~gなので，$0.175\div2.00\times100\fallingdotseq8.8$\,\%です。
+\point{ビウレット反応はペプチド結合が2個以上（トリペプチド以上）で起こります。ジペプチドでは呈色しません。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問は5題です。工学部と生物資源学部は理科1科目を90分，医学部医学科は2科目を150分で解きます。
+  \item 説明文を読み，空欄(ア)，(イ)…と下線部(a)，(b)…に答える形式が中心です。
+  \item 教科書の知識を問う小問が多く，反応式・構造式・名称を書かせます。①，②…から番号で選ぶ問いもあります。
+  \item 20～40字ほどの説明と，「計算過程も記入せよ」という計算があります。
+  \item 工学部後期日程の「化学（工学部）」は別の問題です。このセットは前期日程に合わせています。
+\end{itemize}\par}
+
+\komidashi{直近2年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|Y|Y|}
+\hline 大問 & 2025年度 & 2026年度 \\ \hline
+1 & 結晶の分類，面心立方格子と密度 & 溶解度曲線と再結晶 \\ \hline
+2 & アルカンとメタンハイドレート & 酢酸エチルの反応速度，化学平衡 \\ \hline
+3 & 酸化物とオキソ酸，硫酸・硝酸の製法，銀と金 & アンモニア・セメント・鉄・プラスチック，ケイ素 \\ \hline
+4 & フェノール類とクメン法 & アニリン，アゾ染料，医薬品 \\ \hline
+5 & 糖類，酵素反応，クロマトグラフィー & 合成高分子化合物 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 中和滴定，酢酸のpH & 直近2年の理論は溶解度・速度・平衡が中心で，中和滴定が出ていません。 \\ \hline
+2 & 反応エンタルピー，食塩水の電気分解 & 熱と電気の分野が2年続けて大きく扱われていません。 \\ \hline
+3 & アンモニアソーダ法 & 工業的製法が2年続けて問われています。まだ出ていない炭酸ナトリウムを選びました。 \\ \hline
+4 & エチレンとアセチレンの反応 & 芳香族が2年続いたので，脂肪族の反応経路にしました。 \\ \hline
+5 & アミノ酸，タンパク質，酵素 & 糖類，合成高分子と続いたので，残る天然高分子を選びました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，三重大学が公開している2025・2026年度前期日程の化学の問題と，令和9年度の一般選抜学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

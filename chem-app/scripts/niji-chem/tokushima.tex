@@ -1,0 +1,453 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{徳島大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{解答時間は\nijijikan 分です（前期日程の理科は13:50～15:20。歯学科と医科栄養学科は15:00～16:30）。理科の配点は学部・学科で異なり，この冊子の\nijimanten 点満点は編集部の想定です。}
+% 本番（前期・化学）は大問4題、各大問に〈Ⅰ〉〈Ⅱ〉。「次の文章を読み，問いに答えよ」「記せ」
+% 「解答に至るみちすじも記せ」、記号選択、短い理由の説明、構造式
+\tooshibango
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〈#1〉}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{(#1)}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\bangou}[1]{\par\vspace{1mm}\noindent\hspace{1em}#1\par}
+\newcommand{\saiten}{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／25}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{90}{100}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要があれば，次の値を用いること。
+
+原子量：H 1.0　C 12.0　N 14.0　O 16.0
+
+\hspace{4em}Na 23.0　S 32.0　Cl 35.5　Cu 63.5
+
+アボガドロ定数 $6.0\times10^{23}$ /mol，ファラデー定数 $9.65\times10^{4}$ C/mol
+
+0\,℃，$1.013\times10^{5}$ Paにおける気体1~molの体積 22.4~L
+
+$\log_{10}2=0.30$，$\log_{10}2.7=0.43$，$\log_{10}3.3=0.52$
+
+有機化合物の構造式は，右の例にならって記すこと。\qquad\vc{\chemfig{*6(=-=(-CH(-[6]OH)-CH_3)-=-)}}
+\end{suuchi}
+
+\daimon{1}{次の文章〈Ⅰ〉，〈Ⅱ〉および〈Ⅲ〉を読み，問い（問1～9）に答えよ。}
+\begin{honbun}
+\chumidashi{Ⅰ}原子から電子を1個取り去って1価の陽イオンにするのに必要なエネルギーを\kuran{ア}という。同じ周期の元素では，原子番号が大きいほど\kuran{ア}はおおむね\kuran{イ}くなり，同じ族の元素では，原子番号が大きいほど\kuran{ア}は\kuran{ウ}くなる。一方，原子が電子を1個受け取って1価の陰イオンになるときに放出するエネルギーを\kuran{エ}という。また，\ce{O^{2-}}，\ce{F-}，\ce{Na+}，\ce{Mg^{2+}}は同じ電子配置をもつが，\ks{a}{イオンの半径は互いに異なる}。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{エ}にあてはまる語句を記せ。
+\item 下線部(a)について，4種類のイオンを半径の大きい順に記せ。また，その順になる理由を40字以内で説明せよ。
+\end{toi}
+\vspace{2mm}
+\begin{honbun}
+\chumidashi{Ⅱ}塩化ナトリウムの結晶では，図1のように\ce{Na+}と\ce{Cl-}が交互に規則正しく配列している。図1の立方体はこの結晶の単位格子で，1辺の長さは$5.6\times10^{-8}$ cmである。酸化マグネシウムの結晶も，これと同じ型の構造をもつ。
+\end{honbun}
+\zu{\begin{tikzpicture}[x=11mm,y=11mm,line width=0.5pt]
+  % 内側の格子線と隠れた辺
+  \draw[black!35,line width=0.3pt] (1,0) -- (1,2) -- (2.5,2.8) (0,1) -- (2,1) -- (3.5,1.8) (0.75,0.4) -- (0.75,2.4) -- (2.75,2.4) -- (2.75,0.4) -- cycle;
+  \draw[dashed,line width=0.4pt] (1.5,0.8) -- (0,0) (1.5,0.8) -- (3.5,0.8) (1.5,0.8) -- (1.5,2.8);
+  % 外側の辺
+  \draw (0,0) -- (2,0) -- (2,2) -- (0,2) -- cycle (0,2) -- (1.5,2.8) -- (3.5,2.8) -- (2,2) (2,0) -- (3.5,0.8) -- (3.5,2.8);
+  % イオン（奥から描く）
+  \foreach \j in {2,1,0} {
+    \foreach \i in {0,1,2} {
+      \foreach \k in {0,1,2} {
+        \pgfmathtruncatemacro{\g}{mod(\i+\j+\k,2)}
+        \ifnum\g=0
+          \filldraw[fill=white] ({\i+0.75*\j},{\k+0.4*\j}) circle (0.19);
+        \else
+          \fill ({\i+0.75*\j},{\k+0.4*\j}) circle (0.1);
+        \fi
+      }}}
+  \filldraw[fill=white] (4.5,1.7) circle (0.19); \node[right,font=\small] at (4.75,1.7) {\ce{Cl-}};
+  \fill (4.5,1.0) circle (0.1); \node[right,font=\small] at (4.75,1.0) {\ce{Na+}};
+\end{tikzpicture}\\[1mm] 図1\quad 塩化ナトリウムの単位格子}
+\begin{toi}
+\item 単位格子に含まれる\ce{Na+}と\ce{Cl-}の数を，それぞれ記せ。
+\item 1個の\ce{Na+}に最も近い\ce{Cl-}の数と，1個の\ce{Na+}に最も近い\ce{Na+}の数を，それぞれ記せ。
+\item 塩化ナトリウムの結晶の密度〔g/cm$^{3}$〕を求め，有効数字2桁で記せ。解答に至るみちすじも記せ。
+\item 酸化マグネシウムの融点は，塩化ナトリウムの融点よりも著しく高い。その理由を簡潔に説明せよ。
+\end{toi}
+\vspace{2mm}
+\begin{honbun}
+\chumidashi{Ⅲ}図2は，14族から17族までの元素の水素化合物の沸点を，元素の周期ごとに示したものである。
+\end{honbun}
+\zu{\begin{tikzpicture}
+  \begin{axis}[width=108mm,height=72mm,xmin=1.6,xmax=5.9,ymin=-190,ymax=125,
+    xtick={2,3,4,5},ytick={-150,-100,-50,0,50,100},axis lines=left,
+    tick label style={font=\sffamily\footnotesize},label style={font=\small},
+    xlabel={周期},ylabel={沸点〔℃〕},ylabel style={rotate=-90,at={(axis description cs:0.02,1.06)}},
+    clip=false]
+    \addplot[black,mark=*,line width=0.7pt] coordinates {(2,100)(3,-61)(4,-42)(5,-2)};
+    \addplot[black,mark=triangle*,mark options={solid},dashed,line width=0.7pt] coordinates {(2,20)(3,-85)(4,-67)(5,-35)};
+    \addplot[black,mark=square,mark options={solid},densely dotted,line width=0.8pt] coordinates {(2,-33)(3,-87)(4,-62)(5,-17)};
+    \addplot[black,mark=o,mark options={solid},dash dot,line width=0.6pt] coordinates {(2,-161)(3,-112)(4,-88)(5,-52)};
+    \node[right,font=\footnotesize] at (axis cs:5.08,6) {16族};
+    \node[right,font=\footnotesize] at (axis cs:5.08,-16) {15族};
+    \node[right,font=\footnotesize] at (axis cs:5.08,-38) {17族};
+    \node[right,font=\footnotesize] at (axis cs:5.08,-60) {14族};
+    \node[above,font=\footnotesize] at (axis cs:2,103) {\ce{H2O}};
+    \node[above right,font=\footnotesize] at (axis cs:2,20) {\ce{HF}};
+    \node[below left,font=\footnotesize] at (axis cs:2,-30) {\ce{NH3}};
+    \node[right,font=\footnotesize] at (axis cs:2.05,-166) {\ce{CH4}};
+  \end{axis}
+\end{tikzpicture}\\[1mm] 図2\quad 水素化合物の沸点}
+\begin{toi}
+\item 14族の水素化合物は，周期が大きいほど沸点が高い。その理由を簡潔に説明せよ。
+\item \ce{H2O}，\ce{HF}，\ce{NH3}の沸点は，同じ族のほかの水素化合物から予想される値よりも著しく高い。この原因となる分子間の結合の名称を記せ。
+\item \ce{H2O}の沸点が\ce{HF}の沸点よりも高い理由を，1分子あたりの結合の数に着目して簡潔に説明せよ。
+\end{toi}
+
+\daimon{2}{次の文章〈Ⅰ〉，〈Ⅱ〉および〈Ⅲ〉を読み，問い（問1～9）に答えよ。}
+\begin{honbun}
+\chumidashi{Ⅰ}鉛蓄電池は，負極に鉛\ce{Pb}，正極に酸化鉛(IV)\ce{PbO2}，電解液に希硫酸を用いた電池である。放電後に外部から逆向きの電流を流すと起電力を回復できるので，\kuran{ア}電池とよばれる。放電すると，負極では\kuran{イ}反応が起こり，両極の表面に白色の硫酸鉛(II)が付着する。また，放電が進むと，電解液の密度はしだいに\kuran{ウ}くなる。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{ウ}にあてはまる語句を記せ。
+\item 放電のとき，負極と正極で起こる反応を，それぞれ電子\ce{e-}を含むイオン反応式で記せ。
+\item 放電により0.20~molの電子が流れたとき，負極と正極の質量はそれぞれ何g増加するか記せ。
+\item 放電前の電解液は，質量パーセント濃度35.0\,\%の希硫酸500~gであった。0.20~molの電子が流れたあとの希硫酸の質量パーセント濃度〔\%〕を求め，有効数字3桁で記せ。解答に至るみちすじも記せ。
+\end{toi}
+\clearpage
+\begin{honbun}
+\chumidashi{Ⅱ}図1のように，白金電極X，Yを用いて，0.100~mol/Lの硫酸銅(II)水溶液500~mLを電気分解した。1.00~Aの一定の電流を32分10秒間流したところ，一方の電極には銅が析出し，他方の電極からは気体が発生した。
+\end{honbun}
+\zu{\begin{tikzpicture}[x=9mm,y=9mm,line width=0.6pt,font=\small]
+  \fill[black!8] (0,0) rectangle (5,1.7);
+  \draw (0,2.2) -- (0,0) -- (5,0) -- (5,2.2);
+  \draw[line width=0.3pt] (0,1.7) -- (5,1.7);
+  \filldraw[fill=black!45] (0.7,0.35) rectangle (0.92,2.6);
+  \filldraw[fill=black!45] (4.08,0.35) rectangle (4.3,2.6);
+  \draw (0.81,2.6) -- (0.81,3.4) -- (2.0,3.4);
+  \draw (2.0,3.1) -- (2.0,3.7); \draw[line width=2pt] (2.18,3.25) -- (2.18,3.55);
+  \draw (2.18,3.4) -- (2.72,3.4); \draw (3.0,3.4) circle (0.28); \node[font=\sffamily\small] at (3.0,3.4) {A};
+  \draw (3.28,3.4) -- (4.19,3.4) -- (4.19,2.6);
+  \node at (2.09,4.0) {直流電源};
+  \node[left] at (-0.15,2.6) {電極X}; \draw[line width=0.3pt] (-0.15,2.6) -- (0.7,2.3);
+  \node[right] at (5.15,2.6) {電極Y}; \draw[line width=0.3pt] (5.15,2.6) -- (4.3,2.3);
+  \node at (2.5,0.9) {\ce{CuSO4}水溶液};
+\end{tikzpicture}\\[1mm] 図1\quad 硫酸銅(II)水溶液の電気分解}
+\begin{toi}
+\item 電極X，Yで起こる反応を，それぞれ電子\ce{e-}を含むイオン反応式で記せ。
+\item 流れた電子の物質量〔mol〕と析出した銅の質量〔g〕を，有効数字3桁で記せ。
+\item 発生した気体の体積は，0\,℃，$1.013\times10^{5}$ Paで何mLか。有効数字3桁で記せ。ただし，気体は水に溶けないものとする。
+\item 電気分解後の水溶液のpHを小数第1位まで求めよ。ただし，水溶液の体積は変化せず，生じた酸は完全に電離するものとする。
+\end{toi}
+\vspace{2mm}
+\begin{honbun}
+\chumidashi{Ⅲ}工業的には，不純物を含む粗銅を陽極，純銅を陰極として，硫酸で酸性にした硫酸銅(II)水溶液を低い電圧で電気分解し，純度の高い銅を得ている。この操作を\kasen{電解精錬}という。
+\end{honbun}
+\begin{toi}
+\item 粗銅が不純物として\ce{Zn}，\ce{Fe}，\ce{Ni}，\ce{Ag}，\ce{Au}を含むとき，陽極の下に単体のまま沈殿する金属をすべて選んで元素記号で記せ。また，その理由を簡潔に説明せよ。
+\end{toi}
+
+\daimon{3}{次の文章〈Ⅰ〉および〈Ⅱ〉を読み，問い（問1～9）に答えよ。}
+\begin{honbun}
+\chumidashi{Ⅰ}過酸化水素\ce{H2O2}の水溶液に触媒を加えると，次の反応で酸素が発生する。
+
+{\centering\ce{2H2O2 -> 2H2O + O2}\par}
+
+ある濃度の過酸化水素水100~mLに\ks{a}{触媒}を加え，温度を一定に保って，過酸化水素のモル濃度の時間変化を調べたところ，表1の結果が得られた。反応の前後で水溶液の体積は変化しないものとする。
+\end{honbun}
+\zu{表1\quad 過酸化水素のモル濃度の変化\\[1mm]
+\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|*{5}{>{\centering\arraybackslash}p{14mm}|}}
+\hline 時間〔min〕 & 0 & 4 & 8 & 12 & 16 \\ \hline
+\ce{[H2O2]}〔mol/L〕 & 0.800 & 0.655 & 0.536 & 0.439 & 0.359 \\ \hline
+\end{tabular}}
+\begin{toi}
+\item 下線部(a)の触媒を加えると，反応が速くなる。その理由を「活性化エネルギー」という語を用いて40字以内で説明せよ。
+\item 0分から4分までの過酸化水素の平均の分解速度〔mol/(L・min)〕を，有効数字2桁で記せ。
+\item 表1の各時間の区間について，平均の分解速度を平均のモル濃度で割ると，ほぼ一定の値になる。この反応の反応速度式を記せ。また，反応速度定数$k$の値を，単位をつけて有効数字2桁で記せ。
+\item 0分から4分までに発生した酸素の物質量〔mol〕を，有効数字3桁で記せ。
+\end{toi}
+\vspace{3mm}
+\begin{honbun}
+\chumidashi{Ⅱ}酢酸は弱酸で，水溶液中では次の電離平衡が成り立っている。
+
+{\centering\ce{CH3COOH <=> CH3COO- + H+}\par}
+
+酢酸のモル濃度を$c$〔mol/L〕，電離度を$\alpha$とする。25\,℃における酢酸の電離定数は$K_{\mathrm a}=2.7\times10^{-5}$ mol/Lである。
+
+0.20~mol/Lの酢酸水溶液100~mLに，0.10~mol/Lの水酸化ナトリウム水溶液100~mLを加えて，混合水溶液Bをつくった。
+\end{honbun}
+\begin{toi}
+\item $\alpha$が1に比べて十分に小さいとき，$\alpha$を$c$と$K_{\mathrm a}$を用いて表せ。
+\item 25\,℃における0.10~mol/Lの酢酸水溶液のpHを小数第1位まで求めよ。解答に至るみちすじも記せ。
+\item 25\,℃における混合水溶液BのpHを小数第1位まで求めよ。
+\item 混合水溶液Bに少量の塩酸を加えても，pHはほとんど変化しない。その理由を，イオン反応式を示して説明せよ。
+\item 混合水溶液Bに1.0~mol/Lの塩酸を1.0~mL加えたあとのpHを小数第1位まで求めよ。解答に至るみちすじも記せ。
+\end{toi}
+
+\daimon{4}{次の文章〈Ⅰ〉および〈Ⅱ〉を読み，問い（問1～9）に答えよ。}
+\begin{honbun}
+\chumidashi{Ⅰ}図1は，ベンゼンから出発して，いくつかの芳香族化合物を合成する経路を示したものである。化合物Eは橙赤色の染料である。
+\end{honbun}
+\zu{\begin{tikzpicture}[line width=0.6pt,>={Stealth},
+  k/.style={draw,minimum width=12mm,minimum height=8mm,inner sep=2pt,font=\small},
+  l/.style={font=\sffamily\scriptsize,inner sep=1.5pt,align=center}]
+  \node[k] (z) at (0,0) {ベンゼン};
+  \node[k] (a) at (3.6,0) {A}; \node[k] (b) at (7.2,0) {B}; \node[k] (c) at (10.6,0) {C};
+  \node[k] (f) at (10.6,-2.4) {F}; \node[k] (d) at (7.2,-2.4) {D}; \node[k] (e) at (2.4,-2.4) {E};
+  \draw[->] (z) -- node[l,above]{濃硝酸} node[l,below]{濃硫酸} (a);
+  \draw[->] (a) -- node[l,above]{スズ} node[l,below]{濃塩酸} (b);
+  \draw[->] (b) -- node[l,above]{\ce{NaOH}水溶液} (c);
+  \draw[->] (c) -- node[l,right]{無水酢酸} (f);
+  \draw[->] (c) -- node[l,above,sloped]{\ce{NaNO2}，塩酸} node[l,below,sloped]{0～5\,℃} (d);
+  \draw[->] (d) -- node[l,above]{ナトリウムフェノキシド} (e);
+\end{tikzpicture}\\[1mm] 図1\quad 芳香族化合物の合成経路}
+\begin{toi}
+\item 化合物A，C，E，Fの構造式を記せ。
+\item ベンゼンから化合物Aを生じる反応と，化合物Cから化合物Dを生じる反応の名称を，それぞれ記せ。
+\item 化合物Cから化合物Dをつくるときは，0～5\,℃に冷やしておく必要がある。温度が高くなると化合物Dに起こる反応を化学反応式で記せ。
+\item 化合物Cを検出するのに用いる試薬の名称と，そのとき観察される色を記せ。
+\item 9.3~gの化合物Cがすべて化合物Fに変化したとすると，得られるFは何gか。有効数字3桁で記せ。
+\end{toi}
+\clearpage
+\begin{honbun}
+\chumidashi{Ⅱ}アニリン，フェノール，安息香酸，トルエンの4種類を含むジエチルエーテル溶液がある。この溶液から，図2の操作1～3によって各成分を分離した。操作はすべてガラス器具Gに試料と水溶液を入れて振り混ぜ，静置して二つの層に分けて行った。
+\end{honbun}
+\zu{\begin{tikzpicture}[line width=0.6pt,>={Stealth},
+  k/.style={draw,minimum width=24mm,minimum height=7mm,inner sep=3pt,font=\small},
+  l/.style={font=\sffamily\scriptsize,inner sep=2pt,anchor=west}]
+  \node[k] (s) at (0,0) {混合物のエーテル溶液};
+  \node[k] (e1) at (0,-1.5) {エーテル層}; \node[k] (w1) at (5,-1.5) {水層ア};
+  \node[k] (e2) at (0,-3) {エーテル層}; \node[k] (w2) at (5,-3) {水層イ};
+  \node[k] (e3) at (0,-4.5) {エーテル層エ}; \node[k] (w3) at (5,-4.5) {水層ウ};
+  \draw[->] (s) -- (e1); \draw[->] (e1) -- (e2); \draw[->] (e2) -- (e3);
+  \node[l] at (0,-0.6) {操作1：塩酸を加える};
+  \node[l] at (0,-2.1) {操作2：\ce{NaHCO3}水溶液を加える};
+  \node[l] at (0,-3.6) {操作3：\ce{NaOH}水溶液を加える};
+  \draw[->] (0,-0.95) -| (w1); \draw[->] (0,-2.45) -| (w2); \draw[->] (0,-3.95) -| (w3);
+\end{tikzpicture}\\[1mm] 図2\quad 分離の手順}
+\begin{toi}
+\item 水層ア，イ，ウとエーテル層エに含まれる芳香族化合物を，水層では塩の形で，それぞれ構造式で記せ。
+\item 操作2で，安息香酸は水層に移るが，フェノールはエーテル層に残る。その理由を，酸の強さの順を示して説明せよ。
+\item ガラス器具Gの名称を記せ。また，振り混ぜて静置したとき，エーテル層は上層と下層のどちらになるか記せ。
+\item 分子式\ce{C7H8O}で表される芳香族化合物は何種類あるか記せ。また，そのうち金属ナトリウムと反応しないものの構造式を記せ。
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{7mm}
+\yoshiatama[\label{niji:yoshi}]{1}{大問1・大問2}
+\ranmidashi{\fbox{1}}
+\ranrow{\ran{問1 ア}{.25\linewidth}\ran{イ}{.25\linewidth}\ran{ウ}{.25\linewidth}\ran{エ}{.25\linewidth}}
+\ranrow{\ran{問2 順}{\linewidth}}
+\masuran{理由}{40}
+\ranrow{\ran{問3 \ce{Na+}}{.25\linewidth}\ran{\ce{Cl-}}{.25\linewidth}\ran{問4 \ce{Cl-}}{.25\linewidth}\ran{\ce{Na+}}{.25\linewidth}}
+\ranrow{\ranu[15mm]{\shortstack{問5\\みちすじ}}{\linewidth}{g/cm$^{3}$}}
+\ranrow{\ran{問6}{\linewidth}}
+\ranrow{\ran{問7}{\linewidth}}
+\ranrow{\ran{問8}{.3\linewidth}\ran{問9}{.7\linewidth}}
+\saiten
+\ranmidashi{\fbox{2}}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{問2 負極}{\linewidth}}
+\ranrow{\ran{正極}{\linewidth}}
+\ranrow{\ranu{問3 負極}{.5\linewidth}{g}\ranu{正極}{.5\linewidth}{g}}
+\ranrow{\ranu[15mm]{\shortstack{問4\\みちすじ}}{\linewidth}{\%}}
+\ranrow{\ran{問5 X}{.5\linewidth}\ran{Y}{.5\linewidth}}
+\ranrow{\ranu{問6 \ce{e-}}{.34\linewidth}{mol}\ranu{銅}{.33\linewidth}{g}\ranu{問7}{.33\linewidth}{mL}}
+\ranrow{\ran{問8 pH}{.3\linewidth}\ran{問9 金属}{.7\linewidth}}
+\ranrow{\ran{理由}{\linewidth}}
+\saiten
+
+\yoshiatama{2}{大問3・大問4}
+\setlength{\rantakasa}{7mm}
+\ranmidashi{\fbox{3}}
+\masuran{問1}{40}
+\ranrow{\ran{問2}{.34\linewidth}\ran{問3 式}{.33\linewidth}\ran{$k$}{.33\linewidth}}
+\ranrow{\ranu{問4}{.5\linewidth}{mol}\ran{問5 $\alpha$}{.5\linewidth}}
+\ranrow{\ranu[13mm]{\shortstack{問6\\みちすじ}}{\linewidth}{pH}}
+\ranrow{\ran[12mm]{問7 pH}{.3\linewidth}\ran[12mm]{問8}{.7\linewidth}}
+\ranrow{\ranu[13mm]{\shortstack{問9\\みちすじ}}{\linewidth}{pH}}
+\saiten
+\ranmidashi{\fbox{4}}
+\ranrow{\ran[14mm]{問1~A}{.25\linewidth}\ran[14mm]{C}{.25\linewidth}\ran[14mm]{E}{.5\linewidth}}
+\ranrow{\ran[14mm]{F}{.34\linewidth}\ran[14mm]{\shortstack{問2\\→A}}{.33\linewidth}\ran[14mm]{C→D}{.33\linewidth}}
+\ranrow{\ran{問3}{\linewidth}}
+\ranrow{\ran{問4 試薬}{.4\linewidth}\ran{色}{.3\linewidth}\ranu{問5}{.3\linewidth}{g}}
+\ranrow{\ran[13mm]{問6 ア}{.25\linewidth}\ran[13mm]{イ}{.25\linewidth}\ran[13mm]{ウ}{.25\linewidth}\ran[13mm]{エ}{.25\linewidth}}
+\ranrow{\ran[11mm]{問7}{\linewidth}}
+\ranrow{\ran[12mm]{問8 器具}{.3\linewidth}\ran[12mm]{層}{.2\linewidth}\ranu[12mm]{問9}{.2\linewidth}{種類}\ran[12mm]{構造式}{.3\linewidth}}
+\saiten
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{イオンの大きさ・イオン結晶・分子間力}
+\begin{kotae}{大問1　解答（25点）}
+\kl{問1}{ア~イオン化エネルギー　イ~大き　ウ~小さ　エ~電子親和力（各1点）}
+\kl{問2}{\ce{O^{2-}}，\ce{F-}，\ce{Na+}，\ce{Mg^{2+}}の順（2点）。電子配置が同じで，原子番号が大きいほど原子核が電子を強く引きつけるから。（2点）}
+\kl{問3}{\ce{Na+}：4個　\ce{Cl-}：4個（各1点）}
+\kl{問4}{\ce{Cl-}：6個　\ce{Na+}：12個（各1点）}
+\kl{問5}{2.2~g/cm$^{3}$（4点）}
+\kl{問6}{イオンの価数が大きく，イオン間の距離も小さいので，静電気力（クーロン力）が強くはたらくから。（3点）}
+\kl{問7}{分子量が大きいほど，分子間力（ファンデルワールス力）が強くなるから。（2点）}
+\kl{問8}{水素結合（1点）}
+\kl{問9}{水分子は，1分子あたりにつくれる水素結合の数がフッ化水素分子より多いから。（3点）}
+\end{kotae}
+\kq{2}4つのイオンはすべてネオンと同じ電子配置です。原子核の正電荷は8，9，11，12の順に大きくなるので，半径はこの順に小さくなります。
+
+\kq{3}図1では，\ce{Cl-}は頂点と面の中心に，\ce{Na+}は辺の中点と立方体の中心にあります。\ce{Cl-}は$\frac18\times8+\frac12\times6=4$個，\ce{Na+}は$\frac14\times12+1=4$個です。
+
+\kq{4}立方体の中心の\ce{Na+}に注目します。最も近い\ce{Cl-}は6つの面の中心に，最も近い\ce{Na+}は12本の辺の中点にあります。
+
+\kq{5}単位格子には\ce{NaCl}（式量58.5）が4個分含まれます。
+\[\frac{4\times58.5/(6.0\times10^{23})}{(5.6\times10^{-8})^{3}}=\frac{3.90\times10^{-22}}{1.756\times10^{-22}}=2.22\ \to\ 2.2\ \text{g/cm}^{3}\]
+
+\kq{9}\ce{H2O}は水素原子2個と非共有電子対2組をもつので，1分子あたり平均2本の水素結合をつくれます。\ce{HF}は水素原子が1個なので，平均1本です。
+\point{水素結合1本の強さは\ce{HF}のほうが上でも，沸点は本数まで考えて決まります。}
+
+\clearpage
+\kaisetsudai{2}{鉛蓄電池と電気分解}
+\begin{kotae}{大問2　解答（25点）}
+\kl{問1}{ア~二次（蓄）　イ~酸化　ウ~小さ（各1点）}
+\kl{問2}{負極：\ce{Pb + SO4^{2-} -> PbSO4 + 2e-}（2点）}
+\kl{}{正極：\ce{PbO2 + 4H+ + SO4^{2-} + 2e- -> PbSO4 + 2H2O}（2点）}
+\kl{問3}{負極：9.6~g　正極：6.4~g（各2点）}
+\kl{問4}{32.1\,\%（3点）}
+\kl{問5}{X：\ce{2H2O -> O2 + 4H+ + 4e-}　Y：\ce{Cu^{2+} + 2e- -> Cu}（各1点）}
+\kl{問6}{電子：0.0200~mol　銅：0.635~g（各1点）}
+\kl{問7}{112~mL（2点）}
+\kl{問8}{1.4（2点）}
+\kl{問9}{Ag，Au（1点）。銅よりイオン化傾向が小さく，酸化されずに単体のまま陽極からはがれ落ちるから。（2点）}
+\end{kotae}
+\kq{3}負極では\ce{Pb}が\ce{PbSO4}になり，1~molあたり\ce{SO4}の96~g増えます。正極では\ce{PbO2}が\ce{PbSO4}になり，\ce{SO2}の64~g増えます。どちらも電子2~molで1~molが反応します。
+
+\kq{4}全体の反応は\ce{Pb + PbO2 + 2H2SO4 -> 2PbSO4 + 2H2O}です。電子0.20~molが流れると，\ce{H2SO4}が0.20~mol（19.6~g）減り，\ce{H2O}が0.20~mol（3.6~g）増えます。
+\[\frac{500\times0.350-19.6}{500-19.6+3.6}\times100=\frac{155.4}{484.0}\times100=32.1\,\%\]
+\point{溶液の質量は，減る硫酸と増える水の両方を考えます。}
+
+\kq{5}電極Xは電源の正極につながる陽極，電極Yは陰極です。
+
+\kq{6}流れた電子は$1.00\times1930\div(9.65\times10^{4})=0.0200$~molで，銅はその半分です。
+
+\kq{8}陽極で生じた\ce{H+}は0.0200~molです。$[\ce{H+}]=0.0200\div0.500=0.040$ mol/Lなので，$\mathrm{pH}=2-2\times0.30=1.4$です。
+
+\kq{9}\ce{Zn}，\ce{Fe}，\ce{Ni}はイオンになって溶けますが，低い電圧では陰極に析出しません。
+
+\clearpage
+\kaisetsudai{3}{反応速度と緩衝液}
+\begin{kotae}{大問3　解答（25点）}
+\kl{問1}{活性化エネルギーの小さい別の経路で反応が進むようになるから。（3点）}
+\kl{問2}{0.036~mol/(L・min)（2点）}
+\kl{問3}{$v=k[\ce{H2O2}]$（2点），$k=5.0\times10^{-2}$ /min（2点）}
+\kl{問4}{$7.25\times10^{-3}$ mol（2点）}
+\kl{問5}{$\alpha=\sqrt{K_{\mathrm a}/c}$（2点）}
+\kl{問6}{2.8（3点）}
+\kl{問7}{4.6（3点）}
+\kl{問8}{\ce{CH3COO- + H+ -> CH3COOH}（1点）。加えた\ce{H+}の大部分が酢酸イオンと結びつき，\ce{H+}の濃度がほとんど増えないから。（2点）}
+\kl{問9}{4.5（3点）}
+\end{kotae}
+\kq{3}各区間の値は次のとおりです。比がほぼ一定なので，反応速度は\ce{H2O2}の濃度に比例します。
+
+\vspace{1mm}{\centering\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|*{4}{>{\centering\arraybackslash}p{17mm}|}}
+\hline 区間〔min〕 & 0～4 & 4～8 & 8～12 & 12～16 \\ \hline
+平均の速度 $v$ & 0.0363 & 0.0298 & 0.0243 & 0.0200 \\ \hline
+平均の濃度 $c$ & 0.728 & 0.596 & 0.488 & 0.399 \\ \hline
+$v/c$ & 0.050 & 0.050 & 0.050 & 0.050 \\ \hline
+\end{tabular}\par}
+\point{反応速度式の次数は，化学反応式の係数からは決まりません。実験の値から決めます。}
+
+\kq{4}分解した\ce{H2O2}は$(0.800-0.655)\times0.100=0.0145$ molです。酸素はその半分です。
+
+\kq{6}$[\ce{H+}]=\sqrt{cK_{\mathrm a}}=\sqrt{2.7\times10^{-6}}$ mol/Lなので，$\mathrm{pH}=\frac12(6-0.43)=2.79$です。
+
+\kq{7}中和後は\ce{CH3COOH}と\ce{CH3COO-}が0.010~molずつです。$[\ce{H+}]=K_{\mathrm a}$なので，$\mathrm{pH}=5-0.43=4.57$です。
+
+\kq{9}塩酸の\ce{H+}は0.0010~molです。\ce{CH3COO-}は0.009~mol，\ce{CH3COOH}は0.011~molになります。
+\[[\ce{H+}]=K_{\mathrm a}\times\frac{0.011}{0.009}=3.3\times10^{-5}\ \text{mol/L}\qquad\mathrm{pH}=5-0.52=4.48\]
+
+\clearpage
+\kaisetsudai{4}{アゾ染料の合成と芳香族の分離}
+\begin{kotae}{大問4　解答（25点）}
+\kl{問1}{（各1点）}
+\par\vspace{2mm}{\centering A \vc{\chemfig{*6(=-=(-NO_2)-=-)}}\qquad\qquad C \vc{\chemfig{*6(=-=(-NH_2)-=-)}}\par
+\vspace{3mm}E \vc{\chemfig{*6(-=-(-N=N-*6(=-=(-OH)-=-))=-=)}}\qquad F \vc{\chemfig{*6(=-=(-NH-C(=[2]O)-CH_3)-=-)}}\par}
+\vspace{1mm}
+\kl{問2}{ベンゼン→A：ニトロ化　C→D：ジアゾ化（各1点）}
+\kl{問3}{\ce{C6H5N2Cl + H2O -> C6H5OH + N2 + HCl}（2点）}
+\kl{問4}{さらし粉水溶液，赤紫色（2点）}
+\kl{問5}{13.5~g（2点）}
+\kl{問6}{（各1点）}
+\par\vspace{2mm}{\centering ア \vc{\chemfig{*6(=-=(-NH_3Cl)-=-)}}\qquad\qquad イ \vc{\chemfig{*6(=-=(-COONa)-=-)}}\par
+\vspace{3mm}ウ \vc{\chemfig{*6(=-=(-ONa)-=-)}}\qquad\qquad エ \vc{\chemfig{*6(=-=(-CH_3)-=-)}}\par}
+\vspace{1mm}
+\kl{問7}{酸の強さは安息香酸＞炭酸＞フェノールで，炭酸より強い安息香酸だけが\ce{NaHCO3}と反応して塩になるから。（3点）}
+\kl{問8}{分液ろうと，上層（各1点）}
+\kl{問9}{5種類（2点）}
+\par\vspace{2mm}{\centering 反応しないもの\quad \vc{\chemfig{*6(=-=(-O-CH_3)-=-)}}（2点）\par}
+\end{kotae}
+\kq{3}塩化ベンゼンジアゾニウムは温度が高いと分解し，フェノールと窒素になります。
+
+\kq{5}アニリン（分子量93）は0.100~molです。アセトアニリド（分子量135）も0.100~molできるので，13.5~gです。
+
+\kq{9}$o$-，$m$-，$p$-クレゾール，ベンジルアルコール，アニソールの5種類です。エーテルのアニソールはナトリウムと反応しません。
+\point{分離の問題は，「塩酸→塩基」「\ce{NaHCO3}→カルボン酸」「\ce{NaOH}→フェノール類」の順を図で追えるようにします。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問は4題で，1つの大問が〈Ⅰ〉〈Ⅱ〉の短い文章に分かれることがあります。
+  \item 理科は90分です。医学科には理科の個別試験がありません。
+  \item 冊子は401（理工，医科栄養）と402（歯，薬，生物資源産業）の2種類で，第4問の題材が違う年があります。
+  \item 計算は「解答に至るみちすじも記せ」と指定されます。字数を指定した説明や，図・グラフの読み取りも出ています。
+\end{itemize}\par}
+
+\komidashi{直近3年の出題（402）}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+1 & 原子の構造，同位体 & 酸化還元と滴定，油脂 & 分子の形，金属結晶，錯イオン \\ \hline
+2 & 沸点上昇，凝固点降下 & 硫酸の製法，硫酸バリウムの溶解平衡 & シュウ酸と酢酸の中和滴定 \\ \hline
+3 & アンモニア，電離平衡，窒素の定量 & 塩化ナトリウムの溶解とエンタルピー & 気体の圧力と圧平衡定数 \\ \hline
+4 & グルコースなどの糖類 & エステルの加水分解と構造決定 & オゾン分解と構造決定 \\ \hline
+\end{tabularx}\par}
+\vspace{1mm}
+{\footnotesize\noindent 401の第4問は，2025年度がフェノールの合成，2026年度がアミノ酸とトリペプチドでした。\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & イオン結晶，水素結合 & 2026年度は金属結晶と分子の形だったので，イオン結晶と分子間力にしました。 \\ \hline
+2 & 鉛蓄電池，電気分解 & 電池と電気分解は，確認した3年分では大問の中心になっていません。 \\ \hline
+3 & 反応速度，緩衝液 & 反応速度も3年分では中心になっていないので選び，頻出の電離平衡と組み合わせました。 \\ \hline
+4 & アニリン，芳香族の分離 & 2025年度の401はフェノールの合成が中心でした（ジアゾ化合物も登場）。ここではアニリンを起点にした合成と分離操作にしました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，徳島大学が公開した2024～2026年度入試の化学の問題と，令和9年度の学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

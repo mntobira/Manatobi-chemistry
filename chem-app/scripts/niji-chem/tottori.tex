@@ -1,0 +1,430 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{鳥取大学}
+\renewcommand{\daimonsu}{5}
+\renewcommand{\chuijikan}{本番の理科は1科目で90分です（医学科などは2科目で180分です）。\\
+配点は学部・学科で異なります。この冊子は\nijijikan 分，\nijimanten 点を\\
+目安にしています。募集要項で確認してください。}
+% 本番（前期・化学基礎・化学）は大問〔Ⅰ〕～〔Ⅴ〕の5題。小問は問1，問2…。解答用紙は5枚
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\newcommand{\gogun}[1]{\par\vspace{1.5mm}\noindent\hspace{2.6em}\fbox{\parbox{\dimexpr\linewidth-2.6em-2\fboxsep-2\fboxrule\relax}{\small\makebox[4em][l]{〔語群〕}#1}}\par}
+\begin{document}
+\setchemfig{atom sep=1.9em,bond offset=1pt}
+\nijicover{2027}{1}{90}{200}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+〔注意〕必要があれば次の値を用いよ。
+
+ことわりがなければ，気体は理想気体とする。
+
+原子量　H $=1.0$　C $=12$　O $=16$　Na $=23$　S $=32$　Cl $=35.5$　Ca $=40$
+
+気体定数　$R=8.31\times10^{3}$ Pa$\cdot$L/(K$\cdot$mol)
+
+$\log_{10}2=0.30$　$\log_{10}3=0.48$
+\end{suuchi}
+
+\daimon{Ⅰ}{次の文を読み，以下の問いに答えよ。}
+\begin{honbun}
+一定温度で，一定量の気体の体積は圧力に\kuran{ア}する。これを\kuran{イ}の法則という。また，一定圧力で，一定量の気体の体積は\kuran{ウ}温度に比例する。これを\kuran{エ}の法則という。これらをまとめた理想気体の状態方程式$PV=nRT$は，実在の気体では厳密には成り立たない。これは，実在の気体の分子には\kuran{オ}があり，分子の間に\kuran{カ}がはたらくためである。
+
+いま，容積8.31~Lの密閉容器にメタン0.100~molと酸素0.300~molを入れ，27~℃に保った（状態1）。次に，点火してメタンを完全に燃焼させた後，容器の温度を27~℃にしたところ，容器の内壁に水滴がついた（状態2）。さらに，容器を127~℃に加熱すると，水滴はすべて蒸発した（状態3）。ただし，水の蒸気圧は27~℃で$3.6\times10^{3}$~Pa，127~℃で$2.5\times10^{5}$~Paとする。また，容器の容積は温度で変わらず，液体の水の体積と，液体の水への気体の溶解は無視できるものとする。
+\end{honbun}
+\gogun{比例　反比例　絶対　セルシウス　ボイル　シャルル\\
+\hspace*{4em}ヘンリー　ヘス　体積　質量　分子間力　浸透圧}
+\begin{toi}
+\item 空欄ア～カに当てはまる語句を，語群から選んで記せ。
+\item 状態1における混合気体の全圧〔Pa〕と，メタンの分圧〔Pa〕を，それぞれ有効数字2桁で求めよ。
+\item 状態2における容器内の全圧〔Pa〕を有効数字2桁で求めよ。計算過程も記せ。
+\item 状態2で液体として存在する水の質量〔g〕を有効数字2桁で求めよ。
+\item 状態3における容器内の全圧〔Pa〕を有効数字2桁で求めよ。
+\item 実在の気体のふるまいが理想気体に近づくのは，温度と圧力がそれぞれどのような条件のときか。理由とともに60字以内で記せ。
+\end{toi}
+
+\daimon{Ⅱ}{次の文〔A〕，〔B〕を読み，以下の問いに答えよ。}
+\begin{honbun}
+\chumidashi{A}過酸化水素水に触媒として少量の酸化マンガン(IV)を加えると，過酸化水素が分解して酸素が発生する。濃度0.500~mol/Lの過酸化水素水100~mLを27~℃に保ちながら分解させ，過酸化水素の濃度を2分ごとに測定したところ，表の結果が得られた。反応の間，水溶液の体積は変わらないものとする。
+\end{honbun}
+\zu{\renewcommand{\arraystretch}{1.25}%
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline 時間〔min〕 & 0 & 2 & 4 & 6 & 8 \\ \hline
+\ce{H2O2}の濃度〔mol/L〕 & 0.500 & 0.400 & 0.320 & 0.256 & 0.205 \\ \hline
+\end{tabular}}
+\begin{toi}
+\item この反応を化学反応式で記せ。
+\item 0～2分，および2～4分における過酸化水素の平均の分解速度〔mol/(L$\cdot$min)〕を，それぞれ求めよ。
+\item この反応の速さ$v$は過酸化水素のモル濃度に比例し，$v=k[\ce{H2O2}]$と表される。0～2分の平均の分解速度と平均の濃度を用いて，反応速度定数$k$を有効数字2桁で求め，単位とともに記せ。
+\item 酸化マンガン(IV)を加えると反応が速くなる理由を，「活性化エネルギー」の語を用いて簡潔に記せ。
+\item 反応開始から4分までに発生した酸素は，27~℃，$1.0\times10^{5}$~Paで何Lか。有効数字2桁で求めよ。ただし，酸素は水に溶けないものとする。
+\end{toi}
+\vspace{1mm}
+\begin{honbun}
+\chumidashi{B}酢酸は水溶液中で次の式(1)のように電離し，平衡状態になる。
+\shiki{\ce{CH3COOH <=> CH3COO^{-} + H^+}}{1}
+酢酸の25~℃における電離定数$K_\mathrm{a}$は$2.7\times10^{-5}$~mol/Lである。以下の水溶液はすべて25~℃とする。
+\end{honbun}
+\begin{toi}[resume]
+\item 0.10~mol/Lの酢酸水溶液のpHを，小数第1位まで求めよ。
+\item 0.10~mol/Lの酢酸水溶液10~mLに，0.10~mol/Lの水酸化ナトリウム水溶液5.0~mLを加えた。この混合水溶液のpHを，小数第1位まで求めよ。
+\item さらに\ce{NaOH}水溶液を加えていくと，中和点では塩基性を示す。その理由をイオン反応式を用いて説明せよ。また，適した指示薬の名称を記せ。
+\end{toi}
+
+\daimon{Ⅲ}{次の文を読み，以下の問いに答えよ。}
+\begin{honbun}
+炭酸ナトリウム\ce{Na2CO3}は\kuran{ア}の原料などに用いられる重要な物質で，工業的にはアンモニアソーダ法（ソルベー法）でつくられる。この方法は次の反応①～⑤からなり，図のように物質を循環させて利用する。
+\end{honbun}
+\par\vspace{1mm}
+{\small\noindent\hspace{2.6em}\begin{minipage}{\dimexpr\linewidth-2.6em\relax}
+\kl{反応①}{塩化ナトリウムの飽和水溶液にアンモニアを十分に溶かした後，気体Xを通じると，物質Aが沈殿する。ろ液には塩化アンモニウムが含まれる。}
+\kl{反応②}{物質Aを加熱すると，炭酸ナトリウムが得られ，気体Xと水が生じる。}
+\kl{反応③}{石灰石（主成分\ce{CaCO3}）を強く加熱すると，物質Bと気体Xが生じる。}
+\kl{反応④}{物質Bを水と反応させると，物質Cになる。}
+\kl{反応⑤}{反応①のろ液に物質Cを加えて加熱すると，アンモニアが発生し，物質Dが生じる。}
+\end{minipage}\par}
+\zu{\begin{tikzpicture}[x=1cm,y=1cm,line width=0.4pt,font=\footnotesize,
+  mono/.style={draw,inner sep=2.5pt,minimum height=5.5mm},
+  han/.style={draw,rounded corners=2.5pt,line width=0.9pt,inner sep=2.5pt,minimum height=6mm,font=\sffamily\footnotesize},
+  ya/.style={-{Stealth[length=1.8mm]}}]
+  \node[mono] (nacl) at (0.7,0) {飽和食塩水};
+  \node[han] (s1) at (3.5,0) {反応①};
+  \node[mono] (a) at (6.2,0) {物質A（沈殿）};
+  \node[han] (s2) at (9.1,0) {反応②};
+  \node[mono] (soda) at (11.9,0) {\ce{Na2CO3}};
+  \node (in1) at (3.5,1.05) {\ce{NH3}，気体X};
+  \node (out2) at (9.1,1.05) {気体X，水};
+  \node[mono] (nh4) at (3.5,-1.35) {\ce{NH4Cl}を含むろ液};
+  \node[han] (s5) at (3.5,-2.75) {反応⑤};
+  \node[mono] (d) at (0.7,-2.75) {物質D};
+  \node (nh3) at (3.5,-3.85) {\ce{NH3}（回収して反応①へ）};
+  \node[mono] (c) at (6.2,-2.75) {物質C};
+  \node[han] (s4) at (7.85,-2.75) {反応④};
+  \node[mono] (b) at (9.55,-2.75) {物質B};
+  \node[han] (s3) at (11.9,-2.75) {反応③};
+  \node[mono] (seki) at (11.9,-1.45) {石灰石};
+  \node (mizu) at (7.85,-1.7) {水};
+  \node (x3) at (11.9,-3.85) {気体X};
+  \draw[ya] (nacl) -- (s1);
+  \draw[ya] (s1) -- (a);
+  \draw[ya] (a) -- (s2);
+  \draw[ya] (s2) -- (soda);
+  \draw[ya] (in1) -- (s1);
+  \draw[ya] (s2) -- (out2);
+  \draw[ya] (s1) -- (nh4);
+  \draw[ya] (nh4) -- (s5);
+  \draw[ya] (s5) -- (d);
+  \draw[ya] (s5) -- (nh3);
+  \draw[ya] (c) -- (s5);
+  \draw[ya] (s4) -- (c);
+  \draw[ya] (b) -- (s4);
+  \draw[ya] (s3) -- (b);
+  \draw[ya] (seki) -- (s3);
+  \draw[ya] (mizu) -- (s4);
+  \draw[ya] (s3) -- (x3);
+\end{tikzpicture}}
+\begin{toi}
+\item 空欄アに当てはまる最も適切な語を，次の語群から選んで記せ。\newline〔語群〕　ガラス　　肥料　　爆薬　　合金
+\item 物質A～Dと気体Xの化学式を記せ。
+\item 反応①と反応⑤を，それぞれ化学反応式で記せ。
+\item 反応①～⑤をまとめると，塩化ナトリウムと炭酸カルシウムから炭酸ナトリウムと物質Dができる1つの化学反応式になる。その反応式を記せ。
+\item 反応①で，気体Xを通じる前にアンモニアを溶かしておく理由を記せ。
+\item 炭酸ナトリウム53.0~kgをつくるのに必要な，塩化ナトリウムと炭酸カルシウムの質量〔kg〕をそれぞれ求めよ。ただし，反応は完全に進み，回収した物質はすべて再利用されるものとする。
+\item 炭酸ナトリウム十水和物の結晶を空気中に放置すると，水和水の一部を失って白色の粉末になる。この現象の名称と，生じる粉末の化学式を記せ。
+\end{toi}
+
+\daimon{Ⅳ}{次の文を読み，以下の問いに答えよ。}
+\begin{honbun}
+分子式\ce{C6H12O2}で表されるエステルA，B，Cがある。これらを水酸化ナトリウム水溶液で加水分解すると，いずれからも酢酸ナトリウムと，分子式\ce{C4H10O}のアルコールが得られた。
+
+Aから得られたアルコールDは，炭素原子の鎖に枝分かれがなく，おだやかに酸化すると銀鏡反応を示す化合物になった。Bから得られたアルコールEを酸化すると，銀鏡反応を示さない化合物Fになった。EとFは，どちらもヨードホルム反応を示した。Cから得られたアルコールGは，硫酸酸性の二クロム酸カリウム水溶液を加えて温めても，酸化されにくかった。
+
+構造式は，次の例（酢酸エチル）にならって記せ。
+\end{honbun}
+\zu{{\soroe\chemfig{CH_3-C(=[2]O)-O-CH_2-CH_3}}}
+\begin{toi}
+\item 分子式\ce{C4H10O}をもつ化合物には，アルコールとエーテルを合わせて何種類の構造異性体があるか。
+\item アルコールD，E，Gと化合物Fの構造式と名称を，それぞれ記せ。
+\item Eに濃硫酸を加えて加熱すると，分子内で脱水してアルケンが生じる。生じる可能性のあるアルケンは，シス--トランス異性体を区別すると何種類あるか。また，その名称をすべて記せ。
+\item 化合物A～Gのうち，不斉炭素原子をもつものをすべて選び，記号で記せ。
+\item ヨードホルム反応で生じる黄色沈殿の化学式を記せ。また，次の化合物のうち，この反応を示すものをすべて選べ。\newline
+  メタノール　エタノール　1--プロパノール　2--プロパノール\newline アセトアルデヒド　アセトン　酢酸
+\item エステルA 11.6~gを完全に加水分解するのに必要な水酸化ナトリウムの質量〔g〕と，生じるアルコールDの質量〔g〕を，それぞれ求めよ。
+\item Gの沸点はDの沸点より低い。その理由を，分子の形に着目して記せ。
+\end{toi}
+
+\daimon{Ⅴ}{次の文を読み，以下の問いに答えよ。}
+\begin{honbun}
+合成高分子は，単量体（モノマー）を重合させてつくられる。スチレンは\kuran{ア}重合によりポリスチレンになる。スチレンに少量の$p$--ジビニルベンゼンを加えて\kuran{イ}重合させると，立体的な\kuran{ウ}構造をもつ高分子が得られる。これを濃硫酸でスルホン化すると，\kuran{エ}イオン交換樹脂ができる。この樹脂を円筒に詰め，図のように塩化ナトリウム水溶液を上から流すと，樹脂の水素イオンと水溶液中のナトリウムイオンが交換される。
+
+一方，乳酸\ce{CH3CH(OH)COOH}を構成単位とするポリ乳酸は，自然界の微生物によって分解される生分解性高分子である。
+\end{honbun}
+\zu{\begin{tikzpicture}[x=1cm,y=0.72cm,line width=0.5pt,font=\footnotesize]
+  \draw (-0.45,2.6) -- (-0.45,0.35) -- (-0.1,0) -- (-0.1,-0.3);
+  \draw (0.45,2.6) -- (0.45,0.35) -- (0.1,0) -- (0.1,-0.3);
+  \foreach \x in {-0.3,-0.1,0.1,0.3} \foreach \y in {0.6,0.9,1.2,1.5,1.8} \fill (\x,\y) circle[radius=0.7pt];
+  \draw (-0.45,0.4) -- (0.45,0.4);
+  \draw (-0.45,2.0) -- (0.45,2.0);
+  \draw[-{Stealth[length=1.8mm]}] (0,3.15) -- (0,2.35);
+  \node[right] at (0.15,3.0) {\ce{NaCl}水溶液};
+  \draw (0.55,1.2) -- (1.2,1.2);
+  \node[right] at (1.2,1.2) {\kuran{エ}イオン交換樹脂};
+  \draw (-0.55,-0.55) -- (-0.55,-1.35) -- (0.55,-1.35) -- (0.55,-0.55);
+  \node at (0,-0.45) {$\vdots$};
+  \node[right] at (0.65,-1.05) {流出液};
+\end{tikzpicture}}
+\begin{toi}[itemsep=2.5pt]
+\item 空欄ア～エに当てはまる語を記せ。
+\item $p$--ジビニルベンゼンを加える目的を，高分子の構造に着目して記せ。
+\item 樹脂を\ce{R\bond{-}SO3H}と表し，塩化ナトリウム水溶液を流したときに起こる変化を化学反応式で記せ。
+\item 濃度のわからない塩化ナトリウム水溶液10.0~mLを，十分な量の樹脂を詰めた円筒に流し，さらに純水で洗って，流出液をすべて集めた。これを0.100~mol/Lの水酸化ナトリウム水溶液で滴定すると，中和に12.0~mLを要した。もとの塩化ナトリウム水溶液のモル濃度〔mol/L〕を求めよ。
+\item 使用した後の樹脂をもとの状態にもどす方法を，簡潔に記せ。
+\item この樹脂を詰めた円筒に，グルタミン酸，アラニン，リシンを含むpH 2.5の緩衝液を流して，3種類のアミノ酸をすべて吸着させた。その後，流す緩衝液のpHを少しずつ大きくしていくと，アミノ酸はどの順に流れ出るか。等電点は，グルタミン酸3.2，アラニン6.0，リシン9.7である。
+\item $p$--ジビニルベンゼンを含まないポリスチレン10.4~gをスルホン化すると，質量が16.8~gになった。ベンゼン環のうち，何\%にスルホ基が導入されたか。ただし，1つのベンゼン環に導入されるスルホ基は1個以下とする。
+\item ポリ乳酸の構造式を，くり返し単位がわかるように記せ。また，分子量$7.2\times10^{4}$のポリ乳酸1分子に含まれるくり返し単位の数を有効数字2桁で求めよ。
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{10mm}
+\yoshiatama[\label{niji:yoshi}]{1}{〔Ⅰ〕}
+\ranmidashi{〔Ⅰ〕}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{エ}{.34\linewidth}\ran{オ}{.33\linewidth}\ran{カ}{.33\linewidth}}
+\ranrow{\ranu[14mm]{問2 全圧}{.5\linewidth}{Pa}\ranu[14mm]{分圧}{.5\linewidth}{Pa}}
+\ranrow{\ranu[52mm]{\shortstack{問3\\計算過程}}{\linewidth}{Pa}}
+\ranrow{\ranu[20mm]{問4}{.5\linewidth}{g}\ranu[20mm]{問5}{.5\linewidth}{Pa}}
+\masuran{問6}{60}
+\saiten{40}
+
+\yoshiatama{2}{〔Ⅱ〕}
+\ranmidashi{〔Ⅱ〕}
+\ranrow{\ran{問1}{\linewidth}}
+\ranrow{\ranu[13mm]{\shortstack{問2\\0～2分}}{.5\linewidth}{mol/(L$\cdot$min)}\ranu[13mm]{2～4分}{.5\linewidth}{mol/(L$\cdot$min)}}
+\ranrow{\ran[13mm]{問3}{\linewidth}}
+\ranrow{\ran[20mm]{問4}{\linewidth}}
+\ranrow{\ranu[16mm]{問5}{\linewidth}{L}}
+\ranrow{\ran[16mm]{問6 pH}{.5\linewidth}\ran[16mm]{問7 pH}{.5\linewidth}}
+\ranrow{\ran[32mm]{問8 理由}{\linewidth}}
+\ranrow{\ran{指示薬}{\linewidth}}
+\saiten{40}
+
+\yoshiatama{3}{〔Ⅲ〕}
+\ranmidashi{〔Ⅲ〕}
+\ranrow{\ran{問1 ア}{\linewidth}}
+\ranrow{\ran{問2 A}{.34\linewidth}\ran{B}{.33\linewidth}\ran{C}{.33\linewidth}}
+\ranrow{\ran{D}{.5\linewidth}\ran{X}{.5\linewidth}}
+\ranrow{\ran[14mm]{問3 ①}{\linewidth}}
+\ranrow{\ran[14mm]{⑤}{\linewidth}}
+\ranrow{\ran[14mm]{問4}{\linewidth}}
+\ranrow{\ran[22mm]{問5}{\linewidth}}
+\ranrow{\ranu[16mm]{\shortstack{問6\\\ce{NaCl}}}{.5\linewidth}{kg}\ranu[16mm]{\ce{CaCO3}}{.5\linewidth}{kg}}
+\ranrow{\ran{問7 名称}{.5\linewidth}\ran{化学式}{.5\linewidth}}
+\saiten{40}
+
+\yoshiatama{4}{〔Ⅳ〕}
+\ranmidashi{〔Ⅳ〕}
+\ranrow{\ranu{問1}{\linewidth}{種類}}
+\ranrow{\ran[17mm]{問2 D}{.66\linewidth}\ran[17mm]{名称}{.34\linewidth}}
+\ranrow{\ran[17mm]{E}{.66\linewidth}\ran[17mm]{名称}{.34\linewidth}}
+\ranrow{\ran[17mm]{G}{.66\linewidth}\ran[17mm]{名称}{.34\linewidth}}
+\ranrow{\ran[17mm]{F}{.66\linewidth}\ran[17mm]{名称}{.34\linewidth}}
+\ranrow{\ranu{問3}{.25\linewidth}{種類}\ran{名称}{.75\linewidth}}
+\ranrow{\ran{問4}{\linewidth}}
+\ranrow{\ran{\shortstack{問5\\化学式}}{.34\linewidth}\ran{化合物}{.66\linewidth}}
+\ranrow{\ranu{\shortstack{問6\\\ce{NaOH}}}{.5\linewidth}{g}\ranu{D}{.5\linewidth}{g}}
+\ranrow{\ran[22mm]{問7}{\linewidth}}
+\saiten{40}
+
+\yoshiatama{5}{〔Ⅴ〕}
+\ranmidashi{〔Ⅴ〕}
+\ranrow{\ran{問1 ア}{.25\linewidth}\ran{イ}{.25\linewidth}\ran{ウ}{.25\linewidth}\ran{エ}{.25\linewidth}}
+\ranrow{\ran[20mm]{問2}{\linewidth}}
+\ranrow{\ran[14mm]{問3}{\linewidth}}
+\ranrow{\ranu[20mm]{問4}{\linewidth}{mol/L}}
+\ranrow{\ran[14mm]{問5}{\linewidth}}
+\ranrow{\ran{問6}{\linewidth}}
+\ranrow{\ranu[18mm]{問7}{\linewidth}{\%}}
+\ranrow{\ran[22mm]{\shortstack{問8\\構造式}}{.6\linewidth}\ran[22mm]{単位の数}{.4\linewidth}}
+\saiten{40}
+
+%================ 解答・解説
+\kaisetsustart
+\linespread{1.2}\selectfont
+\kaisetsudai{Ⅰ}{気体の法則と蒸気圧}
+\begin{kotae}{〔Ⅰ〕解答（40点）}
+\kl{問1}{ア~反比例　イ~ボイル　ウ~絶対　エ~シャルル　オ~体積　カ~分子間力（各2点）}
+\kl{問2}{全圧 $1.2\times10^{5}$~Pa，分圧 $3.0\times10^{4}$~Pa（各3点）}
+\kl{問3}{$6.4\times10^{4}$~Pa（6点）}
+\kl{問4}{3.4~g（6点）}
+\kl{問5}{$1.6\times10^{5}$~Pa（4点）}
+\kl{問6}{例：高温・低圧のとき。高温では熱運動により分子間力の影響が小さく，低圧では分子自身の体積の影響が小さいから。（6点）}
+\end{kotae}
+\kq{2}$\dfrac{R}{V}=\dfrac{8.31\times10^{3}}{8.31}=1.0\times10^{3}$ Pa/(K$\cdot$mol)なので，$P=1.0\times10^{3}\times nT$で計算できます。全圧は$1.0\times10^{3}\times0.400\times300=1.2\times10^{5}$~Paです。
+
+\kq{3}燃焼は\ce{CH4 + 2O2 -> CO2 + 2H2O}です。反応後は\ce{CO2} 0.100~mol，\ce{O2} 0.100~mol，\ce{H2O} 0.200~molになります。水がすべて気体なら分圧は$6.0\times10^{4}$~Paで蒸気圧をこえるので，液体の水があり，水蒸気の分圧は$3.6\times10^{3}$~Paです。\ce{CO2}と\ce{O2}の分圧の和$6.0\times10^{4}$~Paに加えて，$6.36\times10^{4}$~Paになります。
+
+\kq{4}水蒸気は$\dfrac{3.6\times10^{3}}{1.0\times10^{3}\times300}=0.012$~molです。液体の水は$0.200-0.012=0.188$~molで，$0.188\times18\fallingdotseq3.4$~gです。
+
+\kq{5}水がすべて気体だと仮定した水の分圧は$8.0\times10^{4}$~Paで，127~℃の蒸気圧より小さいので仮定は正しいです。全圧は$1.0\times10^{3}\times0.400\times400=1.6\times10^{5}$~Paです。
+\point{液体があるかどうかは，「すべて気体と仮定した圧力」と蒸気圧を比べて判断します。}
+
+\kaisetsudai{Ⅱ}{反応速度と電離平衡}
+\begin{kotae}{〔Ⅱ〕解答（40点）}
+\kl{問1}{\ce{2H2O2 -> 2H2O + O2}（3点）}
+\kl{問2}{0～2分 0.050~mol/(L$\cdot$min)，2～4分 0.040~mol/(L$\cdot$min)（各3点）}
+\kl{問3}{0.11 /min（5点）}
+\kl{問4}{例：触媒により，活性化エネルギーの小さい経路で反応が進むから。（6点）}
+\kl{問5}{0.22~L（5点）}
+\kl{問6}{2.8（5点）}
+\kl{問7}{4.6（5点）}
+\kl{問8}{例：中和で生じた酢酸イオンの一部が水と反応し，\newline \ce{CH3COO^{-} + H2O <=> CH3COOH + OH^-}\newline により水酸化物イオンを生じるから。（3点）\newline 指示薬：フェノールフタレイン（2点）}
+\end{kotae}
+\kq{3}0～2分の平均の濃度は0.450~mol/Lです。$k=\dfrac{0.050}{0.450}\fallingdotseq0.11$ /minとなります。ほかの区間で計算しても，ほぼ同じ値になります。
+
+\kq{5}減った\ce{H2O2}は$(0.500-0.320)\times0.100=0.0180$~molで，発生する\ce{O2}はその半分の0.0090~molです。$V=\dfrac{0.0090\times8.31\times10^{3}\times300}{1.0\times10^{5}}\fallingdotseq0.22$~Lです。
+
+\kq{6}$[\ce{H^+}]=\sqrt{cK_\mathrm{a}}=\sqrt{2.7\times10^{-6}}$~mol/Lです。$2.7=3^{3}/10$なので$\log_{10}2.7=0.44$で，$\mathrm{pH}=\dfrac{1}{2}(6-0.44)\fallingdotseq2.8$です。
+
+\kq{7}酢酸の半分が中和され，$[\ce{CH3COOH}]=[\ce{CH3COO^{-}}]$になります。このとき$[\ce{H^+}]=K_\mathrm{a}$なので，$\mathrm{pH}=5-0.44\fallingdotseq4.6$です。
+\point{中和の「半分の点」では，$\mathrm{pH}=-\log_{10}K_\mathrm{a}$ がすぐに使えます。}
+
+\kaisetsudai{Ⅲ}{アンモニアソーダ法}
+\begin{kotae}{〔Ⅲ〕解答（40点）}
+\kl{問1}{ガラス（2点）}
+\kl{問2}{A \ce{NaHCO3}　B \ce{CaO}　C \ce{Ca(OH)2}　D \ce{CaCl2}　X \ce{CO2}（各2点）}
+\kl{問3}{① \ce{NaCl + NH3 + CO2 + H2O -> NaHCO3 + NH4Cl}（5点）\newline ⑤ \ce{2NH4Cl + Ca(OH)2 -> CaCl2 + 2H2O + 2NH3}（5点）}
+\kl{問4}{\ce{2NaCl + CaCO3 -> Na2CO3 + CaCl2}（5点）}
+\kl{問5}{例：二酸化炭素は水に溶けにくいので，先にアンモニアで水溶液を塩基性にして，多く溶けるようにするため。（5点）}
+\kl{問6}{\ce{NaCl} 58.5~kg，\ce{CaCO3} 50.0~kg（各3点）}
+\kl{問7}{風解，\ce{Na2CO3*H2O}（各1点）}
+\end{kotae}
+\kq{3}反応①で沈殿するのは，この条件で溶解度が比較的小さい\ce{NaHCO3}です。反応②は\ce{2NaHCO3 -> Na2CO3 + H2O + CO2}です。
+
+\kq{6}\ce{Na2CO3}（式量106）53.0~kgは0.500~kmolです。全体の反応式から，\ce{NaCl}（式量58.5）は1.00~kmol，\ce{CaCO3}（式量100）は0.500~kmol必要です。
+\point{アンモニアは回収して使うので，全体の反応式には現れません。}
+
+\clearpage
+\kaisetsudai{Ⅳ}{アルコールとエステルの構造決定}
+\begin{kotae}{〔Ⅳ〕解答（40点）}
+\kl{問1}{7種類（3点）}
+\kl{問2}{D \ce{CH3CH2CH2CH2OH}，1--ブタノール（4点）\newline E \ce{CH3CH2CH(OH)CH3}，2--ブタノール（4点）\newline G \ce{(CH3)3COH}，2--メチル--2--プロパノール（4点）\newline F \ce{CH3CH2COCH3}，エチルメチルケトン（4点）}
+\kl{問3}{3種類：1--ブテン，シス--2--ブテン，トランス--2--ブテン（5点）}
+\kl{問4}{B，E（3点）}
+\kl{問5}{\ce{CHI3}（1点）\newline エタノール，2--プロパノール，アセトアルデヒド，アセトン（2点）}
+\kl{問6}{水酸化ナトリウム 4.0~g，D 7.4~g（各3点）}
+\kl{問7}{例：Gは枝分かれが多く球形に近いため，分子どうしが接する面積が小さく，分子間力が弱くなるから。（4点）}
+\end{kotae}
+\kq{1}アルコールは4種類（1--ブタノール，2--ブタノール，2--メチル--1--プロパノール，2--メチル--2--プロパノール），エーテルは3種類です。
+
+\kq{2}枝分かれのない第一級アルコールがDです。酸化してケトンになるEは第二級アルコール，酸化されにくいGは第三級アルコールです。A，B，Cは，それぞれD，E，Gの酢酸エステルです。
+
+\kq{6}Aの分子量は116なので，11.6~gは0.100~molです。エステル1~molには\ce{NaOH}が1~mol必要で，D（分子量74）が1~mol生じます。
+\point{\ce{C4H10O}の4つのアルコールは，級数，酸化の結果，ヨードホルム反応を表にして覚えます。}
+
+\kaisetsudai{Ⅴ}{合成高分子とイオン交換樹脂}
+\begin{kotae}{〔Ⅴ〕解答（40点）}
+\kl{問1}{ア~付加　イ~共　ウ~網目　エ~陽（各2点）}
+\kl{問2}{例：ポリスチレンの鎖どうしを橋かけして，水などに溶けない立体的な網目構造にするため。（6点）}
+\kl{問3}{\ce{R\bond{-}SO3H + NaCl <=> R\bond{-}SO3Na + HCl}（4点）}
+\kl{問4}{0.120~mol/L（6点）}
+\kl{問5}{例：希塩酸などの強酸を十分に流し，逆向きの反応を起こす。（3点）}
+\kl{問6}{グルタミン酸，アラニン，リシンの順（4点）}
+\kl{問7}{80\%（5点）}
+\kl{問8}{\ce{[O\bond{-}CH(CH3)\bond{-}CO]_{$n$}}（2点），$1.0\times10^{3}$（2点）}
+\end{kotae}
+\kq{4}\ce{Na^+}と\ce{H^+}は1:1で交換されます。$x\times10.0=0.100\times12.0$より，$x=0.120$です。
+
+\kq{6}pH 2.5はどの等電点よりも小さいので，3種類とも全体として正の電荷をもち，樹脂に吸着します。緩衝液のpHが大きくなって等電点に達すると正の電荷がなくなるので，等電点の小さい順に流れ出ます。
+
+\kq{7}スチレン単位（式量104）は0.100~molです。\ce{H}が\ce{SO3H}に置きかわると，式量は80増えます。$\dfrac{16.8-10.4}{80}=0.080$~molなので，80\%です。
+
+\kq{8}くり返し単位\ce{C3H4O2}の式量は72です。$\dfrac{7.2\times10^{4}}{72}=1.0\times10^{3}$です。
+\point{イオン交換は，電荷の数がそろうように起こります。\ce{Ca^2+} 1~molなら\ce{H^+}は2~molです。}
+
+%================ 出題分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴（前期日程・化学基礎・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問は〔Ⅰ〕～〔Ⅴ〕の5題で，解答用紙も5枚です。
+  \item 各大問は「次の文を読み，以下の問いに答えよ」の形で，問1から順に小問が並びます。
+  \item 語群から選ぶ空欄補充，反応式，計算，短い説明がまんべんなく問われます。
+  \item 理論，無機，有機，高分子がそろって出ます。
+\end{itemize}\par}
+
+\komidashi{直近3年の大問}
+{\footnotesize\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{7mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+Ⅰ & 凝固点降下，冷却曲線 & コロイド & 水の状態図，凝固点降下 \\ \hline
+Ⅱ & 熱化学，緩衝作用，化学平衡 & 鉛蓄電池 & 電池，電気分解 \\ \hline
+Ⅲ & Al，Fe，Cuの製錬と性質 & 気体の発生，金属イオンの分離 & 同素体，気体の捕集 \\ \hline
+Ⅳ & 油脂，セッケン & 炭化水素，芳香族，エステル & フェノール類 \\ \hline
+Ⅴ & ゴム，合成高分子 & 糖類 & アミノ酸，タンパク質 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{36mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+Ⅰ & 気体の法則，蒸気圧 & 直近3年の〔Ⅰ〕は凝固点降下，コロイド，状態図で，気体の法則が中心の大問がないためです。 \\ \hline
+Ⅱ & 反応速度，電離平衡 & 直近3年に反応速度を中心にした大問がないためです。 \\ \hline
+Ⅲ & アンモニアソーダ法 & 直近3年は製錬，気体と金属イオン，同素体で，この製法の流れを追う大問がないためです。 \\ \hline
+Ⅳ & アルコール，エステル & 2026年度がフェノール類だったので，脂肪族の構造決定にしました。 \\ \hline
+Ⅴ & 合成高分子，イオン交換樹脂 & 直近2年が糖類とアミノ酸だったためです。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 1題を約18分で解き切る練習をします。
+  \item 反応式は，係数まで正確に書けるようにします。
+  \item 理由を説明する問いは，「原因」と「結果」を1文にまとめる練習をします。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，鳥取大学が公開している令和6～8年度の前期日程の化学の試験問題と，令和9年度の学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

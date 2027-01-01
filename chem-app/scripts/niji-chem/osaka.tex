@@ -1,0 +1,405 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{大阪大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{解答時間の目安は\nijijikan 分です（理科は2科目で150分）。化学だけの配点は募集要項に示されていないので、満点\nijimanten 点は編集部の想定です。字数を指定した解答では、句読点も1字に数えます。}
+\tooshibango
+% 本番は大問〔1〕～〔4〕。大問の中の設問Ⅰ・Ⅱを通して問番号をふる。字数指定の論述と計算過程の記述がある
+% 字数制限の解答欄：\masu{ラベル}{字数}{1行の字数}{行数}
+\newcommand{\masugrid}[2]{\begin{tikzpicture}[x=6.3mm,y=7mm,line width=0.25pt]
+  \foreach \k in {1,...,#1} {%
+    \pgfmathtruncatemacro{\mc}{mod(\k-1,#2)}%
+    \pgfmathtruncatemacro{\mr}{(\k-1)/#2}%
+    \draw (\mc,-\mr) rectangle ++(1,-1);
+    \pgfmathtruncatemacro{\mt}{mod(\k,10)}%
+    \ifnum\mt=0 \node[anchor=south east,inner sep=0.3mm,font=\sffamily\fontsize{5}{6}\selectfont] at (\mc+1,-\mr-1) {\k};\fi}
+\end{tikzpicture}}
+\newcommand{\masu}[4]{\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \dimexpr 7mm*#4+3mm\relax{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule
+  \kern1.5mm\vbox to \dimexpr 7mm*#4+3mm\relax{\vss\hbox{\masugrid{#2}{#3}}\vss}\hfil}}}\kern-\fboxrule}}
+% 計算過程つきの解答欄：\keisan[高さ]{ラベル}{幅}{単位}
+\newcommand{\keisan}[4][24mm]{{\fboxsep0pt\fbox{\hbox to \dimexpr#3-\fboxrule\relax{%
+  \vbox to #1{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #2\hss}\vss}\vrule\kern1mm
+  \vbox to #1{\kern1.2mm\hbox{\sffamily\fontsize{6.5}{8}\selectfont 計算過程}\vss}\hfil
+  \vbox to #1{\vss\hbox{\begin{tikzpicture}[line width=0.4pt]
+     \draw[dashed] (0,0) rectangle (34mm,8mm);
+     \node[anchor=south east,inner sep=1mm,font=\sffamily\fontsize{7.5}{9}\selectfont] at (34mm,0) {#4};
+   \end{tikzpicture}\kern1mm}\kern1mm}}}}\kern-\fboxrule}
+\newcommand{\saiten}[2]{\par\vspace{2mm}\noindent\hfill\ranu[9mm]{\shortstack{採点欄\\#1}}{46mm}{／#2}\par}
+\newcommand{\shou}[1]{\par\vspace{1.5mm}\noindent\hangindent=2.6em\hangafter=1\hspace{1.2em}{\sffamily\bfseries (#1)}\hspace{0.5em}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3em\hangafter=1\makebox[3em][l]{\sffamily #1}#2\par}
+\newcommand{\setsumon}[1]{\par\Needspace*{5\baselineskip}\vspace{3mm}\noindent{\sffamily\bfseries 設問#1}\par\nobreak}
+% 構造式をラベルの行の中央にそろえる
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+% 面心立方格子
+\newcommand{\menshin}{\begin{tikzpicture}[x={(24mm,0mm)},y={(10mm,8mm)},z={(0mm,24mm)},line width=0.45pt]
+  \coordinate (A) at (0,0,0); \coordinate (B) at (1,0,0); \coordinate (C) at (1,1,0); \coordinate (D) at (0,1,0);
+  \coordinate (E) at (0,0,1); \coordinate (F) at (1,0,1); \coordinate (G) at (1,1,1); \coordinate (H) at (0,1,1);
+  \draw (A)--(B)--(C)--(G)--(H)--(E)--cycle (B)--(F)--(E) (F)--(G);
+  \draw[dashed] (A)--(D)--(C) (D)--(H);
+  \foreach \p in {A,B,C,D,E,F,G,H} {\draw[fill=black!25] (\p) circle (1.9mm);}
+  \foreach \q in {(.5,.5,0),(.5,0,.5),(.5,.5,1),(1,.5,.5),(0,.5,.5),(.5,1,.5)} {\draw[fill=black!25] \q circle (1.9mm);}
+  \draw[<->,>={Stealth[length=1.6mm]}] (0,0,-0.2) -- node[below,font=\small\sffamily] {$a$} (1,0,-0.2);
+\end{tikzpicture}}
+% 本番の冊子の体裁：〔n〕・【Ⅰ】・下線部①・「答えよ」・句読点は「，。」。配点は問題に刷らない
+\makeatletter
+\renewcommand{\daimonbox}[1]{{\large 〔\hspace{0.1em}{\sffamily\bfseries #1}\hspace{0.1em}〕}}
+\renewcommand{\daimon}[2]{%
+  \ifnum\value{niji@dm}>0 \clearpage\fi\stepcounter{niji@dm}%
+  \setcounter{toiban}{0}%
+  \par\noindent\hangindent=3em\hangafter=1\makebox[3em][l]{\daimonbox{#1}}#2\par\vspace{2.5mm}}
+\makeatother
+\renewcommand{\setsumon}[1]{\par\Needspace*{5\baselineskip}\vspace{3mm}\noindent{\bfseries 【#1】}\par\nobreak}
+\setlist*[toi]{label={\sffamily\bfseries 問\,\arabic*}}
+% 記入例のます目
+\newcommand{\masurei}[1]{\begin{tikzpicture}[x=5.8mm,y=6mm,line width=0.25pt]
+  \foreach \k in {0,...,19} {\draw (\k,0) rectangle ++(1,1);}
+  \foreach \c [count=\k from 0] in {#1} {\node[font=\small] at (\k+0.5,0.5) {\c};}
+\end{tikzpicture}}
+% 化学の扉（注意と記入例）
+\renewcommand{\mondaistart}{%
+  \label{niji:mondai}%
+  \vspace*{3mm}
+  \begin{center}{\sffamily\bfseries\Large 化　学　問　題}\par\vspace{1mm}
+    {\small （解答はすべて化学解答用紙に記入すること）}\end{center}
+  \vspace{4mm}
+  \noindent【注意】
+  \begin{enumerate}[leftmargin=2.4em,label={\arabic*.},itemsep=4mm,topsep=2mm,parsep=1mm]
+    \item 必要があれば次の数値を用いよ。\par
+      原子量：H 1.0　　C 12　　N 14　　O 16　　Al 27　　Ca 40\par
+      ファラデー定数：$9.65\times10^{4}$ C/mol　　アボガドロ定数：$6.02\times10^{23}$ /mol\par
+      $\log_{10}2=0.30$　　$\log_{10}3=0.48$　　$\sqrt{2}=1.41$　　$\sqrt{3}=1.73$
+    \item 特にことわらない限り，構造式は下の例にならって示すこと。\par
+      （例）\par\vspace{1mm}
+      {\centering\chemfig{*6((-[4]HO)=-=(-[0]CH_2-[0]CH=[0]CH_2)-=-)}\par}
+    \item 体積の単位記号Lはリットルを表す。
+    \item 字数制限のある解答は，下の例にならって書くこと。数字，上付き・下付きの文字，句読点も，それぞれ1字に数える。\par
+      （例）\par\vspace{1mm}
+      {\centering\offinterlineskip
+        \hbox{\masurei{$\beta$,－,ガ,ラ,ク,ト,ー,ス,を,，,2,.,5,×,1,0,$^{-}$,$^{3}$,m,o}}%
+        \vskip-0.25pt
+        \hbox{\masurei{l,/,L,の,K,C,l,水,溶,液,に,加,え,た,。}}\par}
+  \end{enumerate}
+  \clearpage}
+\begin{document}
+\setchemfig{atom sep=2.1em,bond offset=1pt}
+\nijicover{2027}{1}{75}{125}
+
+%================ 問題
+\mondaistart
+%---- 1
+\daimon{1}{以下の文章を読み，問1～問6に答えよ。}
+アルミニウムは地殻中に多く存在する金属元素である。原料の鉱石ボーキサイトを\kasen{濃い水酸化ナトリウム水溶液で処理して不純物を除き}$_{\text{①}}$，純粋な酸化アルミニウム\ce{Al2O3}を得る。これを融解した\kuran{ア}に溶かし，炭素を電極に用いて\kasen{溶融塩電解（融解塩電解）}$_{\text{②}}$すると，陰極にアルミニウムの単体が得られる。
+
+アルミニウムは\kuran{イ}金属であり，\kasen{水酸化ナトリウム水溶液と反応して水素を発生する}$_{\text{③}}$。塩酸にも溶けるが，濃硝酸には\kuran{ウ}となるため溶けない。単体の結晶は図1の\kasen{面心立方格子}$_{\text{④}}$をつくる。また，アルミニウムの粉末と酸化鉄(III)の混合物に点火すると，激しく反応して融解した鉄が生じる。この反応は\kasen{テルミット反応}$_{\text{⑤}}$とよばれ，鉄道のレールの溶接などに利用されている。
+\begin{center}
+\menshin
+\end{center}
+\zu{図1　アルミニウムの単位格子（$a$は単位格子の一辺の長さ）}
+\begin{toi}
+  \item 空欄\kuran{ア}～\kuran{ウ}にあてはまる物質名または語句を答えよ。
+  \item 下線部③の反応を化学反応式で示せ。
+  \item 下線部①の操作で，不純物の酸化鉄(III)を分けて取り除くことができる理由を，40字以内で答えよ。
+  \clearpage
+  \item 下線部②に関して，次の(1)～(3)に答えよ。
+  \shou{1}アルミニウムの単体は，アルミニウムイオンを含む水溶液を電気分解しても得られない。その理由を40字以内で答えよ。
+  \shou{2}この電解では陽極の炭素が消費される。アルミニウム54 kgが得られる間に炭素が24 kg消費され，陽極で発生した気体は一酸化炭素と二酸化炭素だけであった。それぞれの物質量を，有効数字2桁で求めよ。
+  \shou{3}(2)のときに流れた電気量は何Cか。また，$1.93\times10^{5}$ Aの一定の電流を流したとすると，電気分解に要した時間は何分か。流れた電気はすべてアルミニウムの生成に使われたとして，有効数字2桁で答えよ。
+  \item 下線部④に関して，$a=4.05\times10^{-8}$ cm，$a^{3}=6.64\times10^{-23}$ cm$^{3}$である。原子は球とみなし，最も近い原子どうしは接しているものとする。次の(1)～(3)に有効数字2桁で答えよ。
+  \shou{1}アルミニウムの原子半径は何nmか。
+  \shou{2}アルミニウムの結晶の密度は何g/cm$^{3}$か。
+  \shou{3}単位格子の中心にできるすきまに，まわりの原子と接するように球を1個入れる。この球の半径は，アルミニウムの原子半径の何倍か。
+  \item 下線部⑤の次の反応の反応エンタルピー$\Delta H$は何kJか。
+  \[\ce{2Al}\,(\text{固})+\ce{Fe2O3}\,(\text{固})\longrightarrow\ce{Al2O3}\,(\text{固})+\ce{2Fe}\,(\text{液})\]
+  ただし，\ce{Al2O3}(固)と\ce{Fe2O3}(固)の生成エンタルピーをそれぞれ$-1676$ kJ/mol，$-826$ kJ/mol，鉄の融解エンタルピーを14 kJ/molとする。
+\end{toi}
+
+%---- 2
+\daimon{2}{以下の文章を読み，問1～問8に答えよ。温度は25 ℃で一定とする。}
+大気中の二酸化炭素は水に溶け，溶けた\ce{CO2}の一部は次の2段階で電離する。それぞれの電離定数を$K_{1}$，$K_{2}$とする。
+\[\ce{CO2 + H2O <=> H+ + HCO3-}\qquad K_{1}=4.0\times10^{-7}\ \text{mol/L}\]
+\[\ce{HCO3- <=> H+ + CO3^2-}\qquad\quad K_{2}=5.0\times10^{-11}\ \text{mol/L}\]
+水に溶けた\ce{CO2}（電離していないもの）の濃度$[\ce{CO2}]$は，水に接している気体中の\ce{CO2}の分圧に比例する。\ce{CO2}の分圧が$1.0\times10^{5}$ Paのとき，$[\ce{CO2}]=3.6\times10^{-2}$ mol/Lである。
+\setsumon{Ⅰ}
+\ce{CO2}の分圧が40 Paに保たれた大気に，純水を長時間ふれさせて平衡にした。
+\begin{toi}
+  \item この水の$[\ce{CO2}]$は何mol/Lか。有効数字2桁で答えよ。
+  \item この水のpHを小数第1位まで求めよ。ただし，水の電離と2段階目の電離で生じる\ce{H+}は無視してよい。
+  \item この水の中の炭酸イオン\ce{CO3^2-}の濃度は何mol/Lか。有効数字2桁で答えよ。
+\end{toi}
+\clearpage
+\setsumon{Ⅱ}
+海水には炭酸水素イオンが多く含まれる。ここでは海水を，pH 8.0で$[\ce{HCO3-}]=2.0\times10^{-3}$ mol/L，$[\ce{Ca^2+}]=1.0\times10^{-2}$ mol/Lの水溶液とみなす。電離定数は，上で示した値をそのまま用いる。
+\begin{toi}
+  \item この海水中の$[\ce{CO2}]:[\ce{HCO3-}]:[\ce{CO3^2-}]$を，$1:x:y$の形で答えよ。
+  \item この海水1.0 Lに塩化水素$5.0\times10^{-5}$ molを吸収させた。体積は変化せず，\ce{CO2}は気体になって逃げないものとする。次の(1)，(2)のpHを小数第1位まで求めよ。
+  \shou{1}塩化水素を吸収させた後の海水。ただし，\ce{CO3^2-}の反応は考えず，加えた\ce{H+}はすべて\ce{HCO3-}と反応するものとし，$[\ce{HCO3-}]$の変化は無視してよい。
+  \shou{2}同じ量の塩化水素を，純水1.0 Lに吸収させた水溶液。
+  \item 炭酸カルシウムが，二酸化炭素を含む水に溶ける反応を化学反応式で示せ。
+  \item この海水のpHが下がっていくと，ある値より小さくなったところで炭酸カルシウムの固体が溶けるようになる。その値を小数第1位まで求めよ。ただし，炭酸カルシウムの溶解度積を$5.0\times10^{-9}$ (mol/L)$^{2}$とし，$[\ce{Ca^2+}]$と$[\ce{HCO3-}]$は一定とする。
+  \item 大気中の\ce{CO2}が増えると，海の生物が炭酸カルシウムの殻や骨格をつくりにくくなると心配されている。その理由を，電離平衡の移動にもとづいて，句読点を含めて60字以内で答えよ。
+\end{toi}
+
+%---- 3
+\daimon{3}{以下の文章を読み，問1～問9に答えよ。}
+\setsumon{Ⅰ}
+分子式\ce{C5H12O}のアルコールA，B，Cがある。
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=2pt,parsep=0pt]
+  \item Aは，硫酸で酸性にした二クロム酸カリウム水溶液を加えても酸化されない。
+  \item Bは不斉炭素原子をもち，ヨードホルム反応を示す。Bを脱水して得られるアルケンの中には，Aを脱水して得られるアルケンと同じものがある。
+  \item Cを酸化するとアルデヒドになる。Cでは，ヒドロキシ基が結合した炭素原子の隣の炭素原子に，水素原子が結合していない。
+\end{itemize}
+濃硫酸などの酸を用いるアルコールの脱水は，次の順に進むと考えられている。まず，ヒドロキシ基の酸素原子が\ce{H+}を受け取る。次に水分子がはずれて，炭素原子が正の電荷をもつ陽イオン（炭素陽イオン）ができる。最後に，正の電荷をもつ炭素の隣の炭素原子から\ce{H+}がはずれて，アルケンになる。
+
+炭素陽イオンは，正の電荷をもつ炭素原子に結合している炭化水素基が多いほど安定で，生じやすい。また，アルケンが2種類以上できるときは，二重結合の炭素原子に結合している炭化水素基が多いアルケンが主に生じる。
+\begin{toi}
+  \item 分子式\ce{C5H12O}のアルコールは何種類あるか。また，そのうち不斉炭素原子をもつものは何種類あるか。ただし，鏡像異性体は区別しない。
+  \item A，B，Cの構造式を示せ。
+  \item Aの脱水は，Cの脱水よりもはるかに起こりやすい。その理由を，炭素陽イオンに注目して50字以内で答えよ。
+  \item 炭素陽イオンでは，正の電荷をもつ炭素の隣の炭素原子に結合したメチル基が移動して，より安定な炭素陽イオンに変わることがある。Cを酸とともに強く加熱すると，この移動が起こった後で\ce{H+}がはずれ，2種類のアルケンE，Fが得られた。E，Fの構造式を示せ。
+  \item Bを脱水したときに主に生じるアルケンの構造式を示せ。
+\end{toi}
+\clearpage
+\setsumon{Ⅱ}
+安息香酸とメタノールを，少量の濃硫酸を加えて加熱すると，安息香酸メチルと水が生じる。この反応は可逆反応で，次の順に進むと考えられている。
+\begin{enumerate}[label={段階\arabic*},leftmargin=4em,labelwidth=3.2em,labelsep=0.8em,align=left,itemsep=2pt,topsep=3pt,parsep=0pt]
+  \item 安息香酸の\ce{C=O}の酸素原子が\ce{H+}を受け取る。
+  \item メタノールの酸素原子がその炭素原子に結合し，\ce{H+}のやりとりを経て，1個の炭素原子に3個の酸素原子が結合した中間体Zになる。
+  \item Zから水分子がはずれ，続いて\ce{H+}がはずれて，安息香酸メチルになる。
+\end{enumerate}
+\begin{toi}
+  \item 酸素原子が質量数18の\ce{^{18}O}であるメタノールを用いて，この反応を行った。\ce{^{18}O}は，主に安息香酸メチルと水のどちらに含まれるか。
+  \item 電荷をもたない中間体Zの構造式を示せ。
+  \item 安息香酸1.0 molとメタノール2.0 molを混ぜ，少量の濃硫酸を加えて平衡になるまで加熱した。生じた安息香酸メチルは何molか。有効数字2桁で答えよ。ただし，この反応の平衡定数を4.0とし，混合物の体積は変化しないものとする。
+  \item 反応後の混合物をジエチルエーテルに溶かし，炭酸水素ナトリウム水溶液とよく振り混ぜた。この操作の目的を40字以内で答えよ。
+\end{toi}
+
+%---- 4
+\daimon{4}{以下の文章を読み，問1～問9に答えよ。}
+\setsumon{Ⅰ}
+グリシン\ce{H2N-CH2-COOH}の結晶は，230 ℃を超える高温まで融解しない。これは，分子量がほぼ同じプロピオン酸の融点（$-21$ ℃）に比べて著しく高い。
+
+水溶液中のグリシンは，陽イオン\ce{G+}，全体として電荷をもたない形\ce{G^0}，陰イオン\ce{G-}の3つの形をとり，次の電離平衡が成り立つ。$K_{1}$，$K_{2}$は電離定数である。
+\[\ce{G+ <=> G^0 + H+}\qquad K_{1}=4.0\times10^{-3}\ \text{mol/L}\]
+\[\ce{G^0 <=> G- + H+}\qquad K_{2}=2.5\times10^{-10}\ \text{mol/L}\]
+\begin{toi}
+  \item グリシンの結晶の融点が高い理由を40字以内で答えよ。
+  \item グリシンの等電点を小数第1位まで求めよ。
+  \item pH 6.0の水溶液中の$[\ce{G+}]/[\ce{G^0}]$の値を，有効数字2桁で求めよ。
+  \item 0.10 mol/Lのグリシン塩酸塩の水溶液10 mLに，0.10 mol/Lの水酸化ナトリウム水溶液を加えていく。加えた量が10 mLのときと15 mLのときのpHを，それぞれ小数第1位まで求めよ。
+  \item グリシン，グルタミン酸（等電点3.2），リシン（等電点9.7）の混合物を，pH 6.0の緩衝液をしみこませたろ紙の中央につけ，直流の電圧をかけた。それぞれのアミノ酸は，陽極側と陰極側のどちらに移動するか。ほとんど移動しないものは「移動しない」と答えよ。
+\end{toi}
+\clearpage
+\setsumon{Ⅱ}
+表1の5種類のアミノ酸（一般式\ce{H2N-CHR-COOH}）が1個ずつ結合した，直鎖状のペンタペプチドPがある。側鎖Rのカルボキシ基やアミノ基は，ペプチド結合をつくらないものとする。
+\begin{center}\small
+表1\quad アミノ酸の側鎖と分子量\par\vspace{1mm}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|l|c|}\hline
+名称（略号） & 側鎖R & 分子量\\\hline
+グリシン（Gly） & \ce{-H} & 75\\
+アラニン（Ala） & \ce{-CH3} & 89\\
+グルタミン酸（Glu） & \ce{-(CH2)2-COOH} & 147\\
+リシン（Lys） & \ce{-(CH2)4-NH2} & 146\\
+チロシン（Tyr） & \ce{-CH2-C6H4-OH} & 181\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item PのN末端のアミノ酸は，不斉炭素原子をもたない。
+  \item PのC末端のアミノ酸は，側鎖がメチル基である。
+  \item 塩基性アミノ酸のカルボキシ基側のペプチド結合を加水分解する酵素トリプシンをPに作用させると，2種類のペプチドXとYが得られた。
+  \item Xに濃硝酸を加えて加熱すると黄色になり，冷やしてからアンモニア水を加えると橙黄色になった。Yでは，この変化は起こらなかった。
+  \item XとYの水溶液に，水酸化ナトリウム水溶液と少量の硫酸銅(II)水溶液を加えると，Xは赤紫色になったが，Yは呈色しなかった。
+  \item pH 6.0の緩衝液中で電気泳動を行うと，Xは陰極側に移動した。
+\end{enumerate}
+\begin{toi}
+  \item Pのアミノ酸の配列を，N末端から順に略号で答えよ。
+  \item (d)で黄色になったのは，側鎖にどのような反応が起こったためか。
+  \item Pの分子量を整数で答えよ。
+  \item P 0.283 gに含まれる窒素原子をすべてアンモニアに変えると，生じるアンモニアは何molか。有効数字2桁で答えよ。
+\end{toi}
+
+%================ 解答用紙（大問ごとに1枚）
+\yoshistart{125}
+\setlength{\rantakasa}{9mm}
+\ranmidashi{〔1〕}
+\ranrow{\ran{問1 ア}{.4\linewidth}\ran{イ}{.3\linewidth}\ran{ウ}{.3\linewidth}}
+\ranrow{\ran[13mm]{問2}{\linewidth}}
+\masu{問3}{40}{20}{2}
+\masu{問4 (1)}{40}{20}{2}
+\ranrow{\keisan[19mm]{(2) CO}{.5\linewidth}{mol}\keisan[19mm]{\ce{CO2}}{.5\linewidth}{mol}}
+\ranrow{\keisan[19mm]{\shortstack{(3)\\電気量}}{.5\linewidth}{C}\keisan[19mm]{時間}{.5\linewidth}{分}}
+\ranrow{\keisan[17mm]{問5 (1)}{\linewidth}{nm}}
+\ranrow{\keisan[17mm]{(2)}{\linewidth}{g/cm$^{3}$}}
+\ranrow{\keisan[17mm]{(3)}{\linewidth}{倍}}
+\ranrow{\keisan[17mm]{問6}{\linewidth}{kJ}}
+\saiten{〔1〕}{32}
+
+\clearpage
+\ranmidashi{〔2〕}
+\ranrow{\ranu[10mm]{問1}{.6\linewidth}{mol/L}}
+\ranrow{\keisan[22mm]{問2}{\linewidth}{}}
+\ranrow{\keisan[20mm]{問3}{\linewidth}{mol/L}}
+\ranrow{\ran[13mm]{問4}{\linewidth}}
+\ranrow{\keisan[23mm]{問5 (1)}{\linewidth}{}}
+\ranrow{\ranu[11mm]{(2)}{.6\linewidth}{}}
+\ranrow{\ran[13mm]{問6}{\linewidth}}
+\ranrow{\keisan[26mm]{問7}{\linewidth}{}}
+\masu{問8}{60}{20}{3}
+\saiten{〔2〕}{31}
+
+\clearpage
+\ranmidashi{〔3〕}
+\ranrow{\ranu{\shortstack{問1\\全体}}{.5\linewidth}{種類}\ranu{不斉}{.5\linewidth}{種類}}
+\ranrow{\ran[30mm]{問2 A}{.333\linewidth}\ran[30mm]{B}{.333\linewidth}\ran[30mm]{C}{.334\linewidth}}
+\masu{問3}{50}{20}{3}
+\ranrow{\ran[27mm]{問4 E}{.5\linewidth}\ran[27mm]{F}{.5\linewidth}}
+\ranrow{\ran[27mm]{問5}{.55\linewidth}\ranc[27mm]{問6}{.45\linewidth}{安息香酸メチル・水}}
+\ranrow{\ran[32mm]{問7 Z}{\linewidth}}
+\ranrow{\keisan[22mm]{問8}{\linewidth}{mol}}
+\masu{問9}{40}{20}{2}
+\saiten{〔3〕}{31}
+
+\clearpage
+\ranmidashi{〔4〕}
+\masu{問1}{40}{20}{2}
+\ranrow{\keisan[18mm]{問2}{\linewidth}{}}
+\ranrow{\keisan[18mm]{問3}{\linewidth}{}}
+\ranrow{\keisan[20mm]{\shortstack{問4\\10 mL}}{.5\linewidth}{}\keisan[20mm]{15 mL}{.5\linewidth}{}}
+\ranrow{\ran[11mm]{\shortstack{問5\\Gly}}{.333\linewidth}\ran[11mm]{Glu}{.333\linewidth}\ran[11mm]{Lys}{.334\linewidth}}
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to 20mm{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont 問6\hss}\vss}\vrule\hss
+  \vbox to 20mm{\vss\hbox{\begin{tikzpicture}[line width=0.4pt,font=\sffamily\scriptsize]
+    \foreach \i in {0,...,4} {\draw (\i*21mm,0) rectangle ++(15mm,10mm);}
+    \foreach \i in {0,...,3} {\draw (\i*21mm+15mm,5mm) -- ++(6mm,0);}
+    \node[anchor=north] at (7.5mm,-0.5mm) {N末端}; \node[anchor=north] at (91.5mm,-0.5mm) {C末端};
+  \end{tikzpicture}}\vss}\hss}}}\kern-\fboxrule}
+\ranrow{\ran{問7}{.6\linewidth}}
+\ranrow{\keisan[20mm]{問8}{\linewidth}{}}
+\ranrow{\keisan[20mm]{問9}{\linewidth}{mol}}
+\saiten{〔4〕}{31}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{アルミニウムの製錬と結晶}
+\begin{kotae}{解答（\mbox{32点）}}
+\kl{問1}{ア：氷晶石（\ce{Na3AlF6}）　イ：両性　ウ：不動態（各\mbox{1点）}}
+\kl{問2}{\ce{2Al + 2NaOH + 6H2O -> 2Na[Al(OH)4] + 3H2}（\mbox{3点）}}
+\kl{問3}{（例）酸化アルミニウムは両性酸化物なので溶けるが、酸化鉄(III)は溶けずに残るから。（\mbox{4点）}}
+\kl{問4}{(1)（例）アルミニウムはイオン化傾向が大きく、水が先に還元されて水素が発生するから。（\mbox{4点）}}
+\kl{}{(2) CO：$1.0\times10^{3}$ mol　\ce{CO2}：$1.0\times10^{3}$ mol（各\mbox{2点）}}
+\kl{}{(3) $5.8\times10^{8}$ C（\mbox{2点）}　50分（\mbox{1点）}}
+\kl{問5}{(1) 0.14 nm（\mbox{2点）}　(2) 2.7 g/cm$^{3}$（\mbox{3点）}　(3) 0.41倍（\mbox{3点）}}
+\kl{問6}{$-822$ kJ（\mbox{3点）}}
+\end{kotae}
+\kq{4}(2) アルミニウム54 kgは$2.0\times10^{3}$ molで、\ce{Al2O3}から出る酸素原子は$3.0\times10^{3}$ mol。炭素24 kgは$2.0\times10^{3}$ mol。\ce{CO}を$x$ mol、\ce{CO2}を$y$ molとすると、$x+y=2.0\times10^{3}$、$x+2y=3.0\times10^{3}$ より、$x=y=1.0\times10^{3}$。
+
+(3) 電子は$3\times2.0\times10^{3}$ mol流れるので、$6.0\times10^{3}\times9.65\times10^{4}=5.79\times10^{8}$ C。時間は$5.79\times10^{8}\div(1.93\times10^{5})=3.0\times10^{3}$ s $=50$分。
+\kq{5}(1) 面の対角線上で3個の球が接するので $4r=\sqrt{2}\,a$。$r=\dfrac{1.41\times0.405}{4}\fallingdotseq0.14$ nm。
+
+(2) 単位格子に4個の原子があるので、$\dfrac{4\times27}{6.02\times10^{23}\times6.64\times10^{-23}}\fallingdotseq2.7$ g/cm$^{3}$。
+
+(3) 中心の球は、向かい合う面の中心の原子と接する。$2r+2r'=a=2\sqrt{2}\,r$ より、$\dfrac{r'}{r}=\sqrt{2}-1\fallingdotseq0.41$。
+\kq{6}生成物と反応物の生成エンタルピーの差に、鉄2 molの融解の分を加える。$\Delta H=(-1676+2\times14)-(-826)=-822$ kJ。
+\point{問6は「鉄が液体」であることを見落とすと$-850$ kJになります。反応式の状態を確認します。}
+
+\clearpage
+\kaisetsudai{2}{二酸化炭素と海の電離平衡}
+\begin{kotae}{解答（\mbox{31点）}}
+\kl{問1}{$1.4\times10^{-5}$ mol/L（\mbox{2点）}}
+\kl{問2}{5.6（\mbox{4点）}　　問3　$5.0\times10^{-11}$ mol/L（\mbox{4点）}}
+\kl{問4}{$1:40:0.20$（\mbox{4点）}}
+\kl{問5}{(1) 7.7（\mbox{4点）}　(2) 4.3（\mbox{2点）}}
+\kl{問6}{\ce{CaCO3 + CO2 + H2O -> Ca(HCO3)2}（\mbox{3点）}}
+\kl{問7}{6.7（\mbox{4点）}}
+\kl{問8}{（例）\ce{CO2}が溶けて水素イオンが増えると、炭酸水素イオンの電離平衡が左へ移動し、炭酸イオンの濃度が下がるから。（\mbox{4点）}}
+\end{kotae}
+\kq{1}分圧に比例するので、$3.6\times10^{-2}\times\dfrac{40}{1.0\times10^{5}}=1.44\times10^{-5}$ mol/L。
+\kq{2}$[\ce{H+}]\fallingdotseq[\ce{HCO3-}]$ なので、$[\ce{H+}]^{2}=K_{1}[\ce{CO2}]=5.76\times10^{-12}$。$[\ce{H+}]=2.4\times10^{-6}$ mol/L、$\mathrm{pH}=6-\log_{10}2.4\fallingdotseq5.6$。
+\kq{3}$K_{2}=\dfrac{[\ce{H+}][\ce{CO3^2-}]}{[\ce{HCO3-}]}$ で、$[\ce{H+}]\fallingdotseq[\ce{HCO3-}]$ だから、$[\ce{CO3^2-}]\fallingdotseq K_{2}$。
+\kq{4}$\dfrac{[\ce{HCO3-}]}{[\ce{CO2}]}=\dfrac{K_{1}}{[\ce{H+}]}=40$、$\dfrac{[\ce{CO3^2-}]}{[\ce{HCO3-}]}=\dfrac{K_{2}}{[\ce{H+}]}=5.0\times10^{-3}$。
+\kq{5}(1) もとの$[\ce{CO2}]$は$2.0\times10^{-3}\div40=5.0\times10^{-5}$ mol/L。反応後は$1.0\times10^{-4}$ mol/Lになるので、$[\ce{H+}]=K_{1}\dfrac{[\ce{CO2}]}{[\ce{HCO3-}]}=2.0\times10^{-8}$ mol/L。
+
+(2) $[\ce{H+}]=5.0\times10^{-5}$ mol/L。海水のpHは0.3しか下がりませんが、純水では大きく下がります（緩衝作用）。
+\kq{7}溶け始めるのは$[\ce{CO3^2-}]=\dfrac{5.0\times10^{-9}}{1.0\times10^{-2}}=5.0\times10^{-7}$ mol/L のとき。$[\ce{H+}]=K_{2}\dfrac{[\ce{HCO3-}]}{[\ce{CO3^2-}]}=2.0\times10^{-7}$ mol/L。
+\point{問3のように「電荷のつり合い」を使うと、計算がいらなくなることがあります。まず何がほぼ等しいかを書き出します。}
+
+\clearpage
+\kaisetsudai{3}{アルコールの脱水とエステル化}
+\begin{kotae}{解答（\mbox{31点）}}
+\kl{問1}{8種類、不斉炭素原子をもつもの3種類（各\mbox{2点）}}
+\vspace{2mm}
+\kl{問2}{A\quad\vc{\chemfig{CH_3-C(-[2]CH_3)(-[6]OH)-CH_2-CH_3}}\hspace{9mm}B\quad\vc{\chemfig{CH_3-CH(-[6]CH_3)-CH(-[6]OH)-CH_3}}}
+\vspace{2mm}
+\kl{}{C\quad\vc{\chemfig{CH_3-C(-[2]CH_3)(-[6]CH_3)-CH_2-OH}}\quad（各\mbox{2点）}}
+\vspace{2mm}
+\kl{問3}{（例）Aからできる陽イオンは第三級で、Cからできる第一級の陽イオンより安定で生じやすいから。（\mbox{4点）}}
+\vspace{2mm}
+\kl{問4}{（順不同）\vc{\chemfig{CH_3-C(-[6]CH_3)=CH-CH_3}}\hspace{12mm}\vc{\chemfig{CH_2=C(-[6]CH_3)-CH_2-CH_3}}\quad（各\mbox{2点）}}
+\vspace{2mm}
+\kl{問5}{\vc{\chemfig{CH_3-C(-[6]CH_3)=CH-CH_3}}\quad（\mbox{2点）}}
+\vspace{2mm}
+\kl{問6}{安息香酸メチル（\mbox{2点）}}
+\kl{問7}{\vc{\chemfig{*6(=-=(-[0]C(-[2]OH)(-[6]OH)-[0]O-[0]CH_3)-=-)}}\quad（\mbox{2点）}}
+\kl{問8}{0.85 mol（\mbox{4点）}}
+\kl{問9}{（例）未反応の安息香酸や硫酸を塩にして水層に移し、エステルと分けるため。（\mbox{3点）}}
+\end{kotae}
+\kq{2}Aは第三級アルコール。Bは\mbox{2-ペンタノール}か\mbox{3-メチル-2-ブタノール}のうち、脱水してAと同じ\mbox{2-メチル-2-ブテン}ができる後者。Cは\mbox{2,2-ジメチル-1-プロパノール}。
+\kq{4}Cの水分子がはずれた陽イオンは第一級で、メチル基が1個移動すると第三級の陽イオンになる。そこから\ce{H+}がはずれる位置が2通りある。
+\kq{8}生じるエステルを$x$ molとすると、$\dfrac{x^{2}}{(1.0-x)(2.0-x)}=4.0$。$3x^{2}-12x+8=0$ を解き、$x<1.0$ より $x=2-\dfrac{2\sqrt{3}}{3}\fallingdotseq0.85$。
+\point{中間体Zでは、メタノール由来の\ce{O}は\ce{CH3}と結合したままです。はずれる水の\ce{O}は酸の側から来ます。}
+
+\clearpage
+\kaisetsudai{4}{アミノ酸の電離平衡とペプチドの配列}
+\begin{kotae}{解答（\mbox{31点）}}
+\kl{問1}{（例）結晶中で双性イオンになっていて、静電気的な引力で強く結びついているから。（\mbox{4点）}}
+\kl{問2}{6.0（\mbox{3点）}　　問3　$2.5\times10^{-4}$（\mbox{3点）}}
+\kl{問4}{10 mL：6.0　　15 mL：9.6（各\mbox{2点）}}
+\kl{問5}{Gly：移動しない　Glu：陽極側　Lys：陰極側（完答\mbox{3点）}}
+\kl{問6}{Gly－Tyr－Lys－Glu－Ala（\mbox{7点）}}
+\kl{問7}{ベンゼン環のニトロ化（\mbox{2点）}}
+\kl{問8}{566（\mbox{2点）}　　問9　$3.0\times10^{-3}$ mol（\mbox{3点）}}
+\end{kotae}
+\kq{2}等電点では$[\ce{G+}]=[\ce{G-}]$。$K_{1}K_{2}=[\ce{H+}]^{2}$ より、$[\ce{H+}]=1.0\times10^{-6}$ mol/L。
+\kq{4}10 mL加えるとほぼすべて\ce{G^0}（主に双性イオン）になり、pHは等電点にほぼ等しい。15 mLでは$[\ce{G^0}]=[\ce{G-}]$となるので、$[\ce{H+}]=K_{2}$。
+\kq{6}(a)、(b)から両端はGlyとAla。(c)でLysの直後が切れ、XもYもペプチドなので、(e)よりXはアミノ酸3個、Yは2個。(d)よりTyrはXにある。(f)よりXは全体で正の電荷をもつので、XはLysをふくむN末端側のGly－Tyr－Lys、YはGlu－Alaである。
+\kq{8}5個のアミノ酸の分子量の和638から、水4分子（72）を引く。
+\kq{9}1分子中の窒素は、主鎖の5個とLysの側鎖の1個で計6個。$0.283\div566=5.0\times10^{-4}$ molなので、アンモニアはその6倍。
+\point{(a)～(e)だけではGly－Lys－Tyr－Glu－Alaなども残ります。最後に(f)の電荷で候補を1つにしぼります。}
+
+%================ 出題分析
+\clearpage
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 2023～2026年度は、いずれも大問4題（〔1〕～〔4〕）です。
+  \item 理科は2科目で150分です。化学に75分を使うと、大問1題あたり約19分です。
+  \item 理科の配点は、理学部・工学部・基礎工学部が250点、医学部医学科が500点です（2科目の合計）。
+  \item 字数を指定した論述、構造式などの描図が出ています。2023・2024・2026年度の解答欄には、計算過程を書く欄もありました。
+\end{itemize}\par}
+
+\komidashi{直近4年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{6mm}|Y|Y|Y|Y|}
+\hline 大問 & 2023年度 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+〔1〕 & 弱酸の電離平衡とpH & イオン結晶などの構造と性質 & 亜鉛の反応と結晶、電池 & 鉄・銅の化合物、格子エネルギー \\ \hline
+〔2〕 & 蒸気圧と混合気体の分圧 & 燃料電池と反応熱 & コロイドと浸透圧 & 反応速度と化学平衡 \\ \hline
+〔3〕 & ナフサを原料とする有機化合物 & 芳香族化合物の分離と反応機構 & 原子効率、置換基の効果 & 炭化水素の異性体、クメン法 \\ \hline
+〔4〕 & 単糖～多糖の構造 & アルキンと導電性高分子 & セッケンとリン脂質 & 油脂、ポリエステル、酵素 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{6mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+〔1〕 & アルミニウムの製錬、結晶、熱化学 & 金属元素を軸にした総合問題が2025・2026年度に続きました。直近4年で中心になっていないアルミニウムを選びました。 \\ \hline
+〔2〕 & \ce{CO2}の溶解と電離平衡、溶解度積 & 電離平衡が大問の主題だったのは、直近4年では2023年度だけです（2025・2026年度は一部の問い）。身近な題材で計算と論述を問います。 \\ \hline
+〔3〕 & アルコールの脱水、エステル化の反応機構 & 2024～2026年度は、反応機構を文章で誘導する問いがありました（2026年度はクメン法の炭素陽イオン）。脂肪族に置き換えて問います。 \\ \hline
+〔4〕 & アミノ酸の電離平衡、ペプチドの配列 & 直近4年の〔4〕は糖・高分子・脂質が中心でした。アミノ酸を正面から扱います。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は、大学が公開している2026年度前期日程の化学の問題、2023～2026年度の化学の「解答例又は出題の意図」、令和9（2027）年度の学生募集要項、予備校の公開分析をもとにした、まなとび化学の見立てです。学部ごとの科目の指定と配点は、要項で確認してください。\par}
+
+\nijicolophon
+\end{document}

@@ -1,0 +1,444 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{金沢大学}
+\renewcommand{\daimonsu}{5}
+\renewcommand{\chuijikan}{理科の試験時間は学類で異なり，理工学域は化学1科目で100分，医学類・薬学類などは2科目で120分です（令和9年度一般選抜の学生募集要項）。この冊子は理工学域の形式を想定し，目安は\nijijikan 分・\nijimanten 点（配点は想定）です。医薬保健学域の志望者はⅠ～Ⅳを解いてください。}
+% 本番はⅠ～Ⅵのローマ数字の大問。各大問は「次の文章を読み，問1～問n に答えなさい」。
+% 空欄は枠つきのア・イ，下線部は（a）（b），選択肢は（あ）（い）…，字数指定の記述と計算過程つきの計算
+\newcommand{\ks}[2]{\leavevmode\textsubscript{(#1)}\kasen{#2}}
+\newcommand{\mon}[1]{\par\vspace{2.8mm}\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\sffamily\bfseries 問\,#1}}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.7em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newlist{ko}{enumerate}{1}
+\setlist[ko]{label=（\arabic*）,labelwidth=2.4em,labelsep=0.3em,leftmargin=5.2em,align=left,itemsep=3pt,topsep=3pt,parsep=0pt}
+\newcommand{\shiki}[1]{\par\vspace{1mm}\noindent\hspace*{4em}#1\par\vspace{1mm}}
+\newcommand{\gogun}[1]{\par\vspace{1mm}\noindent\hspace*{2.7em}{\sffamily 語群：}\hspace{0.5em}#1\par\vspace{0.5mm}}
+\newcommand{\erabu}[1]{\par\vspace{0.5mm}\noindent\hangindent=5.9em\hangafter=1\hspace*{2.9em}#1\par}
+\newcommand{\jk}[2]{\par\vspace{2mm}\noindent\hspace*{2.7em}{\sffamily\bfseries 実験\,#1}\par\nobreak\begin{honbun}#2\end{honbun}}
+\newcommand{\keisan}[4][24mm]{{\fboxsep0pt\fbox{\hbox to \dimexpr#3-\fboxrule\relax{%
+  \vbox to #1{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #2\hss}\vss}\vrule\kern1mm
+  \vbox to #1{\kern1.2mm\hbox{\sffamily\fontsize{6.5}{8}\selectfont 計算過程}\vss}\hfil
+  \vbox to #1{\vss\hbox{\begin{tikzpicture}[line width=0.4pt]
+     \draw[dashed] (0,0) rectangle (30mm,8mm);
+     \node[anchor=south east,inner sep=1mm,font=\sffamily\fontsize{7.5}{9}\selectfont] at (30mm,0) {#4};
+   \end{tikzpicture}\kern1mm}\kern1mm}}}}\kern-\fboxrule}
+% 字数制限の解答欄（40字＝20字×2行，30字＝15字×2行）
+\newlength{\masuhaba}\setlength{\masuhaba}{6.3mm}
+\newcommand{\masugrid}[2]{\begin{tikzpicture}[x=\masuhaba,y=7mm,line width=0.25pt]
+  \foreach \i in {0,...,#2} {\draw (\i,0) -- (\i,#1);}
+  \foreach \j in {0,...,#1} {\draw (0,\j) -- (#2,\j);}
+\end{tikzpicture}}
+\newcommand{\masu}[3]{\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \dimexpr 7mm*#2+3mm\relax{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule
+  \kern1.5mm\vbox to \dimexpr 7mm*#2+3mm\relax{\vss\hbox{\masugrid{#2}{#3}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\saiten}[2]{\par\vspace{1.5mm}\noindent\hfill\ranu[9mm]{\shortstack{採点欄\\#1}}{46mm}{／#2}\par}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+% 大問の見出し（ローマ数字＋対象の学類）
+\makeatletter
+\renewcommand{\daimon}[2]{%
+  \ifnum\value{niji@dm}>0 \clearpage\fi\stepcounter{niji@dm}%
+  \par\noindent\hangindent=2.7em\hangafter=1
+  {\makebox[2.7em][l]{\sffamily\bfseries\LARGE #1}}{\sffamily\bfseries\small ［#2］}\par\vspace{4mm}}
+\makeatother
+\newcommand{\zenin}{融合学域（理系傾斜），学校教育学類，理工学域（数物科学類・物質化学類・地球社会基盤学類・生命理工学類），医薬保健学域，理系一括入試}
+\renewcommand{\mondaistart}{%
+  \label{niji:mondai}%
+  \begin{center}{\sffamily\LARGE 化\hspace{1.5em}学}\end{center}
+  \vspace{6mm}
+  \begin{itemize}[label=・,leftmargin=1.6em,labelsep=0.3em,itemsep=2pt,parsep=0pt]
+    \item 解答にあたり，必要であれば以下の数値を用いなさい。\par
+      原子量：H = 1.0，C = 12，N = 14，O = 16，Na = 23，S = 32，Ca = 40，Fe = 56\par
+      気体定数：$8.31\times10^{3}$ Pa·L/(mol·K)\par
+      アボガドロ定数：$6.0\times10^{23}$ /mol\par
+      $\log_{10}2.0=0.30$，$\log_{10}3.0=0.48$，$\sqrt{2}=1.4$，$\sqrt{3}=1.7$
+    \item 気体は特に記載がない限り理想気体としてふるまうとする。
+    \item 字数制限のある解答で化学式を用いる場合は，例えばH\textsubscript{2}は2文字，Caは2文字，Ca\textsuperscript{2+}は4文字とする。
+    \item 構造式は，下図の例にならって記入しなさい。
+  \end{itemize}
+  \vspace{8mm}
+  \begin{center}
+    \chemfig{H_2N-[0]*6(=-=(-[0]CH(-[2]CH_3)-[0]CH_2-[0]C(=[2]O)-[0]OH)-=-)}
+    \par\vspace{6mm}{\sffamily 例}
+  \end{center}
+  \clearpage}
+\begin{document}
+\setchemfig{atom sep=1.9em,bond offset=1pt}
+\nijicover{2027}{1}{100}{100}
+
+%================ 問題
+\mondaistart
+%---- Ⅰ
+\daimon{Ⅰ}{\zenin}
+\noindent\hspace*{2.7em}次の文章を読み，問1～問8に答えなさい。\par\vspace{2mm}
+\begin{honbun}
+硫黄の単体には，斜方硫黄，単斜硫黄，ゴム状硫黄などの\ks{a}{同素体}がある。硫黄は石油を精製するときの脱硫工程で大量に得られ，その多くが硫酸の製造に使われる。工業的には，まず硫黄を燃焼させて二酸化硫黄をつくる。次に，\ks{b}{触媒を用いて二酸化硫黄を酸素と反応させ}，三酸化硫黄にする。そして\ks{c}{三酸化硫黄を濃硫酸に吸収させて}発煙硫酸とし，これを希硫酸で薄めて濃硫酸を得る。このような硫酸の工業的製法を\kuran{ア}法という。
+
+\ks{d}{濃硫酸はさまざまな性質をもつ}。また，濃硫酸を水に溶かすと多量の\kuran{イ}が発生するので，\ks{e}{濃硫酸をうすめて希硫酸をつくる}ときには注意が必要である。
+
+一方，硫化鉄(II)に希硫酸を加えると，\kuran{ウ}酸の塩と強酸の反応が起こり，腐卵臭をもつ気体Xが発生する。\ks{f}{気体Xの水溶液に二酸化硫黄を通じる}と，溶液が白く濁る。
+\end{honbun}
+\zu{\begin{tikzpicture}[line width=0.5pt,every node/.style={font=\sffamily\footnotesize},
+  bako/.style={draw,minimum height=7mm,inner xsep=2mm}]
+  \node[bako] (s) at (0,0) {硫黄};
+  \node[bako] (a) at (28mm,0) {二酸化硫黄};
+  \node[bako] (b) at (64mm,0) {三酸化硫黄};
+  \node[bako] (c) at (64mm,-17mm) {発煙硫酸};
+  \node[bako] (d) at (28mm,-17mm) {濃硫酸};
+  \draw[-{Stealth[length=2mm]}] (s) -- (a) node[midway,above] {燃焼};
+  \draw[-{Stealth[length=2mm]}] (a) -- (b) node[midway,above] {\ce{O2}} node[midway,below] {触媒};
+  \draw[-{Stealth[length=2mm]}] (b) -- (c) node[midway,right] {濃硫酸に吸収};
+  \draw[-{Stealth[length=2mm]}] (c) -- (d) node[midway,above] {希硫酸};
+\end{tikzpicture}\par\sffamily\footnotesize 図1\quad 硫酸の製造工程}
+
+\mon{1}文中の\kuran{ア}～\kuran{ウ}にあてはまる適切な語句を答えなさい。
+\mon{2}下線部(a)について，常温で最も安定な硫黄の同素体の名称と，それを構成する分子の分子式を答えなさい。
+\mon{3}下線部(b)について，この触媒の主成分の化学式と，このとき起こる反応の化学反応式を書きなさい。
+\mon{4}下線部(c)について，\ce{SO3}を直接水に吸収させない理由を30字以内で書きなさい。
+\mon{5}硫黄1.6 kgをすべて硫酸にするとする。次の(1)，(2)に有効数字2桁で答えなさい。計算過程も示しなさい。
+\begin{ko}
+  \item 得られる質量パーセント濃度98\%の濃硫酸は何kgか。
+  \item 硫黄を硫酸にするまでに消費される酸素は，27℃，$1.0\times10^{5}$ Paで何Lか。
+\end{ko}
+\mon{6}下線部(d)について，次の(あ)～(え)の現象や利用は，主に濃硫酸のどの性質によるか。語群から一つずつ選びなさい。
+\erabu{（あ）スクロースに濃硫酸をかけると，黒く変化する。}
+\erabu{（い）塩化ナトリウムに濃硫酸を加えて加熱すると，塩化水素が発生する。}
+\erabu{（う）銅に濃硫酸を加えて加熱すると，二酸化硫黄が発生する。}
+\erabu{（え）中性や酸性の気体の乾燥剤として使う。}
+\gogun{脱水作用，吸湿性，不揮発性，酸化作用}
+\mon{7}下線部(e)について，安全にうすめる方法を30字以内で書きなさい。
+\mon{8}下線部(f)について，次の(1)，(2)に答えなさい。
+\begin{ko}
+  \item このとき起こる反応を化学反応式で書きなさい。
+  \item この反応で二酸化硫黄は酸化剤，還元剤のどちらとしてはたらいたか。また，二酸化硫黄の硫黄原子の酸化数はどのように変化したか。
+\end{ko}
+
+%---- Ⅱ
+\daimon{Ⅱ}{\zenin}
+\noindent\hspace*{2.7em}次の文章を読み，問1～問7に答えなさい。\par\vspace{2mm}
+\begin{honbun}
+化合物A，B，C，Dは，同じ分子式をもち，いずれもベンゼン環を1つもつエステルである。次の実験1～実験5を行った。
+\end{honbun}
+\jk{1}{15.0 mgのAを完全燃焼させたところ，二酸化炭素39.6 mgと水9.0 mgが生じた。また，Aの分子量は150であった。}
+\jk{2}{Aに水酸化ナトリウム水溶液を加えて\ks{a}{加熱した}のち，反応液を酸性にすると，ベンゼン環をもつカルボン酸Eと，中性の化合物Fが得られた。Fはヨードホルム反応を示した。}
+\jk{3}{Bを実験2と同じように処理すると，カルボン酸Gと化合物Hが得られた。Hをおだやかに酸化すると化合物Iが生じ，Iは銀鏡反応を示した。Iをさらに酸化すると，Eが得られた。}
+\jk{4}{Cを実験2と同じように処理すると，カルボン酸Jと化合物Kが得られた。Jは銀鏡反応を示し，Kは不斉炭素原子をもっていた。}
+\jk{5}{Dを実験2と同じように処理すると，カルボン酸Lとメタノールが得られた。Lを過マンガン酸カリウム水溶液で酸化したのち酸性にすると，ジカルボン酸Mが得られた。Mのベンゼン環の水素原子1個を臭素原子に置き換えた化合物は，1種類だけであった。}
+
+\mon{1}Aの分子式を求めなさい。計算過程も示しなさい。
+\mon{2}下線部(a)の反応を何というか。また，この加熱でAに起こる変化を化学反応式で書きなさい。
+\mon{3}実験2のFがヨードホルム反応を示すときに生じる黄色沈殿の化学式を書きなさい。
+\mon{4}化合物A，B，Iの構造式を書きなさい。
+\mon{5}化合物CとKの構造式を書きなさい。Kの不斉炭素原子には$*$をつけなさい。
+\mon{6}化合物DとMの構造式を書きなさい。
+\mon{7}化合物KとLを含むジエチルエーテル溶液がある。この溶液からLだけを取り出すための操作を，用いる試薬がわかるように40字以内で書きなさい。
+
+%---- Ⅲ
+\daimon{Ⅲ}{\zenin}
+\noindent\hspace*{2.7em}次の文章を読み，問1～問9に答えなさい。\par\vspace{2mm}
+\begin{honbun}
+過酸化水素の水溶液に少量の酸化マンガン(IV)を加えると，\ks{a}{過酸化水素が分解して酸素が発生する}。このとき酸化マンガン(IV)は，反応の前後で変化せず，反応の\kuran{ア}エネルギーを小さくする\kuran{イ}としてはたらく。
+
+27℃に保った0.800 mol/Lの過酸化水素水100 mLに酸化マンガン(IV)を加えて反応させ，過酸化水素の濃度を2分ごとに調べたところ，表1の結果が得られた。反応にともなう水溶液の体積の変化は無視できるものとする。
+\end{honbun}
+\zu{\sffamily\footnotesize 表1\quad 過酸化水素の濃度の変化\par\vspace{1.5mm}
+\renewcommand{\arraystretch}{1.25}%
+\begin{tabular}{|l|c|c|c|c|}
+\hline 反応時間〔min〕 & 0 & 2 & 4 & 6 \\ \hline
+過酸化水素の濃度〔mol/L〕 & 0.800 & 0.566 & 0.400 & 0.283 \\ \hline
+\end{tabular}}
+
+\mon{1}文中の\kuran{ア}，\kuran{イ}にあてはまる適切な語句を答えなさい。
+\mon{2}下線部(a)の反応を化学反応式で書きなさい。また，過酸化水素の酸素原子の酸化数は，反応後にどの値になるか。すべて答えなさい。
+\mon{3}反応開始から2分までの，過酸化水素の平均の分解速度は何mol/(L·min)か。有効数字2桁で答えなさい。
+\mon{4}分解速度$v$は$v=k[\ce{H2O2}]$と表される。表1の値を用いて，反応速度定数$k$〔/min〕を有効数字2桁で求めなさい。計算過程も示しなさい。
+\mon{5}開始から4分までに発生した酸素は何molか。有効数字2桁で答えなさい。
+\clearpage
+\mon{6}問5の酸素を，27℃，大気圧$1.01\times10^{5}$ Paのもとで水上置換により捕集すると，体積は何mLになるか。有効数字2桁で答えなさい。ただし，27℃の水蒸気圧は$3.6\times10^{3}$ Paとし，酸素は水に溶けないものとする。計算過程も示しなさい。
+\mon{7}反応開始から4分後に水溶液を5.00 mL取り出し，ただちに酸化マンガン(IV)を除いて硫酸酸性にした。これを0.0200 mol/L過マンガン酸カリウム水溶液で滴定すると，終点までに何mLを要するか。有効数字2桁で答えなさい。
+\mon{8}表1の規則性がそのまま続くとすると，過酸化水素の濃度が0.100 mol/Lになるのは，反応開始から何分後か。整数で答えなさい。
+\mon{9}温度を高くすると反応速度が大きくなる主な理由を，分子のもつエネルギーに着目して40字以内で書きなさい。
+
+%---- Ⅳ
+\daimon{Ⅳ}{\zenin}
+\noindent\hspace*{2.7em}次の文章を読み，問1～問7に答えなさい。\par\vspace{2mm}
+\begin{honbun}
+鉄は地殻中に酸化物などとして多量に存在し，金属の中で最も多く利用されている。工業的には，図2のように，溶鉱炉の上部から鉄鉱石，\kuran{ア}，石灰石を入れ，下部から熱風を送り込む。鉄鉱石は，主に\ks{a}{一酸化炭素によって還元されて}鉄になる。このとき石灰石は，\ks{b}{鉄鉱石中の不純物を取り除く}はたらきをする。溶鉱炉の底にたまる鉄は\kuran{イ}とよばれ，質量で約4\%の炭素を含み，硬くてもろい。\kuran{イ}を転炉に移して酸素を吹き込み，炭素の含有量を減らしたものが\kuran{ウ}である。
+
+鉄の単体の結晶は，常温では\ks{c}{体心立方格子}の構造をとる。鉄は塩酸や希硫酸には溶けるが，\ks{d}{濃硝酸には溶けない}。鉄の表面を亜鉛でめっきしたものを\kuran{エ}，スズでめっきしたものを\kuran{オ}といい，いずれも\ks{e}{鉄がさびるのを防ぐ}目的で使われる。
+\end{honbun}
+\zu{\begin{tikzpicture}[x=1mm,y=0.85mm,line width=0.6pt,every node/.style={font=\sffamily\footnotesize}]
+  \draw (-8,42) -- (8,42) -- (14,16) -- (9,0) -- (-9,0) -- (-14,16) -- cycle;
+  \draw[-{Stealth[length=2mm]}] (0,52) -- (0,44);
+  \node[above] at (0,52) {鉄鉱石・\kuran{ア}・石灰石};
+  \node at (0,22) {溶鉱炉};
+  \draw[-{Stealth[length=2mm]}] (-27,11) -- (-13.5,11) node[pos=0,left] {熱風};
+  \draw[-{Stealth[length=2mm]}] (27,11) -- (13.5,11) node[pos=0,right] {熱風};
+  \fill[black!18] (-9.4,0.6) -- (9.4,0.6) -- (10.7,4) -- (-10.7,4) -- cycle;
+  \draw[-{Stealth[length=2mm]}] (10,2.2) -- (27,2.2) node[right] {\kuran{イ}};
+  \draw[-{Stealth[length=2mm]}] (-11,5.5) -- (-27,5.5) node[left] {スラグ};
+\end{tikzpicture}\par\sffamily\footnotesize 図2\quad 溶鉱炉の模式図}
+
+\mon{1}文中の\kuran{ア}～\kuran{オ}にあてはまる適切な語句を答えなさい。
+\mon{2}下線部(a)について，酸化鉄(III)が一酸化炭素によって鉄まで還元される反応を化学反応式で書きなさい。
+\mon{3}下線部(b)について，石灰石が不純物の二酸化ケイ素を取り除くまでの変化を，2つの化学反応式で書きなさい。
+\mon{4}酸化鉄(III)を質量で80\%含む鉄鉱石1000 kgから，炭素を質量で4.0\%含み残りが鉄である\kuran{イ}は何kg得られるか。有効数字2桁で答えなさい。ただし，鉄鉱石中の鉄はすべて酸化鉄(III)であり，すべて\kuran{イ}になるものとする。計算過程も示しなさい。
+\mon{5}下線部(c)について，次の(1)～(3)に答えなさい。
+\begin{ko}
+  \item 単位格子に含まれる原子の数と，配位数を答えなさい。
+  \item 単位格子の一辺の長さを$a$とするとき，原子の半径を表す式を次の(あ)～(え)から一つ選び，記号で答えなさい。
+  \par\noindent（あ）$\dfrac{a}{2}$\qquad（い）$\dfrac{\sqrt{2}\,a}{4}$\qquad（う）$\dfrac{\sqrt{3}\,a}{4}$\qquad（え）$\dfrac{\sqrt{3}\,a}{2}$
+  \item $a=2.87\times10^{-8}$ cmとして，この結晶の密度〔g/cm\textsuperscript{3}〕を有効数字2桁で求めなさい。計算過程も示しなさい。
+\end{ko}
+\mon{6}下線部(d)について，鉄が濃硝酸に溶けない理由を30字以内で書きなさい。
+\mon{7}下線部(e)について，表面に傷がついて鉄が露出したとき，鉄がさびにくいのは\kuran{エ}と\kuran{オ}のどちらか，記号で答えなさい。また，その理由を50字以内で書きなさい。
+
+%---- Ⅴ
+\daimon{Ⅴ}{融合学域（理系傾斜），理工学域（数物科学類・物質化学類・地球社会基盤学類・生命理工学類），理系一括入試}
+\noindent\hspace*{2.7em}次の文章を読み，問1～問8に答えなさい。\par\vspace{2mm}
+\begin{honbun}
+\ks{a}{天然ゴム}は，イソプレンが付加重合した構造をもち，分子内の二重結合のまわりの立体配置は\kuran{ア}形である。生ゴムに硫黄を数\%加えて加熱すると，弾性や強度が増す。この操作を\kuran{イ}という。合成ゴムには，スチレンと1,3-ブタジエンを\kuran{ウ}重合させて得られる\ks{b}{スチレン-ブタジエンゴム}などがある。
+
+また，スチレンに少量の\ks{c}{$p$-ジビニルベンゼンを加えて}重合させた樹脂にスルホ基を導入したものは，\kuran{エ}イオン交換樹脂として使われる。この樹脂を\ce{R-SO3H}と表すと，\ks{d}{水溶液中のイオンを水素イオンと交換する}ことができる。この\ks{e}{イオン交換は可逆的な反応}であり，\ks{f}{アミノ酸の分離}にも利用される。
+\end{honbun}
+
+\mon{1}文中の\kuran{ア}～\kuran{エ}にあてはまる適切な語句を答えなさい。
+\mon{2}下線部(a)について，イソプレンの構造式と，天然ゴムの構造式を書きなさい。天然ゴムは，立体配置がわかるように繰り返し単位を書きなさい。
+\mon{3}下線部(b)について，スチレンと1,3-ブタジエンが物質量の比1：4で重合したゴム40 gに付加する水素は何molか。有効数字2桁で答えなさい。ただし，水素はベンゼン環には付加しないものとする。
+\mon{4}\kuran{イ}の操作によってゴムの弾性が増す理由を30字以内で書きなさい。
+\mon{5}下線部(c)の目的を30字以内で書きなさい。
+\mon{6}下線部(d)について，\ce{R-SO3H}をつめた円筒（カラム）に0.050 mol/L塩化カルシウム水溶液10.0 mLを通したのち，純水で十分に洗い，流出液をすべて集めた。この流出液を中和するのに必要な0.10 mol/L水酸化ナトリウム水溶液は何mLか。有効数字2桁で答えなさい。
+\mon{7}下線部(e)を利用して，使用した樹脂をもとの\ce{R-SO3H}にもどす方法を30字以内で書きなさい。
+\mon{8}下線部(f)について，グルタミン酸（等電点3.2），アラニン（等電点6.0），リシン（等電点9.7）を含むpH 2.5の水溶液を，この樹脂をつめたカラムに通して吸着させた。その後，流す緩衝液のpHをしだいに大きくしていくとき，最初に流れ出るアミノ酸と，最後に流れ出るアミノ酸の名称を答えなさい。
+
+%================ 解答用紙（本番は大問ごとに1枚）
+\yoshistart{100}
+\setlength{\rantakasa}{9.5mm}
+\ranmidashi{Ⅰ}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{問2 名称}{.6\linewidth}\ran{分子式}{.4\linewidth}}
+\ranrow{\ran{問3 触媒}{.35\linewidth}\ran{反応式}{.65\linewidth}}
+\masu{問4}{2}{15}
+\ranrow{\keisan[24mm]{問5 (1)}{\linewidth}{kg}}
+\ranrow{\keisan[24mm]{(2)}{\linewidth}{L}}
+\ranrow{\ran{問6 （あ）}{.5\linewidth}\ran{（い）}{.5\linewidth}}
+\ranrow{\ran{（う）}{.5\linewidth}\ran{（え）}{.5\linewidth}}
+\masu{問7}{2}{15}
+\ranrow{\ran[11mm]{問8 (1)}{\linewidth}}
+\ranrow{\ran{(2)}{.4\linewidth}\ran{酸化数}{.6\linewidth}}
+\saiten{Ⅰ}{20}
+
+\clearpage
+\ranmidashi{Ⅱ}
+\ranrow{\keisan[28mm]{問1}{\linewidth}{分子式}}
+\ranrow{\ran{\shortstack{問2\\反応名}}{\linewidth}}
+\ranrow{\ran[13mm]{反応式}{\linewidth}}
+\ranrow{\ran{問3}{\linewidth}}
+\ranrow{\ran[28mm]{問4 A}{.5\linewidth}\ran[28mm]{B}{.5\linewidth}}
+\ranrow{\ran[28mm]{I}{.5\linewidth}\ran[28mm]{問5 C}{.5\linewidth}}
+\ranrow{\ran[28mm]{K}{.5\linewidth}\ran[28mm]{問6 D}{.5\linewidth}}
+\ranrow{\ran[22mm]{M}{\linewidth}}
+\masu{問7}{2}{20}
+\saiten{Ⅱ}{20}
+
+\clearpage
+\ranmidashi{Ⅲ}
+\ranrow{\ran{問1 ア}{.5\linewidth}\ran{イ}{.5\linewidth}}
+\ranrow{\ran[11mm]{問2 反応式}{\linewidth}}
+\ranrow{\ran{酸化数}{\linewidth}}
+\ranrow{\ranu{問3}{\linewidth}{mol/(L·min)}}
+\ranrow{\keisan[34mm]{問4}{\linewidth}{/min}}
+\ranrow{\ranu{問5}{\linewidth}{mol}}
+\ranrow{\keisan[34mm]{問6}{\linewidth}{mL}}
+\ranrow{\ranu{問7}{.5\linewidth}{mL}\ranu{問8}{.5\linewidth}{分後}}
+\masu{問9}{2}{20}
+\saiten{Ⅲ}{20}
+
+\clearpage
+\ranmidashi{Ⅳ}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{エ}{.5\linewidth}\ran{オ}{.5\linewidth}}
+\ranrow{\ran[11mm]{問2}{\linewidth}}
+\ranrow{\ran[16mm]{問3}{\linewidth}}
+\ranrow{\keisan[30mm]{問4}{\linewidth}{kg}}
+\ranrow{\ran{\shortstack{問5 (1)\\原子数}}{.34\linewidth}\ran{配位数}{.33\linewidth}\ran{(2)}{.33\linewidth}}
+\ranrow{\keisan[30mm]{(3)}{\linewidth}{g/cm\textsuperscript{3}}}
+\masu{問6}{2}{15}
+\ranrow{\ran{問7 記号}{\linewidth}}
+{\setlength{\masuhaba}{5.1mm}\masu{理由}{2}{25}}
+\saiten{Ⅳ}{20}
+
+\clearpage
+\ranmidashi{Ⅴ}
+\ranrow{\ran{問1 ア}{.5\linewidth}\ran{イ}{.5\linewidth}}
+\ranrow{\ran{ウ}{.5\linewidth}\ran{エ}{.5\linewidth}}
+\ranrow{\ran[34mm]{\shortstack{問2\\イソプレン}}{.42\linewidth}\ran[34mm]{天然ゴム}{.58\linewidth}}
+\ranrow{\keisan[24mm]{問3}{\linewidth}{mol}}
+\masu{問4}{2}{15}
+\masu{問5}{2}{15}
+\ranrow{\ranu{問6}{\linewidth}{mL}}
+\masu{問7}{2}{15}
+\ranrow{\ran{問8 最初}{.5\linewidth}\ran{最後}{.5\linewidth}}
+\saiten{Ⅴ}{20}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{Ⅰ}{硫黄と硫酸の工業的製法}
+\begin{kotae}{解答（20点）}
+\kl{問1}{ア：接触　イ：熱　ウ：弱（各1点）}
+\kl{問2}{斜方硫黄，\ce{S8}（完答2点）}
+\kl{問3}{触媒：\ce{V2O5}　反応式：\ce{2SO2 + O2 -> 2SO3}（各1点）}
+\kl{問4}{（例）激しく発熱して硫酸が霧状になり，吸収しにくいから。（2点）}
+\kl{問5}{(1) 5.0 kg　(2) $1.9\times10^{3}$ L（各2点）}
+\kl{問6}{（あ）脱水作用　（い）不揮発性　（う）酸化作用　（え）吸湿性（完答2点）}
+\kl{問7}{（例）冷やした水に濃硫酸を少しずつ，かき混ぜながら加える。（2点）}
+\kl{問8}{(1) \ce{2H2S + SO2 -> 3S + 2H2O}（2点）　(2) 酸化剤，$+4$から0（1点）}
+\end{kotae}
+\kq{5}(1) Sは$1600\div32=50$ molで，\ce{H2SO4}も50 mol（4900 g）できます。98\%の濃硫酸は$4900\div0.98=5000$ gです。
+
+(2) \ce{S + O2 -> SO2}と\ce{2SO2 + O2 -> 2SO3}から，S 1 molあたり\ce{O2}は1.5 mol，全部で75 molです。
+\[V=\frac{75\times8.31\times10^{3}\times300}{1.0\times10^{5}}\fallingdotseq1.9\times10^{3}\ \text{L}\]
+
+\kq{8}\ce{SO2}はふつう還元剤ですが，強い還元剤の\ce{H2S}に対しては酸化剤になります。生じた硫黄のために白く濁ります。
+\point{気体の体積は「27℃，$1.0\times10^{5}$ Pa」です。22.4 L/molは使えません。}
+
+\clearpage
+\kaisetsudai{Ⅱ}{\ce{C9H10O2}の芳香族エステル}
+\begin{kotae}{解答（20点）}
+\kl{問1}{\ce{C9H10O2}（2点）}
+\kl{問2}{けん化（1点）　\ce{C6H5COOC2H5 + NaOH -> C6H5COONa + C2H5OH}（2点）}
+\kl{問3}{\ce{CHI3}（1点）}
+\kl{問4}{（各2点）}
+\par\vspace{1mm}\noindent\hspace{1em}A\quad\vc{\chemfig{[:-30]*6(=-=(-[0]C(=[2]O)-[0]O-[0]CH_2-[0]CH_3)-=-)}}
+\par\vspace{2mm}\noindent\hspace{1em}B\quad\vc{\chemfig{CH_3-[0]C(=[2]O)-[0]O-[0]CH_2-[0]*6(=-=-=-)}}
+\par\vspace{2mm}\noindent\hspace{1em}I\quad\vc{\chemfig{[:-30]*6(=-=(-[0]CHO)-=-)}}
+\par\vspace{2mm}
+\kl{問5}{（各2点）}
+\par\vspace{1mm}\noindent\hspace{1em}C\quad\vc{\chemfig{H-[0]C(=[2]O)-[0]O-[0]CH(-[2]CH_3)-[0]*6(=-=-=-)}}
+\par\vspace{2mm}\noindent\hspace{1em}K\quad\vc{\chemfig{CH_3-[0]C^{\ast}H(-[2]OH)-[0]*6(=-=-=-)}}
+\par\vspace{2mm}
+\kl{問6}{（各1点）}
+\par\vspace{1mm}\noindent\hspace{1em}D\quad\vc{\chemfig{H_3C-[0]*6(=-=(-[0]C(=[2]O)-[0]O-[0]CH_3)-=-)}}
+\par\vspace{2mm}\noindent\hspace{1em}M\quad\vc{\chemfig{HOOC-[0]*6(=-=(-[0]COOH)-=-)}}
+\par\vspace{2mm}
+\kl{問7}{（例）炭酸水素ナトリウム水溶液と振り混ぜ，分けた水層に塩酸を加える。（2点）}
+\end{kotae}
+\kq{1}Cは$39.6\times\dfrac{12}{44}=10.8$ mg，Hは$9.0\times\dfrac{2.0}{18}=1.0$ mg，Oは残りの3.2 mgです。
+\[\ce{C}:\ce{H}:\ce{O}=\frac{10.8}{12}:\frac{1.0}{1.0}:\frac{3.2}{16}=9:10:2\]
+式量は150なので，分子式も\ce{C9H10O2}です。
+
+\kq{4}Eは安息香酸です。Fはエタノール，Hはベンジルアルコール，Iはベンズアルデヒドで，Gは酢酸です。
+
+\kq{5}Jは銀鏡反応を示すのでギ酸です。Kは1-フェニルエタノールです。
+
+\kq{6}臭素を1個置き換えた化合物が1種類なので，Mはテレフタル酸です。よってLは\textit{p}-メチル安息香酸です。
+
+\clearpage
+\kaisetsudai{Ⅲ}{過酸化水素の分解と反応速度}
+\begin{kotae}{解答（20点）}
+\kl{問1}{ア：活性化　イ：触媒（各1点）}
+\kl{問2}{\ce{2H2O2 -> 2H2O + O2}（2点）　酸化数：$-2$と0（完答1点）}
+\kl{問3}{0.12 mol/(L·min)（2点）　問4\quad 0.17 /min（3点）}
+\kl{問5}{$2.0\times10^{-2}$ mol（2点）　問6\quad $5.1\times10^{2}$ mL（3点）}
+\kl{問7}{40 mL（2点）　問8\quad 12分後（1点）}
+\kl{問9}{（例）温度が高いほど，活性化エネルギー以上のエネルギーをもつ分子の割合が増えるから。（2点）}
+\end{kotae}
+\kq{3}$v=\dfrac{0.800-0.566}{2}=0.117\fallingdotseq0.12$ mol/(L·min)です。
+
+\kq{4}各区間の平均の速度を，平均の濃度で割ります。
+\[k=\frac{0.117}{0.683}\fallingdotseq0.171,\quad\frac{0.083}{0.483}\fallingdotseq0.172,\quad\frac{0.0585}{0.3415}\fallingdotseq0.171\]
+よって$k\fallingdotseq0.17$ /minです。
+
+\kq{5}分解した\ce{H2O2}は$(0.800-0.400)\times0.100=0.0400$ molなので，\ce{O2}はその半分です。
+
+\kq{6}酸素の分圧は大気圧から水蒸気圧を引いた$9.74\times10^{4}$ Paです。
+\[V=\frac{0.020\times8.31\times10^{3}\times300}{9.74\times10^{4}}\fallingdotseq0.51\ \text{L}\]
+
+\kq{7}\ce{2MnO4- + 5H2O2 + 6H+ -> 2Mn^2+ + 5O2 + 8H2O}です。\ce{H2O2}は$0.400\times\dfrac{5.00}{1000}=2.0\times10^{-3}$ molなので，\ce{KMnO4}は$8.0\times10^{-4}$ mol，体積は40 mLです。
+
+\kq{8}4分ごとに濃度が半分になります。0.100 mol/Lは0.800 mol/Lの$\dfrac18$なので，$4\times3=12$分後です。
+\point{水上置換では水蒸気圧を引くことを忘れないようにします。}
+
+\clearpage
+\kaisetsudai{Ⅳ}{鉄の製錬と結晶格子}
+\begin{kotae}{解答（20点）}
+\kl{問1}{ア：コークス　イ：銑鉄　ウ：鋼　エ：トタン　オ：ブリキ（各1点）}
+\kl{問2}{\ce{Fe2O3 + 3CO -> 2Fe + 3CO2}（2点）}
+\kl{問3}{\ce{CaCO3 -> CaO + CO2}，\ce{CaO + SiO2 -> CaSiO3}（各1点）}
+\kl{問4}{$5.8\times10^{2}$ kg（3点）}
+\kl{問5}{(1) 原子の数：2　配位数：8（各1点）　(2)（う）（1点）}
+\kl{}{(3) 7.9 g/cm\textsuperscript{3}（2点）}
+\kl{問6}{（例）表面にち密な酸化被膜ができ，内部が保護されるから。（1点）}
+\kl{問7}{記号：エ（1点）}
+\kl{}{（例）亜鉛は鉄よりイオン化傾向が大きく，鉄より先に酸化されるから。（1点）}
+\end{kotae}
+\kq{4}\ce{Fe2O3}（式量160）800 kgに含まれるFeは，
+\[800\times\frac{2\times56}{160}=560\ \text{kg}\]
+銑鉄の96\%がFeなので，$560\div0.96\fallingdotseq5.8\times10^{2}$ kgです。
+
+\kq{5}(2) 体心立方格子では立方体の対角線$\sqrt{3}\,a$が原子の半径の4倍です。
+
+(3) 単位格子に原子が2個あるので，
+\[d=\frac{2\times56}{6.0\times10^{23}\times(2.87\times10^{-8})^{3}}\fallingdotseq7.9\ \text{g/cm}^{3}\]
+\point{傷がついたとき，トタンは亜鉛が，ブリキは鉄が先に酸化されます。}
+
+\clearpage
+\kaisetsudai{Ⅴ}{ゴムとイオン交換樹脂}
+\begin{kotae}{解答（20点）}
+\kl{問1}{ア：シス　イ：加硫　ウ：共　エ：陽（各1点）}
+\kl{問2}{（各2点）}
+\par\vspace{1mm}\noindent\hspace{1em}イソプレン\quad\vc{\chemfig{CH_2=[0]C(-[2]CH_3)-[0]CH=[0]CH_2}}
+\par\vspace{3mm}\noindent\hspace{1em}天然ゴム\quad\vc{\chemfig{-[@{op,0.5}0]CH_2-[:-60]C(-[:-120]H_3C)=[0]C(-[:-60]H)-[:60]CH_2-[@{cl,0.5}0]}\polymerdelim[height=10pt,depth=46pt,indice=n]{op}{cl}}
+\par\vspace{3mm}
+\kl{問3}{0.50 mol（2点）}
+\kl{問4}{（例）硫黄原子が鎖状の分子どうしを結び，橋かけ構造ができるから。（2点）}
+\kl{問5}{（例）ポリスチレンの鎖どうしを橋かけして，立体網目構造にするため。（2点）}
+\kl{問6}{10 mL（2点）}
+\kl{問7}{（例）塩酸などの強酸の水溶液を十分に流し，純水で洗う。（2点）}
+\kl{問8}{最初：グルタミン酸　最後：リシン（各1点）}
+\end{kotae}
+\kq{3}繰り返しの割合から，$104+4\times54=320$ gあたりブタジエン単位が4 molです。40 gでは0.50 molで，単位ごとに\ce{C=C}が1個残るので，\ce{H2}も0.50 molです。
+
+\kq{6}\ce{Ca^2+} 1 molは\ce{H+} 2 molと交換されます。流れ出る\ce{H+}は$0.050\times\dfrac{10.0}{1000}\times2=1.0\times10^{-3}$ molなので，必要な水溶液は10 mLです。
+
+\kq{8}pH 2.5では3つとも陽イオンです。pHを大きくすると，等電点の小さいアミノ酸から順に陽イオンでなくなり，流れ出ます。
+\point{陽イオン交換樹脂からは，酸性アミノ酸，中性アミノ酸，塩基性アミノ酸の順に流れ出ます。}
+
+%================ 出題分析
+\clearpage
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問はローマ数字で，Ⅰ～Ⅵの6題です。解く問題は学類で決まります。2026年度は，融合学域（理系傾斜）と理工学域がⅠ～Ⅴ，学校教育学類と医薬保健学域がⅠ～Ⅳ，理系一括入試がⅠ～Ⅵでした。
+  \item この冊子は理工学域の形式に合わせたⅠ～Ⅴの5題です。
+  \item 枠つきの空欄，下線部についての問い，記号選択，化学反応式，構造式，計算過程を書く計算，字数指定の記述が中心です。
+  \item 冒頭に原子量や定数がまとめて示され，字数の数え方と構造式の記入例が付きます。
+\end{itemize}\par}
+
+\komidashi{直近3年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{8mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+Ⅰ & コロイドと浸透圧 & 周期表，元素と塩を調べる実験 & 水素の製法と利用 \\ \hline
+Ⅱ & 金属の酸化物，溶解度とpH & エンタルピー，電気分解 & 芳香族化合物の反応と元素分析 \\ \hline
+Ⅲ & 油脂 & 結晶の構造 & 気体の化学平衡 \\ \hline
+Ⅳ & 合成高分子 & タンパク質と多糖 & 結晶と金属 \\ \hline
+Ⅴ & 電気分解と工業的製法 & 元素分析，クメン法，構造決定 & 糖，核酸，タンパク質 \\ \hline
+Ⅵ & アンモニア合成の平衡 & 弱酸の電離と緩衝液 & 炭素の単体と電池，溶解エンタルピー \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{8mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+Ⅰ & 硫黄と硫酸 & 工業的製法と反応式はよく問われます。硫黄と硫酸を中心にした大問は直近3年にありません。 \\ \hline
+Ⅱ & 芳香族エステルの構造決定 & 元素分析から構造を決める流れは，2025・2026年度と続けて出ています。 \\ \hline
+Ⅲ & 反応速度 & 実験データから速度を解析する大問は直近3年にありません。2026年度は平衡の中で速度定数が問われました。 \\ \hline
+Ⅳ & 鉄の製錬と体心立方格子 & 結晶は2025・2026年度と続けて出ました。金属の製錬と組み合わせました。 \\ \hline
+Ⅴ & ゴム，イオン交換樹脂 & 2025・2026年度の高分子は天然高分子が中心でした。合成高分子と天然ゴムを選びました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，金沢大学が公開している2024～2026年度前期日程の化学の問題と解答例，令和9（2027）年度一般選抜の学生募集要項をもとにした，まなとび化学の見立てです。試験時間と配点は募集要項で確認してください。\par}
+
+\nijicolophon
+\end{document}

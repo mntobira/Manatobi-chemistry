@@ -1,0 +1,344 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{京都大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{本番の理科は2科目で180分です。この冊子は化学1科目分なので，目安は\nijijikan 分，満点は\nijimanten 点です（大問ごとの配点は編集部の想定です）。}
+% 京大形式：化学問題Ⅰ〜Ⅳ。長いリード文の中に空欄（語句は い，ろ，は／式は ア，イ，ウ）
+\tooshibango
+\newcounter{kdm}
+\newcommand{\kdai}[2]{\ifnum\value{kdm}>0 \clearpage\fi\stepcounter{kdm}\setcounter{toiban}{0}%
+  \par\noindent{\sffamily\bfseries\large 化学問題\hspace{1em}#1}\par\vspace{3mm}%
+  次の文章を読み，問1〜問#2に答えよ。解答はそれぞれ所定の解答欄に記入せよ。}
+\newcommand{\kbun}[1]{\par\vspace{2.5mm}\noindent(#1)\hspace{0.7em}}
+\newcommand{\shiki}[1]{\par\vspace{0.5mm}\noindent\hspace*{2em}#1\par\vspace{0.5mm}}
+% 五員環（ハース式）。#1=2位の下向きの基
+\newcommand{\furanose}[1]{\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,every node/.style={inner sep=1pt,font=\sffamily\small}]
+  \coordinate (o) at (0,0.62); \coordinate (a) at (1.05,0.15); \coordinate (b) at (0.62,-0.48);
+  \coordinate (c) at (-0.62,-0.48); \coordinate (d) at (-1.05,0.15);
+  \node (O) at (o) {O}; \draw (O)--(a); \draw (d)--(O);
+  \draw[line width=2pt,line cap=round] (a)--(b)--(c)--(d);
+  \draw (a)--++(0,0.45) node[above]{OH}; \draw (a)--++(0,-0.45) node[below]{H};
+  \draw (b)--++(0,0.4) node[above]{H}; \draw (b)--++(0,-0.45) node[below]{#1};
+  \draw (c)--++(0,0.4) node[above]{H}; \draw (c)--++(0,-0.45) node[below]{OH};
+  \draw (d)--++(0,0.45) node[above]{HOCH\textsubscript{2}}; \draw (d)--++(0,-0.45) node[below]{H};
+\end{tikzpicture}}
+% 1/v－1/[S] の小グラフ。#1=切片 #2=傾き（阻害剤あり）
+\newcommand{\lbzu}[2]{\begin{tikzpicture}[x=7.6mm,y=5.4mm,line width=0.4pt]
+  \draw[->] (-1.35,0)--(1.75,0) node[below,font=\scriptsize]{$1/\ce{[S]}$};
+  \draw[->] (0,0)--(0,4.1) node[right,font=\scriptsize]{$1/v$};
+  \node[below left,font=\scriptsize,inner sep=1pt] at (0,0) {0};
+  \begin{scope}\clip (-1.3,0) rectangle (1.55,3.9);
+  \draw[line width=0.8pt] (-1.3,{1-1.3})--(1.55,{1+1.55});
+  \draw[line width=0.8pt,dashed] (-1.3,{#1-1.3*#2})--(1.55,{#1+1.55*#2});
+  \end{scope}
+\end{tikzpicture}}
+\binoppenalty=10000
+\begin{document}
+\setchemfig{atom sep=1.6em,bond offset=1pt}
+\nijicover{2027}{1}{90}{100}
+%================ 問題
+\mondaistart
+{\raggedleft\small（4問題　100点）\par}\vspace{1mm}
+%---------------- Ⅰ
+\kdai{Ⅰ}{6}ただし，原子量は Na $=23$，Cl $=35.5$ とし，$\sqrt{10}=3.16$ とする。水溶液の温度はすべて$25$~℃とする。
+
+\kbun{a}イオン結晶を，ばらばらの気体状のイオンにするのに必要なエネルギーを格子エネルギーという。格子エネルギーは直接には測定しにくいが，ヘスの法則を用いると，他の測定値から求められる。
+
+原子から電子1個を取り去って1価の陽イオンにするのに必要なエネルギーを\kuran{い}といい，原子が電子1個を受け取って1価の陰イオンになるときに放出するエネルギーを\kuran{ろ}という。同じ周期の元素を比べると，\kuran{い}は\kuran{は}族の元素で最も大きい。
+
+図1は，塩化ナトリウムに関するエネルギーの関係を示したものである。図中の数値の単位は kJ/mol で，塩化ナトリウム（固）の生成エンタルピーは$-411$~kJ/mol である。
+
+\zu{\begin{tikzpicture}[x=1mm,y=0.072mm,line width=0.5pt,every node/.style={font=\footnotesize}]
+  \draw[line width=0.9pt] (0,0)--(108,0); \node[below,anchor=north west] at (0,-4) {NaCl（固）};
+  \draw (0,411)--(58,411); \node[anchor=south west] at (0,405) {Na（固）$+\tfrac12$\,\ce{Cl2}（気）};
+  \draw (0,518)--(58,518); \node[anchor=south west] at (0,512) {Na（気）$+\tfrac12$\,\ce{Cl2}（気）};
+  \draw (0,639)--(58,639); \node[anchor=south west] at (0,633) {Na（気）$+$Cl（気）};
+  \draw (0,1135)--(78,1135); \node[anchor=south west] at (0,1131) {\ce{Na+}（気）$+$\ce{e-}$+$Cl（気）};
+  \draw (62,786)--(108,786); \node[anchor=south west] at (82,790) {\ce{Na+}（気）$+$\ce{Cl-}（気）};
+  \draw[->] (43,0)--(43,411) node[midway,right]{411};
+  \draw[->] (48,411)--(48,518) node[midway,right]{107};
+  \draw[->] (53,518)--(53,639) node[midway,right]{121};
+  \draw[->] (40,639)--(40,1135) node[midway,right]{496};
+  \draw[->] (68,1135)--(68,786) node[midway,right]{349};
+  \draw[<->,dashed] (96,0)--(96,786) node[midway,right]{$U$（格子エネルギー）};
+\end{tikzpicture}\\[1mm]図1}
+
+格子エネルギーは，陽イオンと陰イオンの価数の積が大きいほど，また，イオン間の距離が短いほど大きくなる傾向がある。
+
+\kbun{b}ハロゲン化銀の多くは水に溶けにくい。塩化銀は水溶液中で次の溶解平衡を保ち，その溶解度積$K_{\mathrm{sp}}$は式(1)で表される。
+\shiki{$\ce{AgCl}\text{（固）} \ce{<=>} \ce{Ag+} + \ce{Cl-}$　　$K_{\mathrm{sp}}=\ce{[Ag+][Cl-]}=1.8\times10^{-10}\ (\text{mol/L})^{2}$\hfill(1)}
+アンモニア水を加えると，\ce{Ag+}は錯イオンとなる。この反応の平衡定数を$K_{\mathrm{f}}$とする。
+\shiki{$\ce{Ag+} + 2\,\ce{NH3} \ce{<=>} \ce{[Ag(NH3)2]+}$　　$K_{\mathrm{f}}=2.0\times10^{7}\ (\text{mol/L})^{-2}$\hfill(2)}
+したがって，塩化銀がアンモニア水に溶ける反応
+\shiki{$\ce{AgCl}\text{（固）}+2\,\ce{NH3} \ce{<=>} \ce{[Ag(NH3)2]+} + \ce{Cl-}$\hfill(3)}
+の平衡定数$K$は，$K_{\mathrm{sp}}$と$K_{\mathrm{f}}$を用いて $K=$\kuran{ア}と表される。初めのアンモニアの濃度が$c$~mol/Lの水溶液に塩化銀を溶けるだけ溶かしたとき，塩化銀の溶解度を$s$~mol/Lとする。溶けた銀はすべて\ce{[Ag(NH3)2]+}になっているとみなせるので，$s$は$K$と$c$を用いて $s=$\kuran{イ}と表される。
+
+水溶液中の\ce{Cl-}の濃度は，クロム酸カリウム\ce{K2CrO4}を指示薬として，硝酸銀水溶液で滴定して求めることができる。\ce{Cl-}の大部分が\ce{AgCl}の白色沈殿になったのち，\kasen{クロム酸銀\ce{Ag2CrO4}の赤褐色沈殿が生じ始めた点}を終点とする。
+
+\begin{toi}
+\item \kuran{い}，\kuran{ろ}，\kuran{は}に当てはまる適切な語または数字を記せ。
+\item 図1の格子エネルギー$U$〔kJ/mol〕を整数で求めよ。
+\item \ce{NaF}，\ce{NaCl}，\ce{NaBr}，\ce{MgO}の結晶（いずれも塩化ナトリウム型）を，格子エネルギーの大きいものから順に化学式で記せ。
+\item \kuran{ア}，\kuran{イ}に当てはまる適切な式を記せ。
+\item 初めの濃度が$1.0$~mol/Lのアンモニア水に対する次の物質の溶解度〔mol/L〕を，それぞれ有効数字2桁で求めよ。臭化銀の溶解度積は$5.0\times10^{-13}\ (\text{mol/L})^{2}$とする。
+\begin{sho}[label=(\roman*)]
+\item 塩化銀
+\item 臭化銀
+\end{sho}
+\item 下線部の滴定について，次の(i)〜(iii)に答えよ。
+\begin{sho}[label=(\roman*)]
+\item 濃度不明の塩化ナトリウム水溶液$10.0$~mLを$0.100$~mol/Lの硝酸銀水溶液で滴定すると，終点までに$16.4$~mLを要した。この塩化ナトリウム水溶液$100$~mLに含まれる塩化ナトリウムの質量〔g〕を有効数字2桁で求めよ。
+\item 終点での\ce{CrO4^2-}の濃度が$3.0\times10^{-3}$~mol/Lであるとき，\ce{Ag2CrO4}の沈殿が生じ始める瞬間の\ce{Cl-}の濃度〔mol/L〕を有効数字2桁で求めよ。ただし，\ce{Ag2CrO4}の溶解度積は$1.2\times10^{-12}\ (\text{mol/L})^{3}$である。
+\item この方法は，強い酸性の水溶液中では正しい値を与えない。その理由を30字程度で記せ。
+\end{sho}
+\end{toi}
+
+%---------------- Ⅱ
+\kdai{Ⅱ}{7}
+
+\kbun{a}酵素はタンパク質を主成分とする触媒で，酵素がはたらきかける物質を基質という。酵素には基質が結合する特定の部位があり，これを\kuran{い}という。酵素が特定の基質にだけ作用する性質を\kuran{ろ}という。
+
+酵素Eが基質Sと結合して酵素--基質複合体ESをつくり，生成物Pを生じる反応を，次のように考える。
+\shiki{$\ce{E + S <=> ES}$　　（正反応の速度定数$k_{1}$，逆反応の速度定数$k_{-1}$）}
+\shiki{$\ce{ES -> E + P}$　　（速度定数$k_{2}$）}
+各反応の速さは，反応物の濃度の積に比例するものとする。反応が始まるとすぐに，ESの生成する速さと分解する速さが等しくなり，\ce{[ES]}は一定とみなせる。基質の濃度は酵素の濃度よりもはるかに大きく，酵素の全濃度\ce{[E]}$_{0}$は
+\shiki{\ce{[E]}$_{0}=$ \ce{[E]} $+$ \ce{[ES]}}
+を満たす。$K_{\mathrm{M}}=\dfrac{k_{-1}+k_{2}}{k_{1}}$とおくと，\ce{[ES]}は\ce{[E]}$_{0}$，\ce{[S]}，$K_{\mathrm{M}}$を用いて \ce{[ES]} $=$\kuran{ア}と表される。生成物ができる速さ$v$は$v=k_{2}\ce{[ES]}$である。$v$の最大値を$V_{\max}$とすると，\ce{[S]}が$K_{\mathrm{M}}$に比べて十分に大きいとき$v$は$V_{\max}$に近づき，\ce{[S]}が$K_{\mathrm{M}}$に比べて十分に小さいとき$v\fallingdotseq$\kuran{イ}となる。また，$v=\dfrac{V_{\max}}{2}$となるのは\ce{[S]} $=$\kuran{ウ}のときである。
+
+\kbun{b}ある酵素について，酵素の全濃度を$2.0\times10^{-8}$~mol/Lにして，基質の濃度と反応の初めの速さの関係を調べると，表1の結果が得られた。
+\zu{表1\\[1mm]
+\begin{tabular}{l|ccc}
+\hline
+\ce{[S]}〔$\times10^{-3}$~mol/L〕 & $1.0$ & $2.0$ & $6.0$\\
+$v$〔$\times10^{-6}$~mol/(L$\cdot$s)〕 & $4.0$ & $6.0$ & $9.0$\\
+\hline
+\end{tabular}}
+
+次に，基質とよく似た構造の物質I（阻害剤）を加える。IはEの\kuran{い}に結合して複合体EIをつくるが，EIからは生成物ができない。このとき次の平衡が成り立つ。
+\shiki{$\ce{E + I <=> EI}$　　$K_{\mathrm{I}}=\dfrac{\ce{[E][I]}}{\ce{[EI]}}$}
+\ce{[E]}$_{0}$は\ce{[E]}，\ce{[ES]}，\ce{[EI]}の和になる。\ce{[I]}はIの全濃度に等しいとみなせるとすると，
+\shiki{$v=\dfrac{V_{\max}\ce{[S]}}{\alpha K_{\mathrm{M}}+\ce{[S]}}$}
+となる。ここで$\alpha=$\kuran{エ}である。このような阻害を競争阻害という。これに対して，IがEにもESにも同じ強さで結合し，Iの結合した複合体からは生成物ができない場合を非競争阻害という。
+
+\begin{toi}
+\item \kuran{い}，\kuran{ろ}に当てはまる適切な語を記せ。
+\item \kuran{ア}に当てはまる適切な式を記せ。
+\item \kuran{イ}，\kuran{ウ}に当てはまる適切な式を，$V_{\max}$，$K_{\mathrm{M}}$，\ce{[S]}のうち必要なものを用いて記せ。
+\item 表1の結果から，$K_{\mathrm{M}}$〔mol/L〕，$V_{\max}$〔mol/(L$\cdot$s)〕，$k_{2}$〔/s〕を，それぞれ有効数字2桁で求めよ。
+\item \kuran{エ}に当てはまる適切な式を，\ce{[I]}と$K_{\mathrm{I}}$を用いて記せ。
+\item 次の濃度で反応させると，$v=3.0\times10^{-6}$~mol/(L$\cdot$s)になった。
+\shiki{\ce{[I]} $=3.0\times10^{-4}$~mol/L，　\ce{[S]} $=2.0\times10^{-3}$~mol/L}
+次の値を有効数字2桁で求めよ。
+\begin{sho}[label=(\roman*)]
+\item $K_{\mathrm{I}}$〔mol/L〕の値を求めよ。
+\item Iを同じ濃度だけ加えたまま，$v$を阻害剤がないときの$6.0\times10^{-6}$~mol/(L$\cdot$s)にするには，\ce{[S]}を何~mol/Lにすればよいか。
+\end{sho}
+\item $1/\ce{[S]}$を横軸，$1/v$を縦軸にとると，阻害剤がないときは図2の実線のような直線になる。阻害剤を加えたときの直線（破線）として，(i)競争阻害，(ii)非競争阻害に最も適するものを，図2の①〜④からそれぞれ一つ選べ。
+\zu{\begin{tabular}{@{}c@{\hspace{2mm}}c@{\hspace{2mm}}c@{\hspace{2mm}}c@{}}
+\lbzu{1}{2} & \lbzu{2}{1} & \lbzu{2}{2} & \lbzu{0.5}{1}\\
+① & ② & ③ & ④
+\end{tabular}\\[1mm]図2}
+\end{toi}
+
+%---------------- Ⅲ
+\kdai{Ⅲ}{6}ただし，原子量は H $=1.0$，C $=12$，O $=16$ とする。構造式は下の記入例にならって記せ。
+\zu{（記入例）\quad\chemfig{*6(-=-(-C(=[2]O)-[:-30]O-[:30]CH_3)=-=)}\qquad\chemfig{CH_2=[:30]CH-[:-30]CH_2-[:30]OH}}
+
+\kbun{a}アルケンの二重結合をつくる2個の炭素原子と，それらに直接結合する4個の原子は，同じ平面上にある。アルケンへの付加反応では，付加する2個の原子が，この平面の同じ側から結合する場合と，互いに反対側から結合する場合がある。
+
+臭素\ce{Br2}の付加では，2個の臭素原子は\kasen{平面の互いに反対側}から結合する。一方，中性の過マンガン酸カリウム水溶液を低温で作用させると，2個のヒドロキシ基が平面の同じ側から結合した化合物（二価アルコール）が得られる。どちらの反応でも，平面のどちら側から反応が始まるかは等しい確率で起こる。
+
+\kbun{b}芳香族化合物\textsf{A}（分子式\ce{C14H18O4}）を水酸化ナトリウム水溶液と十分に加熱したのち，塩酸で酸性にすると，化合物\textsf{B}（分子式\ce{C8H6O4}）と，2種類のアルコール\textsf{C}，\textsf{D}が得られた。\textsf{B}を加熱すると，分子内で脱水して化合物\textsf{E}（分子式\ce{C8H4O3}）になった。
+
+\textsf{C}と\textsf{D}に，それぞれヨウ素と水酸化ナトリウム水溶液を加えて温めると，どちらからも黄色沈殿が生じた。\textsf{C}を硫酸酸性の二クロム酸カリウム水溶液で穏やかに酸化して得られる化合物は，銀鏡反応を示した。\textsf{D}には不斉炭素原子があり，\textsf{D}を濃硫酸と加熱すると，分子式\ce{C4H8}のアルケン\textsf{F}，\textsf{G}，\textsf{H}が得られた。
+
+\begin{toi}
+\item 分子式\ce{C4H8}のアルケンは，シス--トランス異性体を区別すると何種類あるか。
+\item 2-メチルプロペンと1-ブテンに臭素を付加させた生成物のうち，鏡像異性体が存在するものはどちらか。その構造式を，不斉炭素原子に * を付けて記せ。
+\item 下線部の付加を\hbox{\textit{cis}-2-ブテン}と\hbox{\textit{trans}-2-ブテン}に行ったときの生成物は，それぞれ次の①〜③のどれか。
+\zu{①\,鏡像異性体の等量混合物（ラセミ体）　　②\,メソ体のみ　　③\,鏡像異性体の一方のみ}
+\item 中性の過マンガン酸カリウム水溶液を低温で作用させて，メソ体の2,3-ブタンジオールを得たい。原料に用いる2-ブテンは\textit{cis}形，\textit{trans}形のどちらか。理由とあわせて50字程度で記せ。
+\item 化合物\textsf{A}，\textsf{B}，\textsf{E}の構造式をそれぞれ記せ。ただし，\textsf{A}の不斉炭素原子には * を付けよ。
+\item \textsf{B}の構造異性体であるテレフタル酸とエチレングリコール（1,2-エタンジオール）を縮合重合させると，ポリエチレンテレフタラートが得られる。平均分子量が$4.8\times10^{4}$のとき，1分子中のエステル結合はおよそ何個か。有効数字2桁で答えよ。
+\end{toi}
+
+%---------------- Ⅳ
+\kdai{Ⅳ}{9}ただし，原子量は H $=1.0$，C $=12$，N $=14$，O $=16$ とする。
+
+\kbun{a}核酸は，リン酸，糖，塩基が結合したヌクレオチドが多数つながった高分子である。DNAでは糖はデオキシリボース，RNAではリボースである。ヌクレオチドどうしは，一方の糖の\kuran{い}位の炭素原子に結合したヒドロキシ基と，他方のリン酸との間で脱水縮合してつながる（リン酸は糖の5位の炭素原子に結合している）。
+\zu{\furanose{OH}\\[1mm]図3　リボース（$\beta$形）}
+
+DNAは2本の鎖が塩基の部分で\kuran{ろ}結合をつくって対になり，\kuran{は}構造をとる。塩基対は，アデニン(A)とチミン(T)，グアニン(G)とシトシン(C)の間にでき，\kuran{ろ}結合の数は，A--T対で2本，G--C対で3本である。隣り合う塩基対の間隔は$0.34$~nmである。
+
+\kbun{b}アミノ酸は水溶液中で陽イオン，双性イオン，陰イオンとして存在する。アラニンの陽イオンを\ce{A+}，双性イオンを\ce{A+-}，陰イオンを\ce{A-}と表すと，次の平衡が成り立つ。
+\shiki{$\ce{A+ <=> A+- + H+}$　　$K_{1}=5.0\times10^{-3}$~mol/L}
+\shiki{$\ce{A+- <=> A- + H+}$　　$K_{2}=2.0\times10^{-10}$~mol/L}
+
+鎖状のペプチド\textsf{X}は，グリシン(Gly，分子量75)，アラニン(Ala，89)，チロシン(Tyr，181)，リシン(Lys，146)，グルタミン酸(Glu，147)の各1分子からなる。ペプチド結合はすべて$\alpha$位のアミノ基とカルボキシ基の間にできている。次の実験1〜3を行った。
+\begin{jikken}
+\item \textsf{X}のアミノ基側の末端（N末端）のアミノ酸は，不斉炭素原子をもたなかった。
+\item 塩基性アミノ酸のカルボキシ基側のペプチド結合を切る酵素で\textsf{X}を分解すると，アミノ酸4個からなるペプチド\textsf{P}と，1種類のアミノ酸が得られた。このアミノ酸は，pH $6.0$の電気泳動で陽極側へ移動した。
+\item 芳香族アミノ酸のカルボキシ基側のペプチド結合を切る酵素で\textsf{X}を分解すると，ジペプチド\textsf{Q}とトリペプチド\textsf{R}が得られた。\textsf{Q}だけがキサントプロテイン反応を示した。
+\end{jikken}
+
+\begin{toi}
+\item \kuran{い}，\kuran{ろ}，\kuran{は}に当てはまる適切な数字または語を記せ。
+\item 1000塩基対からなる2本鎖DNAで，Aが全塩基の$22$\%を占めるとき，GとCの塩基は合わせて何個あり，塩基対の間の\kuran{ろ}結合は全部で何本あるか。
+\item ヒトの体細胞1個の核には，合わせて約$6.0\times10^{9}$塩基対のDNAがある。これをまっすぐにつないだときの長さは何~mになるか。有効数字2桁で答えよ。
+\item 図3にならって，DNAに含まれるデオキシリボース（$\beta$形）の構造式を記せ。
+\item G--C対の割合が大きいDNAほど，2本の鎖を加熱で1本ずつに分けるのに高い温度が必要になる。その理由を25字程度で記せ。
+\item アラニンの等電点のpHを小数第1位まで求めよ。
+\item pH $6.0$の緩衝液中でアラニン，リシン，グルタミン酸の電気泳動を行うと，陰極側へ移動するものはどれか。
+\item ペプチド\textsf{X}のアミノ酸配列を，N末端から順に略号で記せ。（例：Gly--Ala）
+\item ペプチド\textsf{X}の分子量を整数で求めよ。
+\end{toi}
+
+%================ 解答用紙
+\yoshistart{100}
+\ranmidashi{化学問題Ⅰ}
+\ranrow{\ran{問1 い}{.333\linewidth}\ran{ろ}{.333\linewidth}\ran{は}{.334\linewidth}}
+\ranrow{\ranu{問2}{.333\linewidth}{kJ/mol}\ran{問3}{.667\linewidth}}
+\ranrow{\ran[13mm]{問4 ア}{.5\linewidth}\ran[13mm]{イ}{.5\linewidth}}
+\ranrow{\ranu{問5(i)}{.5\linewidth}{mol/L}\ranu{(ii)}{.5\linewidth}{mol/L}}
+\ranrow{\ranu{問6(i)}{.5\linewidth}{g}\ranu{(ii)}{.5\linewidth}{mol/L}}
+\ranrow{\ran[18mm]{(iii)}{\linewidth}}
+\ranmidashi{化学問題Ⅱ}
+\ranrow{\ran{問1 い}{.5\linewidth}\ran{ろ}{.5\linewidth}}
+\ranrow{\ran[14mm]{問2 ア}{.34\linewidth}\ran[14mm]{問3 イ}{.33\linewidth}\ran[14mm]{ウ}{.33\linewidth}}
+\ranrow{\ranu{問4 $K_{\mathrm{M}}$}{.34\linewidth}{mol/L}\ranu{$V_{\max}$}{.33\linewidth}{mol/(L$\cdot$s)}\ranu{$k_{2}$}{.33\linewidth}{/s}}
+\ranrow{\ran[13mm]{問5 エ}{.34\linewidth}\ranu[13mm]{問6(i)}{.33\linewidth}{mol/L}\ranu[13mm]{(ii)}{.33\linewidth}{mol/L}}
+\ranrow{\ran{問7(i)}{.5\linewidth}\ran{(ii)}{.5\linewidth}}
+\clearpage
+\ranmidashi{化学問題Ⅲ}
+\ranrow{\ranu[20mm]{問1}{.25\linewidth}{種類}\ran[20mm]{問2}{.75\linewidth}}
+\ranrow{\ran{問3 \textit{cis}}{.5\linewidth}\ran{\textit{trans}}{.5\linewidth}}
+\ranrow{\ran[18mm]{問4}{\linewidth}}
+\ranrow{\ran[30mm]{問5 A}{.62\linewidth}\ran[30mm]{B}{.38\linewidth}}
+\ranrow{\ran[30mm]{E}{.62\linewidth}\ranu[30mm]{問6}{.38\linewidth}{個}}
+\ranmidashi{化学問題Ⅳ}
+\ranrow{\ran{問1 い}{.333\linewidth}\ran{ろ}{.333\linewidth}\ran{は}{.334\linewidth}}
+\ranrow{\ranu{問2 G+C}{.333\linewidth}{個}\ranu{水素結合}{.333\linewidth}{本}\ranu{問3}{.334\linewidth}{m}}
+\ranrow{\ran[30mm]{問4}{.45\linewidth}\ran[30mm]{問5}{.55\linewidth}}
+\ranrow{\ranu{問6}{.5\linewidth}{}\ran{問7}{.5\linewidth}}
+\ranrow{\ran[13mm]{問8}{.7\linewidth}\ran[13mm]{問9}{.3\linewidth}}
+
+%================ 解説
+\kaisetsustart
+\linespread{1.3}\selectfont
+\kaisetsudai{Ⅰ}{格子エネルギー・錯イオン・沈殿滴定}
+\begin{kotae}{解答}
+問1　い：（第一）イオン化エネルギー　ろ：電子親和力　は：18\par
+問2　786~kJ/mol　　問3　\ce{MgO} $>$ \ce{NaF} $>$ \ce{NaCl} $>$ \ce{NaBr}\par
+問4　ア：$K_{\mathrm{sp}}K_{\mathrm{f}}$　　イ：$\dfrac{c\sqrt{K}}{1+2\sqrt{K}}$\par
+問5　(i) $5.4\times10^{-2}$~mol/L　(ii) $3.1\times10^{-3}$~mol/L\par
+問6　(i) 0.96~g　(ii) $9.0\times10^{-6}$~mol/L\par
+(iii) \ce{CrO4^2-}が\ce{Cr2O7^2-}に変化して減り，沈殿が生じにくくなるから。
+\end{kotae}
+\kq{2}ヘスの法則より，格子エネルギーは図の矢印をたどって求める。
+\[U=411+107+121+496-349=786\ \text{kJ/mol}\]
+\kq{3}\ce{MgO}はイオンの価数の積が4なので最も大きい。残りの3つは価数が同じなので，陰イオンが小さいほどイオン間の距離が短く，格子エネルギーが大きい。
+\kq{4}式(3)の平衡定数は，分母と分子に\ce{[Ag+]}をかけると
+\[K=\frac{\ce{[[Ag(NH3)2]+][Cl-]}}{\ce{[NH3]}^{2}}=K_{\mathrm{f}}K_{\mathrm{sp}}\]
+塩化銀が$s$~mol/L溶けると，錯イオンと\ce{Cl-}はともに$s$，アンモニアは$c-2s$になる。
+\[K=\left(\frac{s}{c-2s}\right)^{2}\qquad\therefore\quad s=\frac{c\sqrt{K}}{1+2\sqrt{K}}\]
+\kq{5}(i) $K=1.8\times10^{-10}\times2.0\times10^{7}=3.6\times10^{-3}$，$\sqrt{K}=0.060$。$s=0.060/1.12=5.4\times10^{-2}$~mol/L。\par
+(ii) $K=1.0\times10^{-5}$，$\sqrt{K}=3.16\times10^{-3}$なので，$s=3.1\times10^{-3}$~mol/L。
+\kq{6}(i) 10.0~mL中の\ce{Cl-}は$0.100\times16.4\times10^{-3}=1.64\times10^{-3}$~mol。100~mLではその10倍なので，\ce{NaCl}は$1.64\times10^{-2}\times58.5=0.96$~g。\par
+(ii) 沈殿が生じ始めるときの\ce{[Ag+]}は
+\[\ce{[Ag+]}=\sqrt{\frac{1.2\times10^{-12}}{3.0\times10^{-3}}}=2.0\times10^{-5}\ \text{mol/L}\]
+よって\ce{[Cl-]}$=K_{\mathrm{sp}}/\ce{[Ag+]}=9.0\times10^{-6}$~mol/L。このとき\ce{Cl-}はほとんど沈殿している。\par
+(iii) 酸性では $2\,\ce{CrO4^2-}+2\,\ce{H+}\ce{<=>}\ce{Cr2O7^2-}+\ce{H2O}$ が右に進む。強い塩基性では\ce{Ag2O}が沈殿するので，この滴定は中性付近で行う。
+\point{錯イオン1個にアンモニアは2分子使われる。平衡時の濃度を$c-2s$と書けるかが分かれ目。}
+
+\kaisetsudai{Ⅱ}{酵素反応の速度と阻害}
+\begin{kotae}{解答}
+問1　い：活性部位（活性中心）　ろ：基質特異性\par
+問2　$\dfrac{\ce{[E]}_{0}\ce{[S]}}{K_{\mathrm{M}}+\ce{[S]}}$　　問3　イ：$\dfrac{V_{\max}\ce{[S]}}{K_{\mathrm{M}}}$　ウ：$K_{\mathrm{M}}$\par
+問4　$K_{\mathrm{M}}=2.0\times10^{-3}$~mol/L，$V_{\max}=1.2\times10^{-5}$~mol/(L$\cdot$s)，$k_{2}=6.0\times10^{2}$~/s\par
+問5　$1+\dfrac{\ce{[I]}}{K_{\mathrm{I}}}$　　問6　(i) $1.5\times10^{-4}$~mol/L　(ii) $6.0\times10^{-3}$~mol/L\par
+問7　(i) ①　(ii) ③
+\end{kotae}
+\kq{2}生成と分解の速さが等しいので $k_{1}\ce{[E][S]}=(k_{-1}+k_{2})\ce{[ES]}$，すなわち $\ce{[E][S]}=K_{\mathrm{M}}\ce{[ES]}$。これに $\ce{[E]}=\ce{[E]}_{0}-\ce{[ES]}$ を代入して\ce{[ES]}について解く。
+\kq{3}$v=\dfrac{V_{\max}\ce{[S]}}{K_{\mathrm{M}}+\ce{[S]}}$で，\ce{[S]}が小さいとき分母は$K_{\mathrm{M}}$とみなせる。$v=V_{\max}/2$とおくと$\ce{[S]}=K_{\mathrm{M}}$。
+\kq{4}逆数をとると，$1/v$は$1/\ce{[S]}$の1次式になる。
+\[\frac{1}{v}=\frac{K_{\mathrm{M}}}{V_{\max}}\cdot\frac{1}{\ce{[S]}}+\frac{1}{V_{\max}}\]
+表1の初めの2組を代入して解くと上の値が得られる（3組目も$v=1.2\times10^{-5}\times6/8=9.0\times10^{-6}$で一致する）。$k_{2}=V_{\max}/\ce{[E]}_{0}=6.0\times10^{2}$~/s。
+\kq{5}$\ce{[EI]}=\ce{[E][I]}/K_{\mathrm{I}}$なので，$\ce{[E]}_{0}=\ce{[E]}(1+\ce{[I]}/K_{\mathrm{I}})+\ce{[ES]}$。これと$\ce{[E]}=K_{\mathrm{M}}\ce{[ES]}/\ce{[S]}$から，$K_{\mathrm{M}}$が$\alpha$倍になった形の式が得られる。
+\kq{6}(i) $\ce{[S]}=K_{\mathrm{M}}$なので $v=V_{\max}/(\alpha+1)$。$3.0\times10^{-6}=1.2\times10^{-5}/(\alpha+1)$ より$\alpha=3$。$K_{\mathrm{I}}=\ce{[I]}/(\alpha-1)=1.5\times10^{-4}$~mol/L。\par
+(ii) $v=V_{\max}/2$になるのは$\ce{[S]}=\alpha K_{\mathrm{M}}=6.0\times10^{-3}$~mol/L。
+\kq{7}競争阻害では$1/v$の式の傾きだけが$\alpha$倍になり，縦軸の切片は変わらない（①）。非競争阻害では$v$がすべての\ce{[S]}で$1/\alpha$倍になるので，傾きと切片がともに$\alpha$倍になる（③）。
+\point{競争阻害は基質を増やせば打ち消せる（$V_{\max}$は不変）。非競争阻害ではそれができない。}
+
+\Needspace*{24\baselineskip}
+\kaisetsudai{Ⅲ}{付加反応の立体化学と芳香族エステル}
+\begin{kotae}{解答}
+問1　4種類　　問3　\textit{cis}：①　\textit{trans}：②\par
+問2　1-ブテンからの生成物　\ce{CH2Br\bond{-}C}\textsuperscript{$\ast$}\ce{HBr\bond{-}CH2\bond{-}CH3}\par
+問4　\textit{cis}形。同じ側から付加すると2個の\ce{OH}が同じ側に並び，分子内に対称面ができる。\par
+問5　A：\chemfig{*6(=-=(-COOCH_2CH_3)-(-COOC^{*}H{(CH_3)}CH_2CH_3)=-)}\par\vspace{2.5mm}
+　　　B：\chemfig{*6(=-=(-COOH)-(-COOH)=-)}　　E：\chemfig{*6(-=*5(-(=O)-O-(=O)-)-=-=)}\par
+問6　$5.0\times10^{2}$個
+\end{kotae}
+\kq{1}1-ブテン，\textit{cis}-2-ブテン，\textit{trans}-2-ブテン，2-メチルプロペンの4種類。
+\kq{3}臭素は反対側から付加する。\textit{cis}-2-ブテンからは互いに鏡像の関係にある2種類が同じ量できる（ラセミ体）。\textit{trans}-2-ブテンからは分子内に対称面をもつメソ体だけができる。
+\kq{4}過マンガン酸カリウムでは同じ側から付加するので，臭素とは結果が逆になる。\textit{trans}形を使うとラセミ体になる。
+\kq{5}\ce{C8H6O4}で加熱により分子内脱水するのは，2個の\ce{COOH}がとなり合うフタル酸\textsf{B}で，脱水生成物\textsf{E}は無水フタル酸である。
+また，$\textsf{C}+\textsf{D}$の分子式は $\ce{C14H18O4}+2\,\ce{H2O}-\ce{C8H6O4}=\ce{C6H16O2}$。\textsf{D}は\ce{C4H8}のアルケンを与えるので\ce{C4H10O}，残る\textsf{C}は\ce{C2H6O}。\textsf{C}はヨードホーム反応を示すのでエタノール，\textsf{D}は不斉炭素原子をもつので2-ブタノール。
+\kq{6}繰り返し単位\ce{C10H8O4}の式量は192なので，重合度は$4.8\times10^{4}/192=250$。単位1個あたりエステル結合は2個あるので約500個。
+\point{「付加の向き」と「アルケンの\textit{cis}・\textit{trans}」の組合せで生成物が決まる。フィッシャー型に書き直して対称面を確かめる。}
+
+\Needspace*{18\baselineskip}
+\kaisetsudai{Ⅳ}{核酸・アミノ酸・ペプチド}
+\begin{kotae}{解答}
+問1　い：3　ろ：水素　は：二重らせん\par
+問2　G＋C：1120個　水素結合：2560本　　問3　2.0~m\par
+問4　\raisebox{-0.5\height}{\furanose{H}}\par
+問5　G--C対は水素結合が3本あり，A--T対より切れにくいから。\par
+問6　6.0　　問7　リシン\par
+問8　Gly--Tyr--Ala--Lys--Glu　　問9　566
+\end{kotae}
+\kq{2}塩基は全部で2000個。AとTは$2000\times0.22=440$個ずつなので，GとCは合わせて1120個。A--T対が440組，G--C対が560組だから，水素結合の総数は
+\[440\times2+560\times3=2560\ \text{本}\]
+\kq{3}$6.0\times10^{9}\times0.34\times10^{-9}=2.0$~m。
+\kq{4}デオキシリボースは，リボースの2位の\ce{OH}が\ce{H}になった糖である。
+\kq{6}等電点では$\ce{[A+]}=\ce{[A^-]}$なので，$K_{1}K_{2}=\ce{[H+]}^{2}$。$\ce{[H+]}=1.0\times10^{-6}$~mol/Lより pH 6.0。
+\kq{7}pH 6.0でリシンは全体として正に帯電し，陰極側へ移動する。アラニンは移動せず，グルタミン酸は陽極側へ移動する。
+\kq{8}実験1からN末端は不斉炭素原子をもたないGly。実験2で陽極側へ移動するのは酸性アミノ酸のGluなので，末尾は --Lys--Glu。実験3ではTyrの直後で切れるので，Tyrを含むQはN末端側のGly--Tyrである。
+\kq{9}5個のアミノ酸の分子量の和は638。水分子4個がとれて $638-72=566$。
+\point{「切れる場所」と「断片の長さ」をあわせて使うと，配列は1通りに決まる。}
+
+%================ 出題分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{本番の形式（公開されている試験問題と募集要項から）}
+理科は2科目で180分。化学は「化学問題Ⅰ〜Ⅳ」の4題，100点満点である。長いリード文の中の空欄を埋めながら誘導に従い，後半で数値計算や構造の決定をする。空欄は「い・ろ・は」や「ア・イ・ウ」の記号で示される。
+
+\komidashi{直近3年の出題（公開されている出題分析をもとに整理）}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{@{}lG{33mm}G{33mm}YY@{}}
+\toprule
+年度 & Ⅰ & Ⅱ & Ⅲ & Ⅳ\\
+\midrule
+2024 & 金属結晶の隙間，Pdへの\ce{H2}の吸収 & 液滴への気体の吸収 & 脂肪族の構造決定，アルケンの立体化学 & 環状ペプチド，ペプチドの配列\\
+2025 & COD，クロムの酸化還元と沈殿 & 蒸気圧降下，炭酸の電離と滴定 & シクロアルカン，ラクトン，PET & デンプン，シクロデキストリン\\
+2026 & 硫化物とイオン結晶，電気分解 & 吸着平衡と化学平衡 & アセタール，ラセミ体の反応 & スフィンゴ糖脂質\\
+\bottomrule
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{@{}lG{47mm}Y@{}}
+\toprule
+大問 & テーマ & ねらい\\
+\midrule
+Ⅰ & 格子エネルギー，溶解度積と錯イオン & エネルギーの図と，2つの平衡の組合せ。\\
+Ⅱ & 酵素反応の速度と阻害 & 近年続く「式を立てて組み合わせる」型を速度の分野で。\\
+Ⅲ & 付加の立体化学，エステルの構造決定 & 立体を頭の中で動かし，条件から構造を詰める。\\
+Ⅳ & DNA，アミノ酸，ペプチド配列 & 糖の次に備え，核酸とアミノ酸を押さえる。\\
+\bottomrule
+\end{tabularx}\par}
+
+\komidashi{解く順番と時間の目安}
+まず4題のリード文を見渡し，既知の形が多い大問から始める。1題22分が目安で，Ⅳ（20分）→Ⅰ（23分）→Ⅲ（22分）→Ⅱ（25分）の順が取りこぼしにくい。空欄の式は後の問で使うので，代入前に単位と極端な場合（\ce{[S]}が大きい，小さいなど）を確かめる。
+\nijicolophon
+\end{document}

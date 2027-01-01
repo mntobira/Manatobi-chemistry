@@ -1,0 +1,371 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{秋田大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{解答時間は\nijijikan 分（2026年度の学生募集要項の理科の試験時間と同じ）、満点は\nijimanten 点（編集部の想定）です。}
+% 本番は 大問Ⅰ〜Ⅲ → 問1・問2 → 設問(1)(2)… の3段。下線には a, b の記号を下に付ける
+\newcommand{\bsen}[2]{\kasen{#2}\textsubscript{\sffamily #1}}
+\newcommand{\kk}[1]{\par\vspace{1.5mm}\noindent{\sffamily\bfseries (#1)}\hspace{0.6em}}
+\newcommand{\saiten}[2]{\par\vspace{2mm}\noindent\hfill\ranu[9mm]{\shortstack{採点欄\\#1}}{46mm}{／#2}\par}
+\begin{document}
+\nijicover{2027}{1}{60}{100}
+
+%================ 問題
+\mondaistart
+\begin{tcolorbox}[colback=white,colframe=black,boxrule=0.5pt,sharp corners,left=4mm,right=4mm,top=2mm,bottom=2mm]
+\small\linespread{1.3}\selectfont
+1) 気体は，実在気体とことわりがない限り，理想気体として扱うものとする。\par
+2) 必要なときは，次の値を用いなさい。\par
+\hspace{1em}ファラデー定数：$F=9.65\times10^{4}$ C/mol\qquad 気体定数：$R=8.3\times10^{3}$ Pa·L/(mol·K)\par
+\hspace{1em}0\,℃，$1.013\times10^{5}$ Pa の気体のモル体積：22.4 L/mol\par
+\hspace{1em}原子量：H 1.0，C 12，O 16，Na 23，Cl 35.5，Cu 63.5，Ag 108\par
+3) 構造式は，次の例にならって記しなさい。\par
+\hspace{1em}（例）\quad\chemfig[atom sep=2em]{*6(-=-(-[:0]CH_2-[:0]OH)=-=)}
+\end{tcolorbox}
+\vspace{2mm}
+
+%---- 大問Ⅰ
+\daimon{Ⅰ}{次の問1および問2に答えなさい。}
+\begin{chu}{問1}
+次の文章を読み，設問(1)～(6)に答えなさい。
+
+周期表の17族元素はハロゲンとよばれる。ハロゲンの原子は価電子を\kuran{ア}個もち，1価の\kuran{イ}イオンになりやすい。単体はいずれも二原子分子で，常温・常圧で臭素は\kuran{ウ}体，ヨウ素は\kuran{エ}体である。単体の酸化力は原子番号が\kuran{オ}元素ほど強い。このため，\bsen{a}{臭化カリウム水溶液に塩素水を加えると，水溶液の色が変化する}。
+
+実験室で塩素を発生させるには，\bsen{b}{酸化マンガン(Ⅳ)に濃塩酸を加えて加熱する}。発生した気体には塩化水素と水蒸気が混じるので，\bsen{c}{2つの洗気びんに順に通してから}，下方置換で捕集する。
+
+ハロゲンの水素化合物のうち，\bsen{d}{フッ化水素の水溶液は，ガラスの主成分である二酸化ケイ素を溶かす}。また，\bsen{e}{フッ化水素の沸点は，他のハロゲン化水素に比べて著しく高い}。
+\begin{sho}
+  \item \kuran{ア}～\kuran{オ}に当てはまる語または数字を記しなさい。
+  \item 下線部aの変化を化学反応式で記しなさい。また，水溶液の色の変化として最も適切なものを次の①～④から1つ選び，番号を記しなさい。\par
+  ①　無色 → 赤褐色\qquad ②　赤褐色 → 無色\par
+  ③　無色 → 青紫色\qquad ④　無色 → 白濁
+  \item 下線部bの反応を化学反応式で記しなさい。
+  \item 下線部cで，1つ目と2つ目の洗気びんに入れる液体をそれぞれ記しなさい。また，それぞれの洗気びんで取り除かれる物質を記しなさい。
+  \item 下線部dの反応を化学反応式で記しなさい。
+  \item 下線部eの理由を，「水素結合」という語を用いて簡潔に記しなさい。
+\end{sho}
+\end{chu}
+
+\clearpage
+\begin{chu}{問2}
+次の文章を読み，設問(1)～(6)に答えなさい。
+
+水酸化ナトリウムと炭酸ナトリウムの混合水溶液 X がある。水溶液 X 20.0 mL を\kuran{ア}を用いて正確にはかりとり，コニカルビーカーに入れた。指示薬としてフェノールフタレインを加え，0.100 mol/L の塩酸を\kuran{イ}から滴下すると，25.0 mL 加えたところで\bsen{a}{水溶液の色が変化した}。続いて指示薬の\kuran{ウ}を加えて滴定を続けると，さらに 10.0 mL 加えたところで水溶液の色が黄色から赤色に変化した。図1は，この滴定の滴定曲線である。
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=104mm,height=62mm,xmin=0,xmax=45,ymin=0,ymax=14,
+  xtick={0,5,...,45},ytick={0,2,...,14},grid=major,grid style={line width=0.25pt,draw=black!18},
+  xlabel={塩酸の滴下量〔mL〕},ylabel={pH},tick label style={font=\scriptsize},label style={font=\scriptsize},
+  line width=0.5pt]
+\addplot[black,line width=0.9pt,no marks] coordinates {
+(0,12.88) (1,12.82) (2,12.77) (3,12.72) (4,12.66) (5,12.60) (6,12.54) (7,12.48) (8,12.40) (9,12.32) (10,12.23) (11,12.13) (12,12.00) (13,11.84) (14,11.64) (15,11.37) (16,11.10) (17,10.86) (18,10.66) (19,10.48) (20,10.31) (21,10.14) (22,9.95) (23,9.72) (23.2,9.66) (23.4,9.60) (23.6,9.54) (23.8,9.46) (24,9.37) (24.2,9.27) (24.4,9.14) (24.6,8.97) (24.8,8.72) (25,8.34) (25.2,7.95) (25.4,7.70) (25.6,7.53) (25.8,7.40) (26,7.30) (26.2,7.21) (26.4,7.13) (26.6,7.07) (26.8,7.00) (27,6.95) (28,6.71) (29,6.52) (30,6.35) (31,6.17) (32,5.98) (33,5.74) (33.2,5.69) (33.4,5.63) (33.6,5.56) (33.8,5.48) (34,5.39) (34.2,5.29) (34.4,5.15) (34.6,4.97) (34.8,4.68) (35,4.04) (35.2,3.42) (35.4,3.13) (35.6,2.96) (35.8,2.84) (36,2.75) (36.2,2.67) (36.4,2.60) (36.6,2.55) (36.8,2.50) (37,2.45) (38,2.29) (39,2.17) (40,2.08) (41,2.01) (42,1.95) (43,1.90) (44,1.85) (45,1.81)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\zu{図1　水溶液 X の滴定曲線}
+\begin{sho}
+  \item \kuran{ア}，\kuran{イ}に当てはまる器具の名称と，\kuran{ウ}に当てはまる指示薬の名称を記しなさい。
+  \item 下線部aの色の変化を記しなさい。
+  \item フェノールフタレインが変色するまでに起こる2つの反応を，それぞれ化学反応式で記しなさい。
+  \item 後半の 10.0 mL を滴下する間に起こる反応を，化学反応式で記しなさい。
+  \item 水溶液 X 中の水酸化ナトリウムと炭酸ナトリウムのモル濃度〔mol/L〕を，計算の途中経過とともに，それぞれ有効数字2桁で記しなさい。
+  \item 第1中和点の水溶液は弱い塩基性を示す。その理由を，イオン反応式を用いて記しなさい。
+\end{sho}
+\end{chu}
+
+%---- 大問Ⅱ
+\daimon{Ⅱ}{次の問1および問2に答えなさい。}
+\begin{chu}{問1}
+次の文章を読み，設問(1)～(7)に答えなさい。
+
+図2のように，硝酸銀水溶液を入れた電解槽 A と，硫酸銅(Ⅱ)水溶液を入れた電解槽 B を直列につないだ。電極 a～d にはすべて白金板を用いた。2.00 A の一定の電流を流して電気分解したところ，電極 b に銀が 2.16 g 析出した。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,line width=0.5pt]
+  % 電解槽
+  \foreach \x in {10,70} {
+    \draw (\x,21) -- (\x,0) -- (\x+36,0) -- (\x+36,21);
+    \draw[line width=0.3pt] (\x,15) -- (\x+36,15);
+    \foreach \dx/\dy in {4/11,14/7,23/11,31/8} { \draw[line width=0.2pt] (\x+\dx,\dy) -- ++(2.5,0); }
+  }
+  % 電極
+  \foreach \x in {18,36,78,96} { \draw[fill=black!30] (\x,4) rectangle (\x+2,22); }
+  % 配線と直流電源（長い線が正極）
+  \draw (19,22) -- (19,35) -- (56,35);
+  \draw (60,35) -- (97,35) -- (97,22);
+  \draw (56,31.5) -- (56,38.5);
+  \draw[line width=1.6pt] (60,33) -- (60,37);
+  \node[font=\scriptsize] at (53.5,38.5) {＋};
+  \node[font=\scriptsize] at (63,38.5) {－};
+  \node[font=\scriptsize] at (58,42) {直流電源};
+  \draw (37,22) -- (37,28) -- (79,28) -- (79,22);
+  \node[font=\scriptsize,anchor=east] at (17.5,20) {a};
+  \node[font=\scriptsize,anchor=west] at (38.5,20) {b};
+  \node[font=\scriptsize,anchor=east] at (77.5,20) {c};
+  \node[font=\scriptsize,anchor=west] at (98.5,20) {d};
+  \node[font=\scriptsize] at (28,-4) {電解槽 A（\ce{AgNO3} 水溶液）};
+  \node[font=\scriptsize] at (88,-4) {電解槽 B（\ce{CuSO4} 水溶液）};
+\end{tikzpicture}
+\end{center}
+\zu{図2　直列につないだ電解槽}
+\begin{sho}
+  \item 電極 a～d のうち，陽極をすべて選び，記号で記しなさい。
+  \item 電極 a～d で起こる変化を，電子 \ce{e-} を含むイオン反応式でそれぞれ記しなさい。
+  \item このとき流れた電気量は何 C か。有効数字3桁で記しなさい。
+  \item 電流を流した時間は何秒か。整数で記しなさい。
+  \item 電極 d に析出した銅は何 g か。有効数字2桁で，途中経過とともに記しなさい。
+  \item 電極 a で発生した気体は，0\,℃，$1.013\times10^{5}$ Pa で何 mL か。計算の途中経過とともに，有効数字2桁で記しなさい。
+  \item 電極 c を銅板にかえて同じ電気量を流すと，電解槽 B の水溶液中の銅(Ⅱ)イオンの物質量はどうなるか。次の①～③から1つ選び，番号を記しなさい。\par
+  ①　増加する\qquad ②　減少する\qquad ③　変化しない
+\end{sho}
+\end{chu}
+
+\clearpage
+\begin{chu}{問2}
+次の文章を読み，設問(1)～(6)に答えなさい。
+
+一酸化炭素と水蒸気を高温で反応させると，次式のように水素が得られる。
+\[\ce{CO\text{(気)} + H2O\text{(気)} <=> CO2\text{(気)} + H2\text{(気)}}\qquad \Delta H=Q\ \text{kJ}\]
+この反応は可逆反応であり，平衡状態では正反応と逆反応の\kuran{ア}が等しい。
+
+容積が一定の容器に \ce{CO} 1.00 mol と \ce{H2O} 1.00 mol を入れ，ある温度 $T$ に保つと，平衡状態に達したとき，\ce{H2} が 0.75 mol 生じていた。
+\begin{center}
+\small\linespread{1.2}\selectfont
+表1　生成エンタルピー〔kJ/mol〕\par\vspace{1mm}
+\begin{tabular}{|c|c|c|c|}
+\hline 物質 & \ce{CO}（気） & \ce{H2O}（気） & \ce{CO2}（気） \\ \hline
+生成エンタルピー & $-111$ & $-242$ & $-394$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{sho}
+  \item \kuran{ア}に当てはまる語を記しなさい。
+  \item 表1の値を用いて，$Q$ の値を符号を付けて整数で記しなさい。
+  \item 温度 $T$ における平衡定数を，途中経過とともに有効数字2桁で記しなさい。
+  \item 同じ容器に \ce{CO}，\ce{H2O}，\ce{CO2}，\ce{H2} を 1.00 mol ずつ入れ，温度 $T$ に保った。平衡状態に達したときの \ce{H2} の物質量は何 mol か。有効数字2桁で記しなさい。
+  \item この反応が平衡状態にあるとき，次の操作①～④のうち，平衡が右向きに移動するものをすべて選び，番号を記しなさい。\par
+  ①　温度を上げる\qquad ②　温度を下げる\par
+  ③　圧縮して体積を小さくする\qquad ④　水蒸気を加える
+  \item この反応に触媒を用いると，反応の速さと平衡定数はそれぞれどうなるか。簡潔に記しなさい。
+\end{sho}
+\end{chu}
+
+%---- 大問Ⅲ
+\daimon{Ⅲ}{次の問1および問2に答えなさい。ただし，構造式は例にならって記しなさい。}
+\begin{chu}{問1}
+次の文章を読み，設問(1)～(7)に答えなさい。
+
+分子式 \ce{C4H10O} で表される化合物には，アルコールと\kuran{ア}がある。アルコールは単体のナトリウムと反応して\kuran{イ}を発生するが，\kuran{ア}は反応しない。
+
+\ce{C4H10O} のアルコールには4種類の構造異性体 A，B，C，D がある。A と B は，酸化するとアルデヒドを経てカルボン酸になる。A は炭素原子が直鎖状に並び，B は枝分かれをもつ。C は酸化するとケトンになる。D は酸化されにくい。
+\begin{sho}
+  \item \kuran{ア}，\kuran{イ}に当てはまる語を記しなさい。
+  \item A～D の構造式をそれぞれ記しなさい。不斉炭素原子がある場合は，その炭素原子に * を付けなさい。
+  \item 分子式 \ce{C4H10O} の\kuran{ア}には，構造異性体が何種類あるか。
+  \item A～D のうち，ヨードホルム反応を示すものを1つ選び，記号で記しなさい。
+  \item C に濃硫酸を加えて加熱すると，分子内で脱水して3種類のアルケン（シス－トランス異性体を区別する）が生じる。3種類の名称を記しなさい。
+  \item A 3.7 g に十分な量のナトリウムを反応させた。発生する気体は，0\,℃，$1.013\times10^{5}$ Pa で何 L か。有効数字2桁で記しなさい。
+  \item ジエチルエーテルは，エタノールと濃硫酸の混合物を 130～140\,℃ に加熱すると得られる。この反応を化学反応式で記しなさい。
+\end{sho}
+\end{chu}
+
+\clearpage
+\begin{chu}{問2}
+次の文章を読み，設問(1)～(5)に答えなさい。
+
+天然ゴム（生ゴム）は，\kuran{ア}が付加重合した構造をもつ高分子化合物で，分子中の二重結合はおもに\kuran{イ}形である。生ゴムに数％の\kuran{ウ}を加えて加熱すると，鎖状の分子どうしが橋かけされて弾性が大きくなる。この操作を\kuran{エ}という。
+
+合成ゴムには，1,3-ブタジエンを付加重合させたブタジエンゴムや，1,3-ブタジエンとスチレンを\kuran{オ}重合させたスチレン－ブタジエンゴム（SBR）などがある。
+\begin{sho}
+  \item \kuran{ア}～\kuran{オ}に当てはまる語を記しなさい。
+  \item \kuran{ア}の構造式を記しなさい。
+  \item 1,3-ブタジエンが両端の炭素原子（1位と4位）で付加重合して生じるポリブタジエンの構造式を，繰り返し単位がわかるように記しなさい。
+  \item 次の①～④の高分子化合物のうち，付加重合で合成されるものをすべて選び，番号を記しなさい。\par
+  ①　ポリエチレン\qquad ②　ポリエチレンテレフタラート\par
+  ③　ポリスチレン\qquad ④　ナイロン66
+  \item スチレンと1,3-ブタジエンを物質量の比 $1:x$ で共重合させた SBR がある。この SBR 32 g に触媒を用いて水素を付加させたところ，水素 0.40 mol が消費された。$x$ を整数で求め，計算の途中経過とともに記しなさい。ただし，ベンゼン環には水素は付加しないものとする。
+\end{sho}
+\end{chu}
+
+%================ 解答用紙
+\yoshistart{100}
+\setlength{\rantakasa}{9mm}
+\ranmidashi{Ⅰ　問1}
+\ranrow{\ran{(1) ア}{.2\linewidth}\ran{(1) イ}{.2\linewidth}\ran{(1) ウ}{.2\linewidth}\ran{(1) エ}{.2\linewidth}\ran{(1) オ}{.2\linewidth}}
+\ranrow{\ran{(2) 式}{.75\linewidth}\ran{(2) 番号}{.25\linewidth}}
+\ranrow{\ran{(3)}{\linewidth}}
+\ranrow{\ran{\shortstack{(4) 1つ目\\液体}}{.5\linewidth}\ran{\shortstack{除かれる\\物質}}{.5\linewidth}}
+\ranrow{\ran{\shortstack{(4) 2つ目\\液体}}{.5\linewidth}\ran{\shortstack{除かれる\\物質}}{.5\linewidth}}
+\ranrow{\ran{(5)}{\linewidth}}
+\ranrow{\ran[14mm]{(6)}{\linewidth}}
+\ranmidashi{Ⅰ　問2}
+\ranrow{\ran{(1) ア}{.333\linewidth}\ran{(1) イ}{.333\linewidth}\ran{(1) ウ}{.334\linewidth}}
+\ranrow{\ran{(2)}{\linewidth}}
+\ranrow{\ran[18mm]{(3)}{\linewidth}}
+\ranrow{\ran{(4)}{\linewidth}}
+\ranrow{\ranu[24mm]{\shortstack{(5)\\NaOH}}{.5\linewidth}{mol/L}\ranu[24mm]{\shortstack{(5)\\\ce{Na2CO3}}}{.5\linewidth}{mol/L}}
+\ranrow{\ran[14mm]{(6)}{\linewidth}}
+\saiten{Ⅰ}{34}
+
+\clearpage
+\ranmidashi{Ⅱ　問1}
+\ranrow{\ran{(1)}{\linewidth}}
+\ranrow{\ran[12mm]{(2) a}{.5\linewidth}\ran[12mm]{(2) b}{.5\linewidth}}
+\ranrow{\ran[12mm]{(2) c}{.5\linewidth}\ran[12mm]{(2) d}{.5\linewidth}}
+\ranrow{\ranu[12mm]{(3)}{.5\linewidth}{C}\ranu[12mm]{(4)}{.5\linewidth}{秒}}
+\ranrow{\ranu[26mm]{(5)}{.5\linewidth}{g}\ranu[26mm]{(6)}{.5\linewidth}{mL}}
+\ranrow{\ranc{(7)}{\linewidth}{①\qquad ②\qquad ③}}
+\ranmidashi{Ⅱ　問2}
+\ranrow{\ran{(1)}{.5\linewidth}\ranu{(2)}{.5\linewidth}{kJ}}
+\ranrow{\ran[26mm]{(3)}{\linewidth}}
+\ranrow{\ranu[24mm]{(4)}{\linewidth}{mol}}
+\ranrow{\ranc{(5)}{\linewidth}{①\qquad ②\qquad ③\qquad ④}}
+\ranrow{\ran[16mm]{(6)}{\linewidth}}
+\saiten{Ⅱ}{33}
+
+\clearpage
+\ranmidashi{Ⅲ　問1}
+\ranrow{\ran{(1) ア}{.5\linewidth}\ran{(1) イ}{.5\linewidth}}
+\ranrow{\ran[23mm]{(2) A}{.5\linewidth}\ran[23mm]{(2) B}{.5\linewidth}}
+\ranrow{\ran[23mm]{(2) C}{.5\linewidth}\ran[23mm]{(2) D}{.5\linewidth}}
+\ranrow{\ranu{(3)}{.5\linewidth}{種類}\ran{(4)}{.5\linewidth}}
+\ranrow{\ran[11mm]{(5)}{\linewidth}}
+\ranrow{\ranu[17mm]{(6)}{\linewidth}{L}}
+\ranrow{\ran{(7)}{\linewidth}}
+\ranmidashi{Ⅲ　問2}
+\ranrow{\ran{(1) ア}{.2\linewidth}\ran{(1) イ}{.2\linewidth}\ran{(1) ウ}{.2\linewidth}\ran{(1) エ}{.2\linewidth}\ran{(1) オ}{.2\linewidth}}
+\ranrow{\ran[24mm]{(2)}{.5\linewidth}\ran[24mm]{(3)}{.5\linewidth}}
+\ranrow{\ranc{(4)}{\linewidth}{①\qquad ②\qquad ③\qquad ④}}
+\ranrow{\ranu[25mm]{(5)}{\linewidth}{$x=$　　　　　}}
+\saiten{Ⅲ}{33}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{Ⅰ}{ハロゲンと二段階の中和滴定}
+\begin{kotae}{問1　解答（\mbox{17点）}}
+(1)　ア：7　イ：陰　ウ：液　エ：固　オ：小さい（各\mbox{1点）}\par
+(2)　\ce{2KBr + Cl2 -> 2KCl + Br2}，①（各\mbox{1点）}\par
+(3)　\ce{MnO2 + 4HCl -> MnCl2 + 2H2O + Cl2}（\mbox{2点）}\par
+(4)　1つ目：水，塩化水素　2つ目：濃硫酸，水蒸気（それぞれの組で\mbox{2点）}\par
+(5)　\ce{SiO2 + 6HF -> H2SiF6 + 2H2O}（\mbox{2点）}\par
+(6)　（例）フッ化水素は分子間に水素結合を形成し，引き離すのに大きなエネルギーが必要だから。（\mbox{2点）}
+\end{kotae}
+\kk{2}酸化力は \ce{Cl2}$>$\ce{Br2} なので，臭化物イオンが電子を失って臭素が遊離する。
+\kk{4}先に水に通して塩化水素を除き，あとで濃硫酸に通して水蒸気を除く。順序を逆にすると，水を通ったときの水蒸気が残る。
+\kk{5}ガラスを溶かすので，フッ化水素酸はポリエチレンの容器に保存する。
+\point{塩素の製法は，反応式だけでなく「洗気びんの順番とその理由」「下方置換」まで一続きで覚えます。}
+
+\begin{kotae}{問2　解答（\mbox{17点）}}
+(1)　ア：ホールピペット　イ：ビュレット　ウ：メチルオレンジ（各\mbox{1点）}\par
+(2)　赤色から無色（\mbox{1点）}\par
+(3)　\ce{NaOH + HCl -> NaCl + H2O}，\ce{Na2CO3 + HCl -> NaHCO3 + NaCl}（各\mbox{2点）}\par
+(4)　\ce{NaHCO3 + HCl -> NaCl + H2O + CO2}（\mbox{2点）}\par
+(5)　水酸化ナトリウム：$7.5\times10^{-2}$ mol/L　炭酸ナトリウム：$5.0\times10^{-2}$ mol/L（各\mbox{2点）}\par
+(6)　（例）生じた炭酸水素イオンが \ce{HCO3- + H2O <=> H2CO3 + OH-} のように加水分解するから。（\mbox{3点）}
+\end{kotae}
+\kk{5}後半の 10.0 mL は \ce{NaHCO3} の中和に使われ，その物質量は \ce{Na2CO3} と等しい。
+\[\ce{Na2CO3}:\ \frac{0.100\times10.0}{20.0}=0.0500\ \text{mol/L}\]
+前半の 25.0 mL のうち 10.0 mL は \ce{Na2CO3} を \ce{NaHCO3} にするのに使われる。
+\[\ce{NaOH}:\ \frac{0.100\times(25.0-10.0)}{20.0}=0.0750\ \text{mol/L}\]
+\point{「前半＝NaOH と \ce{Na2CO3} の1段目」「後半＝\ce{NaHCO3} だけ」と線分図にすると，式を取り違えません。}
+
+\kaisetsudai{Ⅱ}{電気分解，反応エンタルピーと化学平衡}
+\begin{kotae}{問1　解答（\mbox{17点）}}
+(1)　a，c（完答\mbox{1点）}\par
+(2)　a，c：\ce{2H2O -> O2 + 4H+ + 4e-}　b：\ce{Ag+ + e- -> Ag}　d：\ce{Cu^2+ + 2e- -> Cu}（各\mbox{1点）}\par
+(3)　$1.93\times10^{3}$ C（\mbox{2点）}\quad (4)　965秒（\mbox{2点）}\quad (5)　0.64 g（\mbox{3点）}\par
+(6)　$1.1\times10^{2}$ mL（\mbox{3点）}\quad (7)　③（\mbox{2点）}
+\end{kotae}
+\kk{3}析出した銀は $2.16/108=0.0200$ mol で，流れた電子も 0.0200 mol。
+\[0.0200\times9.65\times10^{4}=1.93\times10^{3}\ \text{C}\]
+\kk{4}$1.93\times10^{3}/2.00=965$ 秒。
+\kk{5}直列なので B にも電子が 0.0200 mol 流れる。銅は $0.0100$ mol で，$0.0100\times63.5=0.635\fallingdotseq0.64$ g。
+\kk{6}酸素 1 mol の発生に電子 4 mol が必要なので，\ce{O2} は $0.00500$ mol。$0.00500\times22.4\times10^{3}=112$ mL。
+\kk{7}陽極の銅が \ce{Cu -> Cu^2+ + 2e-} で溶け出し，陰極で同じ量が析出する。
+\point{直列の電解槽は「流れた電子の物質量が同じ」が出発点です。まず電子の mol を1つ決めます。}
+
+\begin{kotae}{問2　解答（\mbox{16点）}}
+(1)　反応速度（\mbox{1点）}\quad (2)　$-41$（\mbox{2点）}\quad (3)　9.0（\mbox{4点）}\quad (4)　1.5 mol（\mbox{4点）}\par
+(5)　②，④（完答\mbox{3点）}\par
+(6)　（例）反応の速さは大きくなるが，平衡定数は変わらない。（\mbox{2点）}
+\end{kotae}
+\kk{2}反応エンタルピーは（生成物の生成エンタルピーの和）$-$（反応物の和）で求める。
+\[Q=(-394)-\{(-111)+(-242)\}=-41\]
+\kk{3}平衡時は \ce{CO}，\ce{H2O} が 0.25 mol，\ce{CO2}，\ce{H2} が 0.75 mol。係数がすべて1なので体積は約分される。
+\[K=\frac{0.75\times0.75}{0.25\times0.25}=9.0\]
+\kk{4}はじめは $\dfrac{1.00\times1.00}{1.00\times1.00}=1<K$ なので，右向きに進む。\ce{H2} が $y$ mol 増えるとすると，
+\[\frac{(1.00+y)^{2}}{(1.00-y)^{2}}=9.0\qquad \frac{1.00+y}{1.00-y}=3\qquad y=0.50\]
+よって \ce{H2} は 1.5 mol。
+\kk{5}発熱反応なので温度を下げると右へ移動する。両辺の気体の物質量が等しいので，圧力を変えても移動しない。
+
+\kaisetsudai{Ⅲ}{アルコールとエーテル，合成ゴム}
+\begin{kotae}{問1　解答（\mbox{18点）}}
+(1)　ア：エーテル　イ：水素（各\mbox{1点）}　(2)　下の図（各\mbox{2点）}\par
+(3)　3（\mbox{1点）}\quad (4)　C（\mbox{1点）}\quad (5)　1-ブテン，シス-2-ブテン，トランス-2-ブテン（完答\mbox{2点）}\par
+(6)　0.56 L（\mbox{2点）}\quad (7)　\ce{2C2H5OH -> C2H5OC2H5 + H2O}（\mbox{2点）}
+\end{kotae}
+\begin{center}\small
+\setchemfig{atom sep=2.4em}
+\begin{tabular}{@{}c@{\hspace{3em}}c@{}}
+\chemfig{CH_3-CH_2-CH_2-CH_2-OH} & \chemfig{CH_3-CH(-[6]CH_3)-CH_2-OH}\\
+A（1-ブタノール） & B（2-メチル-1-プロパノール）\\[2mm]
+\chemfig{CH_3-CH_2-{C^{\ast}}H(-[6]OH)-CH_3} & \chemfig{CH_3-C(-[2]CH_3)(-[6]CH_3)-OH}\\
+C（2-ブタノール） & D（2-メチル-2-プロパノール）
+\end{tabular}
+\end{center}
+\kk{3}ジエチルエーテル，メチルプロピルエーテル，イソプロピルメチルエーテルの3種類。
+\kk{4}ヨードホルム反応を示すのは，\ce{CH3CH(OH)}\,－ の構造をもつ C だけである。
+\kk{6}\ce{2C4H9OH + 2Na -> 2C4H9ONa + H2} より，$\dfrac{3.7}{74}\times\dfrac{1}{2}\times22.4=0.56$ L。
+\point{第一級・第二級・第三級の区別ができれば，酸化生成物もヨードホルム反応もまとめて判断できます。}
+
+\begin{kotae}{問2　解答（\mbox{15点）}}
+(1)　ア：イソプレン　イ：シス　ウ：硫黄　エ：加硫　オ：共（各\mbox{1点）}\par
+(2)(3)　下の図（各\mbox{2点）}\quad (4)　①，③（完答\mbox{2点）}\quad (5)　$x=4$（\mbox{4点）}
+\end{kotae}
+\begin{center}\small
+\setchemfig{atom sep=2.4em}
+\begin{tabular}{@{}c@{\hspace{4em}}c@{}}
+\chemfig{CH_2=C(-[6]CH_3)-CH=CH_2} & \ce{\bond{-}[CH2\bond{-}CH=CH\bond{-}CH2]_{$n$}\bond{-}}\\
+(2)　イソプレン & (3)　ポリブタジエン
+\end{tabular}
+\end{center}
+\kk{5}スチレン単位（式量104）1 mol あたりブタジエン単位（式量54）が $x$ mol あり，水素はブタジエン単位1個につき1分子付加する。
+\[\frac{32}{104+54x}\times x=0.40\]
+$32x=41.6+21.6x$ より $x=4.0$。
+\point{共重合体の計算は「繰り返し単位の式量 $104+54x$」を分母に置きます。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴}
+{\footnotesize\linespread{1.12}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=1pt,parsep=0pt]
+  \item 大問はⅠ～Ⅲの3題で，それぞれ問1と問2に分かれます。すべて必答で，解答用紙は3枚です。
+  \item 理科は60分（2026年度の学生募集要項）。2027年度の理科の配点は，総合環境理工学部が200点または400点，国際資源学部の理系コースが150点です。
+  \item 語句の空欄補充，番号の選択，化学反応式，構造式が中心で，「計算の途中経過とともに」と指定する計算問題が入ります。
+  \item 設問の数が多く，1問にかけられる時間は2分弱です。基本事項をすぐに書き出せるかで差がつきます。
+\end{itemize}\par}
+
+\komidashi{直近3年の出題}
+{\footnotesize\linespread{1.12}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+Ⅰ & マグネシウム，二酸化窒素の化学平衡 & ナトリウムとイオン交換膜法，気体の溶解 & 2族元素，アルミニウム，金属イオンの分離 \\ \hline
+Ⅱ & アンモニア，鉄と銅の製錬 & 周期表と銅の結晶格子，遷移元素と錯イオン & 鉛蓄電池，触媒と硝酸・硫酸の製法 \\ \hline
+Ⅲ & 芳香族化合物，アミノ酸とタンパク質 & カルボン酸とセッケン，デンプンと糖 & 合成高分子とタンパク質，エチレンからの合成 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.12}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{13mm}|G{30mm}|Y|}
+\hline 問題 & テーマ & ねらった理由 \\ \hline
+Ⅰ　問1 & ハロゲン & 元素の問題は1族・2族が中心に続いたので，17族を選びました。\\ \hline
+Ⅰ　問2 & 二段階の中和滴定 & 直近3年の中心になっていない，酸と塩基の定量を確認します。\\ \hline
+Ⅱ　問1 & 直列の電気分解 & 電気を扱う問題は3年続けて出ています。\\ \hline
+Ⅱ　問2 & 反応エンタルピーと平衡 & 平衡の計算と熱の出入りは，理論分野の柱として備えます。\\ \hline
+Ⅲ　問1 & \ce{C4H10O} の異性体 & アルコールの性質をまとめて問える，有機の基本テーマです。\\ \hline
+Ⅲ　問2 & 天然ゴムと合成ゴム & 高分子は毎年出ています。直近3年にないゴムを選びました。\\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent 参考にした公開情報：秋田大学が公開している2024〜2026年度前期日程の化学の問題，2026年度の模範解答例と学生募集要項，令和9（2027）年度の入学者選抜要項。分析の整理と予想はまなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

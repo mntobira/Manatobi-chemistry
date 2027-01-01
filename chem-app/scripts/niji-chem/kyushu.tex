@@ -1,0 +1,456 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{九州大学}
+\renewcommand{\daimonsu}{5}
+\renewcommand{\chuijikan}{理科は2科目で250点・150分の学部が中心です（令和9年度の入学者選抜の概要）。化学の時間の目安\nijijikan 分と満点\nijimanten 点は，直近の配点をもとにした想定です。}
+% 本番は大問〔1〕～〔5〕。文章(1)(2)…を読んで問に答える。記号選択・数値・構造式・語句が中心
+\tooshibango
+\newlist{ko}{enumerate}{1}
+\setlist[ko]{label=(\roman*),labelwidth=1.8em,labelsep=0.4em,leftmargin=2.2em,align=left,itemsep=3pt,topsep=2pt,parsep=0pt}
+\newlist{erabi}{enumerate}{1}
+\setlist[erabi]{label=(\Alph*),labelsep=0.5em,leftmargin=2.2em,itemsep=0pt,topsep=2pt,parsep=0pt}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\bun}[1]{\par\vspace{1.5mm}\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{(#1)}}
+\newcommand{\nagare}{\par\noindent\hspace{2em}\hangindent=2em\hangafter=0}
+\newcommand{\keisan}[4][24mm]{{\fboxsep0pt\fbox{\hbox to \dimexpr#3-\fboxrule\relax{%
+  \vbox to #1{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #2\hss}\vss}\vrule\kern1mm
+  \vbox to #1{\kern1.2mm\hbox{\sffamily\fontsize{6.5}{8}\selectfont 計算}\vss}\hfil
+  \vbox to #1{\vss\hbox{\begin{tikzpicture}[line width=0.4pt]
+     \draw[dashed] (0,0) rectangle (30mm,8mm);
+     \node[anchor=south east,inner sep=1mm,font=\sffamily\fontsize{7.5}{9}\selectfont] at (30mm,0) {#4};
+   \end{tikzpicture}\kern1mm}\kern1mm}}}}\kern-\fboxrule}
+\newcommand{\saiten}[2]{\par\vspace{1.5mm}\noindent\hfill\ranu[9mm]{\shortstack{採点欄\\#1}}{46mm}{／#2}\par}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+% 大問の見出し〔 1 〕
+\makeatletter
+\renewcommand{\daimon}[2]{%
+  \ifnum\value{niji@dm}>0 \clearpage\fi\stepcounter{niji@dm}%
+  \setcounter{toiban}{0}%
+  \par\noindent\hangindent=3.2em\hangafter=1
+  \makebox[3.2em][l]{\sffamily\bfseries\large〔\,#1\,〕}#2\par\vspace{2mm}}
+\makeatother
+\renewcommand{\mondaistart}{%
+  \label{niji:mondai}%
+  \vspace*{14mm}
+  \begin{center}{\sffamily\bfseries\LARGE 化\hspace{0.6em}学\hspace{0.6em}基\hspace{0.6em}礎\hspace{0.6em}・\hspace{0.6em}化\hspace{0.6em}学}\end{center}
+  \vspace{10mm}
+  \noindent 必要な場合は，次の値を用いよ。\par\vspace{2mm}
+  \begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\parsep}{2pt}\setlength{\itemsep}{2pt}}
+    \item 原子量：H = 1.00，C = 12.0，N = 14.0，O = 16.0，Na = 23.0，\par
+      \hspace{4em}Si = 28.1，Cl = 35.5，K = 39.0，Ca = 40.1
+    \item アボガドロ定数：$6.0\times10^{23}$ /mol
+    \item 気体定数：$R=8.3\times10^{3}$ Pa$\cdot$L/(K$\cdot$mol)
+    \item 温度：0℃ = 273 K
+    \item 標準状態（0℃，$1.013\times10^{5}$ Pa）の気体のモル体積：22.4 L/mol
+  \end{list}
+  \vspace{4mm}
+  \noindent 構造式を記入するときは，記入例にならって答えよ。\par\vspace{4mm}
+  \noindent\hspace{2em}構造式の記入例\par\vspace{3mm}
+  \noindent\hspace{4em}\chemfig{*6(=-(-[0]C(=[2]O)-[0]O-[0]CH_2-[0]CH=[0]CH_2)=-=-)}
+  \clearpage}
+% ダイヤモンド型の単位格子
+\newcommand{\diamondcell}{%
+\begin{tikzpicture}[x={(34mm,0mm)},y={(21mm,12mm)},z={(0mm,34mm)},line width=0.4pt]
+  \draw[dashed,line width=0.3pt] (0,1,0)--(0,0,0) (0,1,0)--(1,1,0) (0,1,0)--(0,1,1);
+  \draw (0,0,0)--(1,0,0)--(1,1,0)--(1,1,1)--(0,1,1)--(0,0,1)--cycle
+        (0,0,1)--(1,0,1)--(1,1,1) (1,0,0)--(1,0,1);
+  \foreach \a/\b/\c/\d/\e/\f in {%
+    .25/.25/.25/0/0/0, .25/.25/.25/.5/.5/0, .25/.25/.25/.5/0/.5, .25/.25/.25/0/.5/.5,
+    .75/.75/.25/1/1/0, .75/.75/.25/.5/.5/0, .75/.75/.25/1/.5/.5, .75/.75/.25/.5/1/.5,
+    .75/.25/.75/1/0/1, .75/.25/.75/.5/0/.5, .75/.25/.75/1/.5/.5, .75/.25/.75/.5/.5/1,
+    .25/.75/.75/0/1/1, .25/.75/.75/0/.5/.5, .25/.75/.75/.5/1/.5, .25/.75/.75/.5/.5/1}
+    {\draw[line width=1.1pt] (\a,\b,\c)--(\d,\e,\f);}
+  \foreach \a/\b/\c in {0/0/0,1/0/0,0/1/0,1/1/0,0/0/1,1/0/1,0/1/1,1/1/1,
+    .5/.5/0,.5/.5/1,.5/0/.5,.5/1/.5,0/.5/.5,1/.5/.5}
+    {\filldraw[fill=white,line width=0.6pt] (\a,\b,\c) circle[radius=1.7mm];}
+  \foreach \a/\b/\c in {.25/.25/.25,.75/.75/.25,.75/.25/.75,.25/.75/.75}
+    {\filldraw[fill=black!45,line width=0.6pt] (\a,\b,\c) circle[radius=1.7mm];}
+\end{tikzpicture}}
+\begin{document}
+\setchemfig{atom sep=1.9em,bond offset=1pt}
+\nijicover{2027}{1}{75}{125}
+
+%================ 問題
+\mondaistart
+%---- 1
+\daimon{1}{次の文章(1)と(2)を読み，問1～問8に答えよ。ただし，気体はすべて理想気体とみなし，水の蒸気圧は無視できるものとする。（25点）}
+\bun{1}温度が一定のとき，一定量の溶媒に溶ける気体の物質量は，その気体の圧力（混合気体では分圧）に\kuran{ア}する。これを\kuran{イ}の法則という。この法則は，\ks{(a)}{水への溶解度が小さい気体}ではよく成り立つが，塩化水素のように水に非常によく溶ける気体では成り立たない。また，気体の水への溶解度は，一般に温度が高いほど\kuran{ウ}なる。
+\nagare 体積が変化しない密閉容器に水1.0 Lを入れ，上部の気体の部分の体積が1.0 Lになるようにした。この容器に二酸化炭素0.11 molを封入し，27℃に保って平衡状態にした。27℃では，二酸化炭素の圧力が$1.0\times10^{5}$ Paのとき，水1.0 Lに二酸化炭素が$3.3\times10^{-2}$ mol溶ける。ただし，水の体積は変化しないものとする。\par
+\begin{toi}
+  \item \kuran{ア}～\kuran{ウ}に入る最も適切な語句を，次の(A)～(G)のなかから一つずつ選んで記号で答えよ。
+  \par (A) 比例\quad (B) 反比例\quad (C) ヘンリー\quad (D) ラウール\par (E) ドルトン\quad (F) 大きく\quad (G) 小さく
+  \item 下線部(a)にあてはまる気体を，次の(A)～(E)のなかからすべて選んで記号で答えよ。
+  \par (A) 酸素\quad (B) アンモニア\quad (C) 窒素\quad (D) 塩化水素\quad (E) 水素
+  \item 平衡状態における容器内の二酸化炭素の圧力〔Pa〕を，有効数字2桁で答えよ。
+  \item 平衡状態で水に溶けている二酸化炭素の物質量〔mol〕を，有効数字2桁で答えよ。
+  \item この容器に，温度を27℃に保ったままヘリウムを加えた。水に溶けている二酸化炭素の物質量はどうなるか。次の(A)～(C)のなかから一つ選んで記号で答えよ。ただし，ヘリウムは水に溶けないものとする。
+  \par (A) 増加する\quad (B) 減少する\quad (C) 変化しない
+\end{toi}
+\clearpage
+\bun{2}溶液の凝固点は，純粋な溶媒の凝固点より低くなる。希薄溶液の凝固点降下度は，溶質の種類に関係なく，溶質粒子の質量モル濃度に比例する。
+\nagare 水200 gに尿素\ce{CO(NH2)2} 1.80 gを溶かした水溶液Xと，水200 gに塩化カルシウム\ce{CaCl2} $m$〔g〕を溶かした水溶液Yの凝固点は，等しくなった。ただし，塩化カルシウムは水溶液中で完全に電離し，水のモル凝固点降下は1.85 K$\cdot$kg/molとする。
+\nagare また，あるタンパク質0.50 gを水に溶かして100 mLにした水溶液Zの浸透圧は，27℃で$1.8\times10^{2}$ Paであった。\par
+\begin{toi}
+  \item 次の問いに答えよ。
+  \begin{ko}
+    \item 水溶液Xの凝固点〔℃〕を，有効数字2桁で答えよ。
+    \item $m$の値を，有効数字3桁で答えよ。
+  \end{ko}
+  \item このタンパク質の分子量を，有効数字2桁で答えよ。
+  \item 水溶液Zの凝固点降下度として最も近い値を，次の(A)～(D)のなかから一つ選んで記号で答えよ。ただし，水溶液Zの質量モル濃度の値は，モル濃度の値に等しいとみなせるものとする。
+  \par (A) $1.3\times10^{-4}$ K\quad (B) $1.3\times10^{-3}$ K\quad (C) $1.3\times10^{-2}$ K\quad (D) $1.3\times10^{-1}$ K
+\end{toi}
+
+%---- 2
+\daimon{2}{次の文章(1)と(2)を読み，問1～問7に答えよ。（25点）}
+\bun{1}無色の気体である四酸化二窒素\ce{N2O4}は，赤褐色の気体である二酸化窒素\ce{NO2}との間で，次の平衡状態になる。
+\[\ce{N2O4 \text{（気）} <=> 2NO2 \text{（気）}}\qquad \Delta H=57\ \text{kJ}\]
+\nagare 容積10 Lの密閉容器に\ce{N2O4}を0.20 mol入れ，67℃に保ったところ平衡状態になり，容器内の圧力は$9.03\times10^{4}$ Paになった。\par
+\begin{toi}
+  \item このときの\ce{N2O4}の解離度を，有効数字2桁で答えよ。
+  \item 67℃における次の値を，有効数字2桁で答えよ。
+  \begin{ko}
+    \item 濃度平衡定数〔mol/L〕
+    \item 圧平衡定数〔Pa〕
+  \end{ko}
+  \item この平衡に関する記述として正しいものを，次の(A)～(E)のなかからすべて選んで記号で答えよ。
+  \begin{erabi}
+    \item 温度を一定にして容器の容積を大きくすると，\ce{NO2}の物質量は増加する。
+    \item 温度と容積を一定にしてアルゴンを加えると，平衡は左に移動する。
+    \item 容積を一定にして温度を上げると，\ce{NO2}の物質量は増加する。
+    \item 温度と全圧を一定にしてアルゴンを加えると，\ce{N2O4}の物質量は減少する。
+    \item 触媒を加えると，圧平衡定数は大きくなる。
+  \end{erabi}
+\end{toi}
+\clearpage
+\bun{2}水溶液中の塩化物イオンの濃度は，クロム酸カリウム\ce{K2CrO4}を指示薬として，硝酸銀水溶液で滴定すると求められる。この方法をモール法という。
+\nagare ある調味液10.0 mLを正確にはかりとり，メスフラスコに入れて水で100 mLにした。この液10.0 mLをコニカルビーカーにとり，少量の\ce{K2CrO4}水溶液を加えてから，0.0500 mol/Lの硝酸銀水溶液で滴定した。はじめは塩化銀の白色沈殿が生じ，硝酸銀水溶液を17.0 mL加えたところで，クロム酸銀の赤褐色の沈殿が生じて消えなくなったので，ここを終点とした。
+\nagare ただし，この調味液中の塩化物イオンは，すべて塩化ナトリウムに由来するものとする。また，塩化銀とクロム酸銀の溶解度積は，それぞれ次の値とする。
+\[[\ce{Ag+}][\ce{Cl-}]=1.8\times10^{-10}\ (\text{mol/L})^{2},\quad[\ce{Ag+}]^{2}[\ce{CrO4^2-}]=4.0\times10^{-12}\ (\text{mol/L})^{3}\]
+\begin{toi}
+  \item 調味液10.0 mLを正確にはかりとる器具と，硝酸銀水溶液を滴下する器具の名称を，それぞれ答えよ。
+  \item クロム酸銀の沈殿が生じ始めるときの\ce{CrO4^2-}の濃度を$1.0\times10^{-2}$ mol/Lとする。このとき水溶液中に残っている\ce{Cl-}の濃度〔mol/L〕を，有効数字2桁で答えよ。
+  \item うすめる前の調味液について，次の問いに答えよ。
+  \begin{ko}
+    \item 塩化物イオンのモル濃度〔mol/L〕を，有効数字3桁で答えよ。
+    \item 調味液100 mLに含まれる塩化ナトリウムの質量〔g〕を，有効数字2桁で答えよ。
+  \end{ko}
+  \item モール法は，中性に近い水溶液で行う必要がある。次の問いに答えよ。
+  \begin{ko}
+    \item 水溶液が酸性のときに\ce{CrO4^2-}が起こす変化を，イオン反応式で答えよ。
+    \item 水溶液が強い塩基性のとき，硝酸銀水溶液を加えると褐色の沈殿が生じてしまう。この沈殿の化学式を答えよ。
+  \end{ko}
+\end{toi}
+
+%---- 3
+\daimon{3}{次の文章を読み，問1～問6に答えよ。（25点）}
+ケイ素\ce{Si}は周期表の14族に属し，地殻中に質量の割合で\kuran{ア}に次いで多く含まれる元素である。単体のケイ素は天然には存在せず，\ks{(a)}{けい砂（主成分\ce{SiO2}）を電気炉中で炭素と反応させてつくられる。}このとき一酸化炭素が生じる。\ks{(b)}{ケイ素の結晶は，ダイヤモンドと同じ構造をもつ共有結合の結晶である。}高純度のケイ素は\kuran{イ}としての性質を示し，集積回路や太陽電池の材料に使われる。
+
+二酸化ケイ素を\ks{(c)}{炭酸ナトリウムとともに強熱して融解すると，ケイ酸ナトリウムが生じる。}ケイ酸ナトリウムに水を加えて加熱すると，\kuran{ウ}とよばれる粘性の大きい液体が得られる。\kuran{ウ}に塩酸を加えると白色ゲル状のケイ酸が沈殿し，これを加熱して脱水すると\ks{(d)}{シリカゲル}が得られる。
+\begin{toi}
+  \item \kuran{ア}～\kuran{ウ}に入る適切な語句を答えよ。
+  \item 下線部(a)について，次の問いに答えよ。
+  \begin{ko}
+    \item このときの反応を，化学反応式で答えよ。
+    \item \ce{SiO2}を質量の割合で90\%含むけい砂1.0 kgから，理論上得られるケイ素の質量〔g〕を，有効数字2桁で答えよ。ほかの成分はケイ素を含まないとする。
+  \end{ko}
+  \clearpage
+  \item 下線部(b)について，図1はケイ素の単位格子を示したものである。単位格子の一辺の長さを$a=0.543$ nm（$0.543^{3}=0.160$）とする。
+  \zu{\diamondcell\par 図1（灰色の丸は，単位格子の内部にある原子）}
+  \begin{ko}
+    \item 単位格子に含まれるケイ素原子の数を答えよ。
+    \item 最も近くにある二つのケイ素原子の中心間の距離を表す式を，次の(A)～(E)のなかから一つ選んで記号で答えよ。
+    \par (A) $\dfrac{\sqrt{2}\,a}{4}$\quad (B) $\dfrac{\sqrt{3}\,a}{4}$\quad (C) $\dfrac{\sqrt{3}\,a}{8}$\quad (D) $\dfrac{\sqrt{2}\,a}{2}$\quad (E) $\dfrac{a}{4}$
+    \item ケイ素の結晶の密度〔g/cm$^{3}$〕を，有効数字2桁で答えよ。
+  \end{ko}
+  \item 下線部(c)の反応を，化学反応式で答えよ。
+  \item 下線部(d)が乾燥剤として使われる理由として最も適切なものを，次の(A)～(D)のなかから一つ選んで記号で答えよ。
+  \begin{erabi}
+    \item 水と反応して水素を発生するから。
+    \item 多孔質で表面積が大きく，表面の\ce{-OH}の部分に水分子が吸着するから。
+    \item 水に溶けやすく，空気中の水分を吸収して潮解するから。
+    \item 水分子を酸化して分解するから。
+  \end{erabi}
+  \item 二酸化炭素と二酸化ケイ素に関する記述として正しいものを，次の(A)～(E)のなかからすべて選んで記号で答えよ。
+  \begin{erabi}
+    \item 固体の二酸化炭素は分子結晶で，二酸化ケイ素は共有結合の結晶である。
+    \item どちらも，直線形の分子が集まってできている。
+    \item どちらも酸性酸化物である。
+    \item 二酸化ケイ素は水によく溶けて，強い酸性を示す。
+    \item 二酸化ケイ素の結晶では，1個の\ce{Si}原子が4個の\ce{O}原子と，1個の\ce{O}原子が2個の\ce{Si}原子と結合している。
+  \end{erabi}
+\end{toi}
+
+%---- 4
+\daimon{4}{次の文章(1)と(2)を読み，問1～問6に答えよ。（25点）}
+\bun{1}化合物A，B，C，D，Eは，いずれも分子式\ce{C8H8O2}で表され，ベンゼン環を一つもつ。A～Eについて，次の実験を行った。
+\begin{jikken}
+  \item A～Eのうち，炭酸水素ナトリウム水溶液に気体を発生して溶けたのは，DとEだけであった。
+  \item A，B，Cに水酸化ナトリウム水溶液を加えて加熱した後，希塩酸を加えて酸性にすると，いずれも2種類の有機化合物が生じた。
+  \item Aから生じた化合物の一方は銀鏡反応を示した。もう一方の化合物は塩化鉄(III)水溶液で呈色せず，おだやかに酸化するとベンズアルデヒドになった。
+  \item Bから生じた化合物の一方は，塩化鉄(III)水溶液で紫色になった。もう一方は刺激臭のある液体で，銀鏡反応を示さなかった。
+  \item Cから生じた化合物の一方は，トルエンを過マンガン酸カリウムで酸化してから酸性にしても得られる。もう一方はアルコールであった。
+  \item Dを過マンガン酸カリウム水溶液で酸化してから酸性にすると，分子式\ce{C8H6O4}の化合物Fが得られた。Fを加熱すると，容易に脱水して化合物Gになった。
+  \item Eを同じように酸化すると化合物Hが得られた。Hは，エチレングリコールとの縮合重合でポリエチレンテレフタラートになる。
+\end{jikken}
+\begin{toi}
+  \item 分子式\ce{C8H8O2}でベンゼン環をもつエステルは，何種類考えられるか。
+  \item 化合物A，B，Cの構造式を答えよ。
+  \item 化合物D，E，Gの構造式を答えよ。
+  \item B，Cをそれぞれ6.80 gとり，水酸化ナトリウム水溶液で完全にけん化するとき，反応する水酸化ナトリウムの物質量〔mol〕を，それぞれ有効数字2桁で答えよ。
+\end{toi}
+\clearpage
+\bun{2}酸素の同位体\ce{^{18}O}を目印に使うと，反応でどの結合が切れるかを調べることができる。安息香酸と，酸素原子がすべて\ce{^{18}O}であるメタノール\ce{CH3^{18}OH}の混合物に，少量の濃硫酸を加えて加熱すると，安息香酸メチルと水が生じた。生じた化合物を調べると，\ce{^{18}O}は安息香酸メチルに含まれ，水には含まれていなかった。
+\begin{toi}
+  \item この結果からわかる，エステル化で切れる結合の組合せとして正しいものを，次の(A)～(D)のなかから一つ選んで記号で答えよ。
+  \begin{erabi}
+    \item 安息香酸の\ce{C-OH}のC--O結合と，メタノールのO--H結合
+    \item 安息香酸のO--H結合と，メタノールのC--O結合
+    \item 安息香酸のC$=$O結合と，メタノールのO--H結合
+    \item 安息香酸のO--H結合と，メタノールのO--H結合
+  \end{erabi}
+  \item この反応で生じた安息香酸メチルの分子量を整数で答えよ。ただし，\ce{^{18}O}の相対質量は18とし，ほかの原子は冒頭の原子量を用いよ。
+\end{toi}
+
+%---- 5
+\daimon{5}{次の文章(1)と(2)を読み，問1～問9に答えよ。（25点）}
+\bun{1}油脂は，グリセリン1分子と高級脂肪酸3分子がエステル結合してできた化合物である。油脂に水酸化カリウム水溶液を加えて加熱すると，脂肪酸のカリウム塩（セッケン）とグリセリンが生じる。常温で液体の油脂にニッケルを触媒として\kuran{ア}を付加させると，固体の油脂になる。これを硬化油という。不飽和脂肪酸を多く含み，空気中で酸化されて固まりやすい油脂を\kuran{イ}という。セッケンは，水中で一定の濃度以上になると，疎水性の部分を内側に向けて集まり\kuran{ウ}をつくる。
+\nagare ある油脂Xは，1種類の脂肪酸Yだけからなる。4.42 gのXを完全にけん化するのに，水酸化カリウム0.840 gを要した。また，4.42 gのXに触媒を用いて水素を完全に付加させると，標準状態に換算して0.336 Lの水素が吸収された。
+\begin{toi}
+  \item \kuran{ア}～\kuran{ウ}に入る適切な語句を答えよ。
+  \item 油脂Xの分子量を整数で答えよ。
+  \item 油脂X 1分子に含まれる炭素原子間の二重結合の数を答えよ。
+  \item 脂肪酸Yの示性式を答えよ。
+  \item セッケンに関する記述として\kasen{誤っている}ものを，次の(A)～(D)のなかから一つ選んで記号で答えよ。
+  \begin{erabi}
+    \item 水溶液は弱い塩基性を示す。
+    \item カルシウムイオンを多く含む水（硬水）の中では，洗浄力が下がる。
+    \item 絹や羊毛などの動物性繊維の洗濯に適している。
+    \item 油汚れを包みこんで水中に分散させる。
+  \end{erabi}
+\end{toi}
+\clearpage
+\bun{2}ポリエチレンテレフタラート（PET）は，テレフタル酸\ce{C6H4(COOH)2}とエチレングリコール\ce{HOCH2CH2OH}の縮合重合で合成される高分子化合物で，飲料の容器や衣料の繊維に使われる。
+\begin{toi}
+  \item ポリエチレンテレフタラートの構造式を，繰り返し単位がわかるように答えよ。
+  \item 平均分子量が$4.8\times10^{4}$のポリエチレンテレフタラート1分子には，エステル結合がおよそ何個含まれるか。有効数字2桁で答えよ。
+  \item ポリエチレンテレフタラート96 gを完全に加水分解すると，テレフタル酸は何g得られるか。有効数字2桁で答えよ。
+  \item 次の(A)～(E)の高分子化合物のうち，縮合重合で合成されるものをすべて選んで記号で答えよ。
+  \begin{erabi}
+    \item ポリエチレン
+    \item ナイロン66
+    \item ポリ塩化ビニル
+    \item ポリエチレンテレフタラート
+    \item ポリプロピレン
+  \end{erabi}
+\end{toi}
+
+%================ 解答用紙
+\yoshistart{125}
+\setlength{\rantakasa}{9mm}
+\ranmidashi{〔1〕}
+\ranrow{\ran{問1 ア}{.25\linewidth}\ran{イ}{.25\linewidth}\ran{ウ}{.25\linewidth}\ran{問2}{.25\linewidth}}
+\ranrow{\keisan[17mm]{問3}{.5\linewidth}{Pa}\keisan[17mm]{問4}{.5\linewidth}{mol}}
+\ranrow{\ran{問5}{.25\linewidth}\ranu{問6 (i)}{.375\linewidth}{℃}\ran{(ii) $m$}{.375\linewidth}}
+\ranrow{\keisan[17mm]{問7}{.65\linewidth}{}\ran[17mm]{問8}{.35\linewidth}}
+\saiten{〔1〕}{25}
+
+\ranmidashi{〔2〕}
+\ranrow{\keisan[17mm]{問1}{\linewidth}{}}
+\ranrow{\keisan[17mm]{問2 (i)}{.5\linewidth}{mol/L}\keisan[17mm]{(ii)}{.5\linewidth}{Pa}}
+\ranrow{\ran{問3}{\linewidth}}
+\ranrow{\ran{\shortstack{問4\\はかる}}{.5\linewidth}\ran{滴下}{.5\linewidth}}
+\ranrow{\keisan[17mm]{問5}{\linewidth}{mol/L}}
+\ranrow{\keisan[17mm]{問6 (i)}{.5\linewidth}{mol/L}\keisan[17mm]{(ii)}{.5\linewidth}{g}}
+\ranrow{\ran[11mm]{問7 (i)}{.68\linewidth}\ran[11mm]{(ii)}{.32\linewidth}}
+\saiten{〔2〕}{25}
+
+\clearpage
+\ranmidashi{〔3〕}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran{問2 (i)}{\linewidth}}
+\ranrow{\keisan[17mm]{(ii)}{\linewidth}{g}}
+\ranrow{\ranu{問3 (i)}{.3\linewidth}{個}\ran{(ii)}{.25\linewidth}\ran{\shortstack{(iii)\\密度}}{.45\linewidth}}
+\ranrow{\ran{問4}{\linewidth}}
+\ranrow{\ran{問5}{.4\linewidth}\ran{問6}{.6\linewidth}}
+\saiten{〔3〕}{25}
+
+\ranmidashi{〔4〕}
+\ranrow{\ranu{問1}{.34\linewidth}{種類}\ran{問5}{.33\linewidth}\ran{問6}{.33\linewidth}}
+\ranrow{\ran[27mm]{問2 A}{.5\linewidth}\ran[27mm]{B}{.5\linewidth}}
+\ranrow{\ran[27mm]{C}{.5\linewidth}\ran[27mm]{問3 D}{.5\linewidth}}
+\ranrow{\ran[27mm]{E}{.5\linewidth}\ran[27mm]{G}{.5\linewidth}}
+\ranrow{\ranu{問4 B}{.5\linewidth}{mol}\ranu{C}{.5\linewidth}{mol}}
+\saiten{〔4〕}{25}
+
+\clearpage
+\ranmidashi{〔5〕}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\keisan[24mm]{問2}{\linewidth}{}}
+\ranrow{\keisan[20mm]{問3}{.5\linewidth}{個}\ran[20mm]{問4}{.5\linewidth}}
+\ranrow{\ran{問5}{\linewidth}}
+\ranrow{\ran[32mm]{問6}{\linewidth}}
+\ranrow{\keisan[24mm]{問7}{\linewidth}{個}}
+\ranrow{\keisan[24mm]{問8}{\linewidth}{g}}
+\ranrow{\ran{問9}{\linewidth}}
+\saiten{〔5〕}{25}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{気体の溶解・凝固点降下・浸透圧}
+\begin{kotae}{解答（25点）}
+\kl{問1}{ア：(A)　イ：(C)　ウ：(G)（各1点）}
+\kl{問2}{(A)，(C)，(E)（完答2点）　　問3　$1.5\times10^{5}$ Pa（4点）}
+\kl{問4}{0.050 mol（3点）　　問5　(C)（2点）}
+\kl{問6}{(i) $-0.28$℃　(ii) 1.11（各3点）}
+\kl{問7}{$6.9\times10^{4}$（3点）　　問8　(A)（2点）}
+\end{kotae}
+\kq{3}平衡時の圧力を$p$〔Pa〕とすると，気体の部分にある\ce{CO2}は$\dfrac{p\times1.0}{8.3\times10^{3}\times300}$ mol，水に溶けている\ce{CO2}は$3.3\times10^{-2}\times\dfrac{p}{1.0\times10^{5}}$ molです。合計が0.11 molになるので，$p\fallingdotseq1.5\times10^{5}$ Pa。
+
+\kq{4}$3.3\times10^{-2}\times\dfrac{1.5\times10^{5}}{1.0\times10^{5}}\fallingdotseq0.050$ mol
+
+\kq{5}体積が一定なので，ヘリウムを加えても\ce{CO2}の分圧は変わりません。
+
+\kq{6}(i) 尿素は$\dfrac{1.80}{60.0}=0.0300$ molで，質量モル濃度は0.150 mol/kg。$\Delta t=1.85\times0.150\fallingdotseq0.28$ K
+
+(ii) \ce{CaCl2}は3個のイオンに分かれるので，必要な質量モル濃度は0.0500 mol/kg。水200 gでは0.0100 molで，$0.0100\times111.1\fallingdotseq1.11$ g
+
+\kq{7}$\varPi V=\dfrac{w}{M}RT$より，$M=\dfrac{0.50\times8.3\times10^{3}\times300}{1.8\times10^{2}\times0.100}\fallingdotseq6.9\times10^{4}$
+
+\kq{8}濃度は約$7.2\times10^{-5}$ mol/Lなので，$\Delta t\fallingdotseq1.85\times7.2\times10^{-5}\fallingdotseq1.3\times10^{-4}$ K。小さすぎて測りにくいため，高分子化合物の分子量には浸透圧が使われます。
+\point{問3は「気体に残る分」と「水に溶ける分」の和が，封入した量に等しいという式を立てます。}
+
+\clearpage
+\kaisetsudai{2}{気体の平衡と沈殿滴定}
+\begin{kotae}{解答（25点）}
+\kl{問1}{0.60（3点）　　問2　(i) 0.072 mol/L　(ii) $2.0\times10^{5}$ Pa（各3点）}
+\kl{問3}{(A)，(C)，(D)（完答3点）}
+\kl{問4}{はかる器具：ホールピペット，滴下する器具：ビュレット（各1点）}
+\kl{問5}{$9.0\times10^{-6}$ mol/L（3点）}
+\kl{問6}{(i) 0.850 mol/L（3点）　(ii) 5.0 g（2点）}
+\kl{問7}{(i) \ce{2CrO4^2- + 2H+ -> Cr2O7^2- + H2O}（2点）　(ii) \ce{Ag2O}（1点）}
+\end{kotae}
+\kq{1}平衡時の全物質量は$\dfrac{9.03\times10^{4}\times10}{8.3\times10^{3}\times340}\fallingdotseq0.32$ mol。解離度を$\alpha$とすると$0.20(1+\alpha)=0.32$で，$\alpha=0.60$。
+
+\kq{2}平衡時は\ce{N2O4} 0.080 mol，\ce{NO2} 0.24 molです。
+\[K_{c}=\frac{(0.024)^{2}}{0.0080}=0.072\ \text{mol/L}\]
+分圧は\ce{NO2}が全圧の$\dfrac{3}{4}$，\ce{N2O4}が$\dfrac{1}{4}$なので，
+\[K_{p}=\frac{(\frac{3}{4}\times9.03\times10^{4})^{2}}{\frac{1}{4}\times9.03\times10^{4}}\fallingdotseq2.0\times10^{5}\ \text{Pa}\]
+
+\kq{3}(B)容積が一定なら分圧は変わらず，平衡は移動しません。(D)全圧が一定だと成分の分圧の和が下がり，分子数が増える右に移動します。
+
+\kq{5}$[\ce{Ag+}]^{2}=\dfrac{4.0\times10^{-12}}{1.0\times10^{-2}}$より$[\ce{Ag+}]=2.0\times10^{-5}$ mol/L。$[\ce{Cl-}]=\dfrac{1.8\times10^{-10}}{2.0\times10^{-5}}=9.0\times10^{-6}$ mol/L
+
+\kq{6}うすめた液では，$[\ce{Cl-}]=\dfrac{0.0500\times17.0}{10.0}=0.0850$ mol/L。もとの液はその10倍です。100 mL中の\ce{NaCl}は$0.850\times0.100\times58.5\fallingdotseq5.0$ g
+\point{問5の値はとても小さく，クロム酸銀が沈殿し始めるころには，\ce{Cl-}はほぼすべて沈殿しています。}
+
+\clearpage
+\kaisetsudai{3}{ケイ素とその化合物}
+\begin{kotae}{解答（25点）}
+\kl{問1}{ア：酸素　イ：半導体　ウ：水ガラス（各2点）}
+\kl{問2}{(i) \ce{SiO2 + 2C -> Si + 2CO}（3点）　(ii) $4.2\times10^{2}$ g（3点）}
+\kl{問3}{(i) 8個（1点）　(ii) (B)（2点）　(iii) 2.3 g/cm$^{3}$（3点）}
+\kl{問4}{\ce{SiO2 + Na2CO3 -> Na2SiO3 + CO2}（3点）}
+\kl{問5}{(B)（2点）　　問6　(A)，(C)，(E)（完答2点）}
+\end{kotae}
+\kq{2}(ii) \ce{SiO2}は$\dfrac{1000\times0.90}{60.1}\fallingdotseq15.0$ molで，同じ物質量の\ce{Si}が得られます。$15.0\times28.1\fallingdotseq4.2\times10^{2}$ g
+
+\kq{3}(i) 頂点が$\dfrac18\times8=1$，面が$\dfrac12\times6=3$，内部が4で，合計8個です。
+
+(ii) 内部の原子は，一辺$\dfrac{a}{2}$の小さな立方体の中心にあります。結合する相手の原子は立方体の頂点にあるので，距離は立方体の対角線の半分の$\dfrac{\sqrt{3}\,a}{4}$です。
+
+(iii) $\dfrac{8\times28.1}{6.0\times10^{23}\times1.60\times10^{-22}}\fallingdotseq2.3$ g/cm$^{3}$
+
+\kq{6}二酸化ケイ素は分子ではなく，\ce{Si}と\ce{O}が次々に結合した共有結合の結晶です。水には溶けません。
+\point{ダイヤモンド型の格子は，原子数8と結合距離$\dfrac{\sqrt{3}a}{4}$をまとめて覚えておくと速く解けます。}
+
+\clearpage
+\kaisetsudai{4}{分子式\ce{C8H8O2}の構造決定／エステル化}
+\begin{kotae}{解答（25点）}
+\kl{問1}{6種類（2点）}
+\kl{問2}{（各3点）}
+\par\vspace{1mm}\noindent\hspace{1em}A\quad\vc{\chemfig{*6(=-(-[0]CH_2-[0]O-[0]C(=[2]O)-[0]H)=-=-)}}
+\par\vspace{1mm}\noindent\hspace{1em}B\quad\vc{\chemfig{*6(=-(-[0]O-[0]C(=[2]O)-[0]CH_3)=-=-)}}
+\par\vspace{1mm}\noindent\hspace{1em}C\quad\vc{\chemfig{*6(=-(-[0]C(=[2]O)-[0]O-[0]CH_3)=-=-)}}
+\par\vspace{2mm}
+\kl{問3}{（各2点）}
+\par\vspace{1mm}\noindent\hspace{1em}D\quad\vc{\chemfig{*6(=-(-[:-30]COOH)=(-[:30]CH_3)-=-)}}\quad E\quad\vc{\chemfig{*6(=-(-[0]COOH)=-=(-[4]H_3C)-)}}
+\par\vspace{2mm}\noindent\hspace{1em}G\quad\vc{\chemfig{*6(=-*5(-(=O)-O-(=O)-)=-=-)}}
+\par\vspace{1mm}
+\kl{問4}{B：0.10 mol，C：0.050 mol（各2点）}
+\kl{問5}{(A)（2点）　　問6　138（2点）}
+\end{kotae}
+\kq{1}ギ酸ベンジル，ギ酸の\textit{o}-，\textit{m}-，\textit{p}-トリルエステル，酢酸フェニル，安息香酸メチルの6種類です。
+
+\kq{2}Aはギ酸（銀鏡反応を示す）とベンジルアルコールのエステルです。Bはフェノールと酢酸，Cは安息香酸とメタノールのエステルです。
+
+\kq{3}脱水して酸無水物になるFはフタル酸なので，Dは\textit{o}-トルイル酸，Gは無水フタル酸です。Hはテレフタル酸なので，Eは\textit{p}-トルイル酸です。
+
+\kq{4}BもCも$\dfrac{6.80}{136}=0.050$ molです。Bから生じるフェノールも\ce{NaOH}と反応するので，Bは2倍の0.10 mol必要です。
+
+\kq{6}安息香酸メチル\ce{C8H8O2}の分子量136のうち，酸素原子1個が\ce{^{18}O}になるので$136+2=138$。
+\point{フェノールのエステルは，けん化で\ce{NaOH}を2倍使います。}
+
+\clearpage
+\kaisetsudai{5}{油脂とポリエステル}
+\begin{kotae}{解答（25点）}
+\kl{問1}{ア：水素　イ：乾性油　ウ：ミセル（各1点）}
+\kl{問2}{884（3点）　　問3　3個（3点）　　問4　\ce{C17H33COOH}（3点）}
+\kl{問5}{(C)（2点）}
+\kl{問6}{（3点）}
+\par\vspace{1mm}\noindent\hspace{1em}$\left[\vcenter{\hbox{\chemfig{C(=[2]O)-[0]*6(=-=(-[0]C(=[2]O)-[0]O-[0]CH_2-[0]CH_2-[0]O)-=-)}}}\right]_{n}$
+\par\vspace{1.5mm}
+\kl{問7}{$5.0\times10^{2}$個（3点）}
+\kl{問8}{83 g（3点）　　問9　(B)，(D)（完答2点）}
+\end{kotae}
+\kq{2}\ce{KOH}は$\dfrac{0.840}{56.0}=0.0150$ molで，Xはその$\dfrac13$の0.00500 molです。分子量は$\dfrac{4.42}{0.00500}=884$。
+
+\kq{3}\ce{H2}は$\dfrac{0.336}{22.4}=0.0150$ molで，Xの3倍です。
+
+\kq{4}油脂を\ce{C3H5(OCOR)3}とすると，$173+3R=884$より$R=237$。これは\ce{C17H33}にあたります。
+
+\kq{5}セッケンの水溶液は塩基性なので，タンパク質でできた絹や羊毛を傷めます。
+
+\kq{7}繰り返し単位（式量192）の数は$\dfrac{4.8\times10^{4}}{192}=250$。1単位にエステル結合が2個あるので，約500個です。
+
+\kq{8}$\dfrac{96}{192}\times166=83$ g
+
+%================ 出題分析
+\clearpage
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 2025・2026年度は大問5題で125点です。2026年度は各25点，2025年度は30・25・20・25・25点でした。
+  \item 理科は2科目150分の学部が中心です。化学に75分を使うと，大問1題あたり15分です。
+  \item 記号選択，数値，構造式，語句で答える問いが中心です。標準解答例には長い論述が見られません。
+  \item 計算の式を選ぶ問いや，反応の途中の段階を説明する文章を読んで考える問いが出ています。
+\end{itemize}\par}
+
+\komidashi{直近2年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|Y|Y|}
+\hline 大問 & 2025年度 & 2026年度 \\ \hline
+〔1〕 & 金属結晶，コロイド，アミノ酸の電荷 & 水の状態図，蒸気圧 \\ \hline
+〔2〕 & 燃料電池，電気分解 & 反応エンタルピー，触媒，弱酸の滴定 \\ \hline
+〔3〕 & 肥料（窒素・リン・カリウム） & アルカリ土類金属，結晶，ハロゲン \\ \hline
+〔4〕 & アルコールなどの構造決定 & アルケンへの付加反応と反応中間体 \\ \hline
+〔5〕 & 単糖と二糖 & アミノ酸，合成高分子（ビニロン） \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{11mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+〔1〕 & 気体の溶解，凝固点降下，浸透圧 & 気体の溶解と浸透圧は，直近2年に出ていません。凝固点降下は2026年度に図で問われたので，今回は計算にしました。 \\ \hline
+〔2〕 & 圧平衡定数，沈殿滴定 & 気体の平衡定数と溶解度積を使う計算は，直近2年の中心ではありません。 \\ \hline
+〔3〕 & ケイ素と結晶 & 14族の元素を選びました。結晶の計算は2年とも出ています。 \\ \hline
+〔4〕 & 芳香族の構造決定，同位体で調べる反応 & 直近2年はアルコールとアルケンが中心なので，芳香族を選びました。同位体を使う問いは，2026年度の重水素にならいました。 \\ \hline
+〔5〕 & 油脂，ポリエステル & 直近2年の糖，アミノ酸，ビニロンと重ならない分野にしました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，九州大学が公開している2025・2026年度前期日程の化学の問題，標準解答例，出題意図と，令和9（2027）年度の入学者選抜の概要をもとにした，まなとび化学の見立てです。試験時間と配点は，必ず募集要項で確認してください。\par}
+
+\nijicolophon
+\end{document}

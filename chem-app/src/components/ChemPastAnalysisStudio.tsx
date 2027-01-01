@@ -4,21 +4,15 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
-  BookOpen,
   CheckCircle2,
-  Download,
   Eye,
   EyeOff,
-  FileSpreadsheet,
   FileText,
   Flame,
   FlaskConical,
   History,
   Map as MapIcon,
-  Printer,
-  Sparkles,
   Target,
-  Gift,
 } from 'lucide-react';
 import {
   CENTER_KYOTSU_TRAPS,
@@ -32,9 +26,9 @@ import {
   groupCoverageByChapter,
 } from '../chemistry/centerCoverage';
 import KyotsuCoverageSection from './KyotsuCoverageSection';
+import { PdfShelf } from './PdfShelf';
 import { goToPdfGacha, useOwnedPdfIds } from './mockPdfReward';
-import { CHEM_PDF_CATALOG, type ChemPdfEntry } from '../chemistry/chemistryPdfCatalog.generated';
-import { CHEM_MOCK_PDF_ROUNDS, CHEM_PDF_BOOK_COUNT } from '../chemistry/pdfCounts';
+import type { ChemPdfEntry } from '../chemistry/chemistryPdfCatalog.generated';
 import { CHEM_COURSES, type ChemCourseId } from '../chemistry/config';
 import { openPdf, type PdfVariantOption } from '../utils/pdfViewer';
 import { savePdf } from '../utils/pdfShare';
@@ -109,10 +103,7 @@ export function ChemPastAnalysisStudio({
   const coverageStats = useMemo(() => coverageSummary(), []);
   const [openCoverageChapter, setOpenCoverageChapter] = useState<string | null>(null);
 
-  const biblePdf = useMemo(() => CHEM_PDF_CATALOG.find(e => e.kind === 'bible'), []);
   const ownedPdfs = useOwnedPdfIds();
-  const mockPdfs = useMemo(() => CHEM_PDF_CATALOG.filter(e => e.kind === 'mock'), []);
-  const summaryPdfs = useMemo(() => CHEM_PDF_CATALOG.filter(e => e.kind === 'summary'), []);
 
   const filteredTraps = useMemo(() => {
     return CENTER_KYOTSU_TRAPS.filter(t => {
@@ -135,12 +126,12 @@ export function ChemPastAnalysisStudio({
 
   return (
     <div
-      className="min-h-[100dvh] w-full bg-[#F8F6F0] pb-28 font-modern text-slate-800"
+      className="min-h-[100dvh] w-full bg-[#F8F6F0] pb-[calc(var(--app-nav-h,8rem)+0.75rem)] font-modern text-slate-800"
       data-chem-past-studio
     >
       {/* 上部ヒーローヘッダー */}
       <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-[#0F172A] text-white shadow-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
             <button
               type="button"
@@ -151,14 +142,6 @@ export function ChemPastAnalysisStudio({
               <span>{backLabel}</span>
             </button>
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-black text-slate-950">
-                  1990–2026 徹底解剖
-                </span>
-                <span className="hidden text-[11px] font-semibold text-sky-300 sm:inline">
-                  センター31年＋共通テスト6年・全{CHEM_PDF_BOOK_COUNT}冊PDF収録
-                </span>
-              </div>
               <h1 className="text-sm font-black leading-tight tracking-tight sm:text-base">
                 過去問分析・PDF冊子
               </h1>
@@ -166,17 +149,6 @@ export function ChemPastAnalysisStudio({
           </div>
 
           <div className="flex items-center gap-2">
-            {biblePdf && (
-              <button
-                type="button"
-                onClick={() => openChemPdfEntry(biblePdf)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:brightness-110 cursor-pointer"
-                data-open-bible-pdf
-              >
-                <Printer size={14} aria-hidden="true" />
-                <span>分析まとめPDF</span>
-              </button>
-            )}
             {onOpenMock && (
               <button
                 type="button"
@@ -190,8 +162,8 @@ export function ChemPastAnalysisStudio({
           </div>
         </div>
 
-        {/* 4タブナビゲーション */}
-        <div className="mx-auto grid max-w-6xl grid-cols-3 gap-1 px-3 pb-2 sm:flex sm:px-6">
+        {/* タブは1行（幅が足りない端末は横にスクロール） */}
+        <div className="mx-auto flex max-w-6xl gap-0.5 overflow-x-auto px-2 pb-2 sm:gap-1 sm:px-6">
           {[
             { id: 'pdfs' as const, label: 'PDF冊子', icon: FileText },
             { id: 'traps' as const, label: `ひっかけ${CENTER_KYOTSU_TRAPS.length}選`, icon: AlertTriangle },
@@ -207,13 +179,13 @@ export function ChemPastAnalysisStudio({
                 type="button"
                 onClick={() => setTab(item.id)}
                 data-studio-tab={item.id}
-                className={`inline-flex min-h-[40px] items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 py-2 text-[11.5px] font-extrabold transition sm:px-3.5 sm:text-xs cursor-pointer ${
+                className={`inline-flex min-h-[36px] flex-auto items-center justify-center gap-1 whitespace-nowrap rounded-lg px-1 text-[11px] font-extrabold transition sm:flex-none sm:px-3.5 sm:text-xs cursor-pointer ${
                   active
                     ? 'bg-white text-slate-950 shadow-xs'
                     : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white'
                 }`}
               >
-                <Icon size={14} aria-hidden="true" />
+                <Icon size={14} className="hidden sm:block" aria-hidden="true" />
                 <span>{item.label}</span>
               </button>
             );
@@ -223,244 +195,16 @@ export function ChemPastAnalysisStudio({
 
       <main className="mx-auto max-w-6xl px-3 pt-4 sm:px-6 sm:pt-6">
         {/* ============================================================
-            TAB 1: 本番形式PDF冊子・A4横マークシート・全単元まとめPDFスタジオ
+            TAB 1: PDF冊子（表紙を並べ、押すと詳細）
            ============================================================ */}
         {tab === 'pdfs' && (
-          <div className="space-y-6">
-            {/* 特集：37年過去問分析＆満点バイブルPDF */}
-            {biblePdf && (
-              <section className="overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-br from-[#0F172A] via-[#172554] to-[#1E3A8A] p-4 text-white shadow-md sm:p-6">
-                <div className="flex flex-col gap-4 md:flex-row md:items-center">
-                  <img
-                    src={biblePdf.thumb}
-                    alt={biblePdf.title}
-                    className="h-44 w-32 shrink-0 self-center rounded-lg border border-white/25 bg-white object-cover shadow-lg md:h-48 md:w-36"
-                    loading="lazy"
-                  />
-                  <div className="flex-1 space-y-2.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-black text-slate-950">
-                        試験会場持ち込み用 最終確認冊子
-                      </span>
-                      <span className="text-xs font-bold text-sky-200">
-                        A4縦・全{biblePdf.pages}ページ（{biblePdf.kb} KB）
-                      </span>
-                    </div>
-                    <h2 className="text-base font-black leading-snug sm:text-xl">
-                      {biblePdf.title}
-                    </h2>
-                    <p className="text-xs leading-relaxed text-slate-200 sm:text-sm">
-                      センター試験（1990〜2020）の伝統ひっかけから、2025年過去最低平均点（45.34点）・2026年正答率30.1%のエステル化平衡定数トラップまで、試験直前15分で総点検できる凝縮バイブルPDFです。見開き2ページ表示・高精細印刷に対応しています。
-                    </p>
-                    <div className="flex flex-wrap gap-2.5 pt-1">
-                      <button
-                        type="button"
-                        onClick={() => openChemPdfEntry(biblePdf)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-slate-950 shadow-xs transition hover:bg-sky-50 cursor-pointer"
-                      >
-                        <BookOpen size={15} aria-hidden="true" />
-                        <span>冊子リーダーで開く（見開き・印刷対応）</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleQuickSave(biblePdf)}
-                        disabled={savingId === biblePdf.id}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-white/20 cursor-pointer"
-                      >
-                        <Download size={15} aria-hidden="true" />
-                        <span>PDFを直接保存</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </section>
-            )}
-
-            {/* セクションA：共通テスト実戦模試（問題冊子＋A4横マークシート＋ステップ詳解） */}
-            <section className="space-y-3">
-              <div className="flex flex-wrap items-end justify-between gap-2">
-                <div>
-                  <h2 className="flex items-center gap-2 text-base font-black text-slate-900 sm:text-lg">
-                    <FileSpreadsheet className="text-sky-700" size={20} aria-hidden="true" />
-                    <span>共通テスト実戦模試 本番形式PDFパック（全{CHEM_MOCK_PDF_ROUNDS.all}回・3分冊対応）</span>
-                  </h2>
-                  <p className="text-xs text-slate-600">
-                    模試PDFはガチャの景品です。当てた回は、問題冊子・A4横マークシート・詳解を印刷できます。
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-                {mockPdfs.map(entry => {
-                  const qVar = entry.variants?.find(v => v.part === 'questions');
-                  const aVar = entry.variants?.find(v => v.part === 'answers');
-                  const eVar = entry.variants?.find(v => v.part === 'explanations');
-                  return (
-                    <article
-                      key={entry.id}
-                      className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs transition hover:border-sky-300 hover:shadow-sm"
-                    >
-                      <div className="flex gap-3.5">
-                        <button
-                          type="button"
-                          onClick={() => ownedPdfs.has(entry.id) ? openChemPdfEntry(entry, 'questions') : goToPdfGacha(entry.examCategory, onOpenGacha)}
-                          className="group relative shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 cursor-pointer"
-                          title={ownedPdfs.has(entry.id) ? '問題冊子を開く' : 'ガチャ画面へ'}
-                        >
-                          <img
-                            src={entry.thumb}
-                            alt={entry.title}
-                            className="h-32 w-24 object-cover transition group-hover:scale-105"
-                            loading="lazy"
-                          />
-                          <span className="absolute right-1 bottom-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                            {entry.pages}p
-                          </span>
-                        </button>
-
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span
-                              className={`rounded-full px-2 py-0.5 text-[10px] font-black text-white ${
-                                entry.examCategory === 'basic' ? 'bg-teal-600' : 'bg-indigo-600'
-                              }`}
-                            >
-                              {entry.examCategory === 'basic' ? '化学基礎' : '化学（5大問）'}
-                            </span>
-                            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-extrabold text-slate-700">
-                              {entry.badge}
-                            </span>
-                          </div>
-                          <h3 className="mt-1 line-clamp-2 text-sm font-black leading-snug text-slate-900">
-                            {entry.title.replace('（本番形式冊子＋A4横マークシート＋詳解）', '')}
-                          </h3>
-                          <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-slate-600">
-                            {entry.subtitle}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5">
-                        {!ownedPdfs.has(entry.id) ? (
-                          <button
-                            type="button"
-                            onClick={() => goToPdfGacha(entry.examCategory, onOpenGacha)}
-                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-2 text-[12px] font-extrabold text-amber-900 hover:bg-amber-100 cursor-pointer"
-                            data-mock-pdf-gacha={entry.examId}
-                          >
-                            <Gift size={14} aria-hidden="true" />
-                            <span>{entry.examCategory === 'basic' ? '化学基礎' : '化学'}ガチャの景品です</span>
-                          </button>
-                        ) : (<>
-                        {qVar && (
-                          <button
-                            type="button"
-                            onClick={() => openChemPdfEntry(entry, 'questions')}
-                            className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1.5 text-[11.5px] font-extrabold text-white transition hover:bg-slate-800 cursor-pointer"
-                          >
-                            <FileText size={13} aria-hidden="true" />
-                            <span>問題冊子 ({qVar.pages}p)</span>
-                          </button>
-                        )}
-                        {aVar && (
-                          <button
-                            type="button"
-                            onClick={() => openChemPdfEntry(entry, 'answers')}
-                            className="inline-flex items-center gap-1 rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1.5 text-[11.5px] font-extrabold text-rose-900 transition hover:bg-rose-100 cursor-pointer"
-                          >
-                            <CheckCircle2 size={13} aria-hidden="true" />
-                            <span>A4横マークシート</span>
-                          </button>
-                        )}
-                        {eVar && (
-                          <button
-                            type="button"
-                            onClick={() => openChemPdfEntry(entry, 'explanations')}
-                            className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1.5 text-[11.5px] font-extrabold text-sky-900 transition hover:bg-sky-100 cursor-pointer"
-                          >
-                            <Sparkles size={13} aria-hidden="true" />
-                            <span>詳解 ({eVar.pages}p)</span>
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => handleQuickSave(entry)}
-                          disabled={savingId === entry.id}
-                          className="ml-auto inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
-                          title="3冊合本PDFを保存"
-                        >
-                          <Download size={12} aria-hidden="true" />
-                          <span>合本保存</span>
-                        </button>
-                        </>)}
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* セクションB：全6分野・全単元「1単元1ページA4まとめプリント集」 */}
-            <section className="space-y-3">
-              <div>
-                <h2 className="flex items-center gap-2 text-base font-black text-slate-900 sm:text-lg">
-                  <BookOpen className="text-teal-700" size={20} aria-hidden="true" />
-                  <span>分野別「全単元 A4まとめプリント集」PDF（全6冊・1単元1ページ完結）</span>
-                </h2>
-                <p className="text-xs text-slate-600">
-                  各単元の「重要公式・反応式」「比較整理テーブル」「共通テストの急所（ひっかけ注意）」を美しい1ページA4シートに凝縮。バインダー綴じ学習に最適です。
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {summaryPdfs.map(entry => (
-                  <article
-                    key={entry.id}
-                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs transition hover:border-teal-300"
-                  >
-                    <div className="flex gap-3">
-                      <img
-                        src={entry.thumb}
-                        alt={entry.title}
-                        className="h-28 w-20 shrink-0 rounded-md border border-slate-200 object-cover"
-                        loading="lazy"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <span className="inline-block rounded-full bg-teal-50 px-2 py-0.5 text-[10.5px] font-extrabold text-teal-800">
-                          {entry.badge}（全{entry.pages}p）
-                        </span>
-                        <h3 className="mt-1 text-sm font-black leading-snug text-slate-900">
-                          {entry.title}
-                        </h3>
-                        <p className="mt-1 line-clamp-2 text-[11px] text-slate-500">
-                          {entry.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="mt-3 flex gap-2 border-t border-slate-100 pt-2.5">
-                      <button
-                        type="button"
-                        onClick={() => openChemPdfEntry(entry)}
-                        className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-teal-800 cursor-pointer"
-                      >
-                        <BookOpen size={13} aria-hidden="true" />
-                        <span>プリント集を開く</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleQuickSave(entry)}
-                        disabled={savingId === entry.id}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
-                      >
-                        <Download size={13} aria-hidden="true" />
-                        <span>保存</span>
-                      </button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-          </div>
+          <PdfShelf
+            owned={ownedPdfs}
+            savingId={savingId}
+            onOpen={openChemPdfEntry}
+            onSave={handleQuickSave}
+            onGacha={entry => goToPdfGacha(entry.examCategory, onOpenGacha)}
+          />
         )}
 
         {/* ============================================================
@@ -508,7 +252,7 @@ export function ChemPastAnalysisStudio({
                       : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
                   }`}
                 >
-                  {tag === 'all' ? 'すべて (18)' : tag}
+                  {tag === 'all' ? `すべて (${CENTER_KYOTSU_TRAPS.length})` : tag}
                 </button>
               ))}
               <select

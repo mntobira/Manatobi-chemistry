@@ -1,0 +1,475 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{新潟大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{本番の理科は，1科目で90分，2科目で180分です。配点は学部と選抜方法で\\
+異なります。化学の目安は\nijijikan 分，\nijimanten 点です。募集要項で確認してください。}
+% 本番（前期・化学）は大問4題（無機と理論・高分子・有機・理論）。空欄補充，論述，反応式，構造式，計算過程，グラフ選択
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{90}{200}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要があれば次の数値を用いなさい。気体はすべて理想気体とします。
+
+原子量：H 1.0　C 12.0　N 14.0　O 16.0　Na 23.0　S 32.0　Cl 35.5
+
+水のイオン積：$K_{\mathrm w}=1.0\times10^{-14}$ (mol/L)$^{2}$
+
+$\log_{10}2=0.30$　　$\log_{10}2.7=0.43$
+
+字数を指定した問いでは，句読点，数字，記号もそれぞれ1字として数える。
+\end{suuchi}
+
+\daimon{1}{次の〔I〕，〔II〕を読み，以下の問い（問1～10）に答えなさい。}
+\begin{honbun}
+\chumidashi{I}周期表の\kuran{ア}族の元素はハロゲンとよばれる。ハロゲンの原子は価電子を\kuran{イ}個もち，1価の\kuran{ウ}イオンになりやすい。単体はいずれも二原子分子で，\ks{①}{融点と沸点は原子番号が大きいほど高い。}
+
+実験室では，下の図のように，\ks{②}{酸化マンガン(IV)に濃塩酸を加えて加熱}し，塩素を発生させる。\ks{③}{発生した気体を液体Aと液体Bに順に通してから捕集する。}塩素は水に少し溶け，\ks{④}{一部が水と反応する。}ハロゲン化水素のうち，\ks{⑤}{フッ化水素は他のハロゲン化水素より沸点が著しく高く，その水溶液はガラスを溶かす。}
+\end{honbun}
+\zu{\begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt,font=\small,line join=round,line cap=round,
+  kan/.style={double=white,double distance=1.6pt,line width=0.4pt,rounded corners=2pt}]
+  % フラスコ
+  \fill[black!45] (0.79,0.52) .. controls (1.1,0.2) and (1.5,0.2) .. (1.81,0.52) -- cycle;
+  \draw (0.6,0.75) -- (2.0,0.75);
+  \draw (1.52,1.716) arc (72.9:-252.9:0.75);
+  \draw (1.08,1.716) -- (1.08,2.45) (1.52,1.716) -- (1.52,2.45);
+  \draw[fill=black!20] (1.0,2.42) rectangle (1.6,2.65);
+  % 滴下漏斗
+  \draw[kan] (1.18,3.05) -- (1.18,1.35);
+  \draw[fill=white] (1.18,3.35) ellipse (0.24 and 0.34);
+  \draw (1.0,3.25) -- (1.36,3.25);
+  \node[left] at (0.9,3.35) {濃塩酸};
+  \draw (0.9,3.35) -- (1.05,3.3);
+  % 加熱
+  \draw (0.55,0.23) -- (2.05,0.23);
+  \draw (1.15,-0.3) rectangle (1.45,-0.05);
+  \draw (1.3,-0.05) .. controls (1.1,0.05) and (1.22,0.14) .. (1.3,0.21) .. controls (1.38,0.14) and (1.5,0.05) .. (1.3,-0.05);
+  \draw (0.85,0.45) -- (-0.25,-0.1);
+  \node[below] at (-0.35,-0.1) {酸化マンガン(IV)};
+  % 洗気びん A
+  \draw[rounded corners=3pt] (2.85,1.8) -- (2.85,0) -- (4.15,0) -- (4.15,1.8) -- cycle;
+  \draw (2.85,1.0) -- (4.15,1.0);
+  \draw[fill=black!20] (3.1,1.8) rectangle (3.9,2.0);
+  \draw[kan] (1.42,2.6) -- (1.42,3.05) -- (3.28,3.05) -- (3.28,0.3);
+  % 洗気びん B
+  \draw[rounded corners=3pt] (4.95,1.8) -- (4.95,0) -- (6.25,0) -- (6.25,1.8) -- cycle;
+  \draw (4.95,1.0) -- (6.25,1.0);
+  \draw[fill=black!20] (5.2,1.8) rectangle (6.0,2.0);
+  \draw[kan] (3.72,1.55) -- (3.72,2.65) -- (5.38,2.65) -- (5.38,0.3);
+  % 集気びん
+  \draw (6.95,1.9) -- (6.95,0) -- (7.95,0) -- (7.95,1.9);
+  \draw[kan] (5.82,1.55) -- (5.82,2.65) -- (7.45,2.65) -- (7.45,0.25);
+  \node[below] at (3.5,-0.1) {液体A};
+  \node[below] at (5.6,-0.1) {液体B};
+  \node[below] at (7.45,-0.1) {集気びん};
+\end{tikzpicture}}
+\begin{toi}
+\item \kuran{ア}～\kuran{ウ}にあてはまる数字または語を答えなさい。
+\item 下線部①の理由を，分子間にはたらく力の名称を用いて30字以内で説明しなさい。
+\item 下線部②の反応を化学反応式で書きなさい。また，この反応で酸化される元素の元素記号と，その酸化数の変化を答えなさい。
+\item 下線部③の液体Aと液体Bの名称を答え，それぞれが取り除く物質を書きなさい。
+\item 下線部④の反応を化学反応式で書きなさい。
+\item 次の2つを混ぜたとき，酸化還元反応が起こる組み合わせをすべて選び，記号で答えなさい。
+\par\vspace{0.5mm}\noindent
+\begin{tabular}{@{}l@{\hspace{0.8em}}l@{\hspace{2.5em}}l@{\hspace{0.8em}}l@{}}
+ア & 臭化カリウム水溶液と塩素水 & イ & 塩化カリウム水溶液と臭素水 \\
+ウ & ヨウ化カリウム水溶液と臭素水 & エ & 臭化カリウム水溶液とヨウ素 \\
+\end{tabular}
+\item 下線部⑤について，沸点が著しく高い理由を説明しなさい。また，フッ化水素酸が二酸化ケイ素を溶かす反応を化学反応式で書きなさい。
+\end{toi}
+\par\vspace{3mm}
+\begin{honbun}
+\chumidashi{II}硫化水素は水溶液中で次のように電離し，その平衡定数$K$は次の式で表される。
+\end{honbun}
+\shiki{\ce{H2S <=> 2H^+ + S^2-}}{1}
+\[K=\frac{[\ce{H^+}]^{2}[\ce{S^2-}]}{[\ce{H2S}]}=1.2\times10^{-21}\ \text{(mol/L)}^{2}\]
+\begin{honbun}
+銅(II)イオンと亜鉛イオンをそれぞれ$1.0\times10^{-2}$~mol/L含む水溶液に，硫化水素を通じて飽和させる。このとき$[\ce{H2S}]=0.10$~mol/Lで一定とする。硫化銅(II)と硫化亜鉛の溶解度積は，それぞれ$6.5\times10^{-30}$~(mol/L)$^{2}$，$1.2\times10^{-18}$~(mol/L)$^{2}$である。
+\end{honbun}
+\begin{toi}[resume]
+\item 水溶液のpHが1.0のときの硫化物イオンの濃度$[\ce{S^2-}]$〔mol/L〕を有効数字2桁で求めなさい。
+\item pHが1.0のとき，硫化銅(II)と硫化亜鉛はそれぞれ沈殿するか。溶解度積と比べて説明しなさい。
+\item 硫化亜鉛が沈殿し始めるpHを小数第1位まで求めなさい。計算過程も示しなさい。ただし，溶液の体積は変化しないものとする。
+\end{toi}
+
+\daimon{2}{次の〔I〕，〔II〕を読み，以下の問い（問1～9）に答えなさい。}
+\begin{honbun}
+\chumidashi{I}グルコースは水溶液中で，環状構造の$\alpha$-グルコースと$\beta$-グルコース，および鎖状構造が平衡状態にある。\ks{①}{グルコースの水溶液は還元性を示す。}一方，\ks{②}{グルコースとフルクトースが結合したスクロースの水溶液は，還元性を示さない。}
+
+デンプンは\kuran{ア}-グルコースが縮合重合した高分子で，直鎖状の\kuran{イ}と，枝分かれ構造をもつ\kuran{ウ}からなる。セルロースは\kuran{エ}-グルコースが縮合重合した直鎖状の高分子である。\ks{③}{セルロースに無水酢酸，酢酸および少量の濃硫酸を作用させると，ヒドロキシ基がすべてアセチル化されたトリアセチルセルロースになる。}
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{エ}にあてはまる語を答えなさい。
+\item 下線部①の理由を，鎖状構造の官能基の名称を用いて説明しなさい。
+\item 下線部②の理由を説明しなさい。
+\item デンプン16.2~gを完全に加水分解すると，グルコースは何g得られるか。
+\item 下線部③について，セルロース48.6~gをすべてトリアセチルセルロースにした。得られるトリアセチルセルロースの質量と，反応した無水酢酸の質量を，それぞれ有効数字3桁で求めなさい。計算過程も示しなさい。
+\end{toi}
+\begin{honbun}
+\chumidashi{II}合成繊維のナイロン66は，\kuran{オ}とヘキサメチレンジアミンの\kuran{カ}重合で得られる。ナイロン6は，$\varepsilon$-カプロラクタムの\kuran{キ}重合で得られる。ポリエチレンテレフタラートは，テレフタル酸と\kuran{ク}の\kuran{カ}重合で得られる。
+\end{honbun}
+\begin{toi}[resume]
+\item \kuran{オ}～\kuran{ク}にあてはまる物質名または語を答えなさい。
+\item ナイロン66の構造を，繰り返し単位を用いて示しなさい。
+\item 平均分子量が$2.26\times10^{4}$のナイロン66は，1分子あたり平均で何個のアミド結合をもつか。分子の両末端の影響は無視してよい。
+\item 熱可塑性樹脂と熱硬化性樹脂の性質の違いを，分子の構造と関連づけて説明しなさい。
+\end{toi}
+
+\daimon{3}{次の〔I〕，〔II〕を読み，以下の問い（問1～9）に答えなさい。構造式は下の例にならって書きなさい。}
+{\centering\soroe\setchemfig{atom sep=2.2em}（例）\hspace{1em}\vc{\chemfig{CH_2=CH-CH_2-CH_3}}\par}\vspace{1mm}
+\begin{honbun}
+\chumidashi{I}アルケンをオゾン分解すると，次のように炭素原子間の二重結合が切れて，カルボニル化合物が生じる（R$^{1}$～R$^{4}$は水素原子または炭化水素基）。
+\end{honbun}
+{\centering\setchemfig{atom sep=2em}\vc{\chemfig{C(-[3]R^1)(-[5]R^2)=C(-[1]R^3)(-[7]R^4)}}\quad$\xrightarrow{\ \text{オゾン分解}\ }$\quad\vc{\chemfig{C(-[3]R^1)(-[5]R^2)=O}}\quad$+$\quad\vc{\chemfig{O=C(-[1]R^3)(-[7]R^4)}}\par}\vspace{1mm}
+\begin{honbun}
+分子式\ce{C5H10}のアルケン\textsf{A}，\textsf{B}，\textsf{C}について，次の実験を行った。
+\end{honbun}
+\begin{jikken}
+\item \textsf{A}をオゾン分解すると，\textsf{D}と\textsf{E}が生じた。\textsf{D}はヨードホルム反応を示したが，銀鏡反応を示さなかった。\textsf{E}はヨードホルム反応と銀鏡反応の両方を示した。
+\item \textsf{B}をオゾン分解すると，ホルムアルデヒドと\textsf{F}が生じた。\textsf{F}はヨードホルム反応を示した。
+\item \textsf{C}にはシス-トランス異性体があった。\textsf{C}をオゾン分解すると，\textsf{E}と\textsf{G}が生じた。
+\item \textsf{A}と\textsf{B}にそれぞれ水素を付加すると，同じアルカンが生じた。
+\end{jikken}
+\begin{toi}
+\item \textsf{A}，\textsf{B}，\textsf{C}の構造式を書きなさい。\textsf{C}はトランス形を書きなさい。
+\item \textsf{F}の名称と，実験2のヨードホルム反応で生じる黄色沈殿の化学式を答えなさい。
+\item \textsf{E}を還元して得られる化合物と，\textsf{E}を酸化して得られる化合物を，少量の濃硫酸を加えて加熱した。生じる有機化合物の名称を答えなさい。
+\item 分子式\ce{C5H10}をもつ化合物のうち，環状構造をもつものの構造異性体は何種類あるか。立体異性体は区別しないものとする。
+\end{toi}
+\clearpage
+\begin{honbun}
+\chumidashi{II}ベンゼンに濃硝酸と濃硫酸の混合物を作用させると，ニトロベンゼンが生じる。\ks{①}{ニトロベンゼンをスズと濃塩酸で還元}したのち，水酸化ナトリウム水溶液を加えるとアニリンが得られる。\ks{②}{アニリンに無水酢酸を作用させると，アセトアニリドが生じる。}また，\ks{③}{アニリンを塩酸に溶かし，5℃以下で亜硝酸ナトリウム水溶液を加える}と，塩化ベンゼンジアゾニウムが生じる。
+\end{honbun}
+\begin{toi}[resume]
+\item 下線部①で，ニトロベンゼンからアニリン塩酸塩が生じる反応を化学反応式で書きなさい。スズは塩化スズ(IV)になるものとする。
+\item 下線部②で生じるアセトアニリドの構造式を書きなさい。
+\item 下線部②で，アニリン4.65~gからアセトアニリド5.40~gが得られた。収率〔\%〕を有効数字3桁で求めなさい。
+\item 下線部③の反応を5℃以下で行う理由を説明しなさい。
+\item アニリン，フェノール，安息香酸，トルエンを溶かしたジエチルエーテル溶液を，下の図のように分離した。水層I，II，IIIとエーテル層IVに含まれる芳香族化合物を，塩の場合は塩の形で，示性式で答えなさい。
+\end{toi}
+\zu{\begin{tikzpicture}[x=1cm,y=1cm,line width=0.4pt,font=\small,
+  hako/.style={draw,inner sep=3.5pt,minimum height=6mm},sosa/.style={right,font=\footnotesize,inner sep=2pt}]
+  \node[hako] (m) at (0,0) {アニリン，フェノール，安息香酸，トルエンのエーテル溶液};
+  \node[hako] (w1) at (-3,-1.35) {水層I};
+  \node[hako] (e1) at (1.6,-1.35) {エーテル層};
+  \node[hako] (w2) at (-1.4,-2.7) {水層II};
+  \node[hako] (e2) at (3.2,-2.7) {エーテル層};
+  \node[hako] (w3) at (0.2,-4.05) {水層III};
+  \node[hako] (e3) at (4.8,-4.05) {エーテル層IV};
+  \draw (m.south) -- ++(0,-0.35) coordinate (a); \draw[->] (a) -| (w1.north); \draw[->] (a) -| (e1.north);
+  \node[sosa] at (0,-0.48) {塩酸を加える};
+  \draw (e1.south) -- ++(0,-0.35) coordinate (b); \draw[->] (b) -| (w2.north); \draw[->] (b) -| (e2.north);
+  \node[sosa] at (1.6,-1.83) {炭酸水素ナトリウム水溶液};
+  \draw (e2.south) -- ++(0,-0.35) coordinate (c); \draw[->] (c) -| (w3.north); \draw[->] (c) -| (e3.north);
+  \node[sosa] at (3.2,-3.18) {水酸化ナトリウム水溶液};
+\end{tikzpicture}}
+
+\daimon{4}{次の〔I〕，〔II〕を読み，以下の問い（問1～9）に答えなさい。}
+\begin{honbun}
+\chumidashi{I}0.10~mol/Lの酢酸水溶液10.0~mLを，0.10~mol/Lの水酸化ナトリウム水溶液で滴定した。酢酸の電離定数は$K_{\mathrm a}=2.7\times10^{-5}$~mol/L，温度は25℃とする。
+\end{honbun}
+\begin{toi}
+\item 滴定前の酢酸水溶液のpHを小数第1位まで求めなさい。計算過程も示しなさい。
+\item 水酸化ナトリウム水溶液を5.0~mL加えたときのpHを小数第1位まで求めなさい。
+\item 中和点の水溶液が塩基性を示す理由を，イオン反応式を用いて説明しなさい。
+\item 中和点の水溶液のpHを小数第1位まで求めなさい。計算過程も示しなさい。
+\item この滴定の滴定曲線として最も適切なものを下のア～エから1つ選びなさい。また，この滴定に適した指示薬の名称を答えなさい。
+\end{toi}
+\par\vspace{1mm}
+{\centering
+\newcommand{\jiku}{%
+  \draw[->] (0,0) -- (4.5,0) node[below right=0pt and -4pt] {\footnotesize 〔mL〕};
+  \draw[->] (0,0) -- (0,3.7) node[right] {\footnotesize pH};
+  \foreach \v/\t in {2/10,4/20} {\draw (\v,0) -- (\v,0.08); \node[below] at (\v,0) {\footnotesize \t};}
+  \foreach \v/\t in {0.5/2,1.75/7,3.0/12} {\draw (0,\v) -- (0.08,\v); \node[left] at (0,\v) {\footnotesize \t};}
+  \draw[dotted] (0,1.75) -- (4.2,1.75); \draw[dotted] (2,0) -- (2,3.4);}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.4pt]
+  \jiku
+  \draw[line width=0.9pt,xscale=0.2,yscale=0.25] plot coordinates {(0,1.00)(1,1.09)(2,1.18)(3,1.27)(4,1.37)(5,1.48)(6,1.60)(7,1.75)(8,1.95)(9,2.28)(9.5,2.59)(9.8,3.00)(9.95,3.60)(9.99,4.30)(10,7.00)(10.01,9.70)(10.05,10.40)(10.2,11.00)(10.5,11.39)(11,11.68)(12,11.96)(13,12.12)(15,12.30)(17,12.41)(20,12.52)};
+  \node at (0.6,3.3) {ア};
+\end{tikzpicture}\hspace{8mm}%
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.4pt]
+  \jiku
+  \draw[line width=0.9pt,xscale=0.2,yscale=0.25] plot coordinates {(0,2.79)(0.3,3.16)(0.7,3.47)(1,3.63)(2,3.97)(3,4.20)(4,4.39)(5,4.57)(6,4.75)(7,4.94)(8,5.17)(9,5.52)(9.5,5.84)(9.8,6.24)(10,6.91)(10.2,7.58)(10.5,7.96)(11,8.26)(12,8.56)(13,8.73)(15,8.95)(17,9.10)(20,9.25)};
+  \node at (0.6,3.3) {イ};
+\end{tikzpicture}\par\vspace{2mm}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.4pt]
+  \jiku
+  \draw[line width=0.9pt,xscale=0.2,yscale=0.25] plot coordinates {(0,2.79)(0.3,3.16)(0.7,3.47)(1,3.63)(2,3.97)(3,4.20)(4,4.39)(5,4.57)(6,4.75)(7,4.94)(8,5.17)(9,5.52)(9.5,5.85)(9.8,6.26)(9.95,6.87)(9.99,7.57)(10,8.63)(10.01,9.70)(10.05,10.40)(10.2,11.00)(10.5,11.39)(11,11.68)(12,11.96)(13,12.12)(15,12.30)(17,12.41)(20,12.52)};
+  \node at (0.6,3.3) {ウ};
+\end{tikzpicture}\hspace{8mm}%
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.4pt]
+  \jiku
+  \draw[line width=0.9pt,xscale=0.2,yscale=0.25] plot coordinates {(0,1.00)(1,1.09)(2,1.18)(3,1.27)(4,1.37)(5,1.48)(6,1.60)(7,1.75)(8,1.95)(9,2.28)(9.5,2.59)(9.8,3.00)(9.95,3.60)(10,5.28)(10.05,6.95)(10.2,7.56)(10.5,7.95)(11,8.26)(12,8.56)(13,8.73)(15,8.95)(17,9.10)(20,9.25)};
+  \node at (0.6,3.3) {エ};
+\end{tikzpicture}\par}
+\clearpage
+\begin{honbun}
+\chumidashi{II}化学反応にともなうエンタルピー変化と，化学平衡について考える。黒鉛の燃焼エンタルピーは$-394$~kJ/mol，水素の燃焼エンタルピーは$-286$~kJ/mol，プロパン\ce{C3H8}の燃焼エンタルピーは$-2219$~kJ/molである。燃焼で生じる水は液体とする。
+\end{honbun}
+\begin{toi}[resume]
+\item プロパンの生成エンタルピー〔kJ/mol〕を求めなさい。計算過程も示しなさい。
+\item 結合エネルギーを\ce{H-H} 436~kJ/mol，\ce{Cl-Cl} 243~kJ/mol，\ce{H-Cl} 432~kJ/molとして，気体の塩化水素の生成エンタルピー〔kJ/mol〕を小数第1位まで求めなさい。
+\item \ce{2SO2(g) + O2(g) <=> 2SO3(g)} $\Delta H=-198$~kJ の反応が平衡状態にある。次の(a)～(c)の操作をすると，平衡はどうなるか。「右に移動する」「左に移動する」「移動しない」のいずれかで答えなさい。
+\par (a) 圧力を一定に保って温度を上げる。
+\par (b) 温度を一定に保って全体を圧縮する。
+\par (c) 温度と体積を一定に保ってアルゴンを加える。
+\item プロパン4.40~gの完全燃焼で放出される熱が，すべて水1.00~kgに伝わるとする。水の温度は何K上がるか。水の比熱を4.18~J/(g$\cdot$K)として，有効数字2桁で求めなさい。
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{9mm}
+\yoshiatama[\label{niji:yoshi}]{1}{問題1}
+\ranmidashi{問題1}
+\ranrow{\ran{問1 ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\masuran{問2}{30}
+\ranrow{\ran{問3 反応式}{.7\linewidth}\ran{元素と変化}{.3\linewidth}}
+\ranrow{\ran[13mm]{問4 A}{.5\linewidth}\ran[13mm]{B}{.5\linewidth}}
+\ranrow{\ran{問5}{.6\linewidth}\ran{問6}{.4\linewidth}}
+\ranrow{\ran[16mm]{問7 理由}{\linewidth}}
+\ranrow{\ran{反応式}{\linewidth}}
+\ranrow{\ranu{問8}{\linewidth}{mol/L}}
+\ranrow{\ran[26mm]{問9}{\linewidth}}
+\ranrow{\ran[30mm]{\shortstack{問10\\計算過程}}{.75\linewidth}\ran[30mm]{pH}{.25\linewidth}}
+\saiten{50}
+
+\yoshiatama{2}{問題2}
+\ranmidashi{問題2}
+\ranrow{\ran{問1 ア}{.25\linewidth}\ran{イ}{.25\linewidth}\ran{ウ}{.25\linewidth}\ran{エ}{.25\linewidth}}
+\ranrow{\ran[14mm]{問2}{\linewidth}}
+\ranrow{\ran[18mm]{問3}{\linewidth}}
+\ranrow{\ranu{問4}{\linewidth}{g}}
+\ranrow{\ran[34mm]{\shortstack{問5\\計算過程}}{\linewidth}}
+\ranrow{\ranu{\shortstack{生成物}}{.5\linewidth}{g}\ranu{無水酢酸}{.5\linewidth}{g}}
+\ranrow{\ran{問6 オ}{.5\linewidth}\ran{カ}{.5\linewidth}}
+\ranrow{\ran{キ}{.5\linewidth}\ran{ク}{.5\linewidth}}
+\ranrow{\ran[18mm]{問7}{\linewidth}}
+\ranrow{\ranu{問8}{\linewidth}{個}}
+\ranrow{\ran[22mm]{問9}{\linewidth}}
+\saiten{50}
+
+\yoshiatama{3}{問題3}
+\ranmidashi{問題3}
+\ranrow{\ran[24mm]{問1 A}{.34\linewidth}\ran[24mm]{B}{.33\linewidth}\ran[24mm]{C}{.33\linewidth}}
+\ranrow{\ran{問2 F}{.6\linewidth}\ran{沈殿}{.4\linewidth}}
+\ranrow{\ran{問3}{.6\linewidth}\ranu{問4}{.4\linewidth}{種類}}
+\ranrow{\ran[14mm]{問5}{\linewidth}}
+\ranrow{\ran[28mm]{問6}{.55\linewidth}\ranu[28mm]{問7 収率}{.45\linewidth}{\%}}
+\ranrow{\ran[18mm]{問8}{\linewidth}}
+\ranrow{\ran{問9 I}{.5\linewidth}\ran{II}{.5\linewidth}}
+\ranrow{\ran{III}{.5\linewidth}\ran{IV}{.5\linewidth}}
+\saiten{50}
+
+\yoshiatama{4}{問題4}
+\ranmidashi{問題4}
+\ranrow{\ran[24mm]{\shortstack{問1\\計算過程}}{.75\linewidth}\ran[24mm]{pH}{.25\linewidth}}
+\ranrow{\ran{問2 pH}{\linewidth}}
+\ranrow{\ran[20mm]{問3}{\linewidth}}
+\ranrow{\ran[30mm]{\shortstack{問4\\計算過程}}{.75\linewidth}\ran[30mm]{pH}{.25\linewidth}}
+\ranrow{\ran{問5 記号}{.35\linewidth}\ran{指示薬}{.65\linewidth}}
+\ranrow{\ran[20mm]{\shortstack{問6\\計算過程}}{.7\linewidth}\ranu[20mm]{}{.3\linewidth}{kJ/mol}}
+\ranrow{\ranu{問7}{\linewidth}{kJ/mol}}
+\ranrow{\ran{問8 (a)}{.34\linewidth}\ran{(b)}{.33\linewidth}\ran{(c)}{.33\linewidth}}
+\ranrow{\ranu{問9}{\linewidth}{K}}
+\saiten{50}
+
+%================ 解答・解説
+\kaisetsustart
+\linespread{1.2}\selectfont
+\renewcommand{\kq}[1]{\par\vspace{1mm}\noindent{\sffamily\bfseries 問#1}\hspace{0.8em}}
+\kaisetsudai{1}{ハロゲンと硫化物の沈殿}
+\begin{kotae}{問題1　解答（50点）}
+\kl{問1}{ア 17　イ 7　ウ~陰（各2点）}
+\kl{問2}{例：分子量が大きいほどファンデルワールス力が強くなるから。（3点）}
+\kl{問3}{\ce{MnO2 + 4HCl -> MnCl2 + Cl2 + 2H2O}（3点），\ce{Cl}，$-1\to0$（2点）}
+\kl{問4}{A 水：塩化水素を除く。B 濃硫酸：水蒸気を除く。（各2点）}
+\kl{問5}{\ce{Cl2 + H2O <=> HCl + HClO}（3点）}
+\kl{問6}{ア，ウ（4点・完答）}
+\kl{問7}{分子間に水素結合がはたらくから（3点）。\ce{SiO2 + 6HF -> H2SiF6 + 2H2O}（3点）}
+\kl{問8}{$1.2\times10^{-20}$~mol/L（5点）}
+\kl{問9}{硫化銅(II)は沈殿し，硫化亜鉛は沈殿しない（7点）}
+\kl{問10}{3.0（7点）}
+\end{kotae}
+\kq{3}実験室では加熱して反応させます。酸化マンガン(IV)は酸化剤で，塩化物イオンが酸化されて塩素になります。
+
+\kq{4}先に水に通して塩化水素を吸収させ，次に濃硫酸で乾燥します。順を逆にすると，水蒸気が混じったまま捕集することになります。塩素は空気より重く水に溶けるので，下方置換で集めます。
+
+\kq{6}酸化力は$\ce{Cl2}>\ce{Br2}>\ce{I2}$の順です。酸化力の強い単体は，酸化力の弱いハロゲンの陰イオンから電子をうばいます。
+
+\kq{8}$[\ce{H^+}]=0.10$~mol/Lなので，次のようになります。
+\[[\ce{S^2-}]=\frac{1.2\times10^{-21}\times0.10}{(0.10)^{2}}=1.2\times10^{-20}\ \text{mol/L}\]
+
+\kq{9}どちらも$[\ce{M^2+}][\ce{S^2-}]=1.0\times10^{-2}\times1.2\times10^{-20}=1.2\times10^{-22}$です。この値は硫化銅(II)の溶解度積$6.5\times10^{-30}$より大きいので沈殿します。硫化亜鉛の溶解度積$1.2\times10^{-18}$より小さいので沈殿しません。
+
+\kq{10}沈殿し始めるとき$[\ce{S^2-}]=1.2\times10^{-16}$~mol/Lです。$[\ce{H^+}]^{2}=\dfrac{1.2\times10^{-21}\times0.10}{1.2\times10^{-16}}=1.0\times10^{-6}$より，pHは3.0です。
+\point{硫化水素を通じるとき，pHを下げると$[\ce{S^2-}]$が小さくなり，沈殿する金属イオンを選べます。}
+
+\clearpage
+\kaisetsudai{2}{糖類と合成高分子}
+\begin{kotae}{問題2　解答（50点）}
+\kl{問1}{ア $\alpha$　イ~アミロース　ウ~アミロペクチン　エ $\beta$（各2点）}
+\kl{問2}{鎖状構造がホルミル基（アルデヒド基）をもつから。（4点）}
+\kl{問3}{下の解説（4点）}
+\kl{問4}{18.0~g（4点）}
+\kl{問5}{トリアセチルセルロース86.4~g，無水酢酸91.8~g（各4点）}
+\kl{問6}{オ~アジピン酸　カ~縮合　キ~開環　ク~エチレングリコール（各2点）}
+\kl{問7}{$\left[\ce{CO-(CH2)4-CO-NH-(CH2)6-NH}\right]_{n}$（4点）}
+\kl{問8}{200個（6点）}
+\kl{問9}{下の解説（4点）}
+\end{kotae}
+\kq{3}グルコースとフルクトースが，それぞれ還元性を示すもとになるヒドロキシ基どうしで脱水縮合しているため，鎖状構造になれないからです。
+
+\kq{4}繰り返し単位\ce{C6H10O5}の式量は162です。$\dfrac{16.2}{162}=0.100$~molの単位から，グルコースが0.100~mol（18.0~g）できます。
+
+\kq{5}繰り返し単位は$\dfrac{48.6}{162}=0.300$~molです。単位1個にはヒドロキシ基が3個あり，式量は288になります。質量は$0.300\times288=86.4$~gです。無水酢酸は0.900~mol必要なので，$0.900\times102=91.8$~gです。
+
+\kq{8}繰り返し単位の式量は226なので，$n=\dfrac{2.26\times10^{4}}{226}=100$です。単位1個にアミド結合が2個あるので，200個になります。
+
+\kq{9}熱可塑性樹脂は鎖状の高分子で，加熱するとやわらかくなり，冷やすと固まります。熱硬化性樹脂は立体網目状の構造をもち，加熱してもやわらかくなりません。
+\point{アセチル化の計算では，繰り返し単位1個あたりのヒドロキシ基が3個であることを使います。}
+
+\clearpage
+\kaisetsudai{3}{オゾン分解と芳香族窒素化合物}
+\begin{kotae}{問題3　解答（50点）}
+\kl{問1}{下の図（各4点）}
+\kl{問2}{エチルメチルケトン（2点），\ce{CHI3}（2点）}
+\kl{問3}{酢酸エチル（4点）}
+\kl{問4}{5種類（4点）}
+\kl{問5}{下の解説（4点）}
+\kl{問6}{下の図（3点）}
+\kl{問7}{80.0\,\%（5点）}
+\kl{問8}{下の解説（4点）}
+\kl{問9}{I \ce{C6H5NH3Cl}　II \ce{C6H5COONa}　III \ce{C6H5ONa}　IV \ce{C6H5CH3}（10点）}
+\end{kotae}
+\par\vspace{1mm}{\centering\soroe\setchemfig{atom sep=2.1em}\textsf{A}\ \vc{\chemfig{H_3C-C(-[2]CH_3)=CH-CH_3}}\quad\textsf{B}\ \vc{\chemfig{CH_2=C(-[2]CH_3)-CH_2-CH_3}}\par\vspace{2mm}
+\textsf{C}\ {\let\printatom\motoprintatom\setchemfig{atom sep=2em}\vc{\chemfig{C(-[3]H_3C)(-[5]H)=C(-[1]H)(-[7]CH_2-CH_3)}}}\quad アセトアニリド\ {\let\printatom\motoprintatom\vc{\chemfig{*6(=-=(-NH-C(=[2]O)-CH_3)-=-)}}}\par}\vspace{1mm}
+\kq{1}\textsf{E}は銀鏡反応とヨードホルム反応を示すのでアセトアルデヒドです。\textsf{D}は炭素3個のアセトンです。よって\textsf{A}は2-メチル-2-ブテンです。\textsf{F}は炭素4個のエチルメチルケトンなので，\textsf{B}は2-メチル-1-ブテンです。\textsf{G}はプロピオンアルデヒドで，\textsf{C}は2-ペンテンです。
+
+\kq{4}シクロペンタン，メチルシクロブタン，エチルシクロプロパン，1,1-ジメチルシクロプロパン，1,2-ジメチルシクロプロパンの5種類です。
+
+\kq{5}\ce{2C6H5NO2 + 3Sn + 14HCl -> 2C6H5NH3Cl + 3SnCl4 + 4H2O}
+
+\kq{7}アニリンは$\dfrac{4.65}{93.0}=0.0500$~molで，アセトアニリド（分子量135）は最大6.75~gできます。収率は$\dfrac{5.40}{6.75}\times100=80.0$\,\%です。
+
+\kq{8}塩化ベンゼンジアゾニウムは温度が高いと分解し，フェノールと窒素になるからです。
+
+\kq{9}塩酸では塩基のアニリンが，炭酸水素ナトリウム水溶液では炭酸より強い酸の安息香酸が，水酸化ナトリウム水溶液ではフェノールが，それぞれ塩になって水層へ移ります。
+
+\clearpage
+\kaisetsudai{4}{電離平衡と熱化学}
+\begin{kotae}{問題4　解答（50点）}
+\kl{問1}{2.8（6点）}
+\kl{問2}{4.6（5点）}
+\kl{問3}{例：\ce{CH3COO^- + H2O <=> CH3COOH + OH^-} により\ce{OH^-}が生じる。（5点）}
+\kl{問4}{8.6（7点）}
+\kl{問5}{ウ（3点），フェノールフタレイン（2点）}
+\kl{問6}{$-107$~kJ/mol（6点）}
+\kl{問7}{$-92.5$~kJ/mol（5点）}
+\kl{問8}{(a) 左に移動する　(b) 右に移動する　(c) 移動しない（各2点）}
+\kl{問9}{53~K（5点）}
+\end{kotae}
+\kq{1}$[\ce{H^+}]=\sqrt{cK_{\mathrm a}}=\sqrt{2.7\times10^{-6}}$より，$\mathrm{pH}=\dfrac{6-0.43}{2}\fallingdotseq2.8$です。
+
+\kq{2}酢酸の半分が中和され，$[\ce{CH3COOH}]=[\ce{CH3COO^-}]$です。$[\ce{H^+}]=K_{\mathrm a}$より，$\mathrm{pH}=5-0.43\fallingdotseq4.6$です。
+
+\kq{4}中和点では$[\ce{CH3COO^-}]=0.050$~mol/Lです。$[\ce{OH^-}]=\sqrt{\dfrac{cK_{\mathrm w}}{K_{\mathrm a}}}$を使うと，次のようになります。
+\[\mathrm{pOH}=\frac{1}{2}(1.30+14-5+0.43)\fallingdotseq5.37,\qquad \mathrm{pH}\fallingdotseq8.6\]
+
+\kq{6}$3\times(-394)+4\times(-286)-(-2219)=-107$~kJ/molです。
+
+\kq{7}$\ce{H2 + Cl2 -> 2HCl}$では$\Delta H=(436+243)-2\times432=-185$~kJです。1~molあたりは$-92.5$~kJです。
+
+\kq{8}(a) 発熱反応なので，吸熱の向き（左）に移動します。(b) 気体の分子数が減る向き（右）に移動します。(c) 各成分の分圧は変わらないので，移動しません。
+
+\kq{9}プロパンは0.100~molで，熱は221.9~kJです。$\dfrac{221.9\times10^{3}}{1000\times4.18}\fallingdotseq53$~Kです。
+\point{弱酸の滴定では，はじめ・半分の点・中和点のpHを出せるようにします。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 化学は大問4題です。無機と理論，高分子化合物，有機化合物，理論化学が中心です。
+  \item 高分子化合物が大問1題を占めます。天然高分子と合成高分子の両方が出ます。
+  \item 用語の穴埋め，短い論述，反応式，構造式が多く，計算は過程も書かせます。
+  \item グラフを選ぶ問いが出ます（2026年度は温度と分圧・体積のグラフでした）。
+\end{itemize}\par}
+
+\komidashi{直近2年の大問}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|Y|}
+\hline 大問 & 2025年度 & 2026年度 \\ \hline
+1 & 無機と理論の小問，金属イオンの分離 & 周期表と原子，金属結晶，窒素酸化物 \\ \hline
+2 & アミノ酸，核酸，アクリル繊維，イオン交換樹脂 & 核酸，酵素，糖，合成繊維，ゴム \\ \hline
+3 & 芳香族，エステル化の反応率，油脂とセッケン & \ce{C5H8O2}のエステル，フェノール \\ \hline
+4 & 直列の電解槽，pH，沈殿の質量 & 蒸気圧のグラフ，圧平衡定数 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & ハロゲン，硫化物の沈殿 & 直近の窒素に続き，非金属と溶解度積を想定しました。 \\ \hline
+2 & 糖類，合成高分子 & 2026年度に続き，糖の計算を構造と結びつけて想定しました。 \\ \hline
+3 & オゾン分解，芳香族の分離 & 直近がエステルとフェノールだったため，別の官能基を想定しました。 \\ \hline
+4 & 滴定と電離平衡，熱化学 & 直近2年で大きく扱われていない分野を想定しました。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 1題を約20分で解き，残りの時間を見直しに使います。
+  \item 高分子の名称と，繰り返し単位の式量を使う計算を固めます。
+  \item 「理由を説明せよ」の答えを，用語を入れた1～2文で書く練習をします。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，新潟大学が公開している令和9年度の学生募集要項，令和7年度の化学の試験問題，令和8年度の化学の試験問題・解答例・出題意図をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

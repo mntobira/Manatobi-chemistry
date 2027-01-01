@@ -1,0 +1,301 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{横浜市立大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{試験時間の目安は\nijijikan 分，配点は\nijimanten 点です\\（理学部の本番は理科2科目で180分，1科目300点です）。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\setlist[toi]{label={(\arabic*)}}
+\renewcommand{\kq}[1]{\par\vspace{1.5mm}\noindent{\sffamily\bfseries (#1)}\hspace{0.8em}}
+% 蒸気圧曲線（解答用紙と解説で共用）。#1=かき加える内容
+\newcommand{\jouki}[2][13mm]{\begin{tikzpicture}[x=#1,y=#1,line width=0.5pt,font=\sffamily\scriptsize]
+  \draw[-{Latex[length=2mm]}] (0,0)--(5,0) node[right] {温度};
+  \draw[-{Latex[length=2mm]}] (0,0)--(0,3) node[above] {蒸気圧};
+  \draw[dashed,line width=0.4pt] (0,2)--(4.6,2);
+  \node[left] at (0,2) {$1.013\times10^{5}$ Pa};
+  \draw[line width=1pt] plot[domain=0.5:3.9,samples=60] (\x,{0.2*exp(0.7675*(\x-0.5))}) node[above] {水};
+  \draw[dashed,line width=0.4pt] (3.5,2)--(3.5,0) node[below] {100\textdegree C};
+  #2
+\end{tikzpicture}}
+\nijicover{2027}{1}{90}{300}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要があれば，次の値を用いなさい。
+
+原子量：H＝1.0，C＝12，N＝14，O＝16，Na＝23，Cl＝35.5，Ca＝40
+
+気体定数 $R=8.3\times10^{3}$~Pa$\cdot$L/(K$\cdot$mol)
+
+水のモル凝固点降下 1.85~K$\cdot$kg/mol，水のモル沸点上昇 0.52~K$\cdot$kg/mol
+\end{suuchi}
+
+\daimon{Ⅰ}{希薄溶液の性質に関する次の問いに答えなさい。（配点100）}
+\begin{toi}
+\item 不揮発性の物質を水に溶かすと，水溶液の蒸気圧は同じ温度の水の蒸気圧より低くなる。この理由を，水分子の蒸発に着目して説明しなさい。
+\item 解答用紙の図には水の蒸気圧曲線が示されている。これに水溶液の蒸気圧曲線をかき加え，沸点上昇度$\Delta t_{\mathrm{b}}$がどこにあたるかを示しなさい。
+\item 尿素（分子量60）2.40~gを水100~gに溶かした水溶液の沸点と凝固点を，それぞれ小数第2位まで求めなさい。圧力は$1.013\times10^{5}$~Paとする。
+\item (3)の水溶液をゆっくり冷却すると，温度は図のように変化した。破線は，直線部分を左へ延長したものである。
+\zu{\begin{tikzpicture}[x=11mm,y=14mm,line width=0.5pt,font=\sffamily\scriptsize]
+  \draw[-{Latex[length=2mm]}] (0,0)--(6.6,0) node[right] {時間};
+  \draw[-{Latex[length=2mm]}] (0,0)--(0,3) node[above] {温度};
+  \draw[line width=1pt] (0.2,2.8)--(2,1) .. controls (2.3,0.7) and (2.45,0.45) .. (2.65,0.45) .. controls (2.85,0.45) and (2.9,1.05) .. (3.2,1.05) -- (6,0.5);
+  \draw[dashed,line width=0.5pt] (3.2,1.05)--(1.645,1.355);
+  \foreach \y/\t in {1.355/$t_1$,1.05/$t_2$,0.45/$t_3$} {\draw[dotted] (0,\y)--(3.4,\y); \node[left] at (0,\y) {\t};}
+\end{tikzpicture}}
+  \begin{sho}
+  \item[(ア)] この水溶液の凝固点は，$t_1$～$t_3$のどれか。理由とともに答えなさい。
+  \item[(イ)] 凝固が進んでいる直線部分で，温度が少しずつ下がり続ける理由を説明しなさい。
+  \end{sho}
+\item 同じ質量の塩化ナトリウムと塩化カルシウムを，それぞれ同じ質量の水に溶かして希薄水溶液をつくる。凝固点降下度が大きいのはどちらか。計算の根拠を示して答えなさい。いずれも水溶液中で完全に電離するものとする。
+\item 溶質の分子量の測定について，次の問いに答えなさい。
+  \begin{sho}
+  \item[(ア)] 非電解質$w$~gを溶媒$W$~gに溶かした溶液の凝固点降下度が$\Delta t$~K，溶媒のモル凝固点降下が$K_{\mathrm{f}}$~K$\cdot$kg/molのとき，溶質の分子量$M$を表す式を，導き方も示して答えなさい。
+  \item[(イ)] 酢酸\ce{CH3COOH} 1.20~gをベンゼン100~gに溶かした溶液の凝固点降下度は0.60~Kであった。この実験から求められる酢酸の分子量を有効数字2桁で答え，分子式から計算した値と異なる理由を説明しなさい。ベンゼンのモル凝固点降下は5.12~K$\cdot$kg/molである。
+  \end{sho}
+\item ある非電解質の高分子化合物X 0.50~gを水に溶かして100~mLにした水溶液の浸透圧は，27~\textdegree Cで$4.15\times10^{2}$~Paであった。Xの分子量を有効数字2桁で求めなさい。また，Xのような高分子の分子量を，凝固点降下ではなく浸透圧で測定するのはなぜか。数値を用いて説明しなさい。
+\end{toi}
+
+\daimon{Ⅱ}{次の文章を読み，下の問いに答えなさい。（配点100）}
+\begin{honbun}
+化合物Aは，分子式\ce{C18H19NO3}（分子量297）の芳香族化合物で，エステル結合とアミド結合を1つずつもつ。\ks{(a)}{Aに水酸化ナトリウム水溶液を加えて十分に加熱し，完全に加水分解した}。反応後の液から，化合物B，C，Dを分離して得た。
+
+Bは分子式\ce{C8H6O4}の化合物で，炭酸水素ナトリウム水溶液に気体を発生しながら溶けた。Bのベンゼン環に直接結合した水素原子1個を塩素原子に置き換えた化合物は，1種類しか考えられない。
+
+Cは分子式\ce{C6H7N}の化合物で，塩酸に溶けた。
+
+Dは炭素，水素，酸素からなる分子量74の化合物で，不斉炭素原子をもつ。7.40~mgのDを完全燃焼させると，二酸化炭素17.6~mgと水9.00~mgが生じた。Dにヨウ素と水酸化ナトリウム水溶液を加えて温めると，黄色の沈殿が生じた。
+\end{honbun}
+\begin{toi}
+\item Dの分子式を求めなさい。計算の過程も示しなさい。
+\item Dの構造式を書き，不斉炭素原子に＊印を付けなさい。
+\item Dに濃硫酸を加えて加熱し，分子内で脱水すると，アルケンが生じる。考えられるアルケンの構造式をすべて書きなさい。シス－トランス異性体は区別しなさい。
+\item BとCの構造式と名称を答えなさい。また，A 2.97~gを完全に加水分解すると，Bは何g得られるか。
+\item 下線部(a)の反応後の液には，Bの塩，C，Dが含まれる。ジエチルエーテル，塩酸を用いて，B，C，Dをそれぞれ取り出す操作を説明しなさい。
+\item Cについて，次の問いに答えなさい。
+  \begin{sho}
+  \item[(ア)] Cにさらし粉水溶液を加えると，何色になるか。
+  \item[(イ)] Cと無水酢酸の反応を化学反応式で書きなさい。
+  \end{sho}
+\item Aの構造式を書きなさい。また，その構造を推定した過程を，文章で説明しなさい。
+\end{toi}
+
+\daimon{Ⅲ}{次の文章を読み，下の問いに答えなさい。（配点100）}
+\begin{honbun}
+河川水の汚れを表す指標にCOD（化学的酸素要求量）がある。CODは，水1~Lに含まれる有機物などを酸化するのに必要な酸化剤の量を，酸素\ce{O2}の質量〔mg〕に換算した値である。ある河川水のCODを，次の操作で測定した。
+
+操作1：試料水50.0~mLをコニカルビーカーにとり，硫酸を加えて酸性にした後，硝酸銀水溶液を加えた。
+
+操作2：$5.00\times10^{-3}$~mol/L過マンガン酸カリウム水溶液10.0~mLを加え，沸騰水浴中で30分間加熱した。このとき，液の赤紫色は残っていた。
+
+操作3：$1.25\times10^{-2}$~mol/Lシュウ酸ナトリウム\ce{Na2C2O4}水溶液10.0~mLを加えると，液は無色になった。
+
+操作4：液が温かいうちに，$5.00\times10^{-3}$~mol/L過マンガン酸カリウム水溶液で滴定したところ，$a$~mL加えたときに，うすい赤色が消えずに残った。
+
+操作5：試料水の代わりに蒸留水50.0~mLを用いて操作1～4を行ったところ，滴定に$b$~mLを要した。
+\end{honbun}
+\begin{toi}
+\item 硫酸酸性で，過マンガン酸イオンとシュウ酸イオンがそれぞれはたらくときの反応を，電子\ce{e^-}を含むイオン反応式で書きなさい。また，両者の反応を1つのイオン反応式で書きなさい。
+\item 液を酸性にするのに，塩酸でも硝酸でもなく硫酸を用いるのはなぜか。
+\item 操作1で硝酸銀水溶液を加える目的を，イオン反応式を示して説明しなさい。
+\item 操作4で，指示薬を加えなくても終点がわかるのはなぜか。
+\item 操作4の滴定に用いる装置を図示し，体積を読み取る器具の名称を書きなさい。また，その器具を，使う前に滴定に用いる水溶液で洗う理由を説明しなさい。
+\item 操作5を行うのはなぜか。
+\item この河川水のCOD〔mg/L〕を$a$，$b$を用いた式で表しなさい。導き方も示しなさい。また，$a=1.65$，$b=0.15$のときの値を有効数字2桁で求めなさい。
+\item (7)で求めたCODが，すべてグルコース\ce{C6H12O6}によるものとすると，この河川水1~Lに含まれるグルコースは何mgか。グルコースは完全に酸化されるものとする。
+\end{toi}
+
+%================ 解答用紙
+\yoshiatama[\label{niji:yoshi}]{1}{〔Ⅰ〕}
+\ranrow{\ran[15mm]{(1)}{\linewidth}}
+\zuran{(2)}{\jouki{}}
+\ranrow{\ranu[9mm]{(3) 沸点}{.5\linewidth}{℃}\ranu[9mm]{凝固点}{.5\linewidth}{℃}}
+\ranrow{\ran[15mm]{(4)(ア)}{\linewidth}}
+\ranrow{\ran[12mm]{(イ)}{\linewidth}}
+\ranrow{\ran[16mm]{(5)}{\linewidth}}
+\ranrow{\ran[14mm]{(6)(ア)}{\linewidth}}
+\ranrow{\ran[17mm]{(イ)}{\linewidth}}
+\ranrow{\ran[18mm]{(7)}{\linewidth}}
+\saiten{100}
+
+\yoshiatama{2}{〔Ⅱ〕}
+\ranrow{\ran[20mm]{(1)}{\linewidth}}
+\ranrow{\ran[20mm]{(2)}{\linewidth}}
+\ranrow{\ran[20mm]{(3)}{\linewidth}}
+\ranrow{\ran[23mm]{(4) B}{.5\linewidth}\ran[23mm]{C}{.5\linewidth}}
+\ranrow{\ranu[9mm]{Bの質量}{\linewidth}{g}}
+\ranrow{\ran[28mm]{(5)}{\linewidth}}
+\ranrow{\ran[10mm]{(6)(ア)}{.3\linewidth}\ran[10mm]{(イ)}{.7\linewidth}}
+\ranrow{\ran[40mm]{(7)}{\linewidth}}
+\saiten{100}
+
+\yoshiatama{3}{〔Ⅲ〕}
+\ranrow{\ran[9mm]{(1) 酸化剤}{\linewidth}}
+\ranrow{\ran[9mm]{還元剤}{\linewidth}}
+\ranrow{\ran[9mm]{全体}{\linewidth}}
+\ranrow{\ran[13mm]{(2)}{\linewidth}}
+\ranrow{\ran[13mm]{(3)}{\linewidth}}
+\ranrow{\ran[12mm]{(4)}{\linewidth}}
+\ranrow{\ran[38mm]{(5) 図}{.45\linewidth}\ran[38mm]{理由}{.55\linewidth}}
+\ranrow{\ran[13mm]{(6)}{\linewidth}}
+\ranrow{\ranu[30mm]{(7)}{\linewidth}{mg/L}}
+\ranrow{\ranu[20mm]{(8)}{\linewidth}{mg}}
+\saiten{100}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{Ⅰ}{希薄溶液の性質}
+\begin{kotae}{〔Ⅰ〕　解答（100点）}
+\kl{(1)}{液面に並ぶ粒子のうち水分子の割合が減り，単位時間に蒸発する水分子が少なくなるから。（10点）}
+\kl{(2)}{下の図（12点）}
+\kl{(3)}{沸点100.21~\textdegree C，凝固点$-0.74$~\textdegree C（各6点）}
+\kl{(4)}{(ア) $t_1$（理由は解説）（10点）\newline (イ) 水だけが先に凝固して残りの水溶液の濃度が大きくなり，凝固点がさらに下がるから。（8点）}
+\kl{(5)}{塩化ナトリウム（10点）}
+\kl{(6)}{(ア) $M=\dfrac{1000K_{\mathrm{f}}\,w}{\Delta t\,W}$（10点）\newline (イ) $1.0\times10^{2}$（6点）。ベンゼン中では，酢酸2分子が水素結合で結びついた二量体を多くつくり，溶質粒子の数が減るから。（8点）}
+\kl{(7)}{$3.0\times10^{4}$（6点）。理由は解説（8点）}
+\end{kotae}
+\par\vspace{1mm}\noindent\begin{minipage}[t]{0.49\linewidth}\vspace{0pt}\small
+\jouki[8.6mm]{\draw[line width=1pt,dashed] plot[domain=0.5:4.15,samples=60] (\x,{0.16*exp(0.7675*(\x-0.5))}) node[right] {水溶液};
+  \draw[dashed,line width=0.4pt] (3.79,2)--(3.79,0);
+  \draw[{Latex[length=1.3mm]}-{Latex[length=1.3mm]},line width=0.4pt] (3.5,0.6)--(3.79,0.6);
+  \node[right] at (3.82,0.6) {$\Delta t_{\mathrm{b}}$};}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\vspace{-1.5mm}
+\kq{3}質量モル濃度は次のとおりです。
+\par{\centering $\dfrac{2.40\div60}{0.100}=0.400$~mol/kg\par
+$\Delta t_{\mathrm{b}}=0.52\times0.400=0.208$~K\par
+$\Delta t_{\mathrm{f}}=1.85\times0.400=0.74$~K\par}
+\kq{4}(ア) 過冷却がなければ，凝固は冷却の直線と延長線が交わる点で始まります。そのため$t_1$が凝固点です。$t_2$では水の一部がすでに凍り，濃度が大きくなっています。
+\end{minipage}\par
+\kq{5}水$W$~gに$m$~gを溶かすと，イオンの物質量は\ce{NaCl}が$\frac{m}{58.5}\times2\fallingdotseq0.034m$，\ce{CaCl2}が$\frac{m}{111}\times3\fallingdotseq0.027m$です。粒子の多い\ce{NaCl}のほうが大きくなります。
+\kq{6}(ア) 溶質は$\frac{w}{M}$~mol，質量モル濃度は$\frac{w}{M}\times\frac{1000}{W}$です。$\Delta t=K_{\mathrm{f}}\times\frac{1000w}{MW}$を$M$について解きます。(イ) $M=\dfrac{1000\times5.12\times1.20}{0.60\times100}=102.4$です。
+\kq{7}$M=\dfrac{wRT}{\Pi V}=\dfrac{0.50\times8.3\times10^{3}\times300}{4.15\times10^{2}\times0.100}=3.0\times10^{4}$です。この水溶液の濃度は約$1.7\times10^{-4}$~mol/Lで，凝固点降下度は約$3\times10^{-4}$~Kしかなく，正確に測れません。浸透圧の415~Paは水柱約4~cmにあたり，測定できます。
+\point{凝固点降下や沸点上昇は「溶質粒子の総数」で決まります。電離や会合があるときは，粒子の数を数え直します。}
+
+\clearpage
+\kaisetsudai{Ⅱ}{芳香族化合物の構造推定}
+\begin{kotae}{〔Ⅱ〕　解答（100点）}
+\kl{(1)}{\ce{C4H10O}（10点）}
+\kl{(2)}{\ce{CH3-C^{*}H(OH)-CH2-CH3}（2-ブタノール）（8点）}
+\kl{(3)}{\par\vspace{1mm}\ce{CH2=CH-CH2-CH3}　\chemfig{C(-[3]H_3C)(-[5]H)=C(-[1]CH_3)(-[7]H)}　\chemfig{C(-[3]H_3C)(-[5]H)=C(-[1]H)(-[7]CH_3)}\newline（各4点）}
+\kl{(4)}{\par\vspace{1mm}B \chemfig{*6((-HOOC)=-=(-COOH)-=-)} テレフタル酸　　C \chemfig{*6(=-=(-NH_2)-=-)} アニリン\newline（構造と名称で各6点）　Bの質量1.66~g（6点）}
+\kl{(5)}{下の解説を参照。（18点）}
+\kl{(6)}{(ア) 赤紫色（4点）\newline (イ) \ce{C6H5NH2 + (CH3CO)2O -> C6H5NHCOCH3 + CH3COOH}（6点）}
+\kl{(7)}{\par\vspace{1mm}\chemfig{C_6H_5-NH-C(=[2]O)-[0]*6(=-=(-C(=[2]O)-O-CH(-[2]CH_3)-C_2H_5)-=-)}\newline 構造式10点，推定の過程14点}
+\end{kotae}
+\kq{1}Cは$17.6\times\frac{12}{44}=4.80$~mg，Hは$9.00\times\frac{2.0}{18}=1.00$~mg，Oは$7.40-4.80-1.00=1.60$~mgです。$\mathrm{C:H:O}=\frac{4.80}{12}:\frac{1.00}{1.0}:\frac{1.60}{16}=4:10:1$となり，分子量74から\ce{C4H10O}です。
+\kq{5}反応後の液にジエチルエーテルを加えて振り混ぜると，CとDがエーテル層に移り，Bの塩は水層に残る。水層に塩酸を加えるとBが沈殿するので，ろ過して取り出す。エーテル層に塩酸を加えて振り混ぜると，Cは塩になって水層に移る。残ったエーテル層からエーテルを蒸発させるとDが得られる。Cを含む水層には水酸化ナトリウム水溶液を加えてCを遊離させ，エーテルで抽出する。
+\kq{7}（解答例）加水分解でB，C，Dが1分子ずつ生じる。Bは2価のカルボン酸で，置換体が1種類なのでテレフタル酸である。Cはアニリン，Dはヨードホルム反応を示す\ce{C4H10O}のアルコールなので2-ブタノールである。\ce{C8H6O4 + C6H7N + C4H10O}から水2分子を除くと\ce{C18H19NO3}になる。よって，Bの一方の\ce{-COOH}がCとアミド結合し，他方がDとエステル結合した構造である。
+\point{推定の過程は「分かった事実」と「そこから決まる構造」を1組ずつ書きます。最後に分子式が合うことを確かめます。}
+
+\clearpage
+\kaisetsudai{Ⅲ}{CODの測定}
+\begin{kotae}{〔Ⅲ〕　解答（100点）}
+\kl{(1)}{\ce{MnO4^- + 8H+ + 5e^- -> Mn^2+ + 4H2O}（4点）\newline \ce{C2O4^2- -> 2CO2 + 2e^-}（4点）\newline \ce{2MnO4^- + 5C2O4^2- + 16H+ -> 2Mn^2+ + 10CO2 + 8H2O}（6点）}
+\kl{(2)}{塩酸の\ce{Cl-}は\ce{MnO4^-}に酸化され，硝酸は酸化剤としてはたらくため，正しい値にならないから。（10点）}
+\kl{(3)}{試料水の\ce{Cl-}を\ce{Ag+ + Cl- -> AgCl}の反応で沈殿させて除き，\ce{MnO4^-}が\ce{Cl-}の酸化に使われないようにする。（10点）}
+\kl{(4)}{\ce{MnO4^-}の赤紫色は反応すると消えるので，色が消えなくなった点が終点とわかるから。（8点）}
+\kl{(5)}{下の図。器具はビュレット（10点）\newline 内側に残った水で水溶液がうすまり，濃度が変わらないようにするため。（6点）}
+\kl{(6)}{蒸留水や試薬に含まれる物質などが消費する\ce{KMnO4}の量を調べ，差し引くため。（10点）}
+\kl{(7)}{$\mathrm{COD}=4.0\,(a-b)$~mg/L（14点），6.0~mg/L（6点）}
+\kl{(8)}{5.6~mg（12点）}
+\end{kotae}
+\zu{\begin{tikzpicture}[x=1mm,y=1mm,line width=0.5pt,font=\sffamily\scriptsize]
+  \draw (-2,44)--(-2,16)--(-0.7,13)--(-0.7,10) (2,44)--(2,16)--(0.7,13)--(0.7,10);
+  \foreach \y in {20,24,...,40} \draw (-2,\y)--(0,\y);
+  \draw (-4,14.5)--(4,14.5);
+  \draw (-4,8)--(-4,5)--(-10,-9)--(10,-9)--(4,5)--(4,8);
+  \draw (-7.5,-3)--(7.5,-3);
+  \draw (2.5,36)--(12,36) node[right] {ビュレット（\ce{KMnO4}水溶液）};
+  \draw (8,-6)--(14,-6) node[right] {コニカルビーカー（試料の液）};
+\end{tikzpicture}}
+\kq{7}操作2と3で加えた\ce{KMnO4}と\ce{Na2C2O4}は，授受する電子がどちらも$2.50\times10^{-4}$~molで等しくなります。そのため，試料中の有機物が使った量は$(a-b)$~mL分の\ce{KMnO4}にあたります。電子の物質量は$5.00\times10^{-3}\times\frac{a-b}{1000}\times5$~molで，\ce{O2}は電子4~molを受け取ります。
+\par{\centering $\mathrm{COD}=\dfrac{2.50\times10^{-5}(a-b)}{4}\times32\times10^{3}\times\dfrac{1000}{50.0}=4.0(a-b)$\par}
+\kq{8}\ce{C6H12O6 + 6O2 -> 6CO2 + 6H2O}です。\ce{O2} 6.0~mgは$\frac{6.0}{32}$~mmolなので，グルコースは$\frac{6.0}{32}\times\frac{1}{6}\times180\fallingdotseq5.6$~mgです。
+\point{\ce{O2}への換算は「電子の物質量」を仲立ちにすると，1つの式で書けます。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 理学部の前期日程は，理科2科目を180分で解きます。化学の配点は300点です。
+  \item 令和8年度の化学は大問3題で，解答用紙は大問ごとに1枚でした。
+  \item 計算の過程，式の導き方，構造を推定した過程を書かせます。
+  \item 大学の公表した解説は，計算過程の記述と論述の力を求めると述べています。
+\end{itemize}\par}
+
+\komidashi{令和8年度の大問}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{40mm}|Y|}
+\hline 順 & 題材 & おもな問われ方 \\ \hline
+Ⅰ & CsCl型のイオン結晶 & 半径と一辺の関係の導出，充填率，融点の比較と理由 \\ \hline
+Ⅱ & 有機化合物の構造推定 & 元素分析，抽出による分離，推定過程の文章での説明 \\ \hline
+Ⅲ & 錯イオンとキレート滴定 & 電子式，濃度を表す式，実験操作と器具の図示 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{31mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+Ⅰ & 希薄溶液の性質 & 理論分野を，図・導出・理由の記述で問う形に合わせました。令和8年度に出ていない分野です。 \\ \hline
+Ⅱ & エステルとアミドの構造推定 & 推定の過程を書く力を重視すると公表されています。 \\ \hline
+Ⅲ & CODの酸化還元滴定 & 滴定は実験操作の意味や器具まで問えます。令和8年度はキレート滴定でした。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問1題を30分で解く練習をします。
+  \item 計算は，式・代入・答えの順に書きます。
+  \item 実験の問題は，各操作の目的を1文で言えるようにします。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent 大学が公開している試験問題は令和8年度分だけを確認できたため，年ごとの傾向は分析していません。この分析は，その問題と解説，2027年度の学生募集要項をもとにした，まなとび化学の見立てです。大問ごとの配点は編集部の想定です。\par}
+
+\nijicolophon
+\end{document}

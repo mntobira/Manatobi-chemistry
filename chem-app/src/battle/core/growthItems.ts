@@ -7,6 +7,57 @@ import { NIJI_MOCK_PRINTS } from '../../data/nijiMockPrints';
 import { KOBE_MOCK_PRINTS } from '../../data/kobeMockPrints';
 import { OSAKA_MOCK_PRINTS } from '../../data/osakaMockPrints';
 import { RITSU_MOCK_PRINTS } from '../../data/ritsuMockPrints';
+import { NAGOYA_MOCK_PRINTS } from '../../data/nagoyaMockPrints';
+import { KYUSHU_MOCK_PRINTS } from '../../data/kyushuMockPrints';
+import { HIROSHIMA_MOCK_PRINTS } from '../../data/hiroshimaMockPrints';
+import { OKAYAMA_MOCK_PRINTS } from '../../data/okayamaMockPrints';
+import { KANAZAWA_MOCK_PRINTS } from '../../data/kanazawaMockPrints';
+import { OMU_MOCK_PRINTS } from '../../data/omuMockPrints';
+import { SHIZUOKA_MOCK_PRINTS } from '../../data/shizuokaMockPrints';
+import { KUMAMOTO_MOCK_PRINTS } from '../../data/kumamotoMockPrints';
+import { YAMAGUCHI_MOCK_PRINTS } from '../../data/yamaguchiMockPrints';
+import { TOYAMA_MOCK_PRINTS } from '../../data/toyamaMockPrints';
+import { GIFU_MOCK_PRINTS } from '../../data/gifuMockPrints';
+import { MIE_MOCK_PRINTS } from '../../data/mieMockPrints';
+import { KAGOSHIMA_MOCK_PRINTS } from '../../data/kagoshimaMockPrints';
+import { TOKUSHIMA_MOCK_PRINTS } from '../../data/tokushimaMockPrints';
+import { IBARAKI_MOCK_PRINTS } from '../../data/ibarakiMockPrints';
+import { EHIMEH_MOCK_PRINTS } from '../../data/ehimehMockPrints';
+import { KAGAWA_MOCK_PRINTS } from '../../data/kagawaMockPrints';
+import { WAKAYAMA_MOCK_PRINTS } from '../../data/wakayamaMockPrints';
+import { TOKYO_MOCK_PRINTS } from '../../data/tokyoMockPrints';
+import { KYOTO_MOCK_PRINTS } from '../../data/kyotoMockPrints';
+import { ISCT_MOCK_PRINTS } from '../../data/isctMockPrints';
+import { TSUKUBA_MOCK_PRINTS } from '../../data/tsukubaMockPrints';
+import { CHIBA_MOCK_PRINTS } from '../../data/chibaMockPrints';
+import { YNU_MOCK_PRINTS } from '../../data/ynuMockPrints';
+import { NIIGATA_MOCK_PRINTS } from '../../data/niigataMockPrints';
+import { SHINSHU_MOCK_PRINTS } from '../../data/shinshuMockPrints';
+import { TOTTORI_MOCK_PRINTS } from '../../data/tottoriMockPrints';
+import { SHIMANEH_MOCK_PRINTS } from '../../data/shimanehMockPrints';
+import { KOCHI_MOCK_PRINTS } from '../../data/kochiMockPrints';
+import { SAGA_MOCK_PRINTS } from '../../data/sagaMockPrints';
+import { NAGASAKI_MOCK_PRINTS } from '../../data/nagasakiMockPrints';
+import { OITA_MOCK_PRINTS } from '../../data/oitaMockPrints';
+import { MIYAZAKI_MOCK_PRINTS } from '../../data/miyazakiMockPrints';
+import { RYUKYU_MOCK_PRINTS } from '../../data/ryukyuMockPrints';
+import { FUKUI_MOCK_PRINTS } from '../../data/fukuiMockPrints';
+import { NCU_MOCK_PRINTS } from '../../data/ncuMockPrints';
+import { NIT_MOCK_PRINTS } from '../../data/nitMockPrints';
+import { WAKAYAMAMED_MOCK_PRINTS } from '../../data/wakayamamedMockPrints';
+import { FWU_MOCK_PRINTS } from '../../data/fwuMockPrints';
+import { UEC_MOCK_PRINTS } from '../../data/uecMockPrints';
+import { OCHA_MOCK_PRINTS } from '../../data/ochaMockPrints';
+import { YCU_MOCK_PRINTS } from '../../data/ycuMockPrints';
+import { KYUTECH_MOCK_PRINTS } from '../../data/kyutechMockPrints';
+import { TMU_MOCK_PRINTS } from '../../data/tmuMockPrints';
+import { KAIYODAI_MOCK_PRINTS } from '../../data/kaiyodaiMockPrints';
+import { GAKUGEI_MOCK_PRINTS } from '../../data/gakugeiMockPrints';
+import { FPU_MOCK_PRINTS } from '../../data/fpuMockPrints';
+import { KANKYO_MOCK_PRINTS } from '../../data/kankyoMockPrints';
+import { AUE_MOCK_PRINTS } from '../../data/aueMockPrints';
+import { TUAT_MOCK_PRINTS } from '../../data/tuatMockPrints';
+import { SAITAMA_MOCK_PRINTS } from '../../data/saitamaMockPrints';
 import { HOKUDAI_MOCK_PRINTS } from '../../data/hokudaiMockPrints';
 import { TOHOKU_MOCK_PRINTS } from '../../data/tohokuMockPrints';
 import { HIROSAKI_MOCK_PRINTS } from '../../data/hirosakiMockPrints';
@@ -381,10 +432,61 @@ export const ITEMS: readonly ItemDef[] = [
   { id: 'comp_eiken_study_owl', kind: 'companion', gacha: true, rarity: 'SR', label: 'お供：カギノスケ（紅色の炎色ルビー）', value: 'key_ruby', unlock: { gacha: true } },
   // ── LR（2次試験ガチャ）：国公立2次 英語 予想問題（書き下ろし・過去問ではない。一覧は nijiMockPrints.ts）──
   ...NIJI_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
-  // ── LR（2次試験ガチャ）：大学別 英語 予想問題（北大・東北大・弘前大・岩手大・秋田大・山形大・福島大・宇都宮大・群馬大・神戸大・阪大・立命館。問題／解答・解説が別冊。一覧は hokudai/tohoku/hirosaki/iwate/akita/yamagata/fukushima/utsunomiya/gunma/kobe/osaka/ritsuMockPrints.ts）──
+  // ── LR（2次試験ガチャ）：大学別 化学2次 予想問題（書き下ろし・1冊に統合。一覧は src/data/<大学id>MockPrints.ts）──
   ...KOBE_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
   ...OSAKA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
   ...RITSU_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...NAGOYA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...KYUSHU_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...HIROSHIMA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...OKAYAMA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...KANAZAWA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...OMU_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...SHIZUOKA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...KUMAMOTO_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...YAMAGUCHI_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...TOYAMA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...GIFU_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...MIE_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...KAGOSHIMA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...TOKUSHIMA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...IBARAKI_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...EHIMEH_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...KAGAWA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...WAKAYAMA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...TOKYO_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...KYOTO_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...ISCT_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...TSUKUBA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...CHIBA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...YNU_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...NIIGATA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...SHINSHU_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...TOTTORI_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...SHIMANEH_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...KOCHI_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...SAGA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...NAGASAKI_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...OITA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...MIYAZAKI_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...RYUKYU_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...FUKUI_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...NCU_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...NIT_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...WAKAYAMAMED_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...FWU_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...UEC_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...OCHA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...YCU_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...KYUTECH_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...TMU_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...KAIYODAI_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...GAKUGEI_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...FPU_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...KANKYO_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...AUE_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...TUAT_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
+  ...SAITAMA_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
   ...HOKUDAI_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
   ...TOHOKU_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
   ...HIROSAKI_MOCK_PRINTS.map((p): ItemDef => ({ id: p.id, kind: 'print', gacha: true, rarity: 'LR', label: p.label, value: p.file, unlock: { gacha: true } })),
@@ -400,7 +502,7 @@ export const ITEMS: readonly ItemDef[] = [
 
 /** 学習プリント（UR）の詳細（サムネイル・ページ数など）。プリントでなければ undefined */
 export function printOf(id: string): GachaPrintDef | undefined {
-  return GACHA_PRINTS.find((p) => p.id === id) ?? KYOTSU_MOCK_PRINTS.find((p) => p.id === id) ?? NIJI_MOCK_PRINTS.find((p) => p.id === id) ?? KOBE_MOCK_PRINTS.find((p) => p.id === id) ?? OSAKA_MOCK_PRINTS.find((p) => p.id === id) ?? RITSU_MOCK_PRINTS.find((p) => p.id === id) ?? HOKUDAI_MOCK_PRINTS.find((p) => p.id === id) ?? TOHOKU_MOCK_PRINTS.find((p) => p.id === id) ?? HIROSAKI_MOCK_PRINTS.find((p) => p.id === id) ?? IWATE_MOCK_PRINTS.find((p) => p.id === id) ?? AKITA_MOCK_PRINTS.find((p) => p.id === id) ?? YAMAGATA_MOCK_PRINTS.find((p) => p.id === id) ?? FUKUSHIMA_MOCK_PRINTS.find((p) => p.id === id) ?? UTSUNOMIYA_MOCK_PRINTS.find((p) => p.id === id) ?? GUNMA_MOCK_PRINTS.find((p) => p.id === id) ?? LEVEL_PRINTS.find((p) => p.id === id);
+  return GACHA_PRINTS.find((p) => p.id === id) ?? KYOTSU_MOCK_PRINTS.find((p) => p.id === id) ?? NIJI_MOCK_PRINTS.find((p) => p.id === id) ?? KOBE_MOCK_PRINTS.find((p) => p.id === id) ?? OSAKA_MOCK_PRINTS.find((p) => p.id === id) ?? RITSU_MOCK_PRINTS.find((p) => p.id === id) ?? NAGOYA_MOCK_PRINTS.find((p) => p.id === id) ?? KYUSHU_MOCK_PRINTS.find((p) => p.id === id) ?? HIROSHIMA_MOCK_PRINTS.find((p) => p.id === id) ?? OKAYAMA_MOCK_PRINTS.find((p) => p.id === id) ?? KANAZAWA_MOCK_PRINTS.find((p) => p.id === id) ?? OMU_MOCK_PRINTS.find((p) => p.id === id) ?? SHIZUOKA_MOCK_PRINTS.find((p) => p.id === id) ?? KUMAMOTO_MOCK_PRINTS.find((p) => p.id === id) ?? YAMAGUCHI_MOCK_PRINTS.find((p) => p.id === id) ?? TOYAMA_MOCK_PRINTS.find((p) => p.id === id) ?? GIFU_MOCK_PRINTS.find((p) => p.id === id) ?? MIE_MOCK_PRINTS.find((p) => p.id === id) ?? KAGOSHIMA_MOCK_PRINTS.find((p) => p.id === id) ?? TOKUSHIMA_MOCK_PRINTS.find((p) => p.id === id) ?? IBARAKI_MOCK_PRINTS.find((p) => p.id === id) ?? EHIMEH_MOCK_PRINTS.find((p) => p.id === id) ?? KAGAWA_MOCK_PRINTS.find((p) => p.id === id) ?? WAKAYAMA_MOCK_PRINTS.find((p) => p.id === id) ?? TOKYO_MOCK_PRINTS.find((p) => p.id === id) ?? KYOTO_MOCK_PRINTS.find((p) => p.id === id) ?? ISCT_MOCK_PRINTS.find((p) => p.id === id) ?? TSUKUBA_MOCK_PRINTS.find((p) => p.id === id) ?? CHIBA_MOCK_PRINTS.find((p) => p.id === id) ?? YNU_MOCK_PRINTS.find((p) => p.id === id) ?? NIIGATA_MOCK_PRINTS.find((p) => p.id === id) ?? SHINSHU_MOCK_PRINTS.find((p) => p.id === id) ?? TOTTORI_MOCK_PRINTS.find((p) => p.id === id) ?? SHIMANEH_MOCK_PRINTS.find((p) => p.id === id) ?? KOCHI_MOCK_PRINTS.find((p) => p.id === id) ?? SAGA_MOCK_PRINTS.find((p) => p.id === id) ?? NAGASAKI_MOCK_PRINTS.find((p) => p.id === id) ?? OITA_MOCK_PRINTS.find((p) => p.id === id) ?? MIYAZAKI_MOCK_PRINTS.find((p) => p.id === id) ?? RYUKYU_MOCK_PRINTS.find((p) => p.id === id) ?? FUKUI_MOCK_PRINTS.find((p) => p.id === id) ?? NCU_MOCK_PRINTS.find((p) => p.id === id) ?? NIT_MOCK_PRINTS.find((p) => p.id === id) ?? WAKAYAMAMED_MOCK_PRINTS.find((p) => p.id === id) ?? FWU_MOCK_PRINTS.find((p) => p.id === id) ?? UEC_MOCK_PRINTS.find((p) => p.id === id) ?? OCHA_MOCK_PRINTS.find((p) => p.id === id) ?? YCU_MOCK_PRINTS.find((p) => p.id === id) ?? KYUTECH_MOCK_PRINTS.find((p) => p.id === id) ?? TMU_MOCK_PRINTS.find((p) => p.id === id) ?? KAIYODAI_MOCK_PRINTS.find((p) => p.id === id) ?? GAKUGEI_MOCK_PRINTS.find((p) => p.id === id) ?? FPU_MOCK_PRINTS.find((p) => p.id === id) ?? KANKYO_MOCK_PRINTS.find((p) => p.id === id) ?? AUE_MOCK_PRINTS.find((p) => p.id === id) ?? TUAT_MOCK_PRINTS.find((p) => p.id === id) ?? SAITAMA_MOCK_PRINTS.find((p) => p.id === id) ?? HOKUDAI_MOCK_PRINTS.find((p) => p.id === id) ?? TOHOKU_MOCK_PRINTS.find((p) => p.id === id) ?? HIROSAKI_MOCK_PRINTS.find((p) => p.id === id) ?? IWATE_MOCK_PRINTS.find((p) => p.id === id) ?? AKITA_MOCK_PRINTS.find((p) => p.id === id) ?? YAMAGATA_MOCK_PRINTS.find((p) => p.id === id) ?? FUKUSHIMA_MOCK_PRINTS.find((p) => p.id === id) ?? UTSUNOMIYA_MOCK_PRINTS.find((p) => p.id === id) ?? GUNMA_MOCK_PRINTS.find((p) => p.id === id) ?? LEVEL_PRINTS.find((p) => p.id === id);
 }
 
 /**

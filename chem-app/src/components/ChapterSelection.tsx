@@ -21,6 +21,13 @@ function problemHint(q: Problem): string {
   return raw.replace(/^[\s［\[【（(]*問\s*\d+[］\]】）)]?\s*/, '').replace(/\s+/g, ' ').trim().slice(0, 60);
 }
 
+/** 難易度ごとのセクション数（指定のない単元は「本番」に数える） */
+function countByTier(chapters: readonly Chapter[]) {
+  const counts = { all: chapters.length, foundation: 0, kyotsu_standard: 0, kyotsu_2ji: 0 };
+  for (const c of chapters) counts[c.targetLevel ?? 'kyotsu_standard'] += 1;
+  return counts;
+}
+
 interface ChapterSelectionProps {
   mode: 'mini_test' | 'practice';
   onSelectChapter: (
@@ -78,36 +85,27 @@ export function ChapterSelection({
 
   const allCourseChapters = useMemo(() => groups.flatMap(g => g.chapters), [groups]);
 
-  const courseTierStats = useMemo(() => {
-    const counts = {
-      total: allCourseChapters.length,
-      foundation: 0,
-      kyotsu_standard: 0,
-      kyotsu_2ji: 0,
-    };
-    for (const c of allCourseChapters) {
-      const lv = c.targetLevel ?? 'kyotsu_standard';
-      counts[lv] += 1;
-    }
-    return counts;
-  }, [allCourseChapters]);
-
   const chapterNumberById = useMemo(() => {
     const m = new Map<string, number>();
     allCourseChapters.forEach((c, i) => m.set(c.id, i));
     return m;
   }, [allCourseChapters]);
 
+  // 絞り込みの数は「いま開いている章に並ぶ数」。分野全体の数を出すと、下の一覧と合わず何の数か分からない
+  const tierCounts = useMemo(() => countByTier(activeGroup?.chapters ?? []), [activeGroup]);
+  // 選んでいた難易度がこの章に1つもないときは「すべて」を見せる（戻れば元の絞り込みのまま）
+  const shownLevel = tierCounts[levelFilter] > 0 ? levelFilter : 'all';
+
   const unitSections = useMemo(() => {
     const rawChapters = activeGroup?.chapters ?? [];
     const chapters =
-      levelFilter === 'all'
+      shownLevel === 'all'
         ? rawChapters
-        : rawChapters.filter(c => (c.targetLevel ?? 'kyotsu_standard') === levelFilter);
+        : rawChapters.filter(c => (c.targetLevel ?? 'kyotsu_standard') === shownLevel);
     return buildUnitSections<Chapter>(subject, chapters, c =>
       (mode === 'mini_test' ? c.miniTest || [] : c.practiceProblems || []).length,
     );
-  }, [subject, activeGroup, mode, levelFilter]);
+  }, [subject, activeGroup, mode, shownLevel]);
 
   const orderedChapters = useMemo(() => unitSections.flatMap(sec => sec.chapters), [unitSections]);
   const unitSectionByChapter = useMemo(() => {
@@ -174,7 +172,7 @@ export function ChapterSelection({
                     className="unit-chapter-tab"
                   >
                     <small style={{ color: isActive ? theme.accentSoft : theme.accent }}>
-                      {chapterNumber}・{group.chapters.length}単元
+                      {chapterNumber}・{group.chapters.length}セクション
                     </small>
                     <span>{shortTitle}</span>
                   </button>
@@ -195,23 +193,23 @@ export function ChapterSelection({
             {/* 章名は上のタブと重複するので出さない。絞り込みと件数は1行にまとめて上へ詰める */}
             <div className="unit-levels" data-chapter-filter-row role="group" aria-label="難易度レベル絞り込み">
               {([
-                ['all', 'すべて', courseTierStats.total],
-                ['foundation', '★基礎', courseTierStats.foundation],
-                ['kyotsu_standard', '★★本番', courseTierStats.kyotsu_standard],
-                ['kyotsu_2ji', '★★★満点', courseTierStats.kyotsu_2ji],
-              ] as const).map(([key, label, count]) => (
+                ['all', 'すべて'],
+                ['foundation', '★基礎'],
+                ['kyotsu_standard', '★★本番'],
+                ['kyotsu_2ji', '★★★満点'],
+              ] as const).map(([key, label]) => (
                 <button
                   key={key}
                   type="button"
-                  aria-pressed={levelFilter === key}
-                  disabled={count === 0}
+                  aria-pressed={shownLevel === key}
+                  disabled={tierCounts[key] === 0}
                   onClick={() => {
                     setLevelFilter(key);
                     setExpandedChapterId(null);
                   }}
                 >
                   <b>{label}</b>
-                  <small>{count}単元</small>
+                  <small>{tierCounts[key]}セクション</small>
                 </button>
               ))}
             </div>
@@ -240,7 +238,7 @@ export function ChapterSelection({
                       data-stage={section.key?.split(':')[1] ?? section.key ?? ''}
                     >
                       <span>{section.label}</span>
-                      <small className="shrink-0 whitespace-nowrap">{section.chapters.length}単元</small>
+                      <small className="shrink-0 whitespace-nowrap">{section.chapters.length}セクション</small>
                     </h4>
                   ) : null;
                 const expanded = expandedChapterId === chapter.id;

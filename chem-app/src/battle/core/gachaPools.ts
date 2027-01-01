@@ -11,6 +11,57 @@ import { NIJI_MOCK_PRINTS } from '../../data/nijiMockPrints';
 import { KOBE_MOCK_PRINTS } from '../../data/kobeMockPrints';
 import { OSAKA_MOCK_PRINTS } from '../../data/osakaMockPrints';
 import { RITSU_MOCK_PRINTS } from '../../data/ritsuMockPrints';
+import { NAGOYA_MOCK_PRINTS } from '../../data/nagoyaMockPrints';
+import { KYUSHU_MOCK_PRINTS } from '../../data/kyushuMockPrints';
+import { HIROSHIMA_MOCK_PRINTS } from '../../data/hiroshimaMockPrints';
+import { OKAYAMA_MOCK_PRINTS } from '../../data/okayamaMockPrints';
+import { KANAZAWA_MOCK_PRINTS } from '../../data/kanazawaMockPrints';
+import { OMU_MOCK_PRINTS } from '../../data/omuMockPrints';
+import { SHIZUOKA_MOCK_PRINTS } from '../../data/shizuokaMockPrints';
+import { KUMAMOTO_MOCK_PRINTS } from '../../data/kumamotoMockPrints';
+import { YAMAGUCHI_MOCK_PRINTS } from '../../data/yamaguchiMockPrints';
+import { TOYAMA_MOCK_PRINTS } from '../../data/toyamaMockPrints';
+import { GIFU_MOCK_PRINTS } from '../../data/gifuMockPrints';
+import { MIE_MOCK_PRINTS } from '../../data/mieMockPrints';
+import { KAGOSHIMA_MOCK_PRINTS } from '../../data/kagoshimaMockPrints';
+import { TOKUSHIMA_MOCK_PRINTS } from '../../data/tokushimaMockPrints';
+import { IBARAKI_MOCK_PRINTS } from '../../data/ibarakiMockPrints';
+import { EHIMEH_MOCK_PRINTS } from '../../data/ehimehMockPrints';
+import { KAGAWA_MOCK_PRINTS } from '../../data/kagawaMockPrints';
+import { WAKAYAMA_MOCK_PRINTS } from '../../data/wakayamaMockPrints';
+import { TOKYO_MOCK_PRINTS } from '../../data/tokyoMockPrints';
+import { KYOTO_MOCK_PRINTS } from '../../data/kyotoMockPrints';
+import { ISCT_MOCK_PRINTS } from '../../data/isctMockPrints';
+import { TSUKUBA_MOCK_PRINTS } from '../../data/tsukubaMockPrints';
+import { CHIBA_MOCK_PRINTS } from '../../data/chibaMockPrints';
+import { YNU_MOCK_PRINTS } from '../../data/ynuMockPrints';
+import { NIIGATA_MOCK_PRINTS } from '../../data/niigataMockPrints';
+import { SHINSHU_MOCK_PRINTS } from '../../data/shinshuMockPrints';
+import { TOTTORI_MOCK_PRINTS } from '../../data/tottoriMockPrints';
+import { SHIMANEH_MOCK_PRINTS } from '../../data/shimanehMockPrints';
+import { KOCHI_MOCK_PRINTS } from '../../data/kochiMockPrints';
+import { SAGA_MOCK_PRINTS } from '../../data/sagaMockPrints';
+import { NAGASAKI_MOCK_PRINTS } from '../../data/nagasakiMockPrints';
+import { OITA_MOCK_PRINTS } from '../../data/oitaMockPrints';
+import { MIYAZAKI_MOCK_PRINTS } from '../../data/miyazakiMockPrints';
+import { RYUKYU_MOCK_PRINTS } from '../../data/ryukyuMockPrints';
+import { FUKUI_MOCK_PRINTS } from '../../data/fukuiMockPrints';
+import { NCU_MOCK_PRINTS } from '../../data/ncuMockPrints';
+import { NIT_MOCK_PRINTS } from '../../data/nitMockPrints';
+import { WAKAYAMAMED_MOCK_PRINTS } from '../../data/wakayamamedMockPrints';
+import { FWU_MOCK_PRINTS } from '../../data/fwuMockPrints';
+import { UEC_MOCK_PRINTS } from '../../data/uecMockPrints';
+import { OCHA_MOCK_PRINTS } from '../../data/ochaMockPrints';
+import { YCU_MOCK_PRINTS } from '../../data/ycuMockPrints';
+import { KYUTECH_MOCK_PRINTS } from '../../data/kyutechMockPrints';
+import { TMU_MOCK_PRINTS } from '../../data/tmuMockPrints';
+import { KAIYODAI_MOCK_PRINTS } from '../../data/kaiyodaiMockPrints';
+import { GAKUGEI_MOCK_PRINTS } from '../../data/gakugeiMockPrints';
+import { FPU_MOCK_PRINTS } from '../../data/fpuMockPrints';
+import { KANKYO_MOCK_PRINTS } from '../../data/kankyoMockPrints';
+import { AUE_MOCK_PRINTS } from '../../data/aueMockPrints';
+import { TUAT_MOCK_PRINTS } from '../../data/tuatMockPrints';
+import { SAITAMA_MOCK_PRINTS } from '../../data/saitamaMockPrints';
 import { HOKUDAI_MOCK_PRINTS } from '../../data/hokudaiMockPrints';
 import { TOHOKU_MOCK_PRINTS } from '../../data/tohokuMockPrints';
 import { HIROSAKI_MOCK_PRINTS } from '../../data/hirosakiMockPrints';
@@ -54,8 +105,8 @@ export const GACHA_POOLS: readonly GachaPoolDef[] = [
     title: '化学 がんばる実験・自習室',
     short: 'がんばる実験室',
     subject: '化学',
-    lrName: `化学の通し模試PDF（全${CHEM_MOCK_PDF_ROUNDS.advanced}回）`,
-    lrNote: `共通テスト〜国公立2次を見据えた『化学』（理論・無機・有機・高分子）向けの限定装備・お供・自習室ステージ背景を収録。通し模試の問題冊子・マークシート・詳解PDF（全${CHEM_MOCK_PDF_ROUNDS.advanced}回）はこのガチャの大当たりです。演習問題・模試のWeb受験・用語帳は学習画面から無料で利用できます。`,
+    lrName: `化学の通し模試PDF（全${CHEM_MOCK_PDF_ROUNDS.advanced}回）・大学別2次予想PDF`,
+    lrNote: `共通テスト〜国公立2次を見据えた『化学』（理論・無機・有機・高分子）向けの限定装備・お供・自習室ステージ背景を収録。通し模試の問題冊子・マークシート・詳解PDF（全${CHEM_MOCK_PDF_ROUNDS.advanced}回）と、大学別の2次試験 予想問題PDF（オリジナル。各大学の公式問題ではありません）はこのガチャの大当たりです。演習問題・模試のWeb受験・用語帳は学習画面から無料で利用できます。`,
     preferSubjects: ['chem_theory', 'chem_inorganic', 'chem_organic', 'chem_polymer'],
   },
 ];
@@ -83,7 +134,7 @@ export const NIJI_NEW_ITEM_IDS: readonly string[] = [
 
 /** 大学別の予想問題（英検版では空配列） */
 export const UNIV_MOCK_PRINT_IDS: readonly string[] = [
-  ...NIJI_MOCK_PRINTS, ...KOBE_MOCK_PRINTS, ...OSAKA_MOCK_PRINTS, ...RITSU_MOCK_PRINTS,
+  ...NIJI_MOCK_PRINTS, ...KOBE_MOCK_PRINTS, ...OSAKA_MOCK_PRINTS, ...RITSU_MOCK_PRINTS, ...NAGOYA_MOCK_PRINTS, ...KYUSHU_MOCK_PRINTS, ...HIROSHIMA_MOCK_PRINTS, ...OKAYAMA_MOCK_PRINTS, ...KANAZAWA_MOCK_PRINTS, ...OMU_MOCK_PRINTS, ...SHIZUOKA_MOCK_PRINTS, ...KUMAMOTO_MOCK_PRINTS, ...YAMAGUCHI_MOCK_PRINTS, ...TOYAMA_MOCK_PRINTS, ...GIFU_MOCK_PRINTS, ...MIE_MOCK_PRINTS, ...KAGOSHIMA_MOCK_PRINTS, ...TOKUSHIMA_MOCK_PRINTS, ...IBARAKI_MOCK_PRINTS, ...EHIMEH_MOCK_PRINTS, ...KAGAWA_MOCK_PRINTS, ...WAKAYAMA_MOCK_PRINTS, ...TOKYO_MOCK_PRINTS, ...KYOTO_MOCK_PRINTS, ...ISCT_MOCK_PRINTS, ...TSUKUBA_MOCK_PRINTS, ...CHIBA_MOCK_PRINTS, ...YNU_MOCK_PRINTS, ...NIIGATA_MOCK_PRINTS, ...SHINSHU_MOCK_PRINTS, ...TOTTORI_MOCK_PRINTS, ...SHIMANEH_MOCK_PRINTS, ...KOCHI_MOCK_PRINTS, ...SAGA_MOCK_PRINTS, ...NAGASAKI_MOCK_PRINTS, ...OITA_MOCK_PRINTS, ...MIYAZAKI_MOCK_PRINTS, ...RYUKYU_MOCK_PRINTS, ...FUKUI_MOCK_PRINTS, ...NCU_MOCK_PRINTS, ...NIT_MOCK_PRINTS, ...WAKAYAMAMED_MOCK_PRINTS, ...FWU_MOCK_PRINTS, ...UEC_MOCK_PRINTS, ...OCHA_MOCK_PRINTS, ...YCU_MOCK_PRINTS, ...KYUTECH_MOCK_PRINTS, ...TMU_MOCK_PRINTS, ...KAIYODAI_MOCK_PRINTS, ...GAKUGEI_MOCK_PRINTS, ...FPU_MOCK_PRINTS, ...KANKYO_MOCK_PRINTS, ...AUE_MOCK_PRINTS, ...TUAT_MOCK_PRINTS, ...SAITAMA_MOCK_PRINTS,
   ...HOKUDAI_MOCK_PRINTS, ...TOHOKU_MOCK_PRINTS, ...HIROSAKI_MOCK_PRINTS, ...IWATE_MOCK_PRINTS,
   ...AKITA_MOCK_PRINTS, ...YAMAGATA_MOCK_PRINTS, ...FUKUSHIMA_MOCK_PRINTS, ...UTSUNOMIYA_MOCK_PRINTS,
   ...GUNMA_MOCK_PRINTS,

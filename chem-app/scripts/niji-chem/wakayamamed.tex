@@ -1,0 +1,305 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{和歌山県立医科大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{医学部の理科は2科目で150分，250点です。\\
+この冊子は化学1科目分の目安で，\\
+\nijijikan 分，\nijimanten 点です\\
+（時間と点数の分け方は編集部の想定です）。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\newcommand{\zuReikyaku}{\begin{tikzpicture}[x=1.15mm,y=1.25mm,line width=0.4pt]
+  \draw[->] (0,0) -- (58,0) node[below left,font=\sffamily\scriptsize] {時間};
+  \draw[->] (0,0) -- (0,40) node[above,font=\sffamily\scriptsize] {温度};
+  \draw[line width=0.8pt] (2,38) -- (22,10) .. controls (23,19) and (24,22) .. (27,21.8) -- (52,17);
+  \draw[dashed] (27,21.8) -- (11.4,24.8);
+  \foreach \yy/\nm in {24.8/a,21.8/b,17/c,10/d} {\draw[dotted,line width=0.5pt] (0,\yy) -- ({\yy==24.8 ? 11.4 : (\yy==21.8 ? 27 : (\yy==17 ? 52 : 22))},\yy); \node[left,font=\sffamily\scriptsize,inner sep=1pt] at (0,\yy) {\nm};}
+\end{tikzpicture}}
+\nijicover{2027}{1}{75}{125}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要なら，次の数値を用いよ。解答に単位が必要なものには単位をつけること。
+
+原子量：H＝1.0，C＝12.0，N＝14.0，O＝16.0，Na＝23.0，Cl＝35.5
+
+気体定数　$R=8.31\times10^{3}$~Pa·L/(K·mol)　　水のモル凝固点降下　1.85~K·kg/mol
+
+\par\vspace{1mm}{\centering\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+$X$ & 1.45 & 1.60 & 2.00 & 3.00 & 4.57 & 5.00 \\ \hline
+$\log_{10}X$ & 0.16 & 0.20 & 0.30 & 0.48 & 0.66 & 0.70 \\ \hline
+\end{tabular}\par}
+\end{suuchi}
+
+\daimon{Ⅰ}{次の文章を読み，以下の問1～問6に答えよ。問2，問3，問5は，解答に至る導出過程も記すこと。（45点）}
+\begin{honbun}
+水などの小さな分子は通すが，大きな分子などは通さない膜を\kuran{ア}という。\kuran{ア}で純水と水溶液を仕切ると，水分子は水溶液の側へ移ろうとする。これを止めるために水溶液の側に加える圧力を\kuran{イ}という。希薄溶液の\kuran{イ}は，溶質粒子のモル濃度と\kuran{ウ}に比例する。
+
+ヒトの体液と\kuran{イ}がほぼ等しい0.90~\%の塩化ナトリウム水溶液を\kuran{エ}という。赤血球を，これより濃度がずっと低い液に入れると，水が赤血球に入って膨らみ，膜が破れる。これを\kuran{オ}という。
+\end{honbun}
+以下では，0.90~\%の塩化ナトリウム水溶液の密度を$1.00$~g/cm$^3$とし，塩化ナトリウムは水溶液中で完全に電離するものとする。
+\begin{toi}
+\item 文中の空欄ア～オに当てはまる適切な語を記せ。
+\item 37~℃における0.90~\%の塩化ナトリウム水溶液の\kuran{イ}は何Paか。有効数字2桁で求めよ。
+\item 37~℃で問2と同じ\kuran{イ}をもつグルコース\ce{C6H12O6}の水溶液は，質量パーセント濃度で何\%か。有効数字2桁で求めよ。水溶液の密度は$1.00$~g/cm$^3$とする。
+\clearpage
+\item 図1は，0.90~\%の塩化ナトリウム水溶液をゆっくり冷却したときの温度と時間の関係である。
+  \begin{sho}
+  \item[(1)] この水溶液の凝固点を示すものを，図1のa～dから1つ選べ。
+  \item[(2)] 凝固が始まった後も，温度が少しずつ下がり続ける理由を30字以内で記せ。
+  \end{sho}
+\par\vspace{1mm}{\centering\zuReikyaku\\[0.5mm]{\small 図1}\par}
+\item 0.90~\%の塩化ナトリウム水溶液の凝固点は何℃か。小数第2位まで求めよ。
+\item デンプンと塩化ナトリウムを含む水溶液をセロハンの袋に入れ，蒸留水に浸した。しばらくしてから袋の外側の液を2本の試験管に取り，一方に硝酸銀水溶液を，他方にヨウ素ヨウ化カリウム水溶液（ヨウ素液）を加えた。それぞれの結果と，そのようになる理由を記せ。
+\end{toi}
+
+\daimon{Ⅱ}{次の文章A，Bを読み，以下の問1～問8に答えよ。問1～問3は，解答に至る導出過程も記すこと。（40点）}
+\begin{honbun}
+A　血液中では，次の電離平衡などによって，pHがほぼ一定に保たれている。
+\par\vspace{1mm}{\centering \ce{CO2 + H2O <=> H^+ + HCO3^-}　　$K=\dfrac{[\mathrm{H^+}][\mathrm{HCO_3^-}]}{[\mathrm{CO_2}]}=8.0\times10^{-7}$ mol/L\par}\vspace{1mm}
+ここで$[\mathrm{CO_2}]$は，血液に溶けている二酸化炭素の濃度である。ある健康な人の血液では，$[\mathrm{HCO_3^-}]=2.4\times10^{-2}$~mol/L，$[\mathrm{CO_2}]=1.2\times10^{-3}$~mol/Lである。
+\end{honbun}
+\begin{toi}
+\item この血液のpHを小数第1位まで求めよ。
+\item この血液1~Lに，\ce{H^+}が$3.0\times10^{-3}$~molになる量の酸を加える。加えた\ce{H^+}はすべて\ce{HCO3^-}と反応して\ce{CO2}になり，生じた\ce{CO2}が血液から出ていかないとすると，pHはいくらになるか。小数第2位まで求めよ。体積は変わらないものとする。
+\item 実際の体では，生じた\ce{CO2}は肺から排出される。問2で$[\mathrm{CO_2}]$が$1.2\times10^{-3}$~mol/Lのまま保たれるとすると，pHはいくらになるか。小数第2位まで求めよ。
+\item 呼吸が弱くなって二酸化炭素が血液にたまると，血液のpHはどうなるか。理由とともに2行以内で記せ。
+\end{toi}
+\clearpage
+\begin{honbun}
+B　薬Xを1回投与すると，血液中のXの濃度は直ちに8.0~mg/Lになり，その後は表1のように減っていく。Xが減る速さは，血液中のXの濃度に比例する。
+\par\vspace{2mm}{\centering\small 表1\par\vspace{1mm}
+\begin{tabular}{|c|c|c|c|c|}\hline
+投与してからの時間〔h〕 & 0 & 2.0 & 4.0 & 6.0 \\ \hline
+Xの濃度〔mg/L〕 & 8.0 & 5.7 & 4.0 & 2.8 \\ \hline
+\end{tabular}\par}
+\end{honbun}
+\begin{toi}[resume]
+\item Xの濃度が半分になるまでの時間（半減期）は何時間か。
+\item 1回だけ投与した場合，16時間後のXの濃度は何mg/Lか。
+\item 速度定数$k$は，半減期$T$を用いて$k=0.69/T$と表される。$k$を単位とともに有効数字2桁で求めよ。
+\item 同じ量のXを4.0時間ごとに繰り返し投与する。1回投与するごとに，Xの濃度は直ちに8.0~mg/L増えるものとする。
+  \begin{sho}
+  \item[(1)] 3回目に投与した直後の濃度は何mg/Lか。
+  \item[(2)] 投与を続けると，投与直後の濃度が近づく値は何mg/Lか。
+  \end{sho}
+\end{toi}
+
+\daimon{Ⅲ}{次の文章A，Bを読み，問1～問9に答えよ。構造式は例にならって記せ。（40点）}
+\begin{honbun}
+{\small［例］\quad\vc{\chemfig{[:30]*6(-=(-[:0]C(=[:90]O)-[:0]OH)-=-=)}}}
+\par\vspace{2mm}
+A　アセトアミノフェンは，解熱鎮痛薬として使われる化合物で，分子式は\ce{C8H9NO2}である。実験室では，フェノールから次の操作でつくることができる。
+\par〔操作1〕フェノールに希硝酸を作用させ，ヒドロキシ基に対してパラ位が置換された化合物Aを取り出した。
+\par〔操作2〕Aにスズと濃塩酸を加えて反応させた後，炭酸水素ナトリウム水溶液で中和して，化合物Bを得た。
+\par〔操作3〕Bに無水酢酸を作用させると，アミノ基だけが反応して，アセトアミノフェン（化合物C）が得られた。
+\end{honbun}
+\begin{toi}
+\item 化合物A，B，Cの構造式をそれぞれ記せ。
+\item 操作3で，アセトアミノフェンのほかに生じる有機化合物の名称を記せ。
+\item アセトアミノフェン15.1~mgを完全燃焼させたとき，生じる二酸化炭素と水はそれぞれ何mgか。
+\item フェノール9.4~gから操作1～3を行うと，アセトアミノフェンが9.06~g得られた。フェノールを基準にした収率は何\%か。有効数字2桁で求めよ。
+\item アセトアミノフェンとアセチルサリチル酸を溶かしたジエチルエーテル溶液から，アセチルサリチル酸だけを水層に移すために加える水溶液の名称を記せ。また，アセチルサリチル酸だけが移る理由を30字以内で記せ。
+\end{toi}
+\clearpage
+\begin{honbun}
+B　アラニン\ce{CH3CH(NH2)COOH}は，水溶液中で陽イオン，双性イオン，陰イオンとして存在し，次の2段階の電離平衡が成り立つ。
+\par\vspace{1mm}{\centering 陽イオン \ce{<=>} 双性イオン ＋ \ce{H^+}　　$K_1=5.0\times10^{-3}$~mol/L\par}
+\par{\centering 双性イオン \ce{<=>} 陰イオン ＋ \ce{H^+}　　$K_2=2.0\times10^{-10}$~mol/L\par}\vspace{1mm}
+トリペプチドZは，グリシン，アラニン，チロシンの各1分子が，$\alpha$位のアミノ基とカルボキシ基の間でペプチド結合してできている。
+\par\vspace{1mm}{\centering グリシン \ce{H2NCH2COOH}\qquad チロシン \ce{HOC6H4CH2CH(NH2)COOH}\par}
+\end{honbun}
+\begin{toi}[resume]
+\item アラニンの等電点を小数第1位まで求めよ。
+\item pHが6.0の緩衝液中で電気泳動を行うとき，陽極の側へ移動するものを，アラニン，リシン，グルタミン酸から選べ。
+\item Zについて次の結果が得られた。Zのアミノ酸の並び順を，アミノ基が残っている末端から順に記せ。
+  \begin{sho}
+  \item[(i)] アミノ基が残っている末端のアミノ酸は，アラニンであった。
+  \item[(ii)] Zを部分的に加水分解して得られる2種類のジペプチドのうち，一方はキサントプロテイン反応を示さなかった。
+  \end{sho}
+\item Z 1分子がもつ不斉炭素原子は何個か。
+\end{toi}
+
+%================ 解答用紙
+\yoshiatama[\label{niji:yoshi}]{1}{問題Ⅰ}
+\ranmidashi{問題Ⅰ}
+\ranrow{\ran[9mm]{問1 ア}{.5\linewidth}\ran[9mm]{イ}{.5\linewidth}}
+\ranrow{\ran[9mm]{ウ}{.5\linewidth}\ran[9mm]{エ}{.5\linewidth}}
+\ranrow{\ran[9mm]{オ}{.5\linewidth}}
+\ranrow{\ran[22mm]{問2}{\linewidth}}
+\ranrow{\ran[22mm]{問3}{\linewidth}}
+\ranrow{\ran[9mm]{問4(1)}{.5\linewidth}}
+\masuran{(2)}{30}
+\ranrow{\ran[22mm]{問5}{\linewidth}}
+\ranrow{\ran[10mm]{問6 硝酸銀}{.5\linewidth}\ran[10mm]{ヨウ素液}{.5\linewidth}}
+\ranrow{\ran[15mm]{理由}{\linewidth}}
+\saiten{45}
+
+\yoshiatama{2}{問題Ⅱ}
+\ranmidashi{問題Ⅱ}
+\ranrow{\ran[20mm]{問1}{\linewidth}}
+\ranrow{\ran[28mm]{問2}{\linewidth}}
+\ranrow{\ran[22mm]{問3}{\linewidth}}
+\ranrow{\ran[15mm]{問4}{\linewidth}}
+\ranrow{\ranu[12mm]{問5}{.5\linewidth}{時間}\ranu[12mm]{問6}{.5\linewidth}{mg/L}}
+\ranrow{\ran[14mm]{問7}{\linewidth}}
+\ranrow{\ranu[12mm]{問8(1)}{.5\linewidth}{mg/L}\ranu[12mm]{(2)}{.5\linewidth}{mg/L}}
+\saiten{40}
+
+\yoshiatama{3}{問題Ⅲ}
+\ranmidashi{問題Ⅲ}
+\ranrow{\ran[28mm]{問1 A}{.34\linewidth}\ran[28mm]{B}{.33\linewidth}\ran[28mm]{C}{.33\linewidth}}
+\ranrow{\ran[9mm]{問2}{\linewidth}}
+\ranrow{\ranu[10mm]{問3 \ce{CO2}}{.5\linewidth}{mg}\ranu[10mm]{水}{.5\linewidth}{mg}}
+\ranrow{\ranu[10mm]{問4}{.5\linewidth}{\%}}
+\ranrow{\ran[9mm]{問5 液}{\linewidth}}
+\masuran{理由}{30}
+\ranrow{\ran[10mm]{問6}{.5\linewidth}\ran[10mm]{問7}{.5\linewidth}}
+\ranrow{\ran[11mm]{問8}{\linewidth}}
+\ranrow{\ranu[10mm]{問9}{.5\linewidth}{個}}
+\saiten{40}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{Ⅰ}{浸透圧と凝固点降下，透析}
+\begin{kotae}{問題Ⅰ　解答（45点）}
+\kl{問1}{ア~半透膜　イ~浸透圧　ウ~絶対温度　エ~生理食塩水　オ~溶血（各2点）}
+\kl{問2}{$7.9\times10^{5}$~Pa（7点）}
+\kl{問3}{5.5~\%（5点）}
+\kl{問4}{(1) a（3点）\newline (2) 例：溶媒の水だけが凝固し，残った溶液の濃度が大きくなるから。（5点）}
+\kl{問5}{$-0.57$~℃（7点）}
+\kl{問6}{硝酸銀水溶液：白色沈殿が生じる。ヨウ素液：青紫色にならない。（各2点）\newline 理由の例：イオンはセロハンを通るが，デンプンの分子は大きくて通れないから。（4点）}
+\end{kotae}
+\kq{2}塩化ナトリウムの濃度は$9.0/58.5=0.154$~mol/Lで，イオンの濃度はその2倍の0.308~mol/Lです。
+\par{\centering $\varPi=cRT=0.308\times8.31\times10^{3}\times310=7.9\times10^{5}$~Pa\par}
+\kq{3}グルコースは電離しないので，0.308~mol/Lが必要です。水溶液1~Lに$0.308\times180=55$~g含まれます。
+\kq{4}過冷却の後の直線を左に延ばし，冷却曲線と交わる点の温度が凝固点です。
+\kq{5}水溶液1000~gは，塩化ナトリウム9.0~gと水991~gです。
+\par{\centering $\Delta t=1.85\times\dfrac{2\times9.0/58.5}{0.991}=0.57$~K\par}
+\point{電解質では，電離してできた粒子の総数で考えます。}
+
+\clearpage
+\kaisetsudai{Ⅱ}{血液の緩衝作用と薬の濃度}
+\begin{kotae}{問題Ⅱ　解答（40点）}
+\kl{問1}{7.4（6点）}
+\kl{問2}{6.80（6点）}
+\kl{問3}{7.34（5点）}
+\kl{問4}{例：$[\mathrm{CO_2}]$が大きくなると平衡が右に移動して$[\mathrm{H^+}]$が増えるので，pHは小さくなる。（5点）}
+\kl{問5}{4.0時間（3点）}
+\kl{問6}{0.50~mg/L（4点）}
+\kl{問7}{0.17~/h（4点）}
+\kl{問8}{(1) 14~mg/L（3点）　(2) 16~mg/L（4点）}
+\end{kotae}
+\kq{1}$[\mathrm{H^+}]=K\dfrac{[\mathrm{CO_2}]}{[\mathrm{HCO_3^-}]}=4.0\times10^{-8}$~mol/Lです。pHは$8-2\times0.30=7.4$になります。
+\kq{2}$[\mathrm{HCO_3^-}]=2.1\times10^{-2}$~mol/L，$[\mathrm{CO_2}]=4.2\times10^{-3}$~mol/Lになります。$[\mathrm{H^+}]=1.60\times10^{-7}$~mol/Lです。
+\kq{3}$[\mathrm{H^+}]=8.0\times10^{-7}\times\dfrac{1.2\times10^{-3}}{2.1\times10^{-2}}=4.57\times10^{-8}$~mol/Lです。
+\kq{6}16時間は半減期の4回分です。$8.0\times(1/2)^4=0.50$~mg/Lです。
+\kq{8}投与の直後の濃度は，順に8.0，12，14~mg/Lと増えます。値が一定になるときは，次の投与までに半分に減り，8.0増えると元に戻ります。
+\par{\centering $C=\dfrac{C}{2}+8.0$\qquad $C=16$~mg/L\par}
+\point{肺から\ce{CO2}を出せると，同じ量の酸を加えてもpHは下がりにくくなります。}
+
+\clearpage
+\kaisetsudai{Ⅲ}{解熱鎮痛薬の合成とペプチド}
+\begin{kotae}{問題Ⅲ　解答（40点）}
+\kl{問1}{A~\vc{\chemfig{[:30]*6(-=(-[:0]OH)-=-(-[:180]O_2N)=)}}　B~\vc{\chemfig{[:30]*6(-=(-[:0]OH)-=-(-[:180]H_2N)=)}}（各4点）}
+\kl{}{C~\vc{\chemfig{[:30]*6(-=(-[:0]OH)-=-(-[:180]HN-[:180]C(=[:90]O)-[:180]H_3C)=)}}（4点）}
+\kl{問2}{酢酸（2点）}
+\kl{問3}{二酸化炭素35.2~mg，水8.1~mg（各2点）}
+\kl{問4}{60~\%（3点）}
+\kl{問5}{炭酸水素ナトリウム水溶液（1点）\newline 理由の例：カルボン酸だけが炭酸より強い酸で，塩になって水に溶けるから。（2点）}
+\kl{問6}{6.0（4点）}
+\kl{問7}{グルタミン酸（3点）}
+\kl{問8}{アラニン－グリシン－チロシン（6点）}
+\kl{問9}{2個（3点）}
+\end{kotae}
+\kq{3}分子量は151なので，15.1~mgは0.100~mmolです。\ce{CO2}は0.800~mmol，\ce{H2O}は0.450~mmol生じます。
+\kq{4}フェノール9.4~gは0.10~mol，アセトアミノフェン9.06~gは0.060~molです。
+\kq{6}等電点では陽イオンと陰イオンの濃度が等しいので，$[\mathrm{H^+}]^2=K_1K_2=1.0\times10^{-12}$となります。
+\kq{8}キサントプロテイン反応を示さないジペプチドは，チロシンを含みません。これがアラニンとグリシンからできるので，チロシンはカルボキシ基の残る末端にあります。
+\kq{9}アラニンとチロシンの$\alpha$位の炭素原子が不斉炭素原子です。
+\point{アミノ基とヒドロキシ基では，無水酢酸とはアミノ基のほうが反応しやすくなります。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 理科は物理，化学，生物から2科目を選び，150分，250点です。
+  \item 化学は直近3年とも大問3題です。
+  \item 長めの文章の空欄補充，実験の操作，身の回りの物質を扱う問いが出ます。字数を指定した短い論述もあります。
+\end{itemize}\par}
+
+\komidashi{直近3年の大問}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+1 & 酸と塩基，pH，緩衝液 & 電池，リチウムイオン電池 & 白色粉末の識別 \\ \hline
+2 & 化学結合，水素結合 & 中和滴定，アセチルサリチル酸の定量 & イオン結晶 \\ \hline
+3 & 油脂，界面活性剤 & 芳香族化合物の構造決定，ポリエステル & 電気分解，単分子膜 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{31mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+Ⅰ & 浸透圧，凝固点降下，透析 & 医療に近い題材です。浸透圧は直近3年の大問の中心になっていません。 \\ \hline
+Ⅱ & 緩衝作用，反応速度 & 緩衝液は2024年度に出ています。反応速度を中心にした問いは直近3年に見当たりません。 \\ \hline
+Ⅲ & 医薬品の合成，ペプチド & 薬や生体の物質が題材になっています。ペプチドの並び順は直近3年に見当たりません。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 化学は75分を目安にして，大問1つを25分で解きます。
+  \item 理由は30字ほどで言い切る練習をします。
+  \item 対数表の値を使う計算に慣れておきます。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，和歌山県立医科大学が公開している令和6～8年度の医学部前期日程の化学の試験問題と，令和9年度の学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

@@ -1,0 +1,370 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{東京海洋大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{試験時間の目安は\nijijikan 分，配点は\nijimanten 点です\\（令和7・8年度と同じ250点満点です。理科の配点は学部で異なります）。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{120}{250}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+問題の解答に必要ならば，次の数値を用いよ。気体はすべて理想気体とし，標準状態（0~℃，$1.013\times10^{5}$~Pa）の気体のモル体積は22.4~L/molとする。
+
+原子量：H＝1.0，C＝12，N＝14，O＝16，Na＝23，Mg＝24，\newline\hspace*{4em}Cl＝35.5，Cu＝63.5
+
+ファラデー定数：$9.65\times10^{4}$~C/mol
+
+常用対数：$\log_{10}2=0.30$，$\log_{10}2.5=0.40$，$\log_{10}5=0.70$
+\end{suuchi}
+
+\daimon{1}{次の文章を読み，以下の問いに答えよ。（配点60）}
+\begin{honbun}
+海水には質量で約3.5\,\%の塩類が溶けている。海水を塩田などで濃縮していくと，塩化ナトリウムよりも先に\kuran{ア}が析出する。さらに濃縮して塩化ナトリウムを取り出した残りの液は\kuran{イ}とよばれ，マグネシウムの塩を多く含む。\kuran{イ}は\ks{(a)}{豆腐を固めるのに使われる}。
+
+海水に水酸化カルシウムを加えると，\ks{(b)}{\kuran{ウ}の白色沈殿が生じる}。この沈殿を塩酸に溶かして得た塩化物を無水物にし，\ks{(c)}{融解して電気分解する}と，単体のマグネシウムが得られる。また，臭素は常温で\kuran{エ}色の\kuran{オ}体であり，\ks{(d)}{濃縮した海水に塩素を吹き込む}ことで取り出される。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{オ}にあてはまる語を，次の中からそれぞれ一つずつ選べ。
+\eraberu{硫酸カルシウム，塩化カリウム，かん水，にがり，水酸化マグネシウム，酸化マグネシウム，赤褐，黄緑，黒紫，気，液，固}
+\item 下線部(d)について，次の(1)，(2)に答えよ。
+\begin{sho}
+\item このとき起こる反応をイオン反応式で記せ。
+\item 塩素の代わりにヨウ素を用いても臭素が得られない理由を，30字以内で記せ。
+\end{sho}
+\item 下線部(a)では，タンパク質が分散した親水コロイドである豆乳が，多量の電解質を加えることで固まる。この現象を何というか。
+\item 下線部(b)，(c)について，次の(1)～(3)に答えよ。
+\begin{sho}
+\item 下線部(b)の反応を化学反応式で記せ。海水中のマグネシウムイオンは塩化マグネシウムとして扱うものとする。
+\item 下線部(c)で，陰極と陽極で起こる反応を，電子e$^{-}$を含むイオン反応式でそれぞれ記せ。
+\item 下線部(c)でマグネシウムを2.4~kg得るのに必要な電気量〔C〕と，このとき発生する塩素の標準状態での体積〔L〕を，有効数字2桁でそれぞれ求めよ。考え方も示せ。
+\end{sho}
+\item ある海水を蒸留水で正確に10倍にうすめた。この水溶液10.0~mLをコニカルビーカーにとり，指示薬としてクロム酸カリウム水溶液を少量加えた。これを0.100~mol/Lの硝酸銀水溶液で滴定すると，白色沈殿が生じ続けた後，5.50~mL加えたところで赤褐色の沈殿が消えずに残った。この点を終点とする。ただし，硝酸銀と沈殿をつくる陰イオンは，塩化物イオンとクロム酸イオンだけと考える。
+\begin{sho}
+\item 終点で生じた赤褐色の沈殿の化学式を記せ。
+\item うすめる前の海水の塩化物イオンのモル濃度〔mol/L〕を，有効数字3桁で求めよ。考え方も示せ。
+\item この塩化物イオンがすべて塩化ナトリウムによるものとすると，うすめる前の海水の塩化ナトリウムの質量パーセント濃度は何\,\%か。海水の密度を1.02~g/cm$^{3}$とし，有効数字2桁で求めよ。
+\item 赤褐色の沈殿が生じ始めるとき，水溶液中に残っている塩化物イオンのモル濃度〔mol/L〕を，有効数字2桁で求めよ。このときのクロム酸イオンの濃度は $1.0\times10^{-2}$~mol/L，溶解度積は塩化銀が $1.8\times10^{-10}$~(mol/L)$^{2}$，赤褐色の沈殿が $1.0\times10^{-12}$~(mol/L)$^{3}$とする。考え方も示せ。
+\item この滴定は，酸性の水溶液中では正しく行えない。その理由を，イオン名を2つ用いて45字以内で記せ。
+\end{sho}
+\end{toi}
+
+\daimon{2}{次の文章を読み，以下の問いに答えよ。（配点65）}
+\begin{honbun}
+二酸化炭素は\kuran{ア}分子であるが，水にはある程度溶ける。気体の水への溶解度は，温度が高くなるほど\kuran{イ}なる。また，温度が一定で，溶解度があまり大きくない気体では，一定量の水に溶ける気体の物質量はその気体の圧力（分圧）に\kuran{ウ}する。これを\kuran{エ}の法則という。
+
+水に溶けた二酸化炭素（\ce{CO2}）の一部は，次の2段階で電離する。
+
+\par{\centering \ce{CO2 + H2O <=> H+ + HCO3^{-}}　　……①\par}
+\par{\centering \ce{HCO3^{-} <=> H+ + CO3^{2-}}　　……②\par}
+
+大気中の二酸化炭素が増えると海水のpHが下がる。これを海洋酸性化という。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{エ}にあてはまる語を，次の中からそれぞれ一つずつ選べ。
+\eraberu{極性，無極性，大きく，小さく，比例，反比例，ヘンリー，ボイル，ヘス}
+\item 二酸化炭素が\kuran{ア}分子である理由を，分子の形にふれて40字以内で記せ。
+\item 石灰石に希塩酸を加えて二酸化炭素を発生させる反応を化学反応式で記せ。また，適した捕集方法を1つ記せ。
+\item 25~℃で，二酸化炭素の圧力が $1.0\times10^{5}$~Paのとき，水1.0~Lに二酸化炭素が $3.4\times10^{-2}$~mol溶ける。二酸化炭素の分圧が42~Paの空気に接している水1.0~Lに溶けている二酸化炭素の物質量〔mol〕を，有効数字2桁で求めよ。
+\item 問4の水（25~℃）のpHを，小数第1位まで求めよ。式①の電離定数を $4.5\times10^{-7}$~mol/Lとし，式②の電離は無視する。また，溶けている\ce{CO2}の濃度は問4の値のまま変わらないものとする。考え方も示せ。
+\item 海水のpHが8.1から7.8に下がると，水素イオン濃度は何倍になるか。
+\end{toi}
+\noindent 問7～問10では，海水中の式①，②の電離定数をそれぞれ $K_{1}=1.0\times10^{-6}$~mol/L，$K_{2}=1.0\times10^{-9}$~mol/Lとする。
+\begin{toi}[resume]
+\item pHが8.0の海水について，$\dfrac{[\ce{HCO3^{-}}]}{[\ce{CO2}]}$ と $\dfrac{[\ce{CO3^{2-}}]}{[\ce{HCO3^{-}}]}$ の値をそれぞれ求めよ。
+\item 海水に溶けた\ce{CO2}が，炭酸イオンと反応して炭酸水素イオンになる反応をイオン反応式で記せ。
+\item 海水に少量の酸を加えたとき，水素イオンと炭酸水素イオンの間で起こる反応をイオン反応式で記せ。
+\item 海水のカルシウムイオン濃度を $1.0\times10^{-2}$~mol/L，炭酸カルシウムの溶解度積を $4.0\times10^{-7}$~(mol/L)$^{2}$ とする。
+\begin{sho}
+\item 炭酸カルシウムが溶け始めるのは，炭酸イオン濃度が何mol/Lより小さくなったときか。
+\item 炭酸水素イオン濃度が $2.0\times10^{-3}$~mol/Lで一定とすると，(1)の濃度になるときの海水のpHはいくらか。小数第1位まで求めよ。考え方も示せ。
+\end{sho}
+\end{toi}
+
+\daimon{3}{次の実験1，実験2についての文章を読み，以下の問いに答えよ。（配点65）}
+\noindent{\sffamily\bfseries ＜実験1＞}
+\begin{honbun}
+魚の油には\kuran{ア}脂肪酸を含む油脂が多く含まれる。このような油脂は常温で液体のものが多く，\kuran{イ}とよばれる。ニッケルを触媒として\kuran{イ}に水素を付加させると固体になる。こうしてできる油脂を\kuran{ウ}という。
+
+魚の油から分けた1種類の油脂X 8.78~gに水酸化ナトリウム水溶液を加えて完全にけん化すると，水酸化ナトリウム1.20~gが消費された。反応後の水溶液を酸性にすると，グリセリンのほかに，パルミチン酸\ce{C15H31COOH}と直鎖の不飽和脂肪酸Yが，物質量の比 $2:1$ で得られた。また，油脂X 8.78~gに触媒を用いて水素を完全に付加させると，標準状態で1.34~Lの水素が消費された。Yの炭素間の不飽和結合はすべて二重結合である。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{ウ}にあてはまる語を，次の中からそれぞれ一つずつ選べ。
+\eraberu{飽和，不飽和，脂肪油，脂肪，硬化油，乾性油}
+\item 油脂Xの分子量を求めよ。考え方も示せ。
+\item 油脂X1分子に含まれる炭素間二重結合の数を求めよ。
+\item 不飽和脂肪酸Yの分子式を求めよ。考え方も示せ。
+\item 油脂Xとして考えられる構造のうち，不斉炭素原子をもつものの構造式を記せ。炭化水素基は\ce{C15H31-}のように表し，不斉炭素原子には＊印をつけよ。
+\item 天然の不飽和脂肪酸を多く含む油脂は融点が低い。その理由を，「シス形」「分子間力」の2語を用いて45字以内で記せ。
+\end{toi}
+\needspace{14\baselineskip}
+\noindent{\sffamily\bfseries ＜実験2＞}
+\begin{honbun}
+分子式\ce{C4H10O}で表される化合物A，B，C，Dは，いずれも金属ナトリウムと反応して水素を発生した。硫酸酸性の二クロム酸カリウム水溶液を加えて温めると，Aは酸化されにくく，Bはケトンになった。CとDは，いずれもアルデヒドを経てカルボン酸になった。また，Cの炭素原子は枝分かれしてつながっていた。
+\end{honbun}
+\begin{toi}[resume]
+\item 化合物A～Dの構造式をそれぞれ記せ。
+\item Bを濃硫酸とともに加熱して分子内で脱水させると，生じるアルケンは何種類か。立体異性体も区別して答えよ。
+\item A～Dのうち，ヨウ素と水酸化ナトリウム水溶液を加えて温めると沈殿を生じるものを記号で答えよ。また，その沈殿の化学式を記せ。
+\item 分子式\ce{C4H10O}の化合物のうち，金属ナトリウムと反応しないものは何種類あるか。
+\end{toi}
+
+\daimon{4}{次の文章を読み，以下の問いに答えよ。（配点60）}
+\begin{honbun}
+グルコースは，水溶液中では$\alpha$-グルコース，鎖状構造，$\beta$-グルコースが平衡状態にある。鎖状構造には\kuran{ア}基があるため，\ks{(a)}{グルコースの水溶液は還元性を示す}。二糖のうち，マルトースは還元性を示すが，$\alpha$-グルコースと$\beta$-フルクトースが脱水縮合した\ks{(b)}{\kuran{イ}は還元性を示さない}。
+
+デンプンは$\alpha$-グルコースが縮合重合した高分子で，直鎖状の\kuran{ウ}と，枝分かれの多い\kuran{エ}からなる。一方，\ks{(c)}{セルロース}は\kuran{オ}-グルコースが縮合重合した高分子である。また，カニやエビの殻に含まれる\kuran{カ}は，グルコースの2位のヒドロキシ基がアセチル化されたアミノ基に置き換わった構造をもつ多糖である。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{カ}にあてはまる語や記号を記せ。
+\item 下線部(a)について，鎖状構造のグルコースと，環状構造の$\alpha$-グルコースは，1分子中にそれぞれ何個の不斉炭素原子をもつか。
+\item 下線部(b)の理由を40字以内で記せ。
+\item マルトース（分子量342）3.42~gに十分な量のフェーリング液を加えて加熱すると，酸化銅(I)は何g生じるか。有効数字3桁で求めよ。ただし，還元性を示す糖1~molから酸化銅(I)1~molが生じるものとする。
+\item 分子量 $4.86\times10^{5}$ の\kuran{ウ}の重合度を，有効数字2桁で求めよ。
+\item デンプン32.4~gを完全に加水分解してグルコースにし，このグルコースをすべてアルコール発酵させた。次の(1)，(2)に答えよ。
+\begin{sho}
+\item 生じるエタノールは何gか。考え方も示せ。
+\item 生じる二酸化炭素は標準状態で何Lか。
+\end{sho}
+\item 下線部(c)に無水酢酸を十分に反応させると，ヒドロキシ基がすべてアセチル化されたトリアセチルセルロースが得られる。その示性式を記せ。また，セルロース16.2~gから得られるトリアセチルセルロースは何gか。
+\item \kuran{カ}は，繰り返し単位の分子式が\ce{C8H13NO5}の高分子である。これを濃い水酸化ナトリウム水溶液中で加熱すると，アセチル基が外れて，繰り返し単位が\ce{C6H11NO4}のキトサンになる。
+\begin{sho}
+\item \kuran{カ}に含まれる窒素の質量の割合は何\,\%か。有効数字2桁で求めよ。
+\item \kuran{カ}40.6~gのアセチル基がすべて外れると，キトサンは何g得られるか。有効数字3桁で求めよ。
+\end{sho}
+\end{toi}
+
+%================ 解答用紙
+\yoshiatama[\label{niji:yoshi}]{1}{問題1}
+\ranrow{\ran[9mm]{問1 ア}{.34\linewidth}\ran[9mm]{イ}{.33\linewidth}\ran[9mm]{ウ}{.33\linewidth}}
+\ranrow{\ran[9mm]{エ}{.5\linewidth}\ran[9mm]{オ}{.5\linewidth}}
+\ranrow{\ran[10mm]{問2(1)}{\linewidth}}
+\masuran{(2)}{30}
+\ranrow{\ran[9mm]{問3}{.5\linewidth}}
+\ranrow{\ran[10mm]{問4(1)}{\linewidth}}
+\ranrow{\ran[10mm]{(2) 陰極}{.5\linewidth}\ran[10mm]{陽極}{.5\linewidth}}
+\ranrow{\ranu[24mm]{(3) 電気量}{.5\linewidth}{C}\ranu[24mm]{体積}{.5\linewidth}{L}}
+\ranrow{\ran[9mm]{問5(1)}{.4\linewidth}\ranu[9mm]{(3)}{.6\linewidth}{\%}}
+\ranrow{\ranu[20mm]{(2)}{.5\linewidth}{mol/L}\ranu[20mm]{(4)}{.5\linewidth}{mol/L}}
+\masuran{(5)}{45}
+\saiten{60}
+
+\yoshiatama{2}{問題2}
+\ranrow{\ran[10mm]{問1 ア}{.25\linewidth}\ran[10mm]{イ}{.25\linewidth}\ran[10mm]{ウ}{.25\linewidth}\ran[10mm]{エ}{.25\linewidth}}
+\masuran{問2}{40}
+\ranrow{\ran[11mm]{問3 式}{.68\linewidth}\ran[11mm]{捕集}{.32\linewidth}}
+\ranrow{\ranu[11mm]{問4}{.5\linewidth}{mol}\ranu[11mm]{問6}{.5\linewidth}{倍}}
+\ranrow{\ran[28mm]{問5}{\linewidth}}
+\ranrow{\ran[13mm]{問7 前}{.5\linewidth}\ran[13mm]{後}{.5\linewidth}}
+\ranrow{\ran[11mm]{問8}{\linewidth}}
+\ranrow{\ran[11mm]{問9}{\linewidth}}
+\ranrow{\ranu[11mm]{問10(1)}{\linewidth}{mol/L}}
+\ranrow{\ran[28mm]{(2)}{\linewidth}}
+\saiten{65}
+
+\yoshiatama{3}{問題3}
+\ranrow{\ran[9mm]{問1 ア}{.34\linewidth}\ran[9mm]{イ}{.33\linewidth}\ran[9mm]{ウ}{.33\linewidth}}
+\ranrow{\ran[20mm]{問2}{\linewidth}}
+\ranrow{\ranu[9mm]{問3}{.5\linewidth}{個}}
+\ranrow{\ran[20mm]{問4}{\linewidth}}
+\ranrow{\ran[24mm]{問5}{\linewidth}}
+\masuran{問6}{45}
+\ranrow{\ran[22mm]{問7 A}{.5\linewidth}\ran[22mm]{B}{.5\linewidth}}
+\ranrow{\ran[22mm]{C}{.5\linewidth}\ran[22mm]{D}{.5\linewidth}}
+\ranrow{\ranu[10mm]{問8}{.33\linewidth}{種類}\ran[10mm]{問9}{.34\linewidth}\ranu[10mm]{問10}{.33\linewidth}{種類}}
+\saiten{65}
+
+\yoshiatama{4}{問題4}
+\ranrow{\ran[10mm]{問1 ア}{.34\linewidth}\ran[10mm]{イ}{.33\linewidth}\ran[10mm]{ウ}{.33\linewidth}}
+\ranrow{\ran[10mm]{エ}{.34\linewidth}\ran[10mm]{オ}{.33\linewidth}\ran[10mm]{カ}{.33\linewidth}}
+\ranrow{\ranu[10mm]{問2 鎖状}{.5\linewidth}{個}\ranu[10mm]{環状}{.5\linewidth}{個}}
+\masuran{問3}{40}
+\ranrow{\ranu[11mm]{問4}{.5\linewidth}{g}\ranu[11mm]{問5}{.5\linewidth}{}}
+\ranrow{\ranu[30mm]{問6(1)}{.65\linewidth}{g}\ranu[30mm]{(2)}{.35\linewidth}{L}}
+\ranrow{\ran[13mm]{問7 式}{.65\linewidth}\ranu[13mm]{質量}{.35\linewidth}{g}}
+\ranrow{\ranu[11mm]{問8(1)}{.5\linewidth}{\%}\ranu[11mm]{(2)}{.5\linewidth}{g}}
+\saiten{60}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{海水の成分と塩化物イオンの定量}
+\begin{kotae}{問題1 解答（60点）}
+\kl{問1}{ア~硫酸カルシウム　イ~にがり　ウ~水酸化マグネシウム　エ~赤褐　オ~液（各2点）}
+\kl{問2}{(1) \ce{2Br^{-} + Cl2 -> Br2 + 2Cl^{-}}（4点）}
+\kl{}{(2) ヨウ素は臭素より酸化力が弱いから。（5点）}
+\kl{問3}{塩析（3点）}
+\kl{問4}{(1) \ce{MgCl2 + Ca(OH)2 -> Mg(OH)2 + CaCl2}（4点）}
+\kl{}{(2) 陰極 \ce{Mg^{2+} + 2e- -> Mg}\newline 陽極 \ce{2Cl^{-} -> Cl2 + 2e-}（各3点）}
+\kl{}{(3) $1.9\times10^{7}$~C，$2.2\times10^{3}$~L（考え方を含めて各4点）}
+\kl{問5}{(1) \ce{Ag2CrO4}（3点）　(2) 0.550~mol/L（4点）}
+\kl{}{(3) 3.2\,\%（3点）　(4) $1.8\times10^{-5}$~mol/L（6点）}
+\kl{}{(5) 酸性ではクロム酸イオンが二クロム酸イオンに変わり，赤褐色の沈殿ができにくいから。（4点）}
+\end{kotae}
+\kq{2}酸化力の強さは塩素，臭素，ヨウ素の順です。酸化力の強い単体が，弱いほうのイオンから電子をうばいます。
+\kq{4(3)}Mgは $2400\div24=1.0\times10^{2}$~molで，電子はその2倍の $2.0\times10^{2}$~mol流れます。塩素はMgと同じ物質量だけ発生します。
+\par{\centering $Q=2.0\times10^{2}\times9.65\times10^{4}\fallingdotseq1.9\times10^{7}$~C　　$V=1.0\times10^{2}\times22.4\fallingdotseq2.2\times10^{3}$~L\par}
+\kq{5(2)}反応は \ce{Ag+ + Cl^{-} -> AgCl} なので，うすめた液の濃度は $\dfrac{0.100\times5.50}{10.0}=0.0550$~mol/Lです。10倍して0.550~mol/Lです。
+\kq{5(3)}海水1.0~Lは1020~gで，\ce{NaCl}は $0.550\times58.5\fallingdotseq32.2$~g含まれます。よって $32.2\div1020\times100\fallingdotseq3.2$\,\% です。
+\kq{5(4)}$[\ce{Ag+}]^{2}\times1.0\times10^{-2}=1.0\times10^{-12}$ より $[\ce{Ag+}]=1.0\times10^{-5}$~mol/Lです。
+\par{\centering $[\ce{Cl^{-}}]=\dfrac{1.8\times10^{-10}}{1.0\times10^{-5}}=1.8\times10^{-5}$~mol/L\par}
+\noindent はじめの濃度に比べてとても小さいので，塩化物イオンはほぼ全部沈殿したとみなせます。
+\point{沈殿滴定は，「何が先に沈殿し，何が終点を知らせるか」を溶解度積で説明できるようにします。}
+
+\clearpage
+\kaisetsudai{2}{二酸化炭素と海洋酸性化}
+\begin{kotae}{問題2 解答（65点）}
+\kl{問1}{ア~無極性　イ~小さく　ウ~比例　エ~ヘンリー（各2点）}
+\kl{問2}{直線形の分子で，2つのC＝O結合の極性が互いに打ち消し合うから。（6点）}
+\kl{問3}{\ce{CaCO3 + 2HCl -> CaCl2 + H2O + CO2}（3点），下方置換（水上置換も可）（2点）}
+\kl{問4}{$1.4\times10^{-5}$~mol（6点）}
+\kl{問5}{5.6（考え方を含めて8点）}
+\kl{問6}{2.0倍（4点）}
+\kl{問7}{順に $1.0\times10^{2}$，0.10（各3点）}
+\kl{問8}{\ce{CO2 + CO3^{2-} + H2O -> 2HCO3^{-}}（5点）}
+\kl{問9}{\ce{HCO3^{-} + H+ -> CO2 + H2O}（4点）}
+\kl{問10}{(1) $4.0\times10^{-5}$~mol/L（5点）　(2) 7.3（考え方を含めて8点）}
+\end{kotae}
+\kq{4}溶ける量は分圧に比例します。$3.4\times10^{-2}\times\dfrac{42}{1.0\times10^{5}}\fallingdotseq1.4\times10^{-5}$~molです。
+\kq{5}$[\ce{H+}]=[\ce{HCO3^{-}}]$ とみなせるので，次のようになります。
+\par{\centering $[\ce{H+}]=\sqrt{4.5\times10^{-7}\times1.4\times10^{-5}}\fallingdotseq2.5\times10^{-6}$~mol/L\par}
+\noindent $\mathrm{pH}=6-\log_{10}2.5=5.6$ です。雨水のpHが約5.6になるのと同じしくみです。
+\kq{6}$10^{-7.8}\div10^{-8.1}=10^{0.30}=2.0$倍です。pHの差が小さく見えても，水素イオン濃度は2倍になります。
+\kq{7}$[\ce{H+}]=1.0\times10^{-8}$~mol/Lなので，$\dfrac{K_{1}}{[\ce{H+}]}=1.0\times10^{2}$，$\dfrac{K_{2}}{[\ce{H+}]}=0.10$ です。海水中の炭素の大部分は\ce{HCO3^{-}}です。
+\kq{10(2)}$K_{2}=\dfrac{[\ce{H+}][\ce{CO3^{2-}}]}{[\ce{HCO3^{-}}]}$ より，次のようになります。
+\par{\centering $[\ce{H+}]=\dfrac{1.0\times10^{-9}\times2.0\times10^{-3}}{4.0\times10^{-5}}=5.0\times10^{-8}$~mol/L\par}
+\noindent $\mathrm{pH}=8-\log_{10}5=7.3$ です。
+\point{電離平衡は，$[\ce{H+}]$ が分かれば各イオンの比がすぐ出ます。}
+
+\clearpage
+\kaisetsudai{3}{魚の油の構造決定と\ce{C4H10O}の異性体}
+\begin{kotae}{問題3 解答（65点）}
+\kl{問1}{ア~不飽和　イ~脂肪油　ウ~硬化油（各2点）}
+\kl{問2}{878（考え方を含めて8点）}
+\kl{問3}{6個（6点）}
+\kl{問4}{\ce{C22H32O2}（考え方を含めて7点）}
+\kl{問5}{右の構造（8点）\hspace{1.5em}\begin{tabular}[c]{@{}l@{}}\ce{CH2-O-CO-C21H31}\\[-1pt]\hspace{0.45em}\textbar\\[-1pt]\ce{C}$^{*}$\ce{H-O-CO-C15H31}\\[-1pt]\hspace{0.45em}\textbar\\[-1pt]\ce{CH2-O-CO-C15H31}\end{tabular}}
+\kl{問6}{シス形の二重結合で分子が折れ曲がり，分子どうしが近づきにくく分子間力が弱いから。（6点）}
+\kl{問7}{A~\ce{(CH3)3C-OH}　B~\ce{CH3CH2CH(OH)CH3}\newline C~\ce{(CH3)2CHCH2OH}　D~\ce{CH3CH2CH2CH2OH}（各3点）}
+\kl{問8}{3種類（4点）}
+\kl{問9}{B（2点），\ce{CHI3}（2点）}
+\kl{問10}{3種類（4点）}
+\end{kotae}
+\kq{2}油脂1~molのけん化には\ce{NaOH}が3~mol必要です。\ce{NaOH}は $1.20\div40=0.0300$~molなので，Xは0.0100~molで，分子量は $8.78\div0.0100=878$ です。
+\kq{3}水素は $1.34\div22.4\fallingdotseq0.060$~molで，X 1~molあたり6~molです。
+\kq{4}グリセリン（92）とパルミチン酸（256）より，Yの分子量が求まります。
+\par{\centering $878+18\times3-92-256\times2=328$\par}
+\noindent Yの二重結合は6個なので\ce{C_{$n$}H_{2$n$ - 11}COOH}と表せます。$14n+34=328$ より $n=21$ です。
+\kq{5}Yが端の炭素に結合すると，中央の炭素に4つの異なる原子・原子団がつきます。
+\kq{8}1-ブテンと，シス-2-ブテン，トランス-2-ブテンの3種類です。
+\kq{10}ジエチルエーテル，メチルプロピルエーテル，イソプロピルメチルエーテルの3種類です。
+\point{油脂の問題は「けん化で分子量」「付加で二重結合の数」の順に決めます。}
+
+\clearpage
+\kaisetsudai{4}{糖類と甲殻類の多糖}
+\begin{kotae}{問題4 解答（60点）}
+\kl{問1}{ア~ホルミル（アルデヒド）　イ~スクロース　ウ~アミロース　エ~アミロペクチン　オ~$\beta$　カ~キチン（各2点）}
+\kl{問2}{鎖状4個，環状5個（各2点）}
+\kl{問3}{還元性を示す構造になる部分どうしで結合していて，環が開けないから。（6点）}
+\kl{問4}{1.43~g（5点）}
+\kl{問5}{$3.0\times10^{3}$（5点）}
+\kl{問6}{(1) 18.4~g（考え方を含めて6点）　(2) 8.96~L（4点）}
+\kl{問7}{\ce{[C6H7O2(OCOCH3)3]_{$n$}}（4点），28.8~g（5点）}
+\kl{問8}{(1) 6.9\,\%（4点）　(2) 32.2~g（5点）}
+\end{kotae}
+\kq{4}マルトースは $3.42\div342=0.0100$~molです。\ce{Cu2O}の式量は143なので，1.43~g生じます。
+\kq{5}繰り返し単位\ce{C6H10O5}の式量は162です。$4.86\times10^{5}\div162=3.0\times10^{3}$ です。
+\kq{6}グルコースは $32.4\div162=0.200$~molできます。\ce{C6H12O6 -> 2C2H5OH + 2CO2} より，エタノールと二酸化炭素は0.400~molずつ生じます。
+\kq{7}繰り返し単位の式量は162から288になります。$16.2\times\dfrac{288}{162}=28.8$~gです。
+\kq{8}繰り返し単位の式量は，\ce{C8H13NO5}が203，\ce{C6H11NO4}が161です。$\dfrac{14}{203}\times100\fallingdotseq6.9$\,\%，$40.6\times\dfrac{161}{203}=32.2$~gです。
+\point{多糖の計算では，反応の前後の繰り返し単位の式量を先に書きます。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 化学は120分です。問題冊子の配点は2か年とも合計250点でした。
+  \item 令和7年度は50点の大問が5題，令和8年度は60～65点の大問が4題でした。
+  \item 語群から選ぶ穴埋めと，字数を指定した記述がよく出ます。
+  \item 計算は，考え方や過程を書かせる設問があります。
+  \item 実験の操作や，身のまわりの物質（硬貨，せっけんなど）が題材になります。
+\end{itemize}\par}
+
+\komidashi{直近2か年の大問}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|Y|}
+\hline 順 & 令和7年度 & 令和8年度 \\ \hline
+1 & 中和滴定の器具と操作，pH & ハロゲンとフッ化カルシウムの結晶 \\ \hline
+2 & 溶解度，凝固点降下，浸透圧 & 水酸化ナトリウムの製造，両性元素，エステル，フェノール \\ \hline
+3 & 遷移元素，鉄の腐食，金属イオンの反応 & エタノールの反応，カルボン酸の滴定，エステルの構造決定 \\ \hline
+4 & 天然ゴムと合成ゴム & 核酸，アミノ酸，ペプチド \\ \hline
+5 & タンパク質，酵素の反応速度，糖 & （大問は4題） \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{33mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 海水の成分と沈殿滴定 & 海を題材に，無機と滴定をまとめました。溶解度積は2か年で大きく扱われていません。 \\ \hline
+2 & 二酸化炭素と海洋酸性化 & 海洋系の学部らしい題材で，電離平衡とpHの計算を練習します。 \\ \hline
+3 & 魚の油とアルコール & 有機の構造決定を，油脂と脂肪族の異性体の2本立てにしました。 \\ \hline
+4 & 糖類と甲殻類の多糖 & タンパク質が2年続けて出たので，糖類を中心にしました。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問1題を30分で解く練習をします。
+  \item 理由の説明は，字数の8割以上を目安に書きます。
+  \item 天然高分子と合成高分子は，どちらが出てもよいように両方復習します。
+\end{itemize}\par}
+
+{\scriptsize\linespread{1.3}\selectfont
+この分析は，大学が公開している令和7・8年度の前期日程の化学の問題と解答例・出題意図，2027年度の学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

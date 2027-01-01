@@ -108,7 +108,7 @@ export function normalizeProgress(uid: string, raw: unknown): GrowthProgress {
     }
   }
   const owned = strList(r.owned).map((id) =>
-    id.replace(/^(print_lr_(?:kobe|ritsu|hokudai|tohoku|hirosaki|iwate|akita|yamagata|fukushima|utsunomiya|gunma|osaka))_[qa]_(\d+)$/, '$1_$2'),
+    id.replace(/^(print_lr_(?:kobe|ritsu|hokudai|tohoku|hirosaki|iwate|akita|yamagata|fukushima|utsunomiya|gunma|osaka|nagoya|kyushu|hiroshima|okayama|kanazawa|omu|shizuoka|kumamoto|yamaguchi|toyama|gifu|mie|kagoshima|tokushima|ibaraki|ehimeh|kagawa|wakayama|tokyo|kyoto|isct|tsukuba|chiba|ynu|niigata|shinshu|tottori|shimaneh|kochi|saga|nagasaki|oita|miyazaki|ryukyu|fukui|ncu|nit|wakayamamed|fwu|uec|ocha|ycu|kyutech|tmu|kaiyodai|gakugei|fpu|kankyo|aue|tuat|saitama))_[qa]_(\d+)$/, '$1_$2'),
   );
   return {
     uid,

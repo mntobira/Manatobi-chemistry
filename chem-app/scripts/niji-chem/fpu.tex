@@ -1,0 +1,313 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{福井県立大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{試験時間の目安は\nijijikan 分，配点は\nijimanten 点です\\（理科は1科目を選びます。大問の配点は令和8年度にならっています）。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{90}{100}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+計算に必要ならば，次の数値を用いよ。
+
+原子量：H＝1.0，C＝12，N＝14，O＝16，Na＝23，Al＝27，S＝32，\newline\hspace*{4em}K＝39，Mn＝55，Cu＝63.5
+
+アボガドロ定数：$6.0\times10^{23}$/mol　　$\sqrt{2}=1.41$　　$4.05^{3}=66.4$
+\end{suuchi}
+
+\daimon{1}{次のA，Bに答えよ。（配点40）}
+\noindent{\sffamily\bfseries A　過酸化水素の定量}
+\begin{honbun}
+市販のオキシドール中の過酸化水素の濃度を調べた。オキシドール10.0~mLを正確にはかり取り，\kuran{ア}に入れ，水を加えて正確に100~mLにした。この水溶液10.0~mLを\kuran{イ}でコニカルビーカーに移し，希硫酸を加えて酸性にした。これに0.0200~mol/Lの過マンガン酸カリウム水溶液を\kuran{ウ}から少しずつ滴下すると，17.6~mL加えたところで\ks{(a)}{滴定の終点に達した}。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{ウ}にあてはまる実験器具の名称を記せ。
+\item この滴定で，\ce{MnO4-}と\ce{H2O2}に起こる変化を，それぞれ電子e$^{-}$を含むイオン反応式で記せ。
+\item 硫酸酸性の過マンガン酸カリウム水溶液と過酸化水素の反応を，化学反応式で記せ。
+\item 下線部(a)の終点は，どのようにして判断するか。30字以内で記せ。
+\item 薄める前のオキシドール（密度1.00~g/cm$^{3}$）について，過酸化水素のモル濃度と質量パーセント濃度を有効数字3桁で求めよ。過程も示せ。
+\item 水溶液を酸性にするのに，塩酸や硝酸は使えない。その理由を40字以内で記せ。
+\end{toi}
+\needspace{11\baselineskip}
+\noindent{\sffamily\bfseries B　金属の結晶}
+\begin{honbun}
+アルミニウムの結晶は，一辺が$4.05\times10^{-8}$~cmの面心立方格子である。
+\end{honbun}
+\begin{toi}[resume]
+\item 単位格子に含まれる原子の数と，1個の原子に接する原子の数（配位数）を，それぞれ記せ。
+\item アルミニウム原子の半径は何cmか。有効数字3桁で求めよ。原子は球で，最も近い原子どうしは接しているものとする。
+\item アルミニウムの結晶の密度は何g/cm$^{3}$か。有効数字2桁で求めよ。計算の過程も示せ。
+\item 金属が，電気をよく通し，たたくと薄く広がる理由を，「自由電子」という語を用いて50字以内で記せ。
+\end{toi}
+
+\daimon{2}{次の文章を読み，以下の問いに答えよ。（配点30）}
+\begin{honbun}
+硫黄は周期表の\kuran{ア}族の元素で，原子は\kuran{イ}個の価電子をもつ。硫黄の単体には，斜方硫黄，単斜硫黄，ゴム状硫黄などの\kuran{ウ}がある。
+
+硫酸は，工業的には次の\kuran{エ}法でつくられる。
+
+① 硫黄を燃焼させて二酸化硫黄をつくる。
+
+② \ks{(a)}{酸化バナジウム(V)を触媒にして，二酸化硫黄を酸素と反応させ}，三酸化硫黄にする。
+
+\par{\centering 2\ce{SO2}（気）＋\ce{O2}（気） $\rightleftarrows$ 2\ce{SO3}（気）　　$\Delta H=-198$~kJ\par}
+
+③ 三酸化硫黄を濃硫酸に吸収させて発煙硫酸とし，これを希硫酸でうすめて濃硫酸にする。このとき，三酸化硫黄は水と反応して硫酸になる。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{エ}にあてはまる数または語を記せ。
+\item ①，②で起こる反応と，③で三酸化硫黄が水と反応する変化を，それぞれ化学反応式で記せ。
+\item 下線部(a)の反応が平衡状態にあるとき，(1) 温度を上げる，(2) 圧力を高くすると，平衡はそれぞれ左右どちらの向きに移動するか。
+\item 硫黄16~kgをすべて硫酸にすると，98\,\%の濃硫酸は何kg得られるか。
+\item 次の(1)～(3)は，濃硫酸のどの性質によるか。下からそれぞれ一つ選び，記号で記せ。また，(2)で起こる反応を化学反応式で記せ。
+\begin{sho}
+\item スクロースに濃硫酸をかけると，黒くなる。
+\item 銅に濃硫酸を加えて加熱すると，気体が発生する。
+\item 塩化ナトリウムに濃硫酸を加えて加熱すると，塩化水素が発生する。
+\end{sho}
+\eraberu{ア~吸湿性　イ~脱水作用　ウ~酸化作用　エ~不揮発性}
+\item 濃硫酸のうすめ方とその理由を，あわせて40字以内で記せ。
+\item 硫化水素と二酸化硫黄の反応式を記せ。二酸化硫黄は酸化剤，還元剤のどちらか。
+\item \ce{Cu^{2+}}と\ce{Zn^{2+}}を0.10~mol/Lずつ含む水溶液に，水素イオン濃度を0.10~mol/Lに保ちながら硫化水素を十分に通じた。$[\ce{H2S}]=0.10$~mol/Lで，次式が成り立つ。
+
+\par{\centering $\dfrac{[\ce{H+}]^{2}[\ce{S^{2-}}]}{[\ce{H2S}]}=1.0\times10^{-21}$~(mol/L)$^{2}$\par}
+
+溶解度積は，\ce{CuS}が$6.5\times10^{-30}$~(mol/L)$^{2}$，\ce{ZnS}が$2.2\times10^{-18}$~(mol/L)$^{2}$である。次の(1)，(2)に答えよ。
+\begin{sho}
+\item このときの硫化物イオンの濃度は何mol/Lか。
+\item \ce{CuS}と\ce{ZnS}のうち，沈殿するのはどちらか。理由も記せ。
+\end{sho}
+\end{toi}
+
+\daimon{3}{次のA，Bに答えよ。（配点30）}
+\noindent{\sffamily\bfseries A　芳香族化合物の構造}
+\begin{honbun}
+化合物Xは，炭素，水素，酸素からなる芳香族化合物で，分子量は108である。X 21.6~mgを完全に燃焼させると，二酸化炭素61.6~mgと水14.4~mgが生じた。
+
+Xの分子式をもつ芳香族化合物について，次のことを調べた。
+
+(i) 化合物Aはナトリウムと反応して水素を発生するが，塩化鉄(III)水溶液を加えても呈色しない。
+
+(ii) 化合物Bはナトリウムと反応しない。
+
+(iii) Aを酸化すると，銀鏡反応を示す化合物Cになり，さらに酸化すると，酸性の化合物Dになる。
+\end{honbun}
+\begin{toi}
+\item Xの分子式を求めよ。計算の過程も示せ。
+\item 化合物A，Bの構造式をそれぞれ記せ。
+\item Xと同じ分子式の芳香族化合物で，塩化鉄(III)により呈色するものは何種類か。
+\item 化合物C，Dの名称をそれぞれ記せ。
+\item Dに炭酸水素ナトリウム水溶液を加えたときの反応を，化学反応式で記せ。
+\item 問3の化合物は，水酸化ナトリウム水溶液には溶けるが，炭酸水素ナトリウム水溶液とは反応しない。その理由を，酸の強さにふれて記せ。
+\end{toi}
+\needspace{14\baselineskip}
+\noindent{\sffamily\bfseries B　アミノ酸とタンパク質}
+\begin{honbun}
+タンパク質は，多数の$\alpha$-アミノ酸が\kuran{ア}結合でつながった高分子化合物である。アミノ酸は分子内に酸性の\kuran{イ}基と塩基性の\kuran{ウ}基をもつ。グリシン以外の$\alpha$-アミノ酸は\kuran{エ}原子をもつので，鏡像異性体がある。タンパク質の水溶液に，水酸化ナトリウム水溶液と少量の硫酸銅(II)水溶液を加えると赤紫色になる。これを\kuran{オ}反応という。また，\ks{(b)}{タンパク質の水溶液を加熱すると凝固する}。
+\end{honbun}
+\begin{toi}[resume]
+\item \kuran{ア}～\kuran{オ}にあてはまる語を記せ。
+\item グリシン\ce{H2N-CH2-COOH}の水溶液が，(1) 強い酸性，(2) 中性付近，(3) 強い塩基性のとき，最も多く存在するイオンの構造を，それぞれ記せ。
+\item 下線部(b)の変化が起こる理由を，40字以内で記せ。
+\item グリシン2分子とアラニン1分子が縮合してできる鎖状のトリペプチドには，アミノ酸の結合の順序が異なるものが何種類あるか。鏡像異性体は区別しない。
+\item 問10のトリペプチドの分子量を求めよ。アラニンは\ce{CH3-CH(NH2)-COOH}である。
+\end{toi}
+
+%================ 解答用紙
+\yoshiatama[\label{niji:yoshi}]{1}{第1問}
+\ranrow{\ran[9mm]{問1 ア}{.34\linewidth}\ran[9mm]{イ}{.33\linewidth}\ran[9mm]{ウ}{.33\linewidth}}
+\ranrow{\ran[10mm]{問2}{.55\linewidth}\ran[10mm]{}{.45\linewidth}}
+\ranrow{\ran[11mm]{問3}{\linewidth}}
+\masuran{問4}{30}
+\ranrow{\ran[30mm]{問5}{\linewidth}}
+\ranrow{\ranu[9mm]{濃度}{.5\linewidth}{mol/L}\ranu[9mm]{質量}{.5\linewidth}{\%}}
+\masuran{問6}{40}
+\ranrow{\ran[9mm]{問7 数}{.5\linewidth}\ran[9mm]{配位}{.5\linewidth}}
+\ranrow{\ranu[13mm]{問8}{\linewidth}{cm}}
+\ranrow{\ranu[20mm]{問9}{\linewidth}{g/cm$^{3}$}}
+\masuran{問10}{50}
+\saiten{40}
+
+\yoshiatama{2}{第2問}
+\ranrow{\ran[9mm]{問1 ア}{.22\linewidth}\ran[9mm]{イ}{.22\linewidth}\ran[9mm]{ウ}{.28\linewidth}\ran[9mm]{エ}{.28\linewidth}}
+\ranrow{\ran[10mm]{問2 ①}{\linewidth}}
+\ranrow{\ran[10mm]{②}{\linewidth}}
+\ranrow{\ran[10mm]{③}{\linewidth}}
+\ranrow{\ran[9mm]{問3(1)}{.5\linewidth}\ran[9mm]{(2)}{.5\linewidth}}
+\ranrow{\ranu[18mm]{問4}{\linewidth}{kg}}
+\ranrow{\ran[9mm]{問5(1)}{.34\linewidth}\ran[9mm]{(2)}{.33\linewidth}\ran[9mm]{(3)}{.33\linewidth}}
+\ranrow{\ran[11mm]{式}{\linewidth}}
+\masuran{問6}{40}
+\ranrow{\ran[11mm]{問7}{.7\linewidth}\ran[11mm]{}{.3\linewidth}}
+\ranrow{\ranu[14mm]{問8(1)}{\linewidth}{mol/L}}
+\ranrow{\ran[24mm]{(2)}{\linewidth}}
+\saiten{30}
+
+\yoshiatama{3}{第3問}
+\ranrow{\ran[18mm]{問1}{\linewidth}}
+\ranrow{\ran[28mm]{問2 A}{.5\linewidth}\ran[28mm]{B}{.5\linewidth}}
+\ranrow{\ran[9mm]{問3}{.24\linewidth}\ran[9mm]{問4 C}{.38\linewidth}\ran[9mm]{D}{.38\linewidth}}
+\ranrow{\ran[11mm]{問5}{\linewidth}}
+\ranrow{\ran[13mm]{問6}{\linewidth}}
+\ranrow{\ran[9mm]{問7 ア}{.34\linewidth}\ran[9mm]{イ}{.33\linewidth}\ran[9mm]{ウ}{.33\linewidth}}
+\ranrow{\ran[9mm]{エ}{.5\linewidth}\ran[9mm]{オ}{.5\linewidth}}
+\ranrow{\ran[14mm]{問8(1)}{\linewidth}}
+\ranrow{\ran[14mm]{(2)}{.5\linewidth}\ran[14mm]{(3)}{.5\linewidth}}
+\masuran{問9}{40}
+\ranrow{\ran[9mm]{問10}{.5\linewidth}\ran[9mm]{問11}{.5\linewidth}}
+\saiten{30}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{酸化還元滴定と金属の結晶}
+\begin{kotae}{第1問 解答（40点）}
+\kl{問1}{ア~メスフラスコ　イ~ホールピペット　ウ~ビュレット（各2点）}
+\kl{問2}{\ce{MnO4- + 8H+ + 5e- -> Mn^{2+} + 4H2O}\newline \ce{H2O2 -> O2 + 2H+ + 2e-}（各2点）}
+\kl{問3}{\ce{2KMnO4 + 5H2O2 + 3H2SO4 -> 2MnSO4 + K2SO4 + 5O2 + 8H2O}（3点）}
+\kl{問4}{滴下した液の赤紫色が消えなくなったところ。（3点）}
+\kl{問5}{0.880~mol/L，2.99\,\%（過程を含めて各3点）}
+\kl{問6}{塩酸は酸化され，硝酸は酸化剤としてはたらくため，量的関係がくるうから。（4点）}
+\kl{問7}{原子の数~4　配位数~12（各2点）}
+\kl{問8}{$1.43\times10^{-8}$~cm（3点）}
+\kl{問9}{2.7~g/cm$^{3}$（過程を含めて4点）}
+\kl{問10}{自由電子が結晶全体を動けるため電気を通し，原子がずれても自由電子が結合を保つため。（3点）}
+\end{kotae}
+\kq{3}\ce{MnO4-}の式を2倍，\ce{H2O2}の式を5倍して電子を消し，\ce{K+}と\ce{SO4^{2-}}を補います。
+\kq{5}反応する物質量の比は，\ce{KMnO4}：\ce{H2O2}＝2：5です。薄めた水溶液の濃度を$c$~mol/Lとします。
+\par{\centering $0.0200\times17.6\times5=c\times10.0\times2$\qquad $c=0.0880$\par}
+\noindent 薄める前は10倍の0.880~mol/Lです。1~Lの質量は1000~gで，\ce{H2O2}は $0.880\times34=29.9$~g含まれるので，2.99\,\%です。
+\kq{8}面の対角線$\sqrt{2}a$が半径4個分です。$r=\dfrac{\sqrt{2}a}{4}=\dfrac{1.41\times4.05\times10^{-8}}{4}\fallingdotseq1.43\times10^{-8}$~cm
+\kq{9}単位格子の中にAl原子は4個あります。
+\par{\centering $\dfrac{4\times27\div(6.0\times10^{23})}{66.4\times10^{-24}}\fallingdotseq2.7$~g/cm$^{3}$\par}
+\point{滴定は「酸化剤が受け取る電子＝還元剤が失う電子」でも計算できます。}
+
+\clearpage
+\kaisetsudai{2}{硫黄とその化合物}
+\begin{kotae}{第2問 解答（30点）}
+\kl{問1}{ア~16　イ~6　ウ~同素体　エ~接触（各1点）}
+\kl{問2}{① \ce{S + O2 -> SO2}　② \ce{2SO2 + O2 -> 2SO3}\newline ③ \ce{SO3 + H2O -> H2SO4}（各2点）}
+\kl{問3}{(1) 左向き　(2) 右向き（各1点）}
+\kl{問4}{50~kg（3点）}
+\kl{問5}{(1) イ　(2) ウ　(3) エ（各1点）\newline \ce{Cu + 2H2SO4 -> CuSO4 + SO2 + 2H2O}（2点）}
+\kl{問6}{多量の水に濃硫酸を少しずつ加える。大量の熱が出て，水を注ぐと飛び散るから。（3点）}
+\kl{問7}{\ce{2H2S + SO2 -> 3S + 2H2O}（2点），酸化剤（1点）}
+\kl{問8}{(1) $1.0\times10^{-20}$~mol/L（2点）\newline (2) \ce{CuS}（理由を含めて2点）}
+\end{kotae}
+\kq{3}正反応は発熱反応なので，温度を上げると左へ移動します。圧力を高くすると，気体の分子の数が減る右へ移動します。
+\kq{4}硫黄は $16\times10^{3}\div32=500$~molで，硫酸も500~mol（49~kg）できます。
+\par\noindent よって，$49\div0.98=50$~kgです。
+\kq{7}二酸化硫黄のSの酸化数は＋4から0に下がるので，酸化剤です。
+\kq{8}$[\ce{S^{2-}}]=1.0\times10^{-21}\times\dfrac{0.10}{(0.10)^{2}}=1.0\times10^{-20}$~mol/L
+\par\noindent 金属イオンの濃度との積は，どちらも $0.10\times1.0\times10^{-20}=1.0\times10^{-21}$~(mol/L)$^{2}$ です。この値は\ce{CuS}の溶解度積より大きいので\ce{CuS}は沈殿し，\ce{ZnS}の溶解度積より小さいので\ce{ZnS}は沈殿しません。
+\point{酸性が強いほど$[\ce{S^{2-}}]$は小さく，沈殿する硫化物は限られます。}
+
+\clearpage
+\kaisetsudai{3}{芳香族化合物とタンパク質}
+\begin{kotae}{第3問 解答（30点）}
+\kl{問1}{\ce{C7H8O}（過程を含めて3点）}
+\kl{問2}{A~\vc{\chemfig{*6(-=-(-CH_2OH)=-=)}}\qquad B~\vc{\chemfig{*6(-=-(-OCH_3)=-=)}}\newline（各2点）}
+\kl{問3}{3種類（2点）}
+\kl{問4}{C~ベンズアルデヒド　D~安息香酸（各1点）}
+\kl{問5}{\ce{C6H5COOH + NaHCO3 -> C6H5COONa + H2O + CO2}（2点）}
+\kl{問6}{フェノール類は炭酸より弱い酸だから。（2点）}
+\kl{問7}{ア~ペプチド　イ~カルボキシ　ウ~アミノ\newline エ~不斉炭素　オ~ビウレット（各1点）}
+\kl{問8}{(1) \ce{H3N^{+}-CH2-COOH}　(2) \ce{H3N^{+}-CH2-COO^{-}}\newline (3) \ce{H2N-CH2-COO^{-}}（各2点）}
+\kl{問9}{加熱で水素結合などが切れて，タンパク質の立体構造がこわれるから。（2点）}
+\kl{問10}{3種類（1点）}
+\kl{問11}{203（1点）}
+\end{kotae}
+\kq{1}Cは $61.6\times\dfrac{12}{44}=16.8$~mg，Hは $14.4\times\dfrac{2.0}{18}=1.6$~mg，Oは残りの3.2~mgです。
+\par{\centering C：H：O＝$\dfrac{16.8}{12}:\dfrac{1.6}{1.0}:\dfrac{3.2}{16}=7:8:1$\par}
+\noindent 組成式\ce{C7H8O}の式量は108なので，分子式も\ce{C7H8O}です。
+\kq{3}$o$-，$m$-，$p$-クレゾールの3種類です。
+\kq{10}アラニンが何番目にあるかで3種類です。
+\kq{11}$75\times2+89-18\times2=203$
+\point{分子式が\ce{C7H8O}の芳香族化合物は，クレゾール3種類，ベンジルアルコール，アニソールの5種類です。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 理科1科目で90分・100点です。化学は大問3題です。
+  \item 令和8年度の配点は，第1問40点，第2問30点，第3問30点でした。
+  \item 1つの大問の中に，内容の違う2つの文章が入ることがあります。
+  \item 空所補充，化学反応式，過程を示す計算，理由の説明が問われます。
+\end{itemize}\par}
+
+\komidashi{令和8年度の大問}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|}
+\hline 大問 & 内容 \\ \hline
+1 & 中和滴定と滴定曲線／同位体と放射性炭素による年代の推定 \\ \hline
+2 & 金属イオンの系統分離，溶解度積，酸化還元 \\ \hline
+3 & 元素分析と構造異性体／デンプンとセルロース \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{33mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 酸化還元滴定と結晶格子 & 令和8年度は中和滴定だったので，もう一つの滴定を扱います。理論は結晶にします。 \\ \hline
+2 & 硫黄と硫酸 & 令和8年度の系統分離で使った硫化水素を，硫黄の側から扱います。 \\ \hline
+3 & 芳香族とタンパク質 & 有機は構造の推定と天然高分子の組み合わせを残し，題材を変えます。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問1題を30分で解く練習をします。
+  \item 計算は，式と単位を解答欄に残す習慣をつけます。
+  \item 40字くらいの理由の説明を，自分の言葉で書いて確かめます。
+\end{itemize}\par}
+
+{\scriptsize\linespread{1.3}\selectfont
+この分析は，大学が公開している令和8年度の前期日程の化学の問題と解答例，2027年度の学生募集要項をもとにした，まなとび化学の見立てです。公開されている1年分だけを見ているため，出題の傾向は参考程度にしてください。\par}
+
+\nijicolophon
+\end{document}

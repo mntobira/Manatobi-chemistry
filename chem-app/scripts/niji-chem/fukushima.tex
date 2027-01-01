@@ -1,0 +1,301 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{福島大学}
+\renewcommand{\chuijikan}{解答時間の目安は\nijijikan 分です（本番は数学・理科から選ぶ2科目で120分。2027年度の学生募集要項）。満点は\nijimanten 点です（同じ要項の理科1科目の配点）。}
+% 本番は「化学基礎・化学」の見出し → 注意 → 大問Ⅰ〜Ⅲ（問の番号は大問ごと）。下線の下に (1)(2)…
+\renewcommand{\mondaistart}{\label{niji:mondai}%
+  \begin{center}{\sffamily\bfseries\Large 化学基礎・化学}\end{center}\vspace{1mm}}
+\newcommand{\bsen}[2]{\kasen{#2}\textsubscript{\sffamily(#1)}}
+\newcommand{\kuhaku}[1]{（\hspace{0.7em}{\sffamily\bfseries #1}\hspace{0.7em}）}
+\newcommand{\saiten}[2]{\par\vspace{2mm}\noindent\hfill\ranu[9mm]{\shortstack{採点欄\\#1}}{46mm}{／#2}\par}
+% 計算過程つきの解答欄（結果は破線枠内）：\keisan[高さ]{ラベル}{幅}{単位}
+\newcommand{\keisan}[4][30mm]{{\fboxsep0pt\fbox{\hbox to \dimexpr#3-\fboxrule\relax{%
+  \vbox to #1{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #2\hss}\vss}\vrule\kern1mm
+  \vbox to #1{\kern1.2mm\hbox{\sffamily\fontsize{6.5}{8}\selectfont 計算過程}\vss}\hfil
+  \vbox to #1{\vss\hbox{\begin{tikzpicture}[line width=0.4pt]
+     \draw[dashed] (0,0) rectangle (36mm,8mm);
+     \node[anchor=south east,inner sep=1mm,font=\sffamily\fontsize{7.5}{9}\selectfont] at (36mm,0) {#4};
+   \end{tikzpicture}\kern1mm}\kern1mm}}}}\kern-\fboxrule}
+\begin{document}
+\nijicover{2027}{1}{60}{300}
+
+%================ 問題
+\mondaistart
+\noindent\hangindent=3em\hangafter=1
+\makebox[3em][l]{\sffamily\bfseries 注意}計算問題については，計算の過程がわかるように書きなさい。必要があれば，以下の数値を用いなさい。\par
+\noindent\hspace{3em}各元素の原子量：H = 1.0，C = 12，N = 14，O = 16，Na = 23，Cl = 35.5\par
+\noindent\hspace{3em}気体定数　$8.31\times10^{3}$ Pa·L/(mol·K)
+\vspace{4mm}
+
+%---- 大問Ⅰ
+\daimon{Ⅰ}{次の文章を読み，以下の問いに答えなさい。}
+アンモニアは肥料の原料となるほか，燃やしても二酸化炭素を出さない燃料としても注目されている。工業的には，窒素と水素を原料とする\kuhaku{あ}法で合成される。この反応は，次の式で表される可逆反応である。
+\[\ce{N2\text{(気)} + 3H2\text{(気)} <=> 2NH3\text{(気)}}\qquad \Delta H=-92\ \text{kJ}\]
+合成には，鉄を主成分とする\kuhaku{い}を用いる。\kuhaku{い}を用いると反応の\kuhaku{う}エネルギーが小さくなるので，反応が速く進む。
+
+平衡状態でのアンモニアの割合を大きくするには，ルシャトリエの原理から考えて，温度は\kuhaku{え}く，圧力は\kuhaku{お}くするのがよい。ただし，温度を\kuhaku{え}くしすぎると反応が遅くなるので，実際には 400～600\,℃ 程度で合成している。
+
+\begin{toi}
+  \item 文章中の\kuhaku{あ}～\kuhaku{お}に入る適切な語句を答えなさい。
+  \item アンモニア（気）の生成エンタルピーは何 kJ/mol か。
+  \item アンモニアが完全燃焼して，窒素と液体の水が生じるときの燃焼エンタルピーは何 kJ/mol か。整数で求めなさい。ただし，水（液）の生成エンタルピーは $-286$ kJ/mol とする。
+  \item 容積 10 L の密閉容器に窒素 1.0 mol と水素 3.0 mol を入れ，温度を 550 K に保つと平衡状態になり，アンモニアが 1.0 mol 生じていた。次の（1）～（3）の問いに\mbox{答えなさい。}
+  \begin{sho}
+    \item 平衡状態での窒素と水素の物質量は，それぞれ何 mol か。
+    \item この温度での濃度平衡定数は何 (L/mol)$^{2}$ か。有効数字2桁で求めなさい。
+    \item 平衡状態での混合気体の全圧は何 Pa か。有効数字2桁で求めなさい。
+  \end{sho}
+  \item アンモニアの合成反応が平衡状態にあるとき，次の（ア）～（エ）の操作を行うと，平衡はどうなるか。「右に移動する」「左に移動する」「移動しない」のいずれかで\mbox{答えなさい。}\par
+  （ア）　圧力を一定に保ったまま，温度を上げる。\par
+  （イ）　温度を一定に保ったまま，体積を小さくする。\par
+  （ウ）　温度と体積を一定に保ったまま，アルゴンを加える。\par
+  （エ）　温度と全圧を一定に保ったまま，アルゴンを加える。
+  \item 同じ量の窒素と水素を，同じ温度と体積で反応させる。触媒を使う場合は，使わない場合と比べて，平衡に達するまでの時間と，平衡状態でのアンモニアの量はそれぞれどうなるか。理由とともに説明しなさい。
+\end{toi}
+
+%---- 大問Ⅱ
+\daimon{Ⅱ}{次の文章を読み，以下の問いに答えなさい。}
+炭酸ナトリウムはガラスの原料などに使われる物質で，工業的には図1のアンモニアソーダ法（ソルベー法）でつくられる。まず，塩化ナトリウムの飽和水溶液にアンモニアを十分に吸収させてから二酸化炭素を通じると，\bsen{1}{比較的水に溶けにくい炭酸水素ナトリウムが沈殿する}。この\bsen{2}{炭酸水素ナトリウムを加熱すると，炭酸ナトリウムが得られる}。必要な二酸化炭素の一部は，\bsen{3}{石灰石を加熱して}つくる。このとき生じる酸化カルシウムに水を加えると\kuhaku{あ}になり，これを塩化アンモニウムと反応させて\bsen{4}{アンモニアを回収する}。
+
+炭酸ナトリウム水溶液を濃縮すると，十水和物 \ce{Na2CO3*10H2O} の結晶が得られる。この結晶を空気中に放置すると，水和水の一部を失って白色の粉末になる。この現象を\kuhaku{い}という。一方，水酸化ナトリウムの固体は，空気中の水分を吸収して溶ける。この現象を\kuhaku{う}という。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,line width=0.5pt,>={Stealth[length=2mm]},
+  b/.style={draw,rectangle,minimum height=7mm,inner xsep=2mm,font=\sffamily\small},
+  l/.style={font=\scriptsize\sffamily,inner sep=1pt}]
+  \node[b] (lime) at (10,26) {\ce{CaCO3}};
+  \node[b] (cao) at (52,26) {\ce{CaO}};
+  \node[b] (a) at (94,26) {（あ）};
+  \node[b] (salt) at (10,0) {飽和食塩水};
+  \node[b,minimum width=24mm] (tower) at (52,0) {反応させる};
+  \node[b] (bic) at (94,0) {\ce{NaHCO3}};
+  \node[b] (soda) at (131,0) {\ce{Na2CO3}};
+  \node[b] (nh4) at (52,-24) {\ce{NH4Cl} 水溶液};
+  \node[b] (cacl) at (131,-24) {\ce{CaCl2}};
+  \draw[->] (lime) -- node[l,above=1pt] {加熱} (cao);
+  \draw[->] (cao) -- node[l,above=1pt] {水を加える} (a);
+  \draw[->] (31,26) -- node[l,left=1.5pt,pos=0.4] {\ce{CO2}} (31,9) -| ([xshift=-7mm]tower.north);
+  \draw[->] (salt) -- (tower);
+  \draw[->] (tower) -- node[l,above=1pt] {沈殿} (bic);
+  \draw[->] (bic) -- node[l,below=1.5pt] {加熱} (soda);
+  \draw[->] (113,0) -- (113,11) -- node[l,above=1pt] {\ce{CO2} を回収} ([xshift=7mm]tower.north |- 0,11) -- ([xshift=7mm]tower.north);
+  \draw[->] (tower) -- node[l,left=1.5pt] {溶液} (nh4);
+  \draw[->] (nh4) -- node[l,below=1.5pt] {（あ）を加える} (cacl);
+  \draw[->] (94,-24) -- (94,-11) -| node[l,above=1pt,pos=0.25] {\ce{NH3} を回収} ([xshift=8mm]tower.south);
+\end{tikzpicture}
+\end{center}
+\zu{図1　アンモニアソーダ法の流れ}
+
+\begin{toi}
+  \item 文章中の\kuhaku{あ}～\kuhaku{う}に入る適切な語句を答えなさい。
+  \item 下線部（1）の反応を化学反応式で示しなさい。
+  \item 下線部（2）～（4）の反応を，それぞれ化学反応式で示しなさい。
+  \item アンモニアと二酸化炭素をすべて回収して再利用するとき，この製法全体の反応を1つの化学反応式で示しなさい。
+  \item 下線部（1）で，アンモニアを先に吸収させてから二酸化炭素を通じる理由を\mbox{説明しなさい。}
+  \item 塩化ナトリウム 117 kg がすべて反応すると，炭酸ナトリウムは理論上何 kg 得られるか。整数で求めなさい。
+  \item \ce{Na2CO3*10H2O} の結晶 5.72 g を水に溶かして，100 mL の水溶液をつくった。この水溶液 10.0 mL をとり，メチルオレンジを指示薬として 0.100 mol/L の塩酸で滴定した。中和が完了するまでに必要な塩酸は何 mL か。有効数字3桁で求めなさい。
+  \item 炭酸ナトリウムの水溶液が塩基性を示す理由を，イオンを含む反応式を用いて説明しなさい。
+\end{toi}
+
+%---- 大問Ⅲ
+\daimon{Ⅲ}{次の文章を読み，以下の問いに答えなさい。}
+ベンゼンは6個の炭素原子が正六角形の環をつくる化合物で，環の中の炭素原子どうしの結合の\kuhaku{あ}はすべて等しい。ベンゼンは，付加反応よりも\kuhaku{い}反応を起こしやすい。
+
+ベンゼンに\bsen{1}{濃硝酸と濃硫酸の混合物を加えて温めると，ニトロベンゼンが生じる}。ニトロベンゼンをスズと濃塩酸で還元したのち，\bsen{2}{水酸化ナトリウム水溶液を加える}と，アニリンが得られる。アニリンを塩酸に溶かし，氷で冷やしながら亜硝酸ナトリウム水溶液を加えると\kuhaku{う}が生じる。これにナトリウムフェノキシドの水溶液を加えると\bsen{3}{橙赤色の化合物}が生じる。この反応を\kuhaku{え}という。
+
+フェノールは，工業的にはベンゼンとプロペンから\kuhaku{お}を経てつくられる。この方法では，フェノールとともに\bsen{4}{アセトン}が生じる。
+
+\begin{toi}
+  \item 文章中の\kuhaku{あ}～\kuhaku{お}に入る適切な語句または物質名を答えなさい。
+  \item 下線部（1）の反応を化学反応式で示しなさい。ただし，有機化合物は構造式で\mbox{示しなさい。}
+  \item 下線部（2）で水酸化ナトリウム水溶液を加える理由を説明しなさい。
+  \item 下線部（3）の化合物の構造式と名称を答えなさい。
+  \item アニリン，フェノール，安息香酸，ニトロベンゼンを溶かしたジエチルエーテル溶液がある。この溶液を図2の手順で分離した。水層 A～C とエーテル層 D に含まれる芳香族化合物を，それぞれ構造式で示しなさい。塩になっているものは，塩の構造式で示しなさい。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,line width=0.5pt,>={Stealth[length=2mm]},
+  b/.style={draw,rectangle,minimum height=7mm,inner xsep=2.5mm,font=\sffamily\small},
+  l/.style={font=\scriptsize\sffamily,inner sep=1.5pt,anchor=west}]
+  \node[b] (s) at (46,0) {4種類の化合物を含むエーテル溶液};
+  \node[b] (A) at (10,-17) {水層 A};
+  \node[b] (e1) at (58,-17) {エーテル層};
+  \node[b] (B) at (22,-34) {水層 B};
+  \node[b] (e2) at (70,-34) {エーテル層};
+  \node[b] (C) at (34,-51) {水層 C};
+  \node[b] (D) at (82,-51) {エーテル層 D};
+  \draw (s.south) -- (46,-9);
+  \node[l] at (47,-6.2) {塩酸を加えて振り混ぜる};
+  \draw[->] (46,-9) -| (A.north);
+  \draw[->] (46,-9) -| (e1.north);
+  \draw (e1.south) -- (58,-26);
+  \node[l] at (59,-23.2) {\ce{NaHCO3} 水溶液を加える};
+  \draw[->] (58,-26) -| (B.north);
+  \draw[->] (58,-26) -| (e2.north);
+  \draw (e2.south) -- (70,-43);
+  \node[l] at (71,-40.2) {\ce{NaOH} 水溶液を加える};
+  \draw[->] (70,-43) -| (C.north);
+  \draw[->] (70,-43) -| (D.north);
+\end{tikzpicture}
+\end{center}
+\zu{図2　分離の手順}
+  \item アニリンであることを確かめる方法を1つ，使う試薬と観察される変化がわかるように答えなさい。
+  \item ベンゼン 7.8 g を原料としてアニリンを合成したところ，6.51 g のアニリンが得られた。収率（理論上得られる量に対する，実際に得られた量の割合）は何\%か。整数で求めなさい。
+  \item 下線部（4）のアセトンが示す反応を，次の①～④から1つ選び，番号で答えなさい。\par
+  ①　銀鏡反応を示す。\qquad ②　ヨードホルム反応を示す。\par
+  ③　フェーリング液を還元する。\qquad ④　塩化鉄(Ⅲ)水溶液で呈色する。
+\end{toi}
+
+%================ 解答用紙（本番と同じ3枚）
+\yoshistart{300}
+\setlength{\rantakasa}{9mm}
+\ranmidashi{Ⅰ　問1}
+\ranrow{\ran{あ}{.333\linewidth}\ran{い}{.333\linewidth}\ran{う}{.334\linewidth}}
+\ranrow{\ran{え}{.5\linewidth}\ran{お}{.5\linewidth}}
+\ranmidashi{問2・問3}
+\ranrow{\ranu{問2}{\linewidth}{kJ/mol}}
+\ranrow{\keisan[20mm]{問3}{\linewidth}{kJ/mol}}
+\ranmidashi{問4}
+\ranrow{\ranu{\shortstack{(1)\\窒素}}{.5\linewidth}{mol}\ranu{\shortstack{(1)\\水素}}{.5\linewidth}{mol}}
+\ranrow{\keisan[20mm]{(2)}{\linewidth}{(L/mol)$^{2}$}}
+\ranrow{\keisan[19mm]{(3)}{\linewidth}{Pa}}
+\ranmidashi{問5（どれか1つを○で囲む）}
+\ranrow{\ranc{(ア)}{.5\linewidth}{右\quad 左\quad 移動しない}\ranc{(イ)}{.5\linewidth}{右\quad 左\quad 移動しない}}
+\ranrow{\ranc{(ウ)}{.5\linewidth}{右\quad 左\quad 移動しない}\ranc{(エ)}{.5\linewidth}{右\quad 左\quad 移動しない}}
+\ranmidashi{問6}
+\ranrow{\ran[21mm]{問6}{\linewidth}}
+\saiten{Ⅰ}{100}
+
+\clearpage
+\ranmidashi{Ⅱ　問1}
+\ranrow{\ran{あ}{.333\linewidth}\ran{い}{.333\linewidth}\ran{う}{.334\linewidth}}
+\ranmidashi{問2～問4}
+\ranrow{\ran[11mm]{問2}{\linewidth}}
+\ranrow{\ran[11mm]{問3(2)}{\linewidth}}
+\ranrow{\ran[11mm]{問3(3)}{\linewidth}}
+\ranrow{\ran[11mm]{問3(4)}{\linewidth}}
+\ranrow{\ran[11mm]{問4}{\linewidth}}
+\ranmidashi{問5}
+\ranrow{\ran[20mm]{問5}{\linewidth}}
+\ranmidashi{問6・問7}
+\ranrow{\keisan[23mm]{問6}{\linewidth}{kg}}
+\ranrow{\keisan[23mm]{問7}{\linewidth}{mL}}
+\ranmidashi{問8}
+\ranrow{\ran[20mm]{問8}{\linewidth}}
+\saiten{Ⅱ}{100}
+
+\clearpage
+\ranmidashi{Ⅲ　問1}
+\ranrow{\ran{あ}{.3\linewidth}\ran{い}{.3\linewidth}\ran{う}{.4\linewidth}}
+\ranrow{\ran{え}{.6\linewidth}\ran{お}{.4\linewidth}}
+\ranmidashi{問2～問4}
+\ranrow{\ran[21mm]{問2}{\linewidth}}
+\ranrow{\ran[15mm]{問3}{\linewidth}}
+\ranrow{\ran[23mm]{\shortstack{問4\\構造式}}{.65\linewidth}\ran[23mm]{\shortstack{問4\\名称}}{.35\linewidth}}
+\ranmidashi{問5}
+\ranrow{\ran[22mm]{A}{.5\linewidth}\ran[22mm]{B}{.5\linewidth}}
+\ranrow{\ran[22mm]{C}{.5\linewidth}\ran[22mm]{D}{.5\linewidth}}
+\ranmidashi{問6～問8}
+\ranrow{\ran[13mm]{問6}{\linewidth}}
+\ranrow{\keisan[18mm]{問7}{\linewidth}{\%}}
+\ranrow{\ranc{問8}{\linewidth}{①\qquad ②\qquad ③\qquad ④}}
+\saiten{Ⅲ}{100}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{Ⅰ}{アンモニアの合成と化学平衡}
+\begin{kotae}{解答（\mbox{100点）}}
+問1　あ：ハーバー・ボッシュ（ハーバー）　い：触媒　う：活性化　え：低　お：高（各\mbox{4点）}\par
+問2　$-46$ kJ/mol（\mbox{8点）}\qquad 問3　$-383$ kJ/mol（\mbox{12点）}\par
+問4　(1)　窒素 0.50 mol，水素 1.5 mol（各\mbox{4点）}　(2)　59 (L/mol)$^{2}$（\mbox{12点）}\par
+\hspace{2.6em}(3)　$1.4\times10^{6}$ Pa（\mbox{10点）}\par
+問5　（ア）左に移動する　（イ）右に移動する　（ウ）移動しない　（エ）左に移動する（各\mbox{4点）}\par
+問6　（例）平衡に達するまでの時間は短くなるが，アンモニアの量は変わらない。触媒は正反応と逆反応の両方の活性化エネルギーを下げて，どちらも速くするだけで，平衡定数は変えないから。（\mbox{14点）}
+\end{kotae}
+\kq{2}生成エンタルピーは，化合物 1 mol が成分元素の単体からできるときの値である。与えられた式は \ce{NH3} 2 mol 分なので，$-92/2=-46$ kJ/mol。
+\kq{3}燃焼エンタルピーは \ce{NH3} 1 mol あたりで考える。
+\[\ce{NH3\text{(気)} + $\dfrac{3}{4}$ O2\text{(気)} -> $\dfrac{1}{2}$ N2\text{(気)} + $\dfrac{3}{2}$ H2O\text{(液)}}\]
+（生成物の生成エンタルピーの和）$-$（反応物の和）より，
+\[\Delta H=\frac{3}{2}\times(-286)-(-46)=-383\ \text{kJ/mol}\]
+\kq{4}\ce{NH3} が 1.0 mol 生じたので，\ce{N2} は 0.50 mol，\ce{H2} は 1.5 mol 減った。濃度は $[\ce{N2}]=0.050$，$[\ce{H2}]=0.15$，$[\ce{NH3}]=0.10$ mol/L。
+\[K=\frac{[\ce{NH3}]^{2}}{[\ce{N2}][\ce{H2}]^{3}}=\frac{0.10^{2}}{0.050\times0.15^{3}}\fallingdotseq59\]
+全体の物質量は $0.50+1.5+1.0=3.0$ mol なので，
+\[p=\frac{nRT}{V}=\frac{3.0\times8.31\times10^{3}\times550}{10}\fallingdotseq1.4\times10^{6}\ \text{Pa}\]
+\kq{5}（ア）発熱反応なので，温度を上げると吸熱の向き（左）へ移動する。（イ）圧力が上がるので，気体の分子が減る向き（右）へ移動する。（ウ）反応に関係する気体の濃度は変わらない。（エ）全体の体積が大きくなって反応に関係する気体の分圧が下がるので，分子が増える向き（左）へ移動する。
+\point{アルゴンを加える操作は，「体積一定」か「全圧一定」かで答えが変わります。反応に関係する気体の濃度が変わるかどうかで判断します。}
+
+\kaisetsudai{Ⅱ}{アンモニアソーダ法}
+\begin{kotae}{解答（\mbox{100点）}}
+問1　あ：水酸化カルシウム　い：風解　う：潮解（各\mbox{4点）}\par
+問2　\ce{NaCl + NH3 + CO2 + H2O -> NaHCO3 + NH4Cl}（\mbox{10点）}\par
+問3　(2)　\ce{2NaHCO3 -> Na2CO3 + H2O + CO2}\par
+\hspace{2.6em}(3)　\ce{CaCO3 -> CaO + CO2}\par
+\hspace{2.6em}(4)　\ce{2NH4Cl + Ca(OH)2 -> CaCl2 + 2NH3 + 2H2O}（各\mbox{8点）}\par
+問4　\ce{2NaCl + CaCO3 -> Na2CO3 + CaCl2}（\mbox{8点）}\par
+問5　（例）二酸化炭素は水には少ししか溶けないが，塩基性のアンモニア水にはよく溶けて，\ce{HCO3-} が多く生じるから。（\mbox{12点）}\par
+問6　106 kg（\mbox{14点）}\qquad 問7　40.0 mL（\mbox{12点）}\par
+問8　（例）炭酸イオンが \ce{CO3^2- + H2O <=> HCO3- + OH-} のように加水分解して，\ce{OH-} が生じるから。（\mbox{8点）}
+\end{kotae}
+\kq{4}問2の式を2倍したものに，問3の（2），（3），（4）の式と \ce{CaO + H2O -> Ca(OH)2} を足し合わせ，両辺に共通する物質を消す。
+\kq{6}\ce{NaCl}（式量 58.5）117 kg は $2.00\times10^{3}$ mol。全体の式から \ce{Na2CO3}（式量 106）は $1.00\times10^{3}$ mol できるので，106 kg。
+\kq{7}\ce{Na2CO3*10H2O} の式量は 286 で，5.72 g は 0.0200 mol。10.0 mL 中には $2.00\times10^{-3}$ mol ある。メチルオレンジの変色するところでは \ce{Na2CO3 + 2HCl -> 2NaCl + H2O + CO2} まで進むので，
+\[0.100\times\frac{v}{1000}=2\times2.00\times10^{-3}\qquad v=40.0\ \text{mL}\]
+\point{この製法は「反応式を5本書ける」だけでなく，何を回収して何を使い切るのかを流れ図で説明できることが大切です。}
+
+\clearpage
+\kaisetsudai{Ⅲ}{芳香族化合物の反応と分離}
+\begin{kotae}{解答（\mbox{100点）}}
+問1　あ：長さ　い：置換　う：塩化ベンゼンジアゾニウム\par
+\hspace{2.6em}え：ジアゾカップリング（カップリング）　お：クメン（各\mbox{4点）}\par
+問2　下の図（\mbox{10点）}\par
+問3　（例）塩酸中ではアニリン塩酸塩になって水に溶けているので，アニリンより強い塩基を加えて，弱い塩基のアニリンを遊離させるため。（\mbox{10点）}\par
+問4　下の図。\textit{p}-ヒドロキシアゾベンゼン（4-フェニルアゾフェノール）（構造式\mbox{6点，}名称\mbox{4点）}\par
+問5　下の図（各\mbox{6点）}\par
+問6　（例）さらし粉の水溶液を加えると，赤紫色になる。（\mbox{8点）}\par
+問7　70\%（\mbox{10点）}\qquad 問8　②（\mbox{8点）}
+\end{kotae}
+\begin{center}\small
+\setchemfig{atom sep=2.1em}
+問2\quad\chemfig{*6(=-=-=-)}\ \ce{+ HNO3}
+$\xrightarrow{\ \text{濃硫酸}\ }$\ \chemfig{*6(=-=(-NO_2)-=-)}\ \ce{+ H2O}\par\vspace{4mm}
+問4\quad\chemfig{*6(=-=(-N=N-[:30]*6(=-=(-OH)-=-))-=-)}\par\vspace{4mm}
+問5\par\vspace{1mm}
+\begin{tabular}{@{}c@{\hspace{2em}}c@{\hspace{2em}}c@{\hspace{2em}}c@{}}
+\chemfig{*6(=-=(-NH_3Cl)-=-)} & \chemfig{*6(=-=(-COONa)-=-)} & \chemfig{*6(=-=(-ONa)-=-)} & \chemfig{*6(=-=(-NO_2)-=-)}\\
+A & B & C & D
+\end{tabular}
+\end{center}
+\kq{5}塩酸では塩基のアニリンだけが塩になって水に移る。炭酸水素ナトリウム水溶液では，炭酸より強い酸の安息香酸だけが塩になる。フェノールは炭酸より弱い酸なので，次の水酸化ナトリウム水溶液で塩になる。中性のニトロベンゼンはエーテル層に残る。
+\kq{7}ベンゼン（分子量 78）7.8 g は 0.10 mol で，理論上アニリン（分子量 93）は 9.3 g 得られる。$\dfrac{6.51}{9.3}\times100=70$\%。
+\point{分離の問題は「塩酸→塩基」「\ce{NaHCO3}→カルボン酸」「\ce{NaOH}→フェノール類」の順を，酸の強さの順とセットで説明できるようにします。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 化学は大問Ⅰ～Ⅲの3題で，解答用紙は3枚です。
+  \item 数学と理科の4科目から2科目を選び，合わせて120分です。理科1科目の配点は300点です（2027年度の学生募集要項）。
+  \item 化学の試験があるのは理工学部（共生システム理工学科）の前期日程です。食農学部の前期日程はペーパーインタビューです。
+  \item 計算問題は過程も書きます。語句の空欄補充，化学反応式，構造式，理由の説明がそろって出る，基本から標準の問題です。
+\end{itemize}\par}
+
+\komidashi{直近3年の出題}
+{\small\linespread{1.2}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+Ⅰ & 酢酸の電離平衡と緩衝液 & 水素を題材にした小問集合 & 水の電気分解 \\ \hline
+Ⅱ & 遷移元素（銅，鉄，マンガン） & 過炭酸ナトリウムの酸化還元滴定 & 銀の性質と沈殿反応 \\ \hline
+Ⅲ & ナイロン66の合成実験 & \ce{C4H10O} の異性体 & 官能基とカルボン酸 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.2}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{33mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+Ⅰ & アンモニアの合成（熱化学と平衡） & 直近3年は反応エンタルピーの計算と気体の平衡が大きく扱われていません。 \\ \hline
+Ⅱ & アンモニアソーダ法 & 直近3年の無機は遷移元素と銀が中心なので，典型元素の工業的製法を選びました。 \\ \hline
+Ⅲ & 芳香族化合物の反応と分離 & 有機は脂肪族と高分子が中心だったので，芳香族を選びました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent 参考にした公開情報：福島大学が公開している2024～2026年度前期日程の化学の問題と，令和9（2027）年度の一般選抜学生募集要項。分析の整理と予想はまなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

@@ -1,0 +1,293 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{電気通信大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{試験時間の目安は\nijijikan 分，配点は\nijimanten 点です\\（本番は物理・化学・情報から2科目を選び，あわせて120分です）。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\setlist[toi]{label={(\arabic*)}}
+\renewcommand{\kq}[1]{\par\vspace{1.5mm}\noindent{\sffamily\bfseries (#1)}\hspace{0.8em}}
+\nijicover{2027}{1}{60}{100}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+計算を要する問いには導出過程も記し，有効数字2桁で答えよ。気体はすべて理想気体とする。
+
+必要なら，次の数値を用いよ。
+
+原子量：H＝1.0，C＝12，N＝14，O＝16，S＝32，Pb＝207
+
+ファラデー定数 $9.6\times10^{4}$~C/mol，アボガドロ定数 $6.0\times10^{23}$~/mol
+
+標準状態（0~\textdegree C，$1.013\times10^{5}$~Pa）における気体のモル体積 22.4~L/mol
+\end{suuchi}
+
+\daimon{1}{硫黄とその化合物に関する次の問いに答えよ。（配点40）}
+\begin{toi}
+\item 次の文章の空欄\kuran{ア}～\kuran{ウ}に当てはまる数値，語，分子式を答えよ。
+\par 硫黄は周期表の\kuran{ア}族に属する元素である。単体には斜方硫黄，単斜硫黄，ゴム状硫黄があり，これらは互いに\kuran{イ}である。斜方硫黄と単斜硫黄は，環状の分子\kuran{ウ}からなる分子結晶である。
+\item 硫酸は接触法でつくられる。硫黄を燃やして二酸化硫黄にし，触媒を用いて三酸化硫黄に酸化する。これを濃硫酸に吸収させて発煙硫酸とし，希硫酸でうすめる。
+  \begin{sho}
+  \item[(a)] この触媒として用いる酸化物の化学式を答えよ。
+  \item[(b)] 硫黄16~kgがすべて硫酸になるとき，質量パーセント濃度98~\%の硫酸は何kg得られるか。
+  \end{sho}
+\item 二酸化硫黄と酸素から三酸化硫黄ができる反応は，次の式で表される可逆反応である。
+\par{\centering \ce{2SO2 (g) + O2 (g) <=> 2SO3 (g)}　$\Delta H=-198$~kJ\par}
+\noindent 容積10~Lの容器に\ce{SO2} 2.0~molと\ce{O2} 1.0~molを入れ，一定温度で触媒を加えて放置したところ，\ce{SO3}が1.6~mol生じて平衡に達した。
+  \begin{sho}
+  \item[(a)] この温度における平衡定数を，単位をつけて求めよ。
+  \item[(b)] 温度を上げて新しい平衡にすると，\ce{SO3}の量は増えるか，減るか。理由とともに答えよ。
+  \end{sho}
+\item \ce{Cu^2+}と\ce{Zn^2+}をそれぞれ0.010~mol/L含む水溶液のpHを1.0に保ちながら，硫化水素を飽和するまで通じた。このとき$[\ce{H2S}]=0.10$~mol/Lで，次の関係が成り立つ。
+\par{\centering $K=\dfrac{[\ce{H+}]^{2}[\ce{S^2-}]}{[\ce{H2S}]}=1.2\times10^{-21}$~(mol/L)$^{2}$\par}
+\noindent 溶解度積は，\ce{CuS}が$6.5\times10^{-30}$~(mol/L)$^{2}$，\ce{ZnS}が$2.2\times10^{-18}$~(mol/L)$^{2}$である。
+  \begin{sho}
+  \item[(a)] この水溶液中の硫化物イオン\ce{S^2-}のモル濃度を求めよ。
+  \item[(b)] 沈殿する硫化物をすべて化学式で答え，その理由を数値を用いて説明せよ。
+  \end{sho}
+\item 鉛蓄電池は，負極に鉛，正極に酸化鉛(Ⅳ)，電解液に希硫酸を用いる。
+  \begin{sho}
+  \item[(a)] 放電するときに正極で起こる反応を，電子\ce{e^-}を含むイオン反応式で答えよ。
+  \item[(b)] 2.0~Aで放電すると，正極の質量が3.2~g増えた。放電した時間は何秒か。
+  \end{sho}
+\item エタノールに濃硫酸を加えて加熱する。約130~\textdegree Cと約170~\textdegree Cで主に生じる有機化合物の示性式を，それぞれ答えよ。
+\end{toi}
+
+\daimon{2}{二酸化炭素に関する次の問いに答えよ。（配点30）}
+\begin{honbun}
+二酸化炭素は，化石燃料の燃焼などで大気中に放出され，温室効果を示す気体である。固体の二酸化炭素はドライアイスとよばれる。近年は，回収した二酸化炭素と水素からメタンを合成する技術が注目されている。
+\end{honbun}
+\begin{toi}
+\item ドライアイスの結晶では，二酸化炭素分子の重心が図の●のように面心立方格子をつくる。単位格子の一辺を0.56~nmとする。必要なら$0.56^{3}=0.176$を用いよ。
+\zu{\begin{tikzpicture}[x=24mm,y=24mm]
+  \draw[line width=0.6pt] (0,0) rectangle (1,1);
+  \draw[line width=0.6pt] (1,0)--(1.45,0.32)--(1.45,1.32)--(0.45,1.32)--(0,1) (1,1)--(1.45,1.32);
+  \draw[line width=0.5pt,dashed] (0,0)--(0.45,0.32)--(1.45,0.32) (0.45,0.32)--(0.45,1.32);
+  \foreach \p in {(0,0),(1,0),(1,1),(0,1),(0.45,0.32),(1.45,0.32),(1.45,1.32),(0.45,1.32),(0.5,0.5),(0.95,0.82),(0.725,0.16),(0.725,1.16),(0.225,0.66),(1.225,0.66)} \fill \p circle (2pt);
+  \draw[<->,line width=0.4pt] (0,-0.13)--(1,-0.13) node[midway,below] {\footnotesize 0.56 nm};
+\end{tikzpicture}}
+  \begin{sho}
+  \item[(a)] 単位格子に含まれる二酸化炭素分子は何個か。
+  \item[(b)] ドライアイスの密度は何g/cm$^{3}$か。
+  \end{sho}
+\item 二酸化炭素と水素からメタンをつくる反応は，次の式で表される。
+\par{\centering \ce{CO2 (g) + 4H2 (g) <=> CH4 (g) + 2H2O (g)}\par}
+\noindent 生成エンタルピーは，\ce{CO2}(g)が$-394$~kJ/mol，\ce{CH4}(g)が$-75$~kJ/mol，\ce{H2O}(g)が$-242$~kJ/molである。
+  \begin{sho}
+  \item[(a)] この反応の反応エンタルピー$\Delta H$を求めよ。
+  \item[(b)] 平衡状態でのメタンの割合を大きくするには，温度と圧力をそれぞれ高くするか，低くするか。理由とともに答えよ。
+  \end{sho}
+\item 二酸化炭素8.8~kgがすべてメタンになるとすると，生じるメタンは標準状態で何Lか。
+\item 大気中の二酸化炭素が溶けた雨水を考える。水中の\ce{CO2}の濃度は大気から補われて$1.2\times10^{-5}$~mol/Lに保たれ，次の電離平衡が成り立つ。
+\par{\centering \ce{CO2 + H2O <=> H+ + HCO3^-}　$K_{\mathrm{a}}=4.5\times10^{-7}$~mol/L\par}
+\noindent この雨水のpHを小数第1位まで求めよ。ただし，水と\ce{HCO3^-}の電離は無視する。必要なら$\sqrt{5.4}=2.3$，$\log_{10}2.3=0.36$を用いよ。
+\item 石灰水に二酸化炭素を通じると白く濁り，さらに通じ続けると濁りが消える。
+  \begin{sho}
+  \item[(a)] 白く濁るときの化学反応式を答えよ。
+  \item[(b)] 濁りが消えるときの化学反応式を答えよ。
+  \end{sho}
+\end{toi}
+
+\daimon{3}{アミノ酸とタンパク質に関する次の問いに答えよ。（配点30）}
+\begin{toi}
+\item 次の文章の空欄\kuran{ア}～\kuran{ウ}に当てはまる語を答えよ。
+\par タンパク質は，多数の$\alpha$-アミノ酸が\kuran{ア}結合でつながった高分子である。アミノ酸は酸性のカルボキシ基と塩基性のアミノ基をもち，結晶中では主に\kuran{イ}イオンになっている。アミノ酸全体の電荷が0になるpHを\kuran{ウ}という。
+\item グリシン\ce{H2N-CH2-COOH}は，水溶液中で陽イオン\ce{G+}，\kuran{イ}イオン\ce{G^{$\pm$}}，陰イオン\ce{G-}の形をとり，次の平衡が成り立つ。
+\par{\centering \ce{G+ <=> G^{$\pm$} + H+}　$K_{1}=4.0\times10^{-3}$~mol/L\par}
+\par{\centering \ce{G^{$\pm$} <=> G- + H+}　$K_{2}=2.5\times10^{-10}$~mol/L\par}
+  \begin{sho}
+  \item[(a)] pH~1の水溶液中で最も多いイオンの示性式を答えよ。
+  \item[(b)] グリシンの\kuran{ウ}を求めよ。
+  \item[(c)] pH~6.0の緩衝液を用いて電気泳動を行うと，グリシン，グルタミン酸，リシンはそれぞれどうなるか。「陽極側へ移動」「陰極側へ移動」「ほとんど移動しない」から選べ。
+  \end{sho}
+\item タンパク質の水溶液について，次の呈色反応の名称を答えよ。
+  \begin{sho}
+  \item[(a)] 水酸化ナトリウム水溶液と少量の硫酸銅(Ⅱ)水溶液を加えると，赤紫色になる。
+  \item[(b)] 濃硝酸を加えて加熱すると，黄色になる。
+  \end{sho}
+\item グリシン（分子量75）とアラニン（分子量89）各1分子からなるジペプチドがある。
+  \begin{sho}
+  \item[(a)] このジペプチドの分子量を整数で答えよ。
+  \item[(b)] 考えられる2種類の構造を示性式で答えよ。鏡像異性体は区別しない。
+  \end{sho}
+\item ある食品1.0~g中のタンパク質に含まれる窒素をすべてアンモニアに変え，0.050~mol/Lの硫酸20~mLに吸収させた。残った硫酸を0.10~mol/Lの水酸化ナトリウム水溶液で滴定すると，12~mLを要した。食品中のタンパク質の質量パーセントを求めよ。ただし，窒素はすべてタンパク質に由来し，タンパク質中の窒素の質量パーセントは16~\%とする。
+\end{toi}
+
+%================ 解答用紙
+\yoshiatama[\label{niji:yoshi}]{1}{問題1}
+\ranmidashi{問題1}
+\ranrow{\ran[9mm]{(1) ア}{.34\linewidth}\ran[9mm]{イ}{.33\linewidth}\ran[9mm]{ウ}{.33\linewidth}}
+\ranrow{\ran[9mm]{(2)(a)}{.5\linewidth}}
+\ranrow{\ranu[24mm]{(2)(b)}{\linewidth}{kg}}
+\ranrow{\ran[24mm]{(3)(a)}{\linewidth}}
+\ranrow{\ran[17mm]{(3)(b)}{\linewidth}}
+\ranrow{\ranu[18mm]{(4)(a)}{\linewidth}{mol/L}}
+\ranrow{\ran[25mm]{(4)(b)}{\linewidth}}
+\ranrow{\ran[11mm]{(5)(a)}{\linewidth}}
+\ranrow{\ranu[21mm]{(5)(b)}{\linewidth}{秒}}
+\ranrow{\ran[9mm]{(6) 130℃}{.5\linewidth}\ran[9mm]{170℃}{.5\linewidth}}
+\saiten{40}
+
+\yoshiatama{2}{問題2}
+\ranmidashi{問題2}
+\ranrow{\ranu[9mm]{(1)(a)}{.5\linewidth}{個}}
+\ranrow{\ranu[28mm]{(1)(b)}{\linewidth}{g/cm$^{3}$}}
+\ranrow{\ranu[24mm]{(2)(a)}{\linewidth}{kJ}}
+\ranrow{\ran[30mm]{(2)(b)}{\linewidth}}
+\ranrow{\ranu[22mm]{(3)}{\linewidth}{L}}
+\ranrow{\ran[25mm]{(4) pH}{\linewidth}}
+\ranrow{\ran[11mm]{(5)(a)}{\linewidth}}
+\ranrow{\ran[11mm]{(5)(b)}{\linewidth}}
+\saiten{30}
+
+\yoshiatama{3}{問題3}
+\ranmidashi{問題3}
+\ranrow{\ran[9mm]{(1) ア}{.34\linewidth}\ran[9mm]{イ}{.33\linewidth}\ran[9mm]{ウ}{.33\linewidth}}
+\ranrow{\ran[11mm]{(2)(a)}{\linewidth}}
+\ranrow{\ran[26mm]{(2)(b)}{\linewidth}}
+\ranrow{\ran[10mm]{(c) Gly}{.34\linewidth}\ran[10mm]{Glu}{.33\linewidth}\ran[10mm]{Lys}{.33\linewidth}}
+\ranrow{\ran[10mm]{(3)(a)}{.5\linewidth}\ran[10mm]{(b)}{.5\linewidth}}
+\ranrow{\ran[9mm]{(4)(a)}{.5\linewidth}}
+\ranrow{\ran[28mm]{(4)(b)}{\linewidth}}
+\ranrow{\ranu[36mm]{(5)}{\linewidth}{\%}}
+\saiten{30}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{硫黄とその化合物}
+\begin{kotae}{問題1　解答（40点）}
+\kl{(1)}{ア~16　イ~同素体　ウ~\ce{S8}（各2点）}
+\kl{(2)}{(a) \ce{V2O5}（2点）　(b) 50~kg（5点）}
+\kl{(3)}{(a) $8.0\times10^{2}$~L/mol（5点）\newline (b) 減る。正反応は発熱反応なので，温度を上げると吸熱の向き（左）に平衡が移動するから。（3点）}
+\kl{(4)}{(a) $1.2\times10^{-20}$~mol/L（3点）\newline (b) \ce{CuS}（4点）}
+\kl{(5)}{(a) \ce{PbO2 + 4H+ + SO4^2- + 2e^- -> PbSO4 + 2H2O}（2点）\newline (b) $4.8\times10^{3}$秒（4点）}
+\kl{(6)}{130~\textdegree C：\ce{C2H5OC2H5}　170~\textdegree C：\ce{CH2=CH2}（各3点）}
+\end{kotae}
+\kq{2}硫黄16~kgは$5.0\times10^{2}$~molです。硫黄原子は保存されるので，硫酸も$5.0\times10^{2}$~mol，質量は49~kgです。98~\%硫酸の質量は$49\div0.98=50$~kgです。
+\kq{3}平衡時の物質量は，\ce{SO2}が0.40~mol，\ce{O2}が0.20~mol，\ce{SO3}が1.6~molです。容積10~Lで割って濃度にします。
+\par{\centering $K=\dfrac{0.16^{2}}{0.040^{2}\times0.020}=8.0\times10^{2}$~L/mol\par}
+\kq{4}pH~1.0では$[\ce{H+}]=0.10$~mol/Lです。
+\par{\centering $[\ce{S^2-}]=\dfrac{1.2\times10^{-21}\times0.10}{0.10^{2}}=1.2\times10^{-20}$~mol/L\par}
+\noindent どちらの金属イオンも，濃度の積は$0.010\times1.2\times10^{-20}=1.2\times10^{-22}$です。この値は\ce{CuS}の溶解度積より大きく，\ce{ZnS}の溶解度積より小さいので，沈殿するのは\ce{CuS}だけです。
+\kq{5}正極では\ce{PbO2} 1~molが\ce{PbSO4} 1~molになるとき，質量が64~g増え，電子が2~mol流れます。3.2~gの増加では電子が0.10~molです。時間は$0.10\times9.6\times10^{4}\div2.0=4.8\times10^{3}$秒です。
+\point{(4)は「沈殿する」と答えるだけでなく，濃度の積と溶解度積の大小を両方の金属について書きます。}
+
+\clearpage
+\kaisetsudai{2}{二酸化炭素}
+\begin{kotae}{問題2　解答（30点）}
+\kl{(1)}{(a) 4個（2点）　(b) 1.7~g/cm$^{3}$（5点）}
+\kl{(2)}{(a) $-1.7\times10^{2}$~kJ（4点）\newline (b) 温度は低く，圧力は高くする。正反応は発熱反応で，気体の分子数が減る反応だから。（温度と圧力で各3点）}
+\kl{(3)}{$4.5\times10^{3}$~L（4点）}
+\kl{(4)}{5.6（4点）}
+\kl{(5)}{(a) \ce{Ca(OH)2 + CO2 -> CaCO3 + H2O}（2点）\newline (b) \ce{CaCO3 + CO2 + H2O -> Ca(HCO3)2}（3点）}
+\end{kotae}
+\kq{1}頂点の8個は$\frac18$ずつ，面の中心の6個は$\frac12$ずつ含まれるので，4個です。一辺は$5.6\times10^{-8}$~cmなので，
+\par{\centering 密度$=\dfrac{44\times4\div(6.0\times10^{23})}{0.176\times10^{-21}}=1.66\cdots\fallingdotseq1.7$~g/cm$^{3}$\par}
+\kq{2}$\Delta H=\{(-75)+2\times(-242)\}-(-394)=-165$~kJです。左辺の気体は5~mol，右辺の気体は3~molです。
+\kq{3}\ce{CO2} 8.8~kgは200~molです。\ce{CH4}も200~mol生じます。
+\par{\centering $200\times22.4=4.48\times10^{3}$~L\par}
+\kq{4}$[\ce{H+}]=[\ce{HCO3^-}]$なので，$[\ce{H+}]=\sqrt{4.5\times10^{-7}\times1.2\times10^{-5}}=2.3\times10^{-6}$~mol/Lです。pHは$6-0.36=5.64$となります。
+\point{(2)は，温度を下げると反応が遅くなるため，実際の合成では触媒を使います。平衡と反応の速さを分けて考えます。}
+
+\clearpage
+\kaisetsudai{3}{アミノ酸とタンパク質}
+\begin{kotae}{問題3　解答（30点）}
+\kl{(1)}{ア~ペプチド　イ~双性　ウ~等電点（各2点）}
+\kl{(2)}{(a) \ce{H3N+-CH2-COOH}（2点）　(b) pH~6.0（4点）\newline (c) グリシン：ほとんど移動しない　グルタミン酸：陽極側へ移動\newline　　リシン：陰極側へ移動（各1点）}
+\kl{(3)}{(a) ビウレット反応　(b) キサントプロテイン反応（各2点）}
+\kl{(4)}{(a) 146（3点）\newline (b) \ce{H2N-CH2-CO-NH-CH(CH3)-COOH}\newline　　\ce{H2N-CH(CH3)-CO-NH-CH2-COOH}（3点，両方で正解）}
+\kl{(5)}{7.0~\%（5点）}
+\end{kotae}
+\kq{2}(b) 等電点では$[\ce{G+}]=[\ce{G-}]$です。次の式が成り立ちます。
+\par{\centering $K_{1}K_{2}=\dfrac{[\ce{H+}]^{2}[\ce{G-}]}{[\ce{G+}]}=[\ce{H+}]^{2}$\par}
+\noindent よって$[\ce{H+}]=\sqrt{K_{1}K_{2}}=1.0\times10^{-6}$~mol/Lです。
+\kq{4}脱水して結合するので，分子量は$75+89-18=146$です。どちらのアミノ基が残るかで2種類になります。
+\kq{5}硫酸から出る\ce{H+}は$2.0\times10^{-3}$~mol，水酸化ナトリウムは$1.2\times10^{-3}$~molです。差の$8.0\times10^{-4}$~molがアンモニアです。窒素は0.0112~gなので，タンパク質は$0.0112\div0.16=0.070$~gです。
+\point{硫酸は2価の酸です。(5)では価数の2を忘れないようにします。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 2025年度から，前期日程は物理・化学・情報の3科目から2科目を選びます。2科目で120分，各100点です。
+  \item 2025・2026年度の化学は大問3題で，配点は40点・30点・30点です。
+  \item 一つの元素や身近な物質をテーマに，理論・無機・有機をまたいで問います。
+  \item 計算は導出過程も書き，有効数字2桁で答える指定があります。
+\end{itemize}\par}
+
+\komidashi{公開されている3年分の大問}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|Y|Y|}
+\hline 順 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+1 & 炭素の単体 & 食塩とスクロース & ハロゲン \\ \hline
+2 & 窒素を含む化合物 & 水素 & ディーゼル車の排出ガス \\ \hline
+3 & --- & エステル結合をもつ化合物 & 酸素とその化合物 \\ \hline
+\end{tabularx}\par}
+{\footnotesize\noindent 2024年度は物理と化学の両方が必須の形式で，化学は大問2題でした。\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{31mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & 硫黄とその化合物 & 元素をテーマにした大問が続いています。硫黄がテーマの大問は3年分にありません。 \\ \hline
+2 & 二酸化炭素 & 燃料電池や排出ガスのように，社会の話題から問われています。 \\ \hline
+3 & アミノ酸とタンパク質 & 有機の内容は毎年出ています。アミノ酸は3年分に見当たりません。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問1を25分，大問2と3を15分ずつで解き，残りを見直しにあてます。
+  \item 計算は，式・代入・答えの順で書く練習をします。
+  \item 「理由とともに答えよ」には，数値や反応の向きを入れて書きます。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，電気通信大学が公開している2024～2026年度の前期日程の化学の試験問題と，2027年度の学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

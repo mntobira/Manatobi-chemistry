@@ -1,0 +1,296 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{東京学芸大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{試験時間の目安は\nijijikan 分，配点は\nijimanten 点です\\（理科は2科目で120分です。配点はA類理科コースのもので，B類理科コースは500点です）。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{60}{200}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+問題の解答に必要ならば，次の数値を用いよ。気体はすべて理想気体とし，標準状態（0~℃，$1.013\times10^{5}$~Pa）の気体のモル体積は22.4~L/molとする。
+
+原子量：H＝1.00，C＝12.0，N＝14.0，O＝16.0，\newline\hspace*{4em}Cu＝63.5，Zn＝65.4
+
+ファラデー定数：$9.65\times10^{4}$~C/mol　　$\log_{10}2=0.30$
+\end{suuchi}
+
+\daimon{1}{次の文章を読み，以下の問いに答えよ。（配点70）}
+\noindent{\sffamily\bfseries ＜実験1＞}
+\begin{honbun}
+丸底フラスコに酢酸12.0~gとエタノール11.5~gを入れ，触媒として\kuran{ア}を少量加えた。\ks{(a)}{フラスコに長いガラス管を付け}，80~℃の湯で温めると，酢酸エチルと水が生じた。この反応を\kuran{イ}という。反応液を冷水に注ぐと二層に分かれ，酢酸エチルは\kuran{ウ}層になった。酢酸エチルの層を分液ろうとに移し，\ks{(b)}{炭酸水素ナトリウム水溶液を加えて}，\ks{(c)}{ときどきコックを開けながらよく振った}。水層を除いたあと，乾燥と蒸留を行うと，酢酸エチルが13.2~g得られた。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{ウ}にあてはまる語を記せ。
+\item 下線部(a)の操作をする理由を，30字以内で記せ。
+\item 下線部(b)で，酢酸に起こる反応を化学反応式で記せ。
+\item 下線部(c)の操作でコックを開ける理由を，25字以内で記せ。
+\item この実験での酢酸エチルの収率は何\,\%か。有効数字3桁で求めよ。考え方も示せ。ただし収率は，反応式から計算される最大の生成量に対する，実際に得られた量の割合とする。
+\end{toi}
+\needspace{14\baselineskip}
+\noindent{\sffamily\bfseries ＜実験2＞}
+\begin{honbun}
+エステルA，B，C，Dは互いに構造異性体で，分子量は88.0である。炭素，水素，酸素だけからなるA 22.0~mgを完全に燃焼させると，二酸化炭素44.0~mgと水18.0~mgが生じた。
+
+A～Dをそれぞれ加水分解すると，次のことがわかった。
+
+(i) AとBから得られるカルボン酸は同じ物質で，銀鏡反応を示した。
+
+(ii) Aから得られるアルコールを酸化するとアルデヒドになり，Bから得られるアルコールを酸化するとケトンになった。
+
+(iii) CとDから得られるアルコールのうち，ヨードホーム反応を示したのはCから得られたものだけであった。
+\end{honbun}
+\begin{toi}[resume]
+\item Aの分子式を求めよ。考え方も示せ。
+\item エステルA～Dの構造式をそれぞれ記せ。
+\item (i)のカルボン酸が銀鏡反応を示す理由を，構造にふれて30字以内で記せ。
+\item 酪酸\ce{C3H7COOH}は酢酸エチルと分子量が同じであるが，沸点はずっと高い。その理由を，35字以内で記せ。
+\end{toi}
+
+\daimon{2}{次の文章を読み，以下の問いに答えよ。（配点65）}
+\begin{honbun}
+亜鉛板を硫酸亜鉛水溶液に，銅板を硫酸銅(II)水溶液に浸し，\ks{(a)}{2つの水溶液を素焼き板で仕切った}電池をダニエル電池という。両方の金属板を導線でつなぐと電流が流れる。このとき亜鉛板では\kuran{ア}反応が起こり，亜鉛板は\kuran{イ}極になる。電子は導線の中を，\kuran{ウ}板から\kuran{エ}板へ向かって移動する。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{エ}にあてはまる語を，次の中からそれぞれ一つずつ選べ。同じ語を何度選んでもよい。
+\eraberu{酸化，還元，正，負，亜鉛，銅}
+\item 亜鉛板と銅板で起こる反応を，電子e$^{-}$を含むイオン反応式でそれぞれ記せ。
+\item 下線部(a)の素焼き板の役割を，40字以内で記せ。
+\item できるだけ長い時間電流を取り出すには，はじめの硫酸亜鉛水溶液と硫酸銅(II)水溶液の濃度を，それぞれどのようにするとよいか。
+\item ダニエル電池から0.200~Aの一定の電流を9650秒間取り出した。亜鉛板の質量の減少量と，銅板の質量の増加量は，それぞれ何gか。有効数字3桁で求めよ。
+\item 白金電極を用いて，0.100~mol/Lの硫酸銅(II)水溶液500~mLを電気分解した。陰極と陽極で起こる反応を，電子e$^{-}$を含むイオン反応式でそれぞれ記せ。
+\item 問6の電気分解を，1.00~Aの一定の電流で1930秒間行った。次の(1)，(2)に答えよ。
+\begin{sho}
+\item 発生した気体の体積は，標準状態で何Lか。
+\item 電気分解後の水溶液のpHを，小数第1位まで求めよ。水溶液の体積は変わらず，生じた酸は完全に電離するものとする。考え方も示せ。
+\end{sho}
+\item 水素と酸素を使い，電解液にリン酸水溶液を用いた燃料電池がある。次の(1)，(2)に答えよ。
+\begin{sho}
+\item 負極と正極で起こる反応を，電子e$^{-}$を含むイオン反応式でそれぞれ記せ。
+\item この電池の電圧が0.700~Vのとき，水素1.00~molから得られる電気エネルギーは，水素1.00~molの燃焼で発生する熱量286~kJの何\,\%か。有効数字2桁で求めよ。考え方も示せ。ただし，1~J＝1~C$\times$1~Vである。
+\end{sho}
+\end{toi}
+
+\daimon{3}{次の文章を読み，以下の問いに答えよ。（配点65）}
+\begin{honbun}
+アンモニアは工業的には，\kuran{ア}の酸化物を主成分とする触媒を用いて，高温・高圧のもとで窒素と水素から合成される。この方法を\kuran{イ}法という。
+
+\par{\centering \ce{N2}（気）＋3\ce{H2}（気） $\rightleftarrows$ 2\ce{NH3}（気）　　$\Delta H=-92$~kJ\par}
+
+\ks{(a)}{この反応は，低い温度ほど平衡がアンモニアの生成する向きにかたよる}。得られたアンモニアは，白金を触媒として酸化され，さらに何段階かの反応を経て硝酸になる。この硝酸の製法を\kuran{ウ}法という。
+\end{honbun}
+\begin{toi}
+\item \kuran{ア}～\kuran{ウ}にあてはまる語を記せ。
+\item 下線部(a)のようになるのに，工業的には400～500~℃の高温で合成する。その理由を，35字以内で記せ。
+\item 容積2.0~Lの容器に窒素1.0~molと水素3.0~molを入れ，ある温度に保つと，アンモニアが1.0~mol生じて平衡状態になった。この温度での平衡定数を，単位をつけて有効数字2桁で求めよ。考え方も示せ。
+\item 実験室では，塩化アンモニウムと水酸化カルシウムの混合物を試験管に入れて加熱し，アンモニアを発生させる。この反応を化学反応式で記せ。
+\item 問4の実験について，次の(1)～(3)に答えよ。
+\begin{sho}
+\item アンモニアの捕集方法を記し，その方法を選ぶ理由を簡単に説明せよ。
+\item 発生したアンモニアの乾燥剤として適するものを，次の中から一つ選べ。
+\eraberu{濃硫酸，塩化カルシウム，ソーダ石灰，十酸化四リン}
+\item 加熱する試験管は，口の方を少し下げて固定する。その理由を，30字以内で記せ。
+\end{sho}
+\item \kuran{ウ}法の全体の変化を一つの化学反応式で記せ。また，アンモニア17.0~kgのすべてを硝酸にすると，質量パーセント濃度63.0\,\%の硝酸は何kg得られるか。
+\item 自動車の排ガスなどに含まれる窒素酸化物は，酸性雨の原因になる。次の(1)，(2)に答えよ。
+\begin{sho}
+\item 二酸化窒素が水に溶けて硝酸と一酸化窒素を生じる反応を，化学反応式で記せ。
+\item pH~4.0の雨水の水素イオン濃度は，pH~5.6の雨水の水素イオン濃度の何倍か。
+\end{sho}
+\item 銅に濃硝酸を加えたときの反応を，化学反応式で記せ。
+\end{toi}
+
+%================ 解答用紙
+\yoshiatama[\label{niji:yoshi}]{1}{問題1}
+\ranrow{\ran[9mm]{問1 ア}{.34\linewidth}\ran[9mm]{イ}{.33\linewidth}\ran[9mm]{ウ}{.33\linewidth}}
+\masuran{問2}{30}
+\ranrow{\ran[10mm]{問3}{\linewidth}}
+\masuran{問4}{25}
+\ranrow{\ranu[24mm]{問5}{\linewidth}{\%}}
+\ranrow{\ran[24mm]{問6}{\linewidth}}
+\ranrow{\ran[18mm]{問7 A}{.5\linewidth}\ran[18mm]{B}{.5\linewidth}}
+\ranrow{\ran[18mm]{C}{.5\linewidth}\ran[18mm]{D}{.5\linewidth}}
+\masuran{問8}{30}
+\masuran{問9}{35}
+\saiten{70}
+
+\yoshiatama{2}{問題2}
+\ranrow{\ran[9mm]{問1 ア}{.25\linewidth}\ran[9mm]{イ}{.25\linewidth}\ran[9mm]{ウ}{.25\linewidth}\ran[9mm]{エ}{.25\linewidth}}
+\ranrow{\ran[10mm]{問2 亜鉛}{.5\linewidth}\ran[10mm]{銅}{.5\linewidth}}
+\masuran{問3}{40}
+\ranrow{\ran[12mm]{問4}{\linewidth}}
+\ranrow{\ranu[12mm]{問5 亜鉛}{.5\linewidth}{g}\ranu[12mm]{銅}{.5\linewidth}{g}}
+\ranrow{\ran[10mm]{問6 陰極}{.45\linewidth}\ran[10mm]{陽極}{.55\linewidth}}
+\ranrow{\ranu[22mm]{問7(1)}{.4\linewidth}{L}\ran[22mm]{(2) pH}{.6\linewidth}}
+\ranrow{\ran[10mm]{問8 負極}{.45\linewidth}\ran[10mm]{正極}{.55\linewidth}}
+\ranrow{\ranu[24mm]{問8(2)}{\linewidth}{\%}}
+\saiten{65}
+
+\yoshiatama{3}{問題3}
+\ranrow{\ran[9mm]{問1 ア}{.24\linewidth}\ran[9mm]{イ}{.42\linewidth}\ran[9mm]{ウ}{.34\linewidth}}
+\masuran{問2}{35}
+\ranrow{\ran[24mm]{問3}{\linewidth}}
+\ranrow{\ran[10mm]{問4}{\linewidth}}
+\ranrow{\ran[14mm]{問5(1)}{\linewidth}}
+\ranrow{\ran[9mm]{(2)}{.5\linewidth}}
+\masuran{(3)}{30}
+\ranrow{\ran[10mm]{問6 式}{.65\linewidth}\ranu[10mm]{質量}{.35\linewidth}{kg}}
+\ranrow{\ran[10mm]{問7(1)}{.65\linewidth}\ranu[10mm]{(2)}{.35\linewidth}{倍}}
+\ranrow{\ran[10mm]{問8}{\linewidth}}
+\saiten{65}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{酢酸エチルの合成とエステルの構造決定}
+\begin{kotae}{問題1 解答（70点）}
+\kl{問1}{ア~濃硫酸　イ~エステル化　ウ~上（各3点）}
+\kl{問2}{蒸発した物質を冷やして液体に戻し，外へ逃がさないため。（7点）}
+\kl{問3}{\ce{CH3COOH + NaHCO3 -> CH3COONa + H2O + CO2}（5点）}
+\kl{問4}{発生した気体で内部の圧力が高くなるのを防ぐため。（6点）}
+\kl{問5}{75.0\,\%（考え方を含めて8点）}
+\kl{問6}{\ce{C4H8O2}（考え方を含めて8点）}
+\kl{問7}{A~\ce{HCOOCH2CH2CH3}　B~\ce{HCOOCH(CH3)2}\newline C~\ce{CH3COOCH2CH3}　D~\ce{CH3CH2COOCH3}（各4点）}
+\kl{問8}{分子内にホルミル基の構造をもつから。（5点）}
+\kl{問9}{酪酸はカルボキシ基をもち，分子間で水素結合をつくるから。（6点）}
+\end{kotae}
+\kq{2}エタノールも酢酸エチルも沸点が80~℃に近く，蒸発しやすい物質です。
+\kq{3}残っている酢酸や硫酸を塩にして，水層へ移すための操作です。
+\kq{5}酢酸は $12.0\div60.0=0.200$~mol，エタノールは $11.5\div46.0=0.250$~molです。酢酸がすべて反応すると，酢酸エチルは $0.200\times88.0=17.6$~g生じます。
+\par{\centering $\dfrac{13.2}{17.6}\times100=75.0$\,\%\par}
+\kq{6}Cは $44.0\times\dfrac{12.0}{44.0}=12.0$~mg，Hは $18.0\times\dfrac{2.00}{18.0}=2.00$~mg，Oは残りの8.00~mgです。
+\par{\centering C：H：O＝$\dfrac{12.0}{12.0}:\dfrac{2.00}{1.00}:\dfrac{8.00}{16.0}=2:4:1$\par}
+\noindent 組成式\ce{C2H4O}の式量は44.0なので，分子式はその2倍の\ce{C4H8O2}です。
+\kq{7}(i)より，AとBはギ酸のエステルです。(ii)より，Aのアルコールは1-プロパノール，Bのアルコールは2-プロパノールです。CとDは，酢酸とエタノール，プロピオン酸とメタノールの組のどちらかで，(iii)よりCがエタノールの組です。
+\point{エステルの構造決定は，炭素数を酸とアルコールに分ける組をすべて書いてから，条件でしぼります。}
+
+\clearpage
+\kaisetsudai{2}{電池と電気分解}
+\begin{kotae}{問題2 解答（65点）}
+\kl{問1}{ア~酸化　イ~負　ウ~亜鉛　エ~銅（各2点）}
+\kl{問2}{亜鉛板 \ce{Zn -> Zn^{2+} + 2e-}\newline 銅板 \ce{Cu^{2+} + 2e- -> Cu}（各3点）}
+\kl{問3}{2つの水溶液がすぐに混ざるのを防ぎつつ，イオンを通して電気を流す。（7点）}
+\kl{問4}{硫酸亜鉛水溶液はうすく，硫酸銅(II)水溶液は濃くする。（5点）}
+\kl{問5}{亜鉛板 0.654~g減少，銅板 0.635~g増加（各4点）}
+\kl{問6}{陰極 \ce{Cu^{2+} + 2e- -> Cu}\newline 陽極 \ce{2H2O -> O2 + 4H+ + 4e-}（各3点）}
+\kl{問7}{(1) 0.112~L（5点）　(2) 1.4（考え方を含めて6点）}
+\kl{問8}{(1) 負極 \ce{H2 -> 2H+ + 2e-}\newline \phantom{(1) }正極 \ce{O2 + 4H+ + 4e- -> 2H2O}（各3点）}
+\kl{}{(2) 47\,\%（考え方を含めて8点）}
+\end{kotae}
+\kq{4}放電すると\ce{Zn^{2+}}が増え，\ce{Cu^{2+}}が減ります。
+\kq{5}流れた電子は $\dfrac{0.200\times9650}{9.65\times10^{4}}=0.0200$~molです。亜鉛と銅は各0.0100~molです。
+\kq{7}流れた電子は0.0200~molです。
+\par{\centering \ce{O2} $=0.0200\times\dfrac{1}{4}\times22.4=0.112$~L\par}
+\noindent \ce{H+}は0.0200~mol生じるので，$[\ce{H+}]=\dfrac{0.0200}{0.500}=4.0\times10^{-2}$~mol/Lです。$\mathrm{pH}=2-2\log_{10}2=1.4$ です。
+\kq{8(2)}水素1.00~molから電子は2.00~mol流れます。
+\par{\centering $2.00\times9.65\times10^{4}\times0.700\fallingdotseq1.35\times10^{5}$~J＝135~kJ\par}
+\noindent $135\div286\times100\fallingdotseq47$\,\% です。
+\point{電池と電気分解の計算は，まず流れた電子の物質量を求めます。}
+
+\clearpage
+\kaisetsudai{3}{窒素の化合物と化学平衡}
+\begin{kotae}{問題3 解答（65点）}
+\kl{問1}{ア~鉄　イ~ハーバー・ボッシュ　ウ~オストワルト（各3点）}
+\kl{問2}{低温では反応が遅く，平衡に達するまでに時間がかかりすぎるから。（7点）}
+\kl{問3}{2.4~(L/mol)$^{2}$（考え方を含めて8点）}
+\kl{問4}{\ce{2NH4Cl + Ca(OH)2 -> CaCl2 + 2NH3 + 2H2O}（5点）}
+\kl{問5}{(1) 上方置換。水によく溶け，空気より軽いから。（5点）}
+\kl{}{(2) ソーダ石灰（3点）}
+\kl{}{(3) 生じた水が加熱部に流れて試験管が割れるのを防ぐため。（6点）}
+\kl{問6}{\ce{NH3 + 2O2 -> HNO3 + H2O}（4点），100~kg（6点）}
+\kl{問7}{(1) \ce{3NO2 + H2O -> 2HNO3 + NO}（4点）　(2) 40倍（4点）}
+\kl{問8}{\ce{Cu + 4HNO3 -> Cu(NO3)2 + 2NO2 + 2H2O}（4点）}
+\end{kotae}
+\kq{3}平衡状態では，窒素は0.50~mol，水素は1.5~mol，アンモニアは1.0~molです。体積2.0~Lで割って，モル濃度で代入します。
+\par{\centering $K=\dfrac{(0.50)^{2}}{0.25\times(0.75)^{3}}\fallingdotseq2.4$~(L/mol)$^{2}$\par}
+\kq{5(2)}濃硫酸と十酸化四リンは酸性なのでアンモニアと反応します。塩化カルシウムもアンモニアを吸収するので使えません。
+\kq{6}アンモニアは $1.00\times10^{3}$~molで，硝酸も同じ物質量できます。硝酸63.0~kgを含む63.0\,\%の水溶液は100~kgです。
+\kq{7(2)}$\dfrac{10^{-4.0}}{10^{-5.6}}=10^{1.6}=10\times10^{0.60}$ です。$10^{0.30}=2$ より，$10^{0.60}=4$ なので40倍です。
+\point{工業的製法は，反応式だけでなく「なぜその温度・圧力・触媒なのか」まで説明できるようにします。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 理科2科目で120分です。化学にかけられるのは60分が目安です。
+  \item 令和6～8年度の化学は大問3題で，1題目は有機化学でした。
+  \item 構造式を書く問題と，字数を指定した説明が毎年出ています。
+  \item 分液や滴定，元素分析など，実験の操作や器具がよく問われます。
+\end{itemize}\par}
+
+\komidashi{直近3か年の大問}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{7mm}|Y|Y|Y|}
+\hline 順 & 令和6年度 & 令和7年度 & 令和8年度 \\ \hline
+1 & 芳香族化合物の合成経路 & 炭素数5の炭化水素の構造とゴム & 芳香族化合物の分離と元素分析 \\ \hline
+2 & 二酸化炭素の発生実験と化学平衡 & 過酸化水素の酸化還元，滴定，反応速度 & 電子配置とイオン結晶 \\ \hline
+3 & 金属イオンの系統分離，溶解度積 & 緩衝液と硫化物の沈殿 & Mg・Caの化合物と二酸化硫黄 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{33mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & エステルの合成と構造決定 & 直近3年の有機は炭化水素と芳香族が中心でした。酸素を含む脂肪族化合物を取り上げます。 \\ \hline
+2 & 電池と電気分解 & 直近3年の問題には出ていない分野です。 \\ \hline
+3 & 窒素の化合物と平衡 & 令和8年度は硫黄の酸化物が出たので，窒素の側から工業的製法と酸性雨を扱います。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問1題を20分で解く練習をします。
+  \item 実験操作の理由は「何を防ぐか」「何を除くか」をはっきり書きます。
+  \item 3題とも典型問題が中心なので，教科書の実験を見直します。
+\end{itemize}\par}
+
+{\scriptsize\linespread{1.3}\selectfont
+この分析は，大学の案内している過去問公開サイトの令和6～8年度の前期日程の化学の問題と解答例，2027年度の学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

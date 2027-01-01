@@ -1,0 +1,181 @@
+% まなとび化学：大学別 2次予想問題の共通体裁（XeLaTeX）
+% 方針：本番の問題冊子に合わせて「B5判・白黒」。色は使わない（網掛けは薄い灰色のみ）。
+%   本文＝明朝＋センチュリー系、化学式＝サンセリフ、大問は四角で囲んだ番号、大問ごとに改ページ。
+%   並び：表紙 → 問題 → 解答用紙 → 解答・解説 → 出題分析（分析を先に読むと出題テーマが分かるので巻末）
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{niji}
+\RequirePackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=17mm,bottom=21mm,footskip=10mm]{geometry}
+\RequirePackage{amsmath}
+\RequirePackage{unicode-math}
+\RequirePackage{xeCJK}
+\xeCJKsetup{CheckSingle=true, NewLineCS+={\item}}
+\RequirePackage{xeCJKfntef}
+\setmainfont{texgyreschola}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmathfont{texgyreschola-math.otf}
+\setmathsf{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic]
+\setCJKmainfont{Noto Serif CJK JP}[BoldFont=Noto Serif CJK JP Bold]
+\setCJKsansfont{Noto Sans CJK JP Medium}[BoldFont=Noto Sans CJK JP Bold]
+% ローマ数字・丸数字・℃ は和文として組む（欧文フォントに無い）
+\xeCJKDeclareCharClass{CJK}{"2015, "2103, "2160 -> "216B, "2460 -> "2473, "25A0 -> "25CF}
+\RequirePackage[version=4]{mhchem}
+\mhchemoptions{textfontcommand=\sffamily,mathfontcommand=\mathsf}
+% \ce の末尾の - は電荷として組まれる。後ろに原子が続く結合線は \bond{-} と書く
+\RequirePackage{chemfig}
+\setchemfig{atom sep=1.55em,bond style={line width=0.5pt},double bond sep=1.7pt,cram width=2pt}
+\renewcommand*\printatom[1]{\ensuremath{\mathsf{#1}}}
+\RequirePackage{tikz,pgfplots,enumitem,fancyhdr,array,tabularx,booktabs,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\pgfplotsset{compat=1.16}
+\RequirePackage[most]{tcolorbox}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\linespread{1.42}
+\AtBeginDocument{\abovedisplayskip=5pt plus 2pt\belowdisplayskip=5pt plus 2pt\abovedisplayshortskip=3pt\belowdisplayshortskip=5pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\newcommand{\univname}{大学}
+\newcommand{\setuniv}[1]{\renewcommand{\univname}{#1}}
+\newcommand{\disclaimer}{この冊子は\univname の過去問・公式問題ではありません。まなとび化学が作成した予想問題で、大学とは関係がありません。}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small ―\hspace{0.6em}\thepage\hspace{0.6em}―}
+\fancyfoot[R]{\sffamily\fontsize{6}{7}\selectfont まなとび化学 予想問題}
+
+%---------------- 表紙  #1=年度 #2=回 #3=時間(分) #4=満点
+% 大学の形式に合わせて原稿で \renewcommand できる項目
+\newcommand{\shikenshu}{国公立大学2次試験}
+\newcommand{\nittei}{前期日程}
+\newcommand{\daimonsu}{3}
+\newcommand{\nijijikan}{}
+\newcommand{\nijimanten}{}
+\newcommand{\chuijikan}{解答時間の目安は\nijijikan 分、満点は\nijimanten 点です（いずれも編集部の想定です）。}
+\newcommand{\nijicover}[4]{%
+  \renewcommand{\nijijikan}{#3}\renewcommand{\nijimanten}{#4}%
+  \thispagestyle{empty}
+  \noindent{\sffamily\small まなとび化学　\shikenshu 予想問題}\hfill{\sffamily\small 第#2回}\par
+  \noindent\rule{\linewidth}{0.8pt}\par
+  \vspace{9mm}
+  \begin{center}
+    {\large #1年度　\nittei の形式を想定}\par\vspace{5mm}
+    {\sffamily\bfseries\fontsize{22}{28}\selectfont \univname}\par\vspace{7mm}
+    {\sffamily\bfseries\fontsize{34}{42}\selectfont 化\hspace{1.6em}学}
+  \end{center}
+  \vspace{7mm}
+  \begin{tcolorbox}[colback=white,colframe=black,boxrule=0.6pt,sharp corners,left=4mm,right=4mm,top=2.5mm,bottom=2.5mm]
+    \centerline{\sffamily\bfseries 注　意　事　項}\vspace{1mm}
+    \small
+    \begin{enumerate}[leftmargin=1.8em,itemsep=0pt,topsep=1pt,parsep=0pt]
+      \item \chuijikan
+      \item 問題は大問\daimonsu 題です。解答はすべて解答用紙の定められた欄に記入しなさい。
+      \item 本番と同じように、電卓は使わずに解きなさい。
+      \item 解き終えてから、解答・解説と巻末の出題分析を読みなさい。
+    \end{enumerate}
+  \end{tcolorbox}
+  \vspace{2mm}
+  \begin{center}\small
+    \begin{tabular}{l@{\hspace{2em}}r}
+      問題 & \pageref{niji:mondai}ページ\\
+      解答用紙 & \pageref{niji:yoshi}ページ\\
+      解答・解説 & \pageref{niji:kaisetsu}ページ\\
+      出題分析と予想のねらい & \pageref{niji:bunseki}ページ\\
+    \end{tabular}
+  \end{center}
+  \vfill
+  {\noindent\sffamily\fontsize{7.5}{11}\selectfont \disclaimer 出題の予想が当たることを保証するものではありません。\par}
+  \clearpage
+}
+
+%---------------- 問題冊子
+\newcounter{niji@dm}
+\newcommand{\mondaistart}{%
+  \label{niji:mondai}%
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{3.2em}学}\end{center}\vspace{1mm}}
+% 冒頭の定数。中身は段落で書く
+\newenvironment{suuchi}{\begin{list}{}{\setlength{\leftmargin}{2.2em}\setlength{\rightmargin}{1em}\setlength{\listparindent}{0pt}\setlength{\parsep}{0pt}}\item[]}{\end{list}\vspace{2mm}}
+% 大問  \daimon{番号}{リード文}（2題目からは改ページ）
+\newcommand{\daimonbox}[1]{{\fboxrule0.8pt\fboxsep0pt\fbox{\vbox to 1.55em{\vss\hbox to 1.55em{\hss\sffamily\bfseries\large #1\hss}\vss}}}}
+\newcommand{\daimon}[2]{%
+  \ifnum\value{niji@dm}>0 \clearpage\fi\stepcounter{niji@dm}%
+  \setcounter{toiban}{0}%
+  \par\noindent\hangindent=2.6em\hangafter=1
+  \makebox[2.6em][l]{\raisebox{-0.35em}{\daimonbox{#1}}}#2\par\vspace{2.5mm}}
+% 中問  \begin{chu}{〔Ⅰ〕} 本文… \end{chu}
+\newenvironment{chu}[1]{%
+  \par\Needspace*{6\baselineskip}\vspace{1.5mm}%
+  \begin{list}{}{\setlength{\leftmargin}{2.7em}\setlength{\labelwidth}{2.7em}\setlength{\labelsep}{0pt}%
+    \setlength{\itemindent}{0pt}\setlength{\listparindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}}
+  \item[{#1}\hfill]\setlist*[toi]{leftmargin=0pt}}{\end{list}}
+\newlist{toi}{enumerate}{1}
+% 大問の中で問の番号を通す大学は、原稿の先頭で \tooshibango を指定する
+\newcounter{toiban}
+\newif\ifniji@tooshi
+\newcommand{\tooshibango}{\niji@tooshitrue}
+\setlist[toi]{label={問\,\arabic*},labelwidth=2.2em,labelsep=0.5em,leftmargin=2.7em,align=left,itemsep=5pt,topsep=6pt,parsep=0pt,listparindent=1em,
+  first={\ifniji@tooshi\setcounter{toii}{\value{toiban}}\fi},after={\setcounter{toiban}{\value{toii}}}}
+\newlist{sho}{enumerate}{1}
+\setlist[sho]{label=(\arabic*),labelsep=0.5em,leftmargin=2em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\newlist{sentaku}{enumerate}{1}
+\setlist[sentaku]{label=(\alph*),labelsep=0.5em,leftmargin=2em,itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{labelsep=0.5em}
+\setlist[itemize]{labelsep=0.5em}
+\newlist{jikken}{enumerate}{1}
+\setlist[jikken]{label={\sffamily\bfseries 実験\arabic*},labelwidth=3.4em,labelsep=0.8em,leftmargin=4.2em,align=left,itemsep=5pt,topsep=6pt,parsep=0pt}
+\newcommand{\kuran}[1]{\hspace{0.15em}{\fboxsep0.5pt\framebox[3.4em]{\sffamily\small\strut #1}}\hspace{0.15em}}
+\newcommand{\kasen}[1]{\CJKunderline{#1}}
+\newcommand{\zu}[1]{\par\nobreak\vspace{1mm}{\centering\small #1\par}\vspace{2mm}}
+% 横に並べる選択肢  \narabi{(a) …}{(b) …}…
+\newcommand{\eraberu}[1]{\par\vspace{1mm}\noindent\hspace{1em}#1\par}
+
+%---------------- 解答用紙
+\newcommand{\nijipart}[1]{%
+  \par\noindent{\sffamily\bfseries\Large #1}\par\nobreak\nointerlineskip\vspace{2.5pt}%
+  \noindent\rule{\linewidth}{1.4pt}\par\nobreak\nointerlineskip\vspace{1pt}%
+  \noindent\rule{\linewidth}{0.4pt}\par\nobreak\vspace{2mm}}
+\newcommand{\yoshistart}[1]{%
+  \clearpage\label{niji:yoshi}\nijipart{化学　解答用紙}
+  {\sffamily\small 学習日\hspace{2.6em}月\hspace{1.6em}日\hfill 氏名\underline{\hspace{38mm}}\hfill 得点\underline{\hspace{16mm}}／#1\par}\vspace{1mm}}
+\newcommand{\ranmidashi}[1]{\par\vspace{2.5mm}\noindent{\sffamily\bfseries #1}\par\nobreak\vspace{0.5mm}}
+% 1行の高さの既定値（原稿で \setlength して変えられる）
+\newlength{\rantakasa}\setlength{\rantakasa}{10mm}
+% 解答欄  \ran[高さ]{ラベル}{幅}　単位を刷り込む欄は \ranu[高さ]{ラベル}{幅}{単位}
+%   幅は1行の合計が \linewidth になるように指定する
+\newcommand{\ran@box}[4]{{\fboxsep0pt\fbox{\hbox to \dimexpr#3-\fboxrule\relax{%
+  \vbox to #1{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #2\hss}\vss}\vrule\hfil
+  \vbox to #1{\vss\hbox{\sffamily\fontsize{7.5}{9}\selectfont #4\kern1.5mm}\kern1.2mm}}}}\kern-\fboxrule}
+% 記号を○で囲む欄  \ranc[高さ]{ラベル}{幅}{選択肢}
+\newcommand{\ranc}[4][\rantakasa]{{\fboxsep0pt\fbox{\hbox to \dimexpr#3-\fboxrule\relax{%
+  \vbox to #1{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #2\hss}\vss}\vrule
+  \vbox to #1{\vss\hbox to \dimexpr#3-13mm-4\fboxrule\relax{\hss\small #4\hss}\vss}\hfil}}}\kern-\fboxrule}
+\newcommand{\ran}[3][\rantakasa]{\ran@box{#1}{#2}{#3}{}}
+\newcommand{\ranu}[4][\rantakasa]{\ran@box{#1}{#2}{#3}{#4}}
+\newcommand{\ranrow}[1]{\par\nointerlineskip\vskip-\fboxrule\noindent\hbox{#1}\par}
+
+%---------------- 解答・解説
+\newcommand{\kaisetsustart}{\clearpage\label{niji:kaisetsu}\nijipart{解答・解説}}
+\newcommand{\kaisetsudai}[2]{%
+  \par\Needspace*{10\baselineskip}\vspace{4mm}
+  \noindent\daimonbox{#1}\hspace{0.8em}{\sffamily\bfseries\large #2}\par\nobreak\vspace{1mm}}
+\newtcolorbox{kotae}[1]{breakable,enhanced,sharp corners,colback=white,colframe=black,boxrule=0.6pt,
+  title={\sffamily\bfseries #1},coltitle=black,colbacktitle=black!10,titlerule=0.4pt,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,before skip=2.5mm,after skip=2.5mm,fontupper=\small}
+\newcommand{\kq}[1]{\par\vspace{1.5mm}\noindent{\sffamily\bfseries 問#1}\hspace{0.8em}}
+\newcommand{\point}[1]{\par\vspace{1.5mm}\noindent\hangindent=0pt{\fboxsep1.5pt\fbox{\sffamily\bfseries\scriptsize ここで差がつく}}\hspace{0.6em}#1\par}
+
+%---------------- 出題分析・奥付
+\newcommand{\bunsekistart}{\clearpage\label{niji:bunseki}\nijipart{出題分析と予想のねらい}}
+\newcommand{\komidashi}[1]{\par\Needspace*{5\baselineskip}\vspace{3mm}\noindent{\sffamily\bfseries ■\,#1}\par\nobreak\vspace{1mm}}
+\newcolumntype{G}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\nijicolophon}{%
+  \par\vfill
+  \begin{tcolorbox}[colback=white,colframe=black,boxrule=0.5pt,sharp corners]
+    \sffamily\fontsize{7.5}{11}\selectfont \disclaimer\\
+    問題・解答・解説・図はすべてまなとび化学の書き下ろしです。大学の過去問の文章は転載していません。出題予想は公開されている出題分析をもとにした編集部の見立てで、的中を保証しません。配点は編集部の想定です。本書の再配布はご遠慮ください。
+  \end{tcolorbox}
+}
+\endinput

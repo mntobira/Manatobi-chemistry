@@ -1,0 +1,281 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{東京都立大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{試験時間の目安は\nijijikan 分，配点は\nijimanten 点です\\（本番は理科2科目で150分。配点は理学部化学科の化学の200点に合わせています）。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{75}{200}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+問題の解答に必要ならば，次の数値を用いよ。気体はすべて理想気体とする。
+
+原子量：H＝1.0，C＝12，O＝16，Al＝27，Br＝80
+
+気体定数：$8.3\times10^{3}$~Pa$\cdot$L/(K$\cdot$mol)　　ファラデー定数：$9.65\times10^{4}$~C/mol
+\end{suuchi}
+
+\daimon{1}{以下の問1，問2に答えよ。（配点70）}
+\noindent{\sffamily\bfseries 問1}\hspace{0.8em}次の文章を読み，(1)～(5)に答えよ。
+\begin{honbun}
+アルミニウムは周期表の\kuran{A}族に属する典型元素である。原料の鉱石である\kuran{B}を濃い水酸化ナトリウム水溶液で処理すると，\ks{(a)}{酸化アルミニウムは溶けるが}，不純物の酸化鉄(III)などは溶けずに残る。これは，酸化アルミニウムが酸にも強塩基にも反応する\kuran{C}酸化物だからである。こうして精製した酸化アルミニウムを，\ks{(b)}{融解した\kuran{D}に溶かして}，炭素を電極として\kuran{E}電解すると，陰極にアルミニウムが得られる。
+\end{honbun}
+\begin{sho}
+\item \kuran{A}にあてはまる数値と，\kuran{B}～\kuran{E}にあてはまる語句を記せ。
+\item 下線部(a)の反応を化学反応式で記せ。
+\item 下線部(b)の操作を行う理由を40字以内で記せ。
+\item アルミニウムは，アルミニウムイオンを含む水溶液の電気分解では得られない。その理由を60字以内で記せ。
+\item ある電解でアルミニウムが54~kg得られた。このとき陽極の炭素は，物質量の比が $1:1$ の二酸化炭素と一酸化炭素になった。流れた電気量〔C〕と，消費された炭素の質量〔kg〕を有効数字2桁で求めよ。計算の過程も示せ。
+\end{sho}
+
+\vspace{4mm}
+\needspace{14\baselineskip}
+\noindent{\sffamily\bfseries 問2}\hspace{0.8em}次の文章を読み，(1)～(6)に答えよ。
+\begin{honbun}
+水酸化ナトリウムと炭酸ナトリウムを含む水溶液Xがある。それぞれの濃度を求めるために，次の操作を行った。
+
+水溶液Xを\ks{(c)}{ホールピペット}で20.0~mLはかり取ってコニカルビーカーに入れ，フェノールフタレイン溶液を加えた。これを0.100~mol/Lの塩酸で滴定したところ，18.0~mL加えたところで溶液の色が変化した（第1中和点）。次に，この溶液にメチルオレンジ溶液を加えて滴定を続けると，さらに6.00~mL加えたところで色が変化した（第2中和点）。
+\end{honbun}
+\begin{sho}
+\item 下線部(c)の器具が純水でぬれているとき，使う前の操作として最も適切なものを選べ。
+\eraberu{(あ) そのまま使う　　(い) 水溶液Xで共洗いする　　(う) 加熱して乾かす}
+\item 滴定の開始から第1中和点までに起こる反応を，化学反応式で2つ記せ。
+\item 第1中和点から第2中和点までに起こる反応を，化学反応式で記せ。
+\item 第1中和点と第2中和点では，溶液は何色から何色に変化するか。それぞれ記せ。
+\item 水酸化ナトリウム水溶液は，空気中に放置すると成分が変化する。このとき起こる反応を化学反応式で記せ。
+\item 水溶液Xの水酸化ナトリウムと炭酸ナトリウムのモル濃度〔mol/L〕を，有効数字3桁でそれぞれ求めよ。計算の過程も示せ。
+\end{sho}
+
+\daimon{2}{次の文章を読み，以下の問いに答えよ。構造式は例にならって示せ。（配点65）}
+\noindent\hspace{1em}（例）\quad\vc{\chemfig{*6(-=-(-CH_2-CH_2-OH)=-=)}}
+
+\vspace{2mm}
+\noindent 化合物A～Dは互いに異性体で，いずれもベンゼン環をもつ。次の実験を行った。
+\begin{jikken}
+\item 化合物Aの元素分析を行ったところ，質量の割合は炭素70.6\,\%，水素5.9\,\%で，残りは酸素であった。また，分子量は136であった。
+\item A～Dのそれぞれに炭酸水素ナトリウム水溶液を加えると，\ks{(a)}{Dだけが気体を発生して溶けた}。
+\item Dを過マンガン酸カリウムで十分に酸化し，反応後に酸性にすると化合物Eが得られた。Eをエチレングリコールと縮合重合させると，ポリエチレンテレフタラートが得られた。
+\item Aに水酸化ナトリウム水溶液を加えて加熱した後，酸性にすると，化合物Fと化合物Gが得られた。Fは塩化鉄(III)水溶液で紫色を示し，Gは酢酸であった。
+\item Bを同様に加水分解すると，化合物Hと化合物Iが得られた。Hはトルエンを過マンガン酸カリウムで酸化し，酸性にしても得られる。Iはアルコールで，ヨードホルム反応を示さなかった。
+\item Cを同様に加水分解すると，化合物Jと化合物Kが得られた。Jは銀鏡反応を示し，Kを酸化するとベンズアルデヒドを経て化合物Hになった。
+\end{jikken}
+\begin{toi}
+\item 化合物Aの分子式を求めよ。計算の過程も示せ。
+\item 下線部(a)の反応を化学反応式で記せ。構造式は示性式でもよい。
+\item 化合物Fが塩化鉄(III)水溶液で呈色するのは，どのような官能基があるためか。名称を記せ。
+\item 化合物A，B，C，Dの構造式をそれぞれ記せ。
+\item A～Cのうち銀鏡反応を示すものを1つ選び，記号で答えよ。また，その理由を15字以内で記せ。
+\item 実験3で得たポリエチレンテレフタラートの平均分子量は $4.8\times10^{4}$ であった。平均の重合度と，1分子あたりのエステル結合の数を，有効数字2桁で求めよ。ただし，分子の末端は考えなくてよい。計算の過程も示せ。
+\item 化合物F 4.7~gに十分な量の臭素水を加えると，白色沈殿が生じた。この沈殿の構造式と，得られる質量〔g〕を有効数字2桁で記せ。反応は完全に進むものとする。
+\end{toi}
+
+\daimon{3}{次の文章を読み，以下の問いに答えよ。（配点65）}
+\begin{honbun}
+四酸化二窒素（無色の気体）は，一部が解離して二酸化窒素（赤褐色の気体）になり，次の平衡が成り立つ。
+
+\par{\centering \ce{N2O4(g) <=> 2NO2(g)}　　……①\par}
+
+容積8.3~Lの密閉容器に四酸化二窒素を0.10~mol入れ，温度を300~Kに保ったところ，式①の反応が平衡状態に達した。このとき，容器内の全圧を測定すると $3.9\times10^{4}$~Paであった。
+\end{honbun}
+\begin{toi}
+\item 式①の濃度平衡定数 $K_{\mathrm{c}}$ を，\ce{[N2O4]}と\ce{[NO2]}を用いて表せ。
+\item 平衡状態における\ce{N2O4}と\ce{NO2}の物質量〔mol〕を，有効数字2桁でそれぞれ求めよ。計算の過程も示せ。
+\item 300~Kにおける $K_{\mathrm{c}}$ の値を，単位も含めて有効数字2桁で求めよ。
+\item 圧平衡定数 $K_{\mathrm{p}}$ を，$K_{\mathrm{c}}$，気体定数 $R$，絶対温度 $T$ を用いて表せ。また，300~Kにおける $K_{\mathrm{p}}$ の値〔Pa〕を有効数字2桁で求めよ。
+\item 式①の正反応のエンタルピー変化 $\varDelta H$〔kJ〕を求めよ。ただし，\ce{NO2}(g)，\ce{N2O4}(g) の生成エンタルピーは，それぞれ33~kJ/mol，9~kJ/molである。
+\item この混合気体を，体積を一定に保ったまま加熱すると，色が濃くなった。その理由を50字以内で記せ。
+\item この混合気体を注射器に入れ，温度を一定に保ちながら急に圧縮して，注射器の筒の側面から観察した。色はいったん濃くなった後，しだいに薄くなった。色がこのように変化する理由を80字以内で記せ。
+\item 温度と体積を一定にして式①の反応の触媒を加えた場合，平衡定数と，平衡に達するまでの時間はどうなるか。30字以内で記せ。
+\end{toi}
+
+%================ 解答用紙
+\yoshiatama[\label{niji:yoshi}]{1}{問題1}
+\ranrow{\ran[11mm]{問1(1) A}{.34\linewidth}\ran[11mm]{B}{.33\linewidth}\ran[11mm]{C}{.33\linewidth}}
+\ranrow{\ran[11mm]{D}{.5\linewidth}\ran[11mm]{E}{.5\linewidth}}
+\ranrow{\ran[11mm]{(2)}{\linewidth}}
+\masuran{(3)}{40}
+\masuran{(4)}{60}
+\ranrow{\ranu[26mm]{(5) 電気量}{.5\linewidth}{C}\ranu[26mm]{炭素}{.5\linewidth}{kg}}
+\ranrow{\ran[10mm]{問2(1)}{.24\linewidth}\ran[10mm]{(2)}{.76\linewidth}}
+\ranrow{\ran[10mm]{(2)}{\linewidth}}
+\ranrow{\ran[10mm]{(3)}{\linewidth}}
+\ranrow{\ran[10mm]{(4) 第1}{.5\linewidth}\ran[10mm]{第2}{.5\linewidth}}
+\ranrow{\ran[10mm]{(5)}{\linewidth}}
+\ranrow{\ranu[28mm]{(6) NaOH}{.5\linewidth}{mol/L}\ranu[28mm]{\ce{Na2CO3}}{.5\linewidth}{mol/L}}
+\saiten{70}
+
+\yoshiatama{2}{問題2}
+\ranrow{\ran[20mm]{問1}{\linewidth}}
+\ranrow{\ran[11mm]{問2}{\linewidth}}
+\ranrow{\ran[11mm]{問3}{\linewidth}}
+\ranrow{\ran[28mm]{問4 A}{.5\linewidth}\ran[28mm]{B}{.5\linewidth}}
+\ranrow{\ran[28mm]{C}{.5\linewidth}\ran[28mm]{D}{.5\linewidth}}
+\ranrow{\ran[10mm]{問5 記号}{.3\linewidth}}
+\masuran{理由}{15}
+\ranrow{\ranu[28mm]{問6 重合度}{.5\linewidth}{}\ranu[28mm]{結合}{.5\linewidth}{個}}
+\ranrow{\ran[30mm]{問7 構造}{.55\linewidth}\ranu[30mm]{質量}{.45\linewidth}{g}}
+\saiten{65}
+
+\yoshiatama{3}{問題3}
+\ranrow{\ran[15mm]{問1}{\linewidth}}
+\ranrow{\ranu[28mm]{問2 \ce{N2O4}}{.5\linewidth}{mol}\ranu[28mm]{\ce{NO2}}{.5\linewidth}{mol}}
+\ranrow{\ran[20mm]{問3}{\linewidth}}
+\ranrow{\ran[15mm]{問4 式}{.45\linewidth}\ranu[15mm]{値}{.55\linewidth}{Pa}}
+\ranrow{\ranu[11mm]{問5}{\linewidth}{kJ}}
+\masuran{問6}{50}
+\masuran{問7}{80}
+\masuran{問8}{30}
+\saiten{65}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{アルミニウムの製錬と二段階滴定}
+\begin{kotae}{問題1 解答（70点）}
+\kl{問1}{(1) A~13　B~ボーキサイト　C~両性　D~氷晶石　E~溶融塩（融解塩）（各2点）}
+\kl{}{(2) \ce{Al2O3 + 2NaOH + 3H2O -> 2Na[Al(OH)4]}（4点）}
+\kl{}{(3) 酸化アルミニウムの融点より低い温度で電気分解できるから。（5点）}
+\kl{}{(4) アルミニウムはイオン化傾向が大きく，水溶液では陰極で水素が発生してしまうから。（6点）}
+\kl{}{(5) $5.8\times10^{8}$~C，24~kg（過程を含めて各5点）}
+\kl{問2}{(1) (い)（3点）}
+\kl{}{(2) \ce{NaOH + HCl -> NaCl + H2O}\newline \ce{Na2CO3 + HCl -> NaHCO3 + NaCl}（各4点）}
+\kl{}{(3) \ce{NaHCO3 + HCl -> NaCl + H2O + CO2}（4点）}
+\kl{}{(4) 第1~赤色から無色　第2~黄色から赤色（各3点）}
+\kl{}{(5) \ce{2NaOH + CO2 -> Na2CO3 + H2O}（4点）}
+\kl{}{(6) NaOH~0.0600~mol/L　\ce{Na2CO3}~0.0300~mol/L（過程を含めて各5点）}
+\end{kotae}
+\kq{1(5)}Alは $54\times10^{3}\div27=2.0\times10^{3}$~molで，\ce{Al^{3+} + 3e- -> Al}より，流れた電子はその3倍の $6.0\times10^{3}$~molになります。
+\par{\centering $Q=6.0\times10^{3}\times9.65\times10^{4}\fallingdotseq5.8\times10^{8}$~C\par}
+\noindent 原料の\ce{Al2O3}は $1.0\times10^{3}$~molなので，酸素原子は $3.0\times10^{3}$~molです。\ce{CO2}と\ce{CO}を $x$~molずつとすると，$2x+x=3.0\times10^{3}$ より $x=1.0\times10^{3}$。炭素は $2x=2.0\times10^{3}$~mol，つまり24~kgです。
+\kq{2(6)}第2中和点までの6.00~mLは\ce{NaHCO3}の中和に使われ，その量は元の\ce{Na2CO3}と同じです。第1中和点までの18.0~mLのうち，6.00~mLは\ce{Na2CO3}，残る12.0~mLは\ce{NaOH}の分です。
+\par{\centering\small \ce{Na2CO3}：$\dfrac{0.100\times6.00}{20.0}=0.0300$~mol/L　　\ce{NaOH}：$\dfrac{0.100\times12.0}{20.0}=0.0600$~mol/L\par}
+\point{二段階滴定は，反応を順に3本書いて，2つの区間の滴下量がどの物質の分かを割り当てます。}
+
+\clearpage
+\kaisetsudai{2}{芳香族化合物の異性体とPET}
+\begin{kotae}{問題2 解答（65点）}
+\kl{問1}{\ce{C8H8O2}（過程を含めて7点）}
+\kl{問2}{\ce{CH3C6H4COOH + NaHCO3 ->}\newline \ce{CH3C6H4COONa + H2O + CO2}（5点）}
+\kl{問3}{ベンゼン環に直接結合したヒドロキシ基（フェノール性ヒドロキシ基）（4点）}
+\kl{問4}{（各6点）}
+{\setchemfig{atom sep=1.4em}
+\par\noindent\hspace{3.4em}\makebox[1.6em][l]{A}\makebox[0.38\linewidth][l]{\vc{\chemfig{*6(-=-(-O-C(=[2]O)-CH_3)=-=)}}}\makebox[1.6em][l]{B}\vc{\chemfig{*6(-=-(-C(=[2]O)-O-CH_3)=-=)}}\par\vspace{2mm}
+\noindent\hspace{3.4em}\makebox[1.6em][l]{C}\makebox[0.38\linewidth][l]{\vc{\chemfig{*6(-=-(-CH_2-O-C(=[2]O)-H)=-=)}}}\makebox[1.6em][l]{D}\vc{\chemfig{*6((-H_3C)-=-(-COOH)=-=)}}\par}
+\kl{問5}{C（2点）。ホルミル基をもつから。（4点）}
+\kl{問6}{重合度 $2.5\times10^{2}$，エステル結合 $5.0\times10^{2}$個（過程を含めて各5点）}
+\kl{問7}{17~g（4点），構造式は右（5点）\hspace{1.5em}{\setchemfig{atom sep=1.4em}\vc{\chemfig{*6((-HO)=(-Br)-=(-Br)-=(-Br)-)}}}}
+\end{kotae}
+\kq{1}Oは $100-70.6-5.9=23.5$\,\%です。
+\par{\centering C : H : O $=\dfrac{70.6}{12}:\dfrac{5.9}{1.0}:\dfrac{23.5}{16}\fallingdotseq4:4:1$\par}
+\noindent 組成式\ce{C4H4O}の式量は68で，分子量136はその2倍なので\ce{C8H8O2}です。
+\kq{4}AとBとCはエステルです。加水分解の生成物から，Aは酢酸フェニル，Bは安息香酸メチル，Cはギ酸ベンジルと決まります。Dは酸化するとテレフタル酸になるので，パラ位にメチル基をもつカルボン酸です。
+\kq{6}繰り返し単位\ce{C10H8O4}の式量は192です。$4.8\times10^{4}\div192=2.5\times10^{2}$で，繰り返し単位1つにエステル結合は2つあります。
+\kq{7}フェノール0.050~molから，2,4,6-トリブロモフェノール（分子量331）が0.050~mol生じ，$0.050\times331\fallingdotseq17$~gです。
+\point{分子式が同じエステルは，「どの酸」と「どのアルコール・フェノール」に分かれるかを表にすると整理できます。}
+
+\clearpage
+\kaisetsudai{3}{四酸化二窒素の解離平衡}
+\begin{kotae}{問題3 解答（65点）}
+\kl{問1}{$K_{\mathrm{c}}=\dfrac{[\ce{NO2}]^{2}}{[\ce{N2O4}]}$（5点）}
+\kl{問2}{\ce{N2O4}~0.070~mol，\ce{NO2}~0.060~mol（過程を含めて各6点）}
+\kl{問3}{$6.2\times10^{-3}$~mol/L（8点）}
+\kl{問4}{$K_{\mathrm{p}}=K_{\mathrm{c}}RT$（4点），$1.5\times10^{4}$~Pa（6点）}
+\kl{問5}{$+57$~kJ（6点）}
+\kl{問6}{正反応は吸熱反応なので，温度を上げると平衡が右に移動し，赤褐色の\ce{NO2}が増えるから。（8点）}
+\kl{問7}{圧縮の直後は体積が減って\ce{NO2}の濃度が大きくなり，その後，気体の分子の数が減る向き（左）に平衡が移動して\ce{NO2}が減るから。（10点）}
+\kl{問8}{平衡定数は変わらず，平衡に達するまでの時間は短くなる。（6点）}
+\end{kotae}
+\kq{2}解離がなければ，圧力は $\dfrac{0.10\times8.3\times10^{3}\times300}{8.3}=3.0\times10^{4}$~Paです。$x$~molの\ce{N2O4}が解離すると全物質量は $0.10+x$~molになるので，次の式が成り立ちます。
+\par{\centering $\dfrac{0.10+x}{0.10}=\dfrac{3.9\times10^{4}}{3.0\times10^{4}}$　より　$x=0.030$\par}
+\kq{3}$K_{\mathrm{c}}=\dfrac{(0.060/8.3)^{2}}{0.070/8.3}\fallingdotseq6.2\times10^{-3}$~mol/Lです。
+\kq{4}分圧は\ce{NO2}が $1.8\times10^{4}$~Pa，\ce{N2O4}が $2.1\times10^{4}$~Paです。
+\par{\centering $K_{\mathrm{p}}=\dfrac{(1.8\times10^{4})^{2}}{2.1\times10^{4}}\fallingdotseq1.5\times10^{4}$~Pa\par}
+\kq{5}$\varDelta H=2\times33-9=+57$~kJ です。
+\point{圧縮の問題は，「直後の濃度の変化」と「その後に起こる平衡の移動」の2段階に分けて書きます。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 化学は大問3題です。大問1は理論・無機の小問題2つ，大問2は酸素を含む有機，大問3は理論でした。
+  \item 前期の理科は2科目で150分です。理学部化学科は化学が200点です。
+  \item 15字以内から80字以内まで，字数を指定した記述が出ます。
+  \item 計算問題の多くで，過程も書くように指示されます。
+\end{itemize}\par}
+
+\komidashi{直近2か年の大問}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|Y|Y|}
+\hline 順 & 令和7年度 & 令和8年度 \\ \hline
+1 & 銅の錯イオンと水和物，混合した酸の沈殿反応 & 遷移元素と鉄の製錬，溶存オゾンの滴定 \\ \hline
+2 & \ce{C5H12O}の異性体 & \ce{C4H6O2}の異性体と高分子 \\ \hline
+3 & 二酸化硫黄の酸化の化学平衡 & 過酸化水素の分解 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{33mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & アルミニウムの製錬と二段階滴定 & 令和8年度は鉄の製錬が出たので，アルミニウムにしました。滴定の実験操作も組み合わせています。 \\ \hline
+2 & 芳香族の異性体とPET & 脂肪族の出題が2年続いたので，芳香族にしました。重合度の計算も入れています。 \\ \hline
+3 & \ce{N2O4}の解離平衡 & 平衡定数，熱化学，字数指定の説明をまとめて練習できます。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問1題を25分で解く練習をします。
+  \item 理由の説明は，まず書くべき語句を2つ決めてから，字数に合わせて1文にします。
+  \item 滴定は，器具の洗い方，指示薬の色，反応式をセットで覚えます。
+\end{itemize}\par}
+
+{\scriptsize\linespread{1.3}\selectfont
+この分析は，大学が公開している令和7・8年度の前期日程の問題と出題の意図，2027年度の学生募集要項をもとにした，まなとび化学の見立てです。大問ごとの配点は編集部の想定です。\par}
+
+\nijicolophon
+\end{document}

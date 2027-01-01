@@ -1,0 +1,371 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{琉球大学}
+\renewcommand{\daimonsu}{4}
+\renewcommand{\chuijikan}{本番の理科は100分で，化学の大問は4題（各25点）です。\\
+医学部医学科は大問1・2の2題でした（2026年度）。この冊子は\\
+\nijijikan 分，\nijimanten 点です。}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newcommand{\chumidashi}[1]{\noindent\makebox[2.6em][l]{〔#1〕}}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\shiki}[2]{\par\vspace{1.5mm}\noindent\makebox[\linewidth][s]{\hspace*{5em}#1\hfill（#2）\hspace*{0.5em}}\par\vspace{1.5mm}}
+\newcommand{\saiten}[1]{\par\vspace{1mm}\noindent\hfill\ranu[7mm]{得点}{46mm}{／#1}\par}
+\newcommand{\yoshiatama}[3][]{%
+  \clearpage#1%
+  \noindent{\sffamily\small 令和9年度　前期日程（予想）}\hfill{\fboxsep0pt\fbox{\hbox to 56mm{\vbox to 9mm{\vss\hbox{\kern2mm\sffamily\scriptsize 受験番号}\vss}\kern2mm\vrule\hfil}}}\par\vspace{1mm}
+  \begin{center}{\sffamily\bfseries\Large 化\hspace{1em}学\hspace{1em}解答用紙\hspace{1em}その#2}\\[0.2mm]{\small （#3）}\end{center}\vspace{-1mm}}
+% 字数指定の解答欄：1行20字のマス目。\masuran{ラベル}{字数}
+\newsavebox{\masubox}\newlength{\masutakasa}
+\newcommand{\masume}[1]{%
+\begin{tikzpicture}[x=6mm,y=6mm,line width=0.3pt]
+  \pgfmathtruncatemacro{\saigo}{#1-1}
+  \foreach \i in {0,...,\saigo} {
+    \pgfmathtruncatemacro{\cx}{mod(\i,20)}
+    \pgfmathtruncatemacro{\cy}{-floor(\i/20)}
+    \draw (\cx,\cy) rectangle ++(1,1);
+    \pgfmathtruncatemacro{\ji}{\i+1}
+    \pgfmathtruncatemacro{\shirushi}{(mod(\ji,20)==0 || \ji==#1) ? 1 : 0}
+    \ifnum\shirushi=1
+      \node[right,inner sep=1.5pt,font=\sffamily\fontsize{6}{7}\selectfont] at (\cx+1,\cy+0.2) {\ji};
+    \fi
+  }
+\end{tikzpicture}}
+\newcommand{\masuran}[2]{%
+\sbox{\masubox}{\masume{#2}}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\newcommand{\zuran}[2]{%
+\sbox{\masubox}{#2}%
+\setlength{\masutakasa}{\dimexpr\ht\masubox+\dp\masubox+3mm\relax}%
+\ranrow{{\fboxsep0pt\fbox{\hbox to \dimexpr\linewidth-\fboxrule\relax{%
+  \vbox to \masutakasa{\vss\hbox to 13mm{\hss\sffamily\fontsize{7.5}{9}\selectfont #1\hss}\vss}\vrule\hfil
+  \vbox to \masutakasa{\vss\hbox{\usebox{\masubox}}\vss}\hfil}}}\kern-\fboxrule}}
+\binoppenalty=10000
+\let\motoprintatom\printatom
+% 鎖状の構造式だけ原子の高さをそろえる（環には使わない）
+\newcommand{\soroe}{\renewcommand*{\printatom}[1]{\motoprintatom{\vphantom{H_2}##1}}}
+\begin{document}
+\renewcommand{\chumidashi}[1]{\noindent〔#1〕\hspace{0.3em}}
+\setchemfig{atom sep=1.7em,bond offset=1pt}
+\nijicover{2027}{1}{100}{100}
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要があれば，次の値を用いなさい。
+
+原子量：H＝1.00，C＝12.0，N＝14.0，O＝16.0，Na＝23.0，Cl＝35.5
+
+気体定数　$R=8.31\times10^{3}$~Pa·L/(K·mol)，ファラデー定数　$F=9.65\times10^{4}$~C/mol
+
+水のモル凝固点降下　1.85~K·kg/mol，$\log_{10}2.7=0.43$
+
+気体はすべて理想気体とし，標準状態の気体のモル体積は22.4~L/molとします。
+\end{suuchi}
+
+\daimon{1}{次の文章を読んで，各問に答えなさい。（25点）}
+\begin{honbun}
+海水には，塩化ナトリウムをはじめとする多くの塩が溶けている。海水を濃縮して得られる塩化ナトリウムは，化学工業の重要な原料である。
+
+塩化ナトリウム水溶液を，陽イオン交換膜で仕切った容器で電気分解すると，\kuran{1}極では塩素が発生し，\kuran{2}極では水素が発生するとともに，\kuran{2}極側の水溶液中の\kuran{3}の濃度が高くなる。\ks{(a)}{この製法をイオン交換膜法という}。
+
+塩素は\kuran{4}色の有毒な気体で，実験室では\ks{(b)}{酸化マンガン(IV)に濃塩酸を加えて加熱する}と得られる。\ks{(c)}{発生した気体は，水に通したのち濃硫酸に通して}，\kuran{5}置換で捕集する。塩素は水に少し溶け，その一部が水と反応して塩化水素と\kuran{6}を生じる。\kuran{6}は強い\kuran{7}作用をもつため，塩素水は殺菌や漂白に利用される。
+
+ハロゲンの単体は，\ks{(d)}{元素によって酸化力の強さが異なる}。また，\ks{(e)}{フッ化水素の沸点は，ほかのハロゲン化水素に比べて著しく高い}。
+\end{honbun}
+\begin{toi}
+\item 空欄\kuran{1}～\kuran{7}にあてはまる最も適切な語句を，それぞれ答えなさい。ただし，\kuran{3}は化合物の名称を答えなさい。
+\item 下線部(a)の電気分解について，次の問いに答えなさい。
+\begin{sho}
+\item 陽極・陰極で起こる反応を，\ce{e^-}~を用いたイオン反応式で書きなさい。
+\item 5.00~Aの電流を64分20秒間流した。生成する水酸化ナトリウムの質量〔g〕と，発生する塩素の標準状態での体積〔L〕を求めなさい。ただし，有効数字は3桁とし，4桁目を四捨五入して答えなさい。
+\end{sho}
+\end{toi}
+\clearpage
+\begin{toi}[resume]
+\item 下線部(b)で起こる反応を，化学反応式で書きなさい。
+\item 下線部(c)について，水と濃硫酸に通す順序を逆にしてはいけない理由を，それぞれの役割にふれて60字程度で答えなさい。
+\item 下線部(d)に関連して，次の(ア)～(エ)の反応のうち，右向きに進むものをすべて選び，記号で答えなさい。該当するものがない場合は「×」と記入しなさい。
+\par\vspace{1mm}
+{\centering
+\begin{tabular}{@{}l@{\hspace{2em}}l@{}}
+(ア)~\ce{2KBr + Cl2 -> 2KCl + Br2} & (イ)~\ce{2KCl + I2 -> 2KI + Cl2} \\[2pt]
+(ウ)~\ce{2KI + Br2 -> 2KBr + I2} & (エ)~\ce{2KCl + Br2 -> 2KBr + Cl2}
+\end{tabular}\par}
+\item 下線部(e)の理由を30字程度で答えなさい。
+\end{toi}
+
+\daimon{2}{次のA，Bの文章を読んで，各問に答えなさい。（25点）}
+\begin{honbun}
+A．溶液の凝固点は，純粋な溶媒の凝固点より低い。この現象を\kuran{1}という。図Ⅰは，ある非電解質の水溶液をゆっくり冷却したときの温度変化を示している。液体を冷却すると，凝固点より低い温度になってもすぐには凝固せず，液体のままの状態を保つことがある。この状態を\kuran{2}という。
+\end{honbun}
+{\centering
+\begin{tikzpicture}[x=1.75mm,y=1.02mm,line width=0.4pt,font=\small]
+\draw[->] (0,0) -- (33,0) node[below left] {冷却時間};
+\draw[->] (0,0) -- (0,33) node[right] {温度};
+\draw[line width=0.9pt] (0,30) -- (12,8) .. controls (12.8,6.6) and (13.4,6.3) .. (14,6.5) .. controls (14.9,6.9) and (15,10.9) .. (16.5,11) -- (30,3.5);
+\foreach \x/\y/\n/\p in {7.7/15.88/a/above right,14/6.5/b/below,16.5/11/c/above,30/3.5/d/above}{\fill (\x,\y) circle (1.4pt); \node[\p] at (\x,\y) {\n};}
+\node at (16,-8) {図Ⅰ　水溶液の冷却曲線};
+\end{tikzpicture}\par}
+\begin{toi}
+\item 空欄\kuran{1}，\kuran{2}にあてはまる最も適切な語句を答えなさい。
+\item この水溶液の凝固点を示す温度の点を，図Ⅰのa～dの中から一つ選び，記号で答えなさい。
+\item 図Ⅰで，cからdにかけて温度が下がり続ける理由を，50字程度で答えなさい。
+\item グルコース（分子量180）9.00~gを水200~gに溶かした水溶液の凝固点〔℃〕を求めなさい。ただし，有効数字は2桁とし，3桁目を四捨五入して答えなさい。
+\item 塩化ナトリウム1.17~gを水200~gに溶かした水溶液の凝固点〔℃〕を，問4と同じ有効数字で求めなさい。ただし，塩化ナトリウムは完全に電離するものとする。
+\item 質量モル濃度が等しい次の(ア)～(ウ)の水溶液を，凝固点の高い順に並べ，記号で答えなさい。ただし，電解質は完全に電離するものとする。
+\par\vspace{1mm}{\centering (ア) グルコース水溶液\quad (イ) 塩化ナトリウム水溶液\quad (ウ) 塩化カルシウム水溶液\par}
+\end{toi}
+\vspace{1mm}
+\begin{honbun}
+B．溶媒分子は通すが溶質粒子は通さない膜を半透膜という。半透膜で純粋な溶媒と溶液を仕切ると，溶媒が溶液側へ移動する。この現象を浸透といい，浸透を止めるために溶液側に加える圧力を浸透圧という。細胞膜は半透膜に近い性質をもつ。
+\end{honbun}
+\begin{toi}[resume]
+\item 37~℃における0.15~mol/Lの塩化ナトリウム水溶液の浸透圧〔Pa〕を求めなさい。ただし，塩化ナトリウムは完全に電離するものとし，有効数字は2桁とし，3桁目を四捨五入して答えなさい。
+\item 赤血球を純水に入れると，どのような変化が起こるか。その理由を含めて40字程度で答えなさい。
+\end{toi}
+
+\daimon{3}{次のA，Bの文章を読んで，各問に答えなさい。（25点）}
+\begin{honbun}
+A．酢酸は水溶液中でその一部が電離し，次の電離平衡が成り立つ。
+\par\vspace{1mm}{\centering \ce{CH3COOH <=> CH3COO^- + H^+}\par}\vspace{1mm}
+酢酸水溶液の濃度を$c$~〔mol/L〕，電離度を$\alpha$，電離定数を$K_{\mathrm{a}}$とする。酢酸の電離度は1に比べて十分に小さいものとする。
+\end{honbun}
+\begin{toi}
+\item $K_{\mathrm{a}}$を，\ce{[CH3COOH]}，\ce{[CH3COO^-]}，\ce{[H^+]}を用いて表しなさい。
+\item $\alpha$を，$c$と$K_{\mathrm{a}}$を用いて表しなさい。
+\item $c=0.10$~mol/L，$K_{\mathrm{a}}=2.7\times10^{-5}$~mol/Lのとき，この水溶液のpHを小数第1位まで求めなさい。
+\item 0.10~mol/Lの酢酸水溶液100~mLに，0.10~mol/Lの水酸化ナトリウム水溶液50~mLを加えた。この混合水溶液のpHを小数第1位まで求めなさい。
+\item 問4の混合水溶液に少量の塩酸を加えても，pHはほとんど変化しない。この理由を50字程度で答えなさい。
+\end{toi}
+\vspace{2mm}
+\begin{honbun}
+B．熱の出入りがない断熱容器を用いて，次の操作1，2を行った。水溶液の比熱はすべて4.2~J/(g·K)とし，発生した熱はすべて水溶液の温度上昇に使われるものとする。
+
+\chumidashi{操作1}水96~gに水酸化ナトリウム（固）4.0~gを加えて完全に溶かしたところ，温度が10.5~K上昇した。
+
+\chumidashi{操作2}塩化水素を0.10~mol含む塩酸196~gに水酸化ナトリウム（固）4.0~gを加えて完全に溶かしたところ，温度が12.0~K上昇した。
+\end{honbun}
+\begin{toi}[resume]
+\item 水酸化ナトリウム（固）の水への溶解エンタルピー〔kJ/mol〕を求めなさい。ただし，符号をつけ，有効数字は2桁とし，3桁目を四捨五入して答えなさい。
+\item 塩酸と水酸化ナトリウム水溶液の中和エンタルピー〔kJ/mol〕を，問6と同じように符号をつけ，有効数字2桁で求めなさい。
+\item 問7の値は，操作1と操作2の結果の差から求めることができる。この考え方のもとになる法則の名称を答えなさい。
+\item 強酸と強塩基の中和エンタルピーは，酸や塩基の種類によらずほぼ一定の値になる。この理由を30字程度で答えなさい。
+\end{toi}
+
+\daimon{4}{次のA，Bの文章を読んで，各問に答えなさい。構造式は図Ⅰの例にならって書きなさい。（25点）}
+{\centering
+\vc{\chemfig{CH_3-CH(-[6]OH)-C(=[6]O)-OH}}\hspace{2em}{\small 図Ⅰ　構造式の例}\par}
+\vspace{1mm}
+\begin{honbun}
+A．化合物A，B，C，Dは，いずれも分子式が同じエステルで，互いに構造異性体である。化合物A~4.40~mgを完全燃焼させると，二酸化炭素8.80~mgと水3.60~mgが得られた。また，Aの分子量は88であった。次の実験1～3を行った。
+
+\chumidashi{実験1}CとDをそれぞれ加水分解すると，同じカルボン酸Eが得られた。Eは銀鏡反応を示した。
+
+\chumidashi{実験2}A～Dを加水分解して得られたアルコールのうち，AとDから得られたものはヨードホルム反応を示した。
+
+\chumidashi{実験3}Bを加水分解して得られたアルコールは，工業的には一酸化炭素と水素から合成される。
+\end{honbun}
+\begin{toi}
+\item 化合物Aの分子式を書きなさい。
+\item カルボン酸Eの名称を答えなさい。また，Eが銀鏡反応を示す理由を30字程度で答えなさい。
+\item 化合物A～Dの構造式をそれぞれ書きなさい。
+\item 実験2で生じる黄色沈殿の化学式を書きなさい。
+\end{toi}
+\vspace{1mm}
+\begin{honbun}
+B．タンパク質は，多数の$\alpha$-アミノ酸がペプチド結合で連なった高分子化合物である。アミノ酸は，水溶液のpHに応じて陽イオン，双性イオン，陰イオンの形をとる。次の表に，4種類のアミノ酸とその等電点を示す。
+\end{honbun}
+{\centering
+\begin{tabular}{|c|c|c|}
+\hline 名称 & 示性式 & 等電点 \\ \hline
+グリシン & \ce{H2N-CH2-COOH} & 6.0 \\ \hline
+アラニン & \ce{H2N-CH(CH3)-COOH} & 6.0 \\ \hline
+グルタミン酸 & \ce{H2N-CH((CH2)2COOH)-COOH} & 3.2 \\ \hline
+リシン & \ce{H2N-CH((CH2)4NH2)-COOH} & 9.7 \\ \hline
+\end{tabular}\par}
+\begin{toi}[resume]
+\item アラニンの双性イオンの構造式を書きなさい。
+\item アラニン，グルタミン酸，リシンの混合物をpH~6.0の緩衝液中で電気泳動した。陽極側へ移動するアミノ酸と，陰極側へ移動するアミノ酸の名称を，それぞれ答えなさい。
+\item グリシン1分子とアラニン1分子が縮合してできる鎖状のジペプチドは何種類あるか。ただし，鏡像異性体は区別しないものとする。
+\item タンパク質水溶液にNaOH水溶液と少量の\ce{CuSO4}水溶液を加えると何色になるか。また，この呈色はペプチド結合を何個以上もつ分子で起こるか。
+\end{toi}
+
+%================ 解答用紙
+\setlength{\rantakasa}{10mm}
+\yoshiatama[\label{niji:yoshi}]{1}{問題1}
+\ranmidashi{問題1}
+\ranrow{\ran{問1 1}{.25\linewidth}\ran{2}{.25\linewidth}\ran{3}{.5\linewidth}}
+\ranrow{\ran{4}{.25\linewidth}\ran{5}{.25\linewidth}\ran{6}{.3\linewidth}\ran{7}{.2\linewidth}}
+\ranrow{\ran[13mm]{問2陽極}{\linewidth}}
+\ranrow{\ran[13mm]{陰極}{\linewidth}}
+\ranrow{\ranu[13mm]{(2) NaOH}{.5\linewidth}{g}\ranu[13mm]{\ce{Cl2}}{.5\linewidth}{L}}
+\ranrow{\ran[13mm]{問3}{\linewidth}}
+\ranrow{\ran[24mm]{問4}{\linewidth}}
+\ranrow{\ran{問5}{\linewidth}}
+\ranrow{\ran[18mm]{問6}{\linewidth}}
+\saiten{25}
+
+\yoshiatama{2}{問題2}
+\ranmidashi{問題2}
+\ranrow{\ran{問1 1}{.6\linewidth}\ran{2}{.4\linewidth}}
+\ranrow{\ran{問2}{\linewidth}}
+\ranrow{\ran[22mm]{問3}{\linewidth}}
+\ranrow{\ranu[13mm]{問4}{.5\linewidth}{℃}\ranu[13mm]{問5}{.5\linewidth}{℃}}
+\ranrow{\ran{問6}{\linewidth}}
+\ranrow{\ranu[13mm]{問7}{\linewidth}{Pa}}
+\ranrow{\ran[22mm]{問8}{\linewidth}}
+\saiten{25}
+
+\yoshiatama{3}{問題3}
+\ranmidashi{問題3}
+\ranrow{\ran[14mm]{問1}{.55\linewidth}\ran[14mm]{問2}{.45\linewidth}}
+\ranrow{\ran{問3}{.5\linewidth}\ran{問4}{.5\linewidth}}
+\ranrow{\ran[22mm]{問5}{\linewidth}}
+\ranrow{\ranu[13mm]{問6}{.5\linewidth}{kJ/mol}\ranu[13mm]{問7}{.5\linewidth}{kJ/mol}}
+\ranrow{\ran{問8}{\linewidth}}
+\ranrow{\ran[18mm]{問9}{\linewidth}}
+\saiten{25}
+
+\yoshiatama{4}{問題4}
+\ranmidashi{問題4}
+\ranrow{\ran{問1}{.5\linewidth}\ran{問2 E}{.5\linewidth}}
+\ranrow{\ran[18mm]{理由}{\linewidth}}
+\ranrow{\ran[22mm]{問3 A}{.5\linewidth}\ran[22mm]{B}{.5\linewidth}}
+\ranrow{\ran[22mm]{C}{.5\linewidth}\ran[22mm]{D}{.5\linewidth}}
+\ranrow{\ran{問4}{\linewidth}}
+\ranrow{\ran[22mm]{問5}{\linewidth}}
+\ranrow{\ran{問6陽極}{.5\linewidth}\ran{陰極}{.5\linewidth}}
+\ranrow{\ran{問7}{.3\linewidth}\ran{問8 色}{.4\linewidth}\ran{結合の数}{.3\linewidth}}
+\saiten{25}
+
+%================ 解答・解説
+\kaisetsustart
+\linespread{1.2}\selectfont
+\kaisetsudai{1}{海水とハロゲン}
+\begin{kotae}{問題1　解答（25点）}
+\kl{問1}{1~陽　2~陰　3~水酸化ナトリウム\newline 4~黄緑　5~下方　6~次亜塩素酸　7~酸化（各1点）}
+\kl{問2}{(1) 陽極：\ce{2Cl^- -> Cl2 + 2e^-}（2点）\newline \phantom{(1) }陰極：\ce{2H2O + 2e^- -> H2 + 2OH^-}（2点）\newline (2) 水酸化ナトリウム8.00~g，塩素2.24~L（各2点）}
+\kl{問3}{\ce{MnO2 + 4HCl -> MnCl2 + Cl2 + 2H2O}（2点）}
+\kl{問4}{例：先に水で塩化水素を除き，次に濃硫酸で水蒸気を除く。順序を逆にすると，塩素に水蒸気が混じるから。（4点）}
+\kl{問5}{(ア)，(ウ)（完答2点）}
+\kl{問6}{例：フッ化水素は分子間に水素結合を形成し，分子どうしが強く引き合うから。（2点）}
+\end{kotae}
+\kq{2}電気量は$5.00\times3860=19300$~Cなので，流れた電子は0.200~molです。電子2~molで\ce{Cl2}が1~mol，電子1~molで\ce{NaOH}が1~molできるので，\ce{NaOH}は0.200~mol（8.00~g），\ce{Cl2}は0.100~mol（2.24~L）です。
+
+\kq{4}発生する気体には，塩化水素と水蒸気が混じっています。塩化水素は水によく溶け，水蒸気は濃硫酸に吸収されます。水を後にすると，せっかく乾かした気体がまた湿ります。
+
+\kq{5}酸化力は$\ce{F2}>\ce{Cl2}>\ce{Br2}>\ce{I2}$の順です。酸化力の強い単体は，弱い方のハロゲン化物イオンから電子をうばいます。
+\point{「気体の精製は，洗ってから乾かす」と順番で覚えましょう。}
+
+\clearpage
+\kaisetsudai{2}{希薄溶液の性質}
+\begin{kotae}{問題2　解答（25点）}
+\kl{問1}{1~凝固点降下　2~過冷却（各2点）}
+\kl{問2}{a（2点）}
+\kl{問3}{例：溶媒の水だけが先に凝固するため，残った水溶液の濃度が大きくなり，凝固点がしだいに下がるから。（4点）}
+\kl{問4}{$-0.46$~℃（3点）}
+\kl{問5}{$-0.37$~℃（3点）}
+\kl{問6}{(ア)＞(イ)＞(ウ)（2点）}
+\kl{問7}{$7.7\times10^{5}$~Pa（3点）}
+\kl{問8}{例：半透膜に近い性質をもつ細胞膜を通って水が赤血球の中へ入るため，赤血球はふくらみ，やがて破れる。（4点）}
+\end{kotae}
+\kq{2}過冷却がなかったとしたら凝固が始まる点が凝固点です。cからdの直線を左へ延ばし，冷却曲線と交わる点aの温度を読みます。
+
+\kq{4}質量モル濃度は$\dfrac{9.00}{180}\div0.200=0.250$~mol/kgです。凝固点降下度は$1.85\times0.250=0.4625$~Kなので，凝固点は$-0.46$~℃です。
+
+\kq{5}\ce{NaCl}は0.0200~molで0.100~mol/kgです。電離して粒子が2倍になるので，降下度は$1.85\times0.200=0.370$~Kです。
+
+\kq{7}粒子の濃度は$0.15\times2=0.30$~mol/Lです。
+\par{\centering $\Pi=0.30\times8.31\times10^{3}\times310=7.7\times10^{5}$~(Pa)\par}
+\point{凝固点降下と浸透圧は，電離後の「粒子の数」で計算します。}
+
+\clearpage
+\kaisetsudai{3}{電離平衡と熱化学}
+\begin{kotae}{問題3　解答（25点）}
+\kl{問1}{$K_{\mathrm{a}}=\dfrac{[\mathrm{CH_3COO^-}][\mathrm{H^+}]}{[\mathrm{CH_3COOH}]}$（2点）}
+\kl{問2}{$\alpha=\sqrt{\dfrac{K_{\mathrm{a}}}{c}}$（2点）}
+\kl{問3}{2.8（3点）}
+\kl{問4}{4.6（3点）}
+\kl{問5}{例：加えた水素イオンは，多量にある酢酸イオンと結びついて酢酸になり，水素イオン濃度がほとんど増えないから。（4点）}
+\kl{問6}{$-44$~kJ/mol（3点）}
+\kl{問7}{$-57$~kJ/mol（3点）}
+\kl{問8}{ヘスの法則（2点）}
+\kl{問9}{例：どの組み合わせでも，\ce{H^+ + OH^- -> H2O}の反応が起こるから。（3点）}
+\end{kotae}
+\kq{3}$[\ce{H^+}]=\sqrt{cK_{\mathrm{a}}}=\sqrt{2.7\times10^{-6}}$~mol/Lです。$\mathrm{pH}=3-\dfrac{1}{2}\log_{10}2.7=3-0.215=2.785$より，2.8です。
+
+\kq{4}中和で生じる酢酸ナトリウムと，残る酢酸は，どちらも$5.0\times10^{-3}$~molです。$[\ce{H^+}]=K_{\mathrm{a}}$なので，$\mathrm{pH}=5-0.43=4.57$より，4.6です。
+
+\kq{6}発熱量は$100\times4.2\times10.5=4410$~J，\ce{NaOH}は0.10~molなので，1~molあたり44.1~kJです。発熱反応なので$\Delta H$は負です。
+
+\kq{7}操作2の発熱量は$200\times4.2\times12.0=10080$~Jで，1~molあたり100.8~kJです。これは「溶解」と「中和」の合計なので，中和の分は$100.8-44.1=56.7$~kJです。
+\point{断熱容器の計算は，「溶液全体の質量×比熱×温度変化」が出発点です。}
+
+\clearpage
+\kaisetsudai{4}{エステルの構造決定とアミノ酸}
+\begin{kotae}{問題4　解答（25点）}
+\kl{問1}{\ce{C4H8O2}（3点）}
+\kl{問2}{ギ酸（2点）\newline 例：ギ酸は分子内にホルミル（アルデヒド）基の構造をもつから。（3点）}
+\kl{問3}{（各2点）\par\vspace{1mm}\noindent A~~\chemfig{CH_3-C(=[2]O)-O-CH_2-CH_3}\par\vspace{1mm}\noindent B~~\chemfig{CH_3-CH_2-C(=[2]O)-O-CH_3}\par\vspace{1mm}\noindent C~~\chemfig{H-C(=[2]O)-O-CH_2-CH_2-CH_3}\par\vspace{1mm}\noindent D~~\chemfig{H-C(=[2]O)-O-CH(-[6]CH_3)-CH_3}}
+\kl{問4}{\ce{CHI3}（2点）}
+\kl{問5}{\vc{\chemfig{CH_3-CH(-[6]NH_3^{+})-C(=[6]O)-O^{-}}}（2点）}
+\kl{問6}{陽極側：グルタミン酸，陰極側：リシン（各1点）}
+\kl{問7}{2種類（1点）}
+\kl{問8}{赤紫色，2（各1点）}
+\end{kotae}
+\kq{1}Cは$8.80\times\dfrac{12.0}{44.0}=2.40$~mg，Hは$3.60\times\dfrac{2.00}{18.0}=0.40$~mg，Oは残りの1.60~mgです。物質量の比はC：H：O＝2：4：1で，分子量88から\ce{C4H8O2}です。
+
+\kq{3}Eが銀鏡反応を示すのでCとDはギ酸エステルです。ヨードホルム反応を示すDのアルコールは2-プロパノール，Cは1-プロパノールのエステルです。Aのアルコールはエタノール，Bのアルコールはメタノールです。
+
+\kq{6}pH~6.0では，等電点が6.0のアラニンは移動しません。グルタミン酸は陰イオン，リシンは陽イオンになっています。
+\point{等電点より塩基性側では陰イオン，酸性側では陽イオンが多くなります。}
+
+%================ 分析
+\bunsekistart
+\linespread{1.42}\selectfont
+\komidashi{形式の特徴}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 理科は100分です。化学は大問4題，各25点です。
+  \item 医学部医学科の冊子は，2026年度は大問1・2の2題でした。
+  \item 番号つきの空欄補充と，20～50字程度の理由の記述が毎年出ます。
+  \item 「該当するものがない場合は×」と指示する選択問題があります。
+  \item 構造式は，示された例にならって書きます。
+\end{itemize}\par}
+
+\komidashi{直近3年の大問}
+{\footnotesize\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{8mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+1 & 溶存酸素の定量と海水のpH & 化学平衡と熱化学，反応速度 & 銅の製錬と化合物 \\ \hline
+2 & エステルと油脂 & 炭化水素と付加重合 & 量的関係，気体，反応速度 \\ \hline
+3 & 状態変化と気体の燃焼 & 酸化還元，電池，電気分解 & 窒素化合物と化学平衡 \\ \hline
+4 & アンモニアと硝酸 & 硫黄と溶解度積 & 芳香族化合物と異性体 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.18}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{9mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 & ハロゲンと電気分解 & ハロゲンの単体を中心にした大問が直近3年にありません。電気分解の計算は2025・2026年度に出ています。 \\ \hline
+2 & 凝固点降下と浸透圧 & 直近3年に出ていない分野です。理由を書く問題を作りやすい分野でもあります。 \\ \hline
+3 & 緩衝液と中和の熱 & 平衡は毎年のように問われます。水溶液の温度上昇の計算は2025年度に出ています。 \\ \hline
+4 & エステルとアミノ酸 & 有機は毎年出ています。アミノ酸とタンパク質は直近3年にありません。 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{本番までにやること}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 理由の記述は，「何が起こるから，どうなる」の1文で書く練習をします。
+  \item 有効数字と四捨五入の指示を，毎回確かめます。
+  \item 医学科を受ける人は，大問1・2を短い時間で解き切る練習をします。
+\end{itemize}\par}
+\vspace{1mm}
+{\footnotesize\noindent この分析は，琉球大学が公開している令和6～8年度の前期日程の理科（化学）の試験問題と，令和9年度の一般選抜学生募集要項をもとにした，まなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

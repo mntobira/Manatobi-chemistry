@@ -1,0 +1,333 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{北海道大学}
+\begin{document}
+\nijicover{2027}{1}{75}{75}
+
+%================ 問題
+\mondaistart
+\begin{suuchi}
+必要があれば次の値を使うこと。\par
+原子量　H = 1.0，C = 12，N = 14，O = 16，Na = 23，Al = 27，Cl = 35.5，Ca = 40\par
+気体定数　$R = 8.3\times10^{3}$ Pa·L/(mol·K)\par
+ファラデー定数　$F = 9.65\times10^{4}$ C/mol，アボガドロ定数　$6.0\times10^{23}$ /mol\par
+$\sqrt{2} = 1.41$，$\log_{10}2 = 0.30$\par
+気体はすべて理想気体とする。
+\end{suuchi}
+
+\daimon{1}{次の〔Ⅰ〕，〔Ⅱ〕の文章を読み，問いに答えよ。（配点　\mbox{25点）}}
+\begin{chu}{〔Ⅰ〕}
+液体を密閉容器に入れて一定温度に保つと，やがて蒸発する分子の数と凝縮する分子の数が等しくなる。この状態を\kuran{ア}という。このときの蒸気の圧力を蒸気圧という。蒸気圧が外圧に等しくなると，液体の内部からも蒸発が起こる。この現象を\kuran{イ}という。
+
+容積 8.3 L の密閉容器にメタン 0.10 mol と酸素 0.30 mol を入れ，27\,℃に保った。次にメタンを完全燃焼させ，温度を 27\,℃に戻した。27\,℃の水の蒸気圧は $3.6\times10^{3}$ Pa である。生じた液体の水の体積と，水への気体の溶解は無視してよい。
+\begin{toi}
+  \item \kuran{ア}，\kuran{イ}に当てはまる語句を書け。
+  \item 燃焼させる前の容器内の全圧は何 Pa か。有効数字2桁で答えよ。
+  \item 燃焼後，27\,℃での全圧は何 Pa か。有効数字2桁で答えよ。
+  \item 燃焼後，27\,℃で液体として存在する水は何 mol か。有効数字2桁で答えよ。
+  \item 燃焼後，27\,℃に保ったまま容器の容積を半分にした。全圧は何 Pa か。有効数字3桁で答えよ。
+  \item 容積を 8.3 L に戻して温度をゆっくり上げた。液体の水がすべてなくなる温度に最も近いものを，図1を参考にして次の(a)〜(d)から一つ選べ。
+  \eraberu{(a)\ 71\,℃\qquad (b)\ 81\,℃\qquad (c)\ 91\,℃\qquad (d)\ 99\,℃}
+\end{toi}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.8\linewidth,height=46mm,xlabel={\small 温度〔℃〕},ylabel={\small 水の蒸気圧〔kPa〕},
+  xmin=60,xmax=100,ymin=0,ymax=110,xtick={60,65,70,75,80,85,90,95,100},ytick={0,10,20,30,40,50,60,70,80,90,100,110},
+  minor x tick num=4,minor y tick num=1,grid=both,major grid style={black!45},minor grid style={black!15},
+  tick label style={font=\scriptsize\sffamily}]
+\addplot[black,line width=1pt,smooth] coordinates {(60,19.9)(65,25.0)(70,31.2)(75,38.6)(80,47.4)(85,57.8)(90,70.1)(95,84.5)(100,101.3)};
+\end{axis}
+\end{tikzpicture}
+\zu{図1　水の蒸気圧曲線}
+\end{center}
+\end{chu}
+
+\begin{chu}{〔Ⅱ〕}
+次の実験(A)と(B)について，問いに答えよ。\par
+(A)　過酸化水素水 10 mL に触媒を加えて 27\,℃に保つと，次の反応が進んだ。
+\[\ce{2H2O2 -> 2H2O + O2}\]
+過酸化水素の濃度は表1のように変化した。反応による溶液の体積変化は無視する。
+\begin{center}\small
+表1\quad\begin{tabular}{|l|c|c|c|}\hline 時間〔min〕 & 0 & 2.0 & 4.0\\ \hline $[\ce{H2O2}]$〔mol/L〕 & 0.80 & 0.56 & 0.39\\ \hline\end{tabular}
+\end{center}
+\begin{toi}
+  \item 0〜2.0 分における過酸化水素の平均の分解速度は何 mol/(L·min) か。
+  \item 反応速度式が $v=k[\ce{H2O2}]$ と表されるとする。表1の二つの区間について，平均の速度と平均の濃度から $k$ を求めて平均し，有効数字2桁で答えよ（単位も書くこと）。
+  \item 0〜2.0 分で発生した酸素は，27\,℃，$1.0\times10^{5}$ Pa で何 mL か。有効数字2桁で答えよ。
+\end{toi}
+(B)　容積 2.49 L の容器に四酸化二窒素 \ce{N2O4} 0.10 mol を入れて 27\,℃に保つと，次の平衡に達し，全圧は $1.2\times10^{5}$ Pa になった。\ce{N2O4} は無色，\ce{NO2} は赤褐色である。
+\[\ce{N2O4\text{(気)} <=> 2NO2\text{(気)}}\qquad \Delta H = +57\ \text{kJ}\]
+\begin{toi}[resume]
+  \item このときの \ce{N2O4} の解離度を有効数字2桁で答えよ。
+  \item 27\,℃における圧平衡定数は何 Pa か。有効数字2桁で答えよ。
+  \item 同じ温度で解離度が 0.50 になるのは，平衡時の全圧が何 Pa のときか。有効数字2桁で答えよ。
+  \item この平衡に関する次の(a)〜(e)の記述のうち，正しいものを\underline{すべて}選べ。
+  \begin{sentaku}
+    \item 体積一定のまま温度を上げると，混合気体の色は濃くなる。
+    \item 体積一定のままアルゴンを加えると，平衡は右に移動する。
+    \item 全圧一定のままアルゴンを加えると，解離度は大きくなる。
+    \item 触媒を加えると，平衡定数が大きくなる。
+    \item 温度一定で体積を小さくすると，圧平衡定数は大きくなる。
+  \end{sentaku}
+\end{toi}
+\end{chu}
+
+\daimon{2}{次の〔Ⅰ〕，〔Ⅱ〕の文章を読み，問いに答えよ。（配点　\mbox{25点）}}
+\begin{chu}{〔Ⅰ〕}
+炭酸ナトリウムは，工業的には次の(1)〜(5)の工程からなるアンモニアソーダ法（ソルベー法）でつくられる。
+\begin{sho}
+  \item 塩化ナトリウムの飽和水溶液にアンモニアを十分に吸収させたのち二酸化炭素を通じると，溶解度の比較的小さい炭酸水素ナトリウムが沈殿する。
+  \item 沈殿をろ過して加熱し，炭酸ナトリウムを得る。
+  \item 石灰石を熱して，二酸化炭素と生石灰を得る。
+  \item 生石灰を水と反応させる。
+  \item 工程(4)の生成物を工程(1)のろ液と反応させて，アンモニアを回収する。
+\end{sho}
+\begin{toi}
+  \item 工程(1)と工程(5)の変化を，それぞれ化学反応式で書け。
+  \item 工程(1)で，二酸化炭素より先にアンモニアを吸収させる理由を30字以内で述べよ。
+  \item 工程(1)〜(5)をまとめた全体の反応を，一つの化学反応式で書け。
+  \item 塩化ナトリウム 117 kg がすべて反応すると，炭酸ナトリウムは何 kg 得られるか。整数で答えよ。
+  \item 炭酸ナトリウム十水和物 28.6 g を乾いた空気中に放置すると，風解して一水和物になった。得られた固体は何 g か。有効数字3桁で答えよ。
+  \item 次の生成エンタルピーを使い，工程(2)の反応の反応エンタルピー $\Delta H$〔kJ〕を，符号を付けて整数で答えよ。
+  \[\ce{2NaHCO3\text{(固)} -> Na2CO3\text{(固)} + H2O\text{(気)} + CO2\text{(気)}}\]
+  生成エンタルピー〔kJ/mol〕　\ce{NaHCO3\text{(固)}}：$-951$，\ce{Na2CO3\text{(固)}}：$-1131$，\par
+  \ce{H2O\text{(気)}}：$-242$，\ce{CO2\text{(気)}}：$-394$
+\end{toi}
+\end{chu}
+
+\clearpage
+\begin{chu}{〔Ⅱ〕}
+アルミニウムは，鉱石の\kuran{ア}から純粋な酸化アルミニウム（アルミナ）をつくり，これを融解した\kuran{イ}に少しずつ溶かして，炭素電極を用いる\kuran{ウ}で製造する。陰極ではアルミニウムが析出し，陽極では炭素が酸化物イオンと反応して一酸化炭素や二酸化炭素が発生する。アルミニウムの結晶は面心立方格子で，単位格子の一辺は $4.05\times10^{-8}$ cm である（$4.05^{3}=66.4$）。
+\begin{toi}
+  \item \kuran{ア}〜\kuran{ウ}に当てはまる語句を書け。
+  \item アルミニウム 1000 mol を得るには，$9.65\times10^{4}$ A の電流を何秒間流せばよいか。電流はすべて電解に使われるとする。
+  \item 問2の電解で，陽極で発生した一酸化炭素と二酸化炭素は合計 900 mol であった。二酸化炭素は何 mol か。酸化物イオンはすべて，この二つの気体になったとする。
+  \item アルミニウムの結晶の密度は何 g/cm$^{3}$ か。有効数字2桁で答えよ。
+  \item アルミニウム原子の半径は何 cm か。有効数字2桁で答えよ。
+  \item 酸化鉄(Ⅲ)とアルミニウムの反応（テルミット反応）で鉄が 0.10 mol 生じるとき，何 kJ の熱が出るか。有効数字2桁で答えよ。生成エンタルピー〔kJ/mol〕は \ce{Al2O3\text{(固)}}：$-1676$，\ce{Fe2O3\text{(固)}}：$-824$ とする。
+  \item アルミニウムが水酸化ナトリウム水溶液に溶ける変化を化学反応式で書け。
+\end{toi}
+\end{chu}
+
+\daimon{3}{次の〔Ⅰ〕，〔Ⅱ〕の文章を読み，問いに答えよ。（配点　\mbox{25点）}}
+\begin{chu}{〔Ⅰ〕}
+化合物 A，B，C は同じ分子式をもつアルケンである。A 4.20 mg を完全燃焼させると，二酸化炭素 13.2 mg と水 5.40 mg が生じた。A の分子量は 84 である。
+
+アルケンにオゾンを作用させたのち，亜鉛などで還元すると，次のように二重結合が切れてカルボニル化合物が生じる（オゾン分解）。
+\[\ce{R^1R^2C=CR^3R^4 ->[\ce{O3}][\ce{Zn}] R^1R^2C=O + O=CR^3R^4}\qquad(\text{R は H または炭化水素基})\]
+\begin{jikken}
+  \item A を分解すると D だけが生じた。D はヨードホルム反応を示すが，銀鏡反応を示さない。
+  \item B を分解すると E と F が生じた。E はヨードホルム反応と銀鏡反応の両方を示した。F はヨードホルム反応を示すが，銀鏡反応を示さない。
+  \item C を分解すると G だけが生じた。G は銀鏡反応を示すが，ヨードホルム反応を示さない。
+\end{jikken}
+構造式は，二重結合などを示した示性式で書いてよい。シス・トランス異性体は区別しなくてよい。
+\begin{toi}
+  \item A の分子式を書け。
+  \item A，B，C の構造式を書け。
+  \item D がヨードホルム反応を起こすときの変化を化学反応式で書け。
+  \item B に触媒を使って水を付加させたときの主な生成物（マルコフニコフ則に従うもの）の構造式を書け。
+  \item D は工業的にはクメン法でつくられる。このとき D と同時に生じる芳香族化合物の水溶液に，十分な量の臭素水を加えると白色沈殿が生じる。この沈殿の化合物名を書け。
+\end{toi}
+\end{chu}
+
+\clearpage
+\begin{chu}{〔Ⅱ〕}
+表2に示す $\alpha$-アミノ酸 \ce{R-CH(NH2)-COOH} について，問いに答えよ。
+\begin{center}\small
+表2\par\smallskip
+\begin{tabular}{|l|l|c|}\hline \multicolumn{1}{|c|}{名称（略号）} & \multicolumn{1}{c|}{側鎖 R} & 分子量\\ \hline
+グリシン（Gly） & \ce{-H} & 75\\ アラニン（Ala） & \ce{-CH3} & 89\\ グルタミン酸（Glu） & \ce{-(CH2)2-COOH} & 147\\
+リシン（Lys） & \ce{-(CH2)4-NH2} & 146\\ チロシン（Tyr） & \ce{-CH2-C6H4-OH} & 181\\ \hline\end{tabular}
+\end{center}
+アラニンは水溶液中で陽イオン A$^{+}$，双性イオン A$^{\pm}$，陰イオン A$^{-}$ として存在し，次の電離定数をもつ。
+\begin{align*}
+\ce{A+ &<=> A^{$\pm$} + H+} & K_1&=10^{-2.3}\ \text{mol/L}\\
+\ce{A^{$\pm$} &<=> A- + H+} & K_2&=10^{-9.7}\ \text{mol/L}
+\end{align*}
+テトラペプチド P（アミノ酸4個からなる）について，次のことがわかった。
+\begin{enumerate}[label=(\roman*),leftmargin=2.6em,itemsep=0pt,topsep=2pt,parsep=0pt]
+  \item P を完全に加水分解すると，Gly，Ala，Lys，Tyr が物質量の比 $1:1:1:1$ で得られた。
+  \item P の N 末端のアミノ酸は，不斉炭素原子をもたない。
+  \item P に，塩基性アミノ酸のカルボキシ基側のペプチド結合だけを切る酵素（トリプシン）を作用させると，2種類のジペプチド Q と R が得られた。
+  \item P の C 末端のアミノ酸は，キサントプロテイン反応を示さない。
+\end{enumerate}
+\begin{toi}
+  \item P，Q，R のうち，ビウレット反応を示すものをすべて選べ。
+  \item アラニンの等電点はいくらか。小数第1位まで答えよ。
+  \item pH 4.0 の水溶液中で，$[\mathrm{A}^{+}]/[\mathrm{A}^{\pm}]$ はいくらか。有効数字2桁で答えよ。
+  \item Ala，Glu，Lys の混合物を pH 6.0 で電気泳動すると，陰極側へ移動するアミノ酸はどれか。
+  \item P の分子量を整数で答えよ。
+  \item P のアミノ酸配列を，N 末端を左にして略号で書け。
+  \item ペプチド結合と同じアミド結合をもつ合成繊維にナイロン66がある。平均分子量 $2.26\times10^{4}$ のナイロン66の1分子は，平均で約何個のアミド結合をもつか。
+\end{toi}
+\end{chu}
+
+%================ 解答用紙
+\yoshistart{75}
+\ranmidashi{第1問〔Ⅰ〕}
+\ranrow{\ran{問1 ア}{.5\linewidth}\ran{問1 イ}{.5\linewidth}}
+\ranrow{\ranu{問2}{.5\linewidth}{Pa}\ranu{問3}{.5\linewidth}{Pa}}
+\ranrow{\ranu{問4}{.333\linewidth}{mol}\ranu{問5}{.333\linewidth}{Pa}\ran{問6}{.334\linewidth}}
+\ranmidashi{第1問〔Ⅱ〕}
+\ranrow{\ran{問1}{.5\linewidth}\ran{問2}{.5\linewidth}}
+\ranrow{\ranu{問3}{.333\linewidth}{mL}\ran{問4}{.333\linewidth}\ranu{問5}{.334\linewidth}{Pa}}
+\ranrow{\ranu{問6}{.5\linewidth}{Pa}\ran{問7}{.5\linewidth}}
+\ranmidashi{第2問〔Ⅰ〕}
+\ranrow{\ran{問1 (1)}{\linewidth}}
+\ranrow{\ran{問1 (5)}{\linewidth}}
+\ranrow{\ran[14mm]{問2}{\linewidth}}
+\ranrow{\ran{問3}{\linewidth}}
+\ranrow{\ranu{問4}{.333\linewidth}{kg}\ranu{問5}{.333\linewidth}{g}\ranu{問6}{.334\linewidth}{kJ}}
+\ranmidashi{第2問〔Ⅱ〕}
+\ranrow{\ran{問1 ア}{.333\linewidth}\ran{問1 イ}{.333\linewidth}\ran{問1 ウ}{.334\linewidth}}
+\ranrow{\ranu{問2}{.333\linewidth}{秒}\ranu{問3}{.333\linewidth}{mol}\ranu{問4}{.334\linewidth}{g/cm$^{3}$}}
+\ranrow{\ranu{問5}{.5\linewidth}{cm}\ranu{問6}{.5\linewidth}{kJ}}
+\ranrow{\ran{問7}{\linewidth}}
+\clearpage
+\ranmidashi{第3問〔Ⅰ〕}
+\ranrow{\ran[12mm]{問1}{\linewidth}}
+\ranrow{\ran[36mm]{問2 A}{.333\linewidth}\ran[36mm]{問2 B}{.333\linewidth}\ran[36mm]{問2 C}{.334\linewidth}}
+\ranrow{\ran[22mm]{問3}{\linewidth}}
+\ranrow{\ran[34mm]{問4}{.5\linewidth}\ran[34mm]{問5}{.5\linewidth}}
+\ranmidashi{第3問〔Ⅱ〕}
+\ranrow{\ran[14mm]{問1}{.333\linewidth}\ran[14mm]{問2}{.333\linewidth}\ran[14mm]{問3}{.334\linewidth}}
+\ranrow{\ran[14mm]{問4}{.5\linewidth}\ran[14mm]{問5}{.5\linewidth}}
+\ranrow{\ran[14mm]{問6}{.666\linewidth}\ranu[14mm]{問7}{.334\linewidth}{個}}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{気体の性質・反応速度・化学平衡}
+\begin{kotae}{〔Ⅰ〕解答（\mbox{13点）}}
+問1　ア：気液平衡　イ：沸騰（各\mbox{1点）}　問2　$1.2\times10^{5}$ Pa（\mbox{2点）}\par
+問3　$6.4\times10^{4}$ Pa（\mbox{3点）}　問4　0.19 mol（\mbox{2点）}\par
+問5　$1.24\times10^{5}$ Pa（\mbox{2点）}　問6　(c)（\mbox{2点）}
+\end{kotae}
+\kq{2}$n=0.40$ mol より $P=\dfrac{0.40\times8.3\times10^{3}\times300}{8.3}=1.2\times10^{5}$ Pa。
+
+\kq{3}\ce{CH4 + 2O2 -> CO2 + 2H2O} より，燃焼後は \ce{CO2} 0.10 mol，\ce{O2} 0.10 mol，\ce{H2O} 0.20 mol。水がすべて気体なら分圧は $6.0\times10^{4}$ Pa となり蒸気圧を超えるので，液体の水があり，水蒸気の分圧は $3.6\times10^{3}$ Pa。水以外の 0.20 mol の分圧は $6.0\times10^{4}$ Pa。全圧は $6.36\times10^{4}\fallingdotseq6.4\times10^{4}$ Pa。
+
+\kq{4}水蒸気は $n=\dfrac{3.6\times10^{3}\times8.3}{8.3\times10^{3}\times300}=0.012$ mol。液体は $0.20-0.012=0.188\fallingdotseq0.19$ mol。
+
+\kq{5}水以外の分圧は2倍の $1.2\times10^{5}$ Pa。水蒸気の分圧は，液体がある限り変わらず $3.6\times10^{3}$ Pa。和は $1.236\times10^{5}$ Pa。
+
+\kq{6}水 0.20 mol がすべて気体だと仮定した圧力は $P=\dfrac{0.20\times8.3\times10^{3}\times T}{8.3}=200\,T$ Pa。71\,℃で 69 kPa，91\,℃で 73 kPa，99\,℃で 74 kPa。これが蒸気圧曲線と交わる約 91\,℃で液体がなくなる。
+\point{体積を変えても，液体が残っていれば蒸気圧は変わりません。「全圧全体を2倍」にする誤りが多いところです。}
+
+\begin{kotae}{〔Ⅱ〕解答（\mbox{12点）}}
+問1　0.12 mol/(L·min)（\mbox{1点）}　問2　0.18 /min（\mbox{2点）}　問3　30 mL（\mbox{2点）}\par
+問4　0.20（\mbox{1点）}　問5　$2.0\times10^{4}$ Pa（\mbox{2点）}　問6　$1.5\times10^{4}$ Pa（\mbox{2点）}\par
+問7　(a)，(c)（完答\mbox{2点）}
+\end{kotae}
+\kq{1}$(0.80-0.56)/2.0=0.12$ mol/(L·min)。
+
+\kq{2}0〜2分：$k=0.12/0.68=0.176$。2〜4分：$v=0.085$，平均濃度 0.475 より $k=0.179$。平均して 0.18 /min。
+
+\kq{3}分解した \ce{H2O2} は $0.24\times0.010=2.4\times10^{-3}$ mol，\ce{O2} はその半分の $1.2\times10^{-3}$ mol。$V=nRT/P=29.9$ mL $\fallingdotseq30$ mL。
+
+\kq{4}解離しないときの圧力は $P_0=\dfrac{0.10\times8.3\times10^{3}\times300}{2.49}=1.0\times10^{5}$ Pa。解離度を $\alpha$ とすると全物質量は $(1+\alpha)$ 倍なので $1+\alpha=1.2$，$\alpha=0.20$。
+
+\kq{5}全圧 $P$ のとき $K_p=\dfrac{p_{\ce{NO2}}^{2}}{p_{\ce{N2O4}}}=\dfrac{4\alpha^{2}}{1-\alpha^{2}}P=\dfrac{4\times0.04}{0.96}\times1.2\times10^{5}=2.0\times10^{4}$ Pa。
+
+\kq{6}$2.0\times10^{4}=\dfrac{4\times0.25}{0.75}P$ より $P=1.5\times10^{4}$ Pa。
+
+\kq{7}(a) 右向きは吸熱なので，昇温で \ce{NO2} が増え色が濃くなる。(b) 体積一定では各気体の分圧が変わらず，移動しない。(c) 全圧一定で加えると反応気体の分圧の和が下がり，分子数が増える右へ移動する。(d)(e) 平衡定数は温度だけで決まる。
+
+\kaisetsudai{2}{無機物質と工業的製法}
+\begin{kotae}{〔Ⅰ〕解答（\mbox{12点）}}
+問1　(1) \ce{NaCl + NH3 + CO2 + H2O -> NaHCO3 + NH4Cl}（\mbox{2点）}\par
+\hspace{2.6em}(5) \ce{2NH4Cl + Ca(OH)2 -> CaCl2 + 2NH3 + 2H2O}（\mbox{2点）}\par
+問2　溶液を塩基性にして，二酸化炭素を多く溶かすため。（\mbox{2点）}\par
+問3　\ce{2NaCl + CaCO3 -> Na2CO3 + CaCl2}（\mbox{1点）}　問4　106 kg（\mbox{2点）}\par
+問5　12.4 g（\mbox{1点）}　問6　$\Delta H=+135$ kJ（\mbox{2点）}
+\end{kotae}
+\kq{2}二酸化炭素は中性の水には溶けにくいが，アンモニアで塩基性になった溶液にはよく溶け，\ce{HCO3^-} の濃度が高くなる。
+
+\kq{4}\ce{NaCl} は $117\times10^{3}/58.5=2.00\times10^{3}$ mol。全体の式から \ce{Na2CO3} は $1.00\times10^{3}$ mol，すなわち 106 kg。
+
+\kq{5}十水和物の式量は 286 で 0.100 mol。一水和物（式量 124）は 12.4 g。
+
+\kq{6}$\Delta H=(\text{生成物の生成エンタルピーの和})-(\text{反応物の和})$ より
+\[\Delta H=\{(-1131)+(-242)+(-394)\}-2\times(-951)=+135\ \text{kJ}\]
+吸熱反応なので，加熱が必要である。
+
+\begin{kotae}{〔Ⅱ〕解答（\mbox{13点）}}
+問1　ア：ボーキサイト　イ：氷晶石　ウ：融解塩電解（溶融塩電解）（各\mbox{1点）}\par
+問2　$3.0\times10^{3}$ 秒（\mbox{2点）}　問3　600 mol（\mbox{2点）}　問4　2.7 g/cm$^{3}$（\mbox{2点）}\par
+問5　$1.4\times10^{-8}$ cm（\mbox{1点）}　問6　43 kJ（\mbox{2点）}\par
+問7　\ce{2Al + 2NaOH + 6H2O -> 2Na[Al(OH)4] + 3H2}（\mbox{1点）}
+\end{kotae}
+\kq{2}\ce{Al^3+ + 3e- -> Al} より電子は 3000 mol。$t=\dfrac{3000\times9.65\times10^{4}}{9.65\times10^{4}}=3000$ 秒。
+
+\kq{3}アルミナ \ce{Al2O3} から Al 1000 mol とともに O は 1500 mol。CO を $x$ mol，\ce{CO2} を $y$ mol とすると $x+y=900$，$x+2y=1500$ より $y=600$。
+
+\kq{4}面心立方格子の原子は4個。$d=\dfrac{4\times27}{6.0\times10^{23}\times66.4\times10^{-24}}=2.71$ g/cm$^{3}$。
+
+\kq{5}面の対角線で原子が接するので $4r=\sqrt{2}\,a$。よって
+\[ r=1.41\times4.05\times10^{-8}/4=1.43\times10^{-8}\ \mathrm{cm} \]
+
+\kq{6}\ce{Fe2O3 + 2Al -> Al2O3 + 2Fe}，$\Delta H=(-1676)-(-824)=-852$ kJ（Fe 2 mol あたり）。0.10 mol では $852\times0.10/2=42.6$ kJ。
+\point{問3は「電子の数」でも確かめられます。$300\times2+600\times4=3000$ mol となり，問2と一致します。}
+
+\kaisetsudai{3}{有機化合物と高分子化合物}
+\begin{kotae}{〔Ⅰ〕解答（\mbox{13点）}}
+問1　\ce{C6H12}（\mbox{2点）}　問2　（各\mbox{2点）}\par
+\hspace{2em}A：\ce{(CH3)2C=C(CH3)2}\par
+\hspace{2em}B：\ce{CH3-CH=C(CH3)-CH2-CH3}\par
+\hspace{2em}C：\ce{CH3-CH2-CH=CH-CH2-CH3}\par
+問3　\ce{CH3COCH3 + 3I2 + 4NaOH -> CHI3 + CH3COONa + 3NaI + 3H2O}（\mbox{2点）}\par
+問4　\ce{CH3-CH2-C(CH3)(OH)-CH2-CH3}（\mbox{2点）}　問5　2,4,6-トリブロモフェノール（\mbox{1点）}
+\end{kotae}
+\kq{1}C：$13.2\times12/44=3.6$ mg，H：$5.40\times2.0/18=0.60$ mg。原子数の比は $\mathrm{C}:\mathrm{H}=1:2$。分子量 84 より \ce{C6H12}。
+
+\kq{2}D はアセトン（ヨードホルム反応陽性，銀鏡反応陰性）。A はアセトン2分子分なので 2,3-ジメチル-2-ブテン。E はアセトアルデヒド。F は残りの \ce{C4H8O} で，銀鏡反応を示さないのでエチルメチルケトン。G は \ce{C3H6O} のアルデヒドであるプロピオンアルデヒドなので，C は3-ヘキセン。
+
+\kq{4}H は水素の多い方の二重結合炭素に付き，\ce{OH} はもう一方に付く。生成物は第三級アルコールの 3-メチル-3-ペンタノールで，不斉炭素原子はない。
+
+\kq{5}クメン法ではフェノールとアセトンができる。フェノールの \ce{OH} はオルト・パラ配向性で，2,4,6位がすべて臭素に置き換わる。
+\point{オゾン分解の問題は，生成物の \ce{C=O} の O を消して，炭素どうしを二重結合でつなぎ直すと元のアルケンに戻ります。}
+
+\begin{kotae}{〔Ⅱ〕解答（\mbox{12点）}}
+問1　P（\mbox{1点）}　問2　6.0（\mbox{2点）}　問3　$2.0\times10^{-2}$（\mbox{2点）}　問4　Lys（\mbox{1点）}\par
+問5　437（\mbox{2点）}　問6　Gly--Lys--Tyr--Ala（\mbox{3点）}　問7　約200個（\mbox{1点）}
+\end{kotae}
+\kq{1}ビウレット反応はペプチド結合を二つ以上もつもの（トリペプチド以上）で見られる。Q，R はジペプチドである。
+
+\kq{2}等電点では $[\mathrm{A}^{+}]=[\mathrm{A}^{-}]$。$K_1K_2=[\ce{H+}]^{2}$ より $\mathrm{pH}=(2.3+9.7)/2=6.0$。
+
+\kq{3}$\dfrac{[\mathrm{A}^{+}]}{[\mathrm{A}^{\pm}]}=\dfrac{[\ce{H+}]}{K_1}=\dfrac{10^{-4.0}}{10^{-2.3}}=10^{-1.7}=10^{0.30}\times10^{-2}=2.0\times10^{-2}$。
+
+\kq{4}pH 6.0 では Lys は主に陽イオンなので陰極へ，Glu は陰イオンなので陽極へ移動し，Ala はほとんど移動しない。
+
+\kq{5}$75+89+146+181-18\times3=437$。
+
+\kq{6}(ii)より N 末端は Gly。(iii)で2種類のジペプチドになるので，Lys は2番目。(iv)より C 末端は Tyr ではなく Ala。よって Gly--Lys--Tyr--Ala。
+
+\kq{7}繰り返し単位 \ce{-[NH(CH2)6NH-CO(CH2)4CO]-} の式量は 226 で，1単位にアミド結合は2個。重合度は $2.26\times10^{4}/226=100$ なので約200個。
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+  \item 大問3題で，それぞれが〔Ⅰ〕〔Ⅱ〕に分かれる形が続いています。並びは理論，無機（理論計算を含む），有機と高分子が基本です。2026年度は第1問に硫黄，第2問に結晶が入り，順番が一部入れ替わりました。
+  \item 答えを書く形式（空所補充・選択・計算・化学反応式・構造式）が中心で，論述は少なく，あっても20〜40字程度です。
+  \item 基本から標準の問題が中心ですが，分量は時間に対して多めです。「すべて選べ」形式も出ています。
+  \item よく出るのは，気体，反応速度と化学平衡，工業的製法，電池・電気分解，結晶格子，熱化学，有機の構造決定です。
+\end{itemize}
+公開されている10年分（2017〜2026年度）の集計では，工業的製法，電池・電気分解，有機の構造決定，結晶格子，熱化学が特に多く出ています。
+
+\komidashi{この予想問題でねらったテーマ}
+{\small\linespread{1.25}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{13mm}|G{33mm}|Y|}
+\hline 問題 & テーマ & ねらった理由 \\ \hline
+1〔Ⅰ〕 & 気体の法則と蒸気圧 & 理論で気体は頻出分野。蒸気圧曲線を使う判定まで練習します。\\ \hline
+1〔Ⅱ〕 & 反応速度と解離平衡 & 速度と平衡はほぼ毎年どちらかが問われる中心テーマです。\\ \hline
+2〔Ⅰ〕 & アンモニアソーダ法 & 工業的製法は繰り返し出題。反応式，収支，熱化学をまとめて確認します。\\ \hline
+2〔Ⅱ〕 & アルミニウム & 融解塩電解の電気量計算と面心立方格子を1題で扱えます。\\ \hline
+3〔Ⅰ〕 & アルケンの構造決定 & 構造決定は頻出。オゾン分解と呈色反応から決めます。\\ \hline
+3〔Ⅱ〕 & アミノ酸とペプチド & 2026年度の高分子は糖・核酸・ビニロンが中心だったため，タンパク質側を重点にします。\\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent 参考にした公開情報：代々木ゼミナール「2026 北海道大学（前期）化学概評」，河合塾の2026年度解答速報の分析，河合塾Kei-Net「北海道大学 学習アドバイス」，メタスキリング「北海道大学医学部の入試傾向」（2017〜2026年度の集計）。分析の整理と予想はまなとび化学の見立てです。\par}
+
+\nijicolophon
+\end{document}

@@ -1,0 +1,415 @@
+\documentclass[10pt]{article}
+\usepackage{niji}
+\setuniv{大阪公立大学}
+\renewcommand{\daimonsu}{3}
+\renewcommand{\chuijikan}{理科の試験時間は学部・学域で異なります（学生募集要項で確認してください）。この冊子は理科2科目を解く学部を想定し、化学の目安は\nijijikan 分・\nijimanten 点（時間は編集部の想定）です。}
+% 本番は大問3題（各33〜34点）で、大問ごとに問1・問2の2テーマ。句読点は「，．」、小問は(1)(2)…
+\newcommand{\omudai}[2]{\clearpage
+  \begin{center}{\sffamily\LARGE 化\hspace{3.6em}学}\par\vspace{2mm}
+  {\sffamily\bfseries\large 第\hspace{0.9em}#1\hspace{0.9em}問}\hspace{0.4em}{\small （#2点）}\end{center}\vspace{2mm}}
+\newcommand{\toimon}[2]{\par\vspace{2mm}\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\sffamily\bfseries 問#1}#2\par\vspace{1.5mm}}
+\newenvironment{honbun}{\par\begin{list}{}{\setlength{\leftmargin}{1.2em}\setlength{\listparindent}{1em}\setlength{\itemindent}{1em}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}}\item\relax}{\end{list}}
+\newlist{ko}{enumerate}{1}
+\setlist[ko]{label=(\arabic*),labelsep=0.6em,leftmargin=3em,itemsep=5pt,topsep=7pt,parsep=0pt}
+\newcommand{\ks}[2]{\leavevmode\textsubscript{#1}\kasen{#2}}
+\newcommand{\shiki}[1]{\par\vspace{1mm}\noindent\hspace*{4em}#1\par\vspace{1mm}}
+\newcommand{\sentakushi}[1]{\par\vspace{1mm}\noindent\hspace*{0.5em}#1\par}
+\newcommand{\kl}[2]{\par\noindent\hangindent=3.4em\hangafter=1\makebox[3.4em][l]{\sffamily #1}#2\par}
+\newcommand{\vc}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\saiten}[2]{\par\vspace{1.5mm}\noindent\hfill\ranu[9mm]{\shortstack{採点欄\\#1}}{46mm}{／#2}\par}
+\begin{document}
+\setchemfig{atom sep=1.75em,bond offset=1pt}
+\nijicover{2027}{1}{75}{100}
+
+%================ 問題
+\omudai{1}{33}
+\label{niji:mondai}%
+\noindent\hspace*{1em}次の問1と問2に答えよ．構造式は下の例にならって記せ．必要であれば次の原子量を用いよ．\par
+\noindent\hspace*{1em}原子量：H = 1.0，C = 12，O = 16\par
+\zu{\sffamily 例\hspace{1.5em}$\vcenter{\hbox{\chemfig{*6(=-(-CH_2-[0]NH_2)=-=-)}}}$}
+\toimon{1}{次の文章を読み，(1)～(6)の問いに答えよ．}
+\begin{honbun}
+炭素・水素・酸素のみからなる化合物\textbf{A}は，ベンゼン環を1つもつ分子量150以上200以下の化合物である．48.0 mgの\textbf{A}を完全燃焼させたところ，二酸化炭素132 mgと水36.0 mgが得られた．\textbf{A}を水酸化ナトリウム水溶液中で加熱したのち，反応液を酸性にすると，化合物\textbf{B}の白色沈殿と化合物\textbf{C}が得られた．
+
+\textbf{B}を過マンガン酸カリウム水溶液で酸化したのち酸性にすると，化合物\textbf{D}が得られた．\textbf{D}はエチレングリコールと縮合重合させるとポリエチレンテレフタラート（PET）になる化合物であり，工業的には\kuran{ア}を酸化してつくられる．
+
+\textbf{C}には不斉炭素原子が存在する．\textbf{C}にヨウ素と水酸化ナトリウム水溶液を加えて温めると，\ks{①}{特有の臭いをもつ黄色沈殿}が生じた．また，\textbf{C}を濃硫酸とともに加熱すると，分子式\ce{C4H8}のアルケンが，幾何異性体を区別して3種類生じた．
+\end{honbun}
+\begin{ko}
+  \item 化合物\textbf{A}の分子式を記せ．
+  \item 下線部①の黄色沈殿の化学式を記せ．
+  \item \kuran{ア}にあてはまる化合物の名称を記せ．
+  \item 化合物\textbf{A}，\textbf{B}の構造式を記せ．
+  \item \textbf{C}から生じる3種類のアルケンのうち，互いに幾何異性体である2つの構造式を，違いがわかるように記せ．
+  \item \textbf{D}とエチレングリコールからつくった平均分子量$5.76\times10^{4}$のPETには，1分子あたり平均何個のエステル結合があるか．有効数字2桁で答えよ．末端の構造は考えなくてよい．
+\end{ko}
+
+\clearpage
+\toimon{2}{次の文章を読み，(1)～(6)の問いに答えよ．}
+\begin{honbun}
+デンプンは，多数の$\alpha$-グルコース（図1）が脱水縮合した高分子化合物で，直鎖状の構造をもつアミロースと，枝分かれ構造をもつ\kuran{ア}の混合物である．一方，植物の細胞壁の主成分であるセルロースは，多数の\kuran{イ}-グルコースが脱水縮合した直線状の高分子化合物である．
+\end{honbun}
+\zu{\begin{tikzpicture}[x=9.5mm,y=9.5mm,line width=0.5pt,every node/.style={font=\sffamily\footnotesize,inner sep=1pt}]
+  \coordinate (c1) at (2,0);
+  \coordinate (c2) at (1.25,-0.85);
+  \coordinate (c3) at (-0.25,-0.85);
+  \coordinate (c4) at (-1,0);
+  \coordinate (c5) at (-0.25,0.85);
+  \coordinate (o) at (1.25,0.85);
+  \draw (c4)--(c5)--(o)--(c1);
+  \draw[line width=2.2pt,line cap=round] (c1)--(c2)--(c3)--(c4);
+  \node[fill=white] at (o) {O};
+  \draw (c1)--++(0,0.45) node[above]{H}; \draw (c1)--++(0,-0.5) node[below]{OH};
+  \draw (c2)--++(0,0.34) node[above]{H}; \draw (c2)--++(0,-0.45) node[below]{OH};
+  \draw (c3)--++(0,0.34) node[above]{OH}; \draw (c3)--++(0,-0.45) node[below]{H};
+  \draw (c4)--++(0,0.45) node[above]{H}; \draw (c4)--++(0,-0.5) node[below]{OH};
+  \draw (c5)--++(0,0.45) node[above]{CH\textsubscript{2}OH}; \draw (c5)--++(0,-0.34) node[below]{H};
+\end{tikzpicture}\par\sffamily\footnotesize 図1\quad $\alpha$-グルコースの構造}
+\begin{honbun}
+デンプンにアミラーゼを作用させるとデキストリンを経てマルトースになり，マルトースにマルターゼを作用させるとグルコースになる．グルコースは，酵母がもつ酵素群チマーゼのはたらきで，\ks{①}{エタノールと二酸化炭素に分解される}．
+
+また，セルロースに無水酢酸と少量の濃硫酸を作用させると，\ks{②}{すべてのヒドロキシ基がアセチル化されたトリアセチルセルロース}が得られる．\ks{③}{これを部分的に加水分解したもの}は有機溶媒に溶けるようになり，アセテート繊維の原料になる．
+\end{honbun}
+\begin{ko}
+  \item \kuran{ア}にあてはまる語句と，\kuran{イ}にあてはまる文字（$\alpha$または$\beta$）を記せ．
+  \item 図1の$\alpha$-グルコースと，水溶液中に存在する鎖状構造のグルコースは，それぞれ不斉炭素原子を何個もつか．
+  \item 次の(a)～(e)の糖のうち，水溶液が還元性を示さないものをすべて選び，記号で記せ．
+  \sentakushi{(a) マルトース\quad(b) スクロース\quad(c) ラクトース}
+  \sentakushi{(d) トレハロース\quad(e) セロビオース}
+  \item デンプン40.5 gを完全に加水分解し，得られたグルコースをすべて下線部①のように反応させると，エタノールは何g得られるか．有効数字2桁で答えよ．
+  \item セルロース32.4 gをすべて下線部②の化合物にすると，何g得られるか．有効数字3桁で答えよ．
+  \item (5)で得られた化合物を下線部③のように部分的に加水分解したところ，52.6 gの生成物が得られた．生成物では，セルロースの繰り返し単位1個あたり平均何個のアセチル基が残っているか．有効数字2桁で答えよ．
+\end{ko}
+
+%---- 第2問
+\omudai{2}{33}
+\noindent\hspace*{1em}次の問1と問2に答えよ．必要であれば次の数値を用いよ．\par
+\noindent\hspace*{1em}原子量：H = 1.0，O = 16，S = 32，Cu = 64\par
+\noindent\hspace*{1em}ファラデー定数：$F=9.65\times10^{4}$ C/mol\par
+\noindent\hspace*{1em}標準状態（0 ℃，$1.013\times10^{5}$ Pa）の気体のモル体積：22.4 L/mol\par
+\toimon{1}{次の文章を読み，(1)～(6)の問いに答えよ．}
+\begin{honbun}
+鉛蓄電池は，負極に鉛\ce{Pb}，正極に酸化鉛(IV) \ce{PbO2}，電解液に希硫酸を用いた電池で，放電すると両方の電極の表面に硫酸鉛(II) \ce{PbSO4}が生じる．
+
+質量パーセント濃度30.0\%の希硫酸500 gを入れた鉛蓄電池を電源にして，図2のように，白金電極\textbf{A}，\textbf{B}を浸した0.50 mol/Lの硫酸銅(II)水溶液2.0 Lを電気分解した．電極\textbf{A}は鉛蓄電池の負極に，電極\textbf{B}は正極につなぎ，2.00 Aの一定の電流を9650秒間流した．電気分解による水溶液の体積の変化は無視し，生じた酸は完全に電離しているものとする．
+\end{honbun}
+\zu{\begin{tikzpicture}[x=1mm,y=0.9mm,line width=0.6pt,every node/.style={font=\sffamily\footnotesize}]
+  \draw (0,19) -- (0,0) -- (32,0) -- (32,19);
+  \draw[line width=0.3pt] (0,15) -- (32,15);
+  \fill[black!30] (6,3) rectangle (9,23);
+  \fill[black!65] (23,3) rectangle (26,23);
+  \node at (16,8) {希硫酸};
+  \node[left] at (6,21) {Pb}; \node[right] at (26,21) {PbO\textsubscript{2}};
+  \node[below] at (16,-0.5) {鉛蓄電池};
+  \draw (52,19) -- (52,0) -- (86,0) -- (86,19);
+  \draw[line width=0.3pt] (52,15) -- (86,15);
+  \draw[fill=white] (59,3) rectangle (61,23);
+  \draw[fill=white] (77,3) rectangle (79,23);
+  \node[left] at (59,8) {\textbf{B}}; \node[right] at (79,8) {\textbf{A}};
+  \node[below] at (69,-0.5) {硫酸銅(II)水溶液};
+  \draw (7.5,23) -- (7.5,33) -- (78,33) -- (78,23);
+  \draw (24.5,23) -- (24.5,28) -- (60,28) -- (60,23);
+\end{tikzpicture}\par\sffamily\footnotesize 図2\quad 鉛蓄電池を電源にした電気分解}
+\begin{ko}
+  \item 鉛蓄電池が放電するときの負極と正極の反応を，それぞれ\ce{e-}を含むイオン反応式で記せ．
+  \item この放電で，鉛蓄電池の負極と正極の質量は，それぞれ何g増加または減少したか．
+  \item 放電後の希硫酸の質量パーセント濃度は何\%か．有効数字2桁で答えよ．
+  \item 電極\textbf{A}に析出した物質の質量は何gか．また，電極\textbf{B}で発生した気体の体積は標準状態で何Lか．有効数字2桁で答えよ．
+  \item 電気分解後の水溶液のpHを小数第1位まで求めよ．
+  \item 次の(a)～(e)の電池のうち，充電して繰り返し使えるものをすべて選び，記号で記せ．
+  \sentakushi{(a) マンガン乾電池\quad(b) リチウムイオン電池\quad(c) 酸化銀電池}
+  \sentakushi{(d) ニッケル水素電池\quad(e) 空気亜鉛電池}
+\end{ko}
+
+\clearpage
+\toimon{2}{次の文章を読み，(1)～(6)の問いに答えよ．必要であれば$\log_{10}3.0=0.48$を用いよ．}
+\begin{honbun}
+硫化水素は，水溶液中で次のように2段階で電離する．
+\end{honbun}
+\shiki{\ce{H2S <=> H+ + HS-}\hspace{2.5em}$K_1=1.0\times10^{-7}$ mol/L}
+\shiki{\ce{HS- <=> H+ + S^2-}\hspace{2.4em}$K_2=1.0\times10^{-14}$ mol/L}
+\begin{honbun}
+硫化水素を通じて飽和させた水溶液の硫化水素の濃度$c=[\ce{H2S}]$は，pHによらず0.10 mol/Lとする．水素イオン濃度を$h=[\ce{H+}]$とすると，硫化物イオンの濃度は$[\ce{S^2-}]=\kuran{ア}$と表される．したがって，水溶液のpHを調節すると$[\ce{S^2-}]$を大きく変えることができ，金属イオンを分離できる．
+
+いま，\ce{Cu^2+}と\ce{Zn^2+}をそれぞれ0.010 mol/L含む水溶液に，pHを1.0に保ちながら硫化水素を通じて飽和させた．ただし，硫化銅(II)と硫化亜鉛の溶解度積は，それぞれ$6.0\times10^{-36}$ (mol/L)\textsuperscript{2}，$3.0\times10^{-18}$ (mol/L)\textsuperscript{2}とし，水溶液の体積は変化しないものとする．
+\end{honbun}
+\begin{ko}
+  \item \kuran{ア}にあてはまる式を，$K_1$，$K_2$，$c$，$h$を用いて記せ．
+  \item pHが1.0のときの$[\ce{S^2-}]$は何mol/Lか．有効数字2桁で答えよ．
+  \item このとき沈殿する硫化物の化学式を記せ．また，その沈殿をつくる金属イオンは，水溶液中に何mol/L残っているか．有効数字2桁で答えよ．
+  \item 沈殿をろ過して除いたのち，ろ液のpHを徐々に大きくしながら硫化水素を通じ続けた．もう一方の硫化物が沈殿し始めるpHを小数第1位まで求めよ．
+  \item 次の(a)～(e)の硫化物のうち，黒色でないものをすべて選び，記号で記せ．
+  \sentakushi{(a) \ce{CuS}\quad(b) \ce{ZnS}\quad(c) \ce{PbS}\quad(d) \ce{CdS}\quad(e) \ce{Ag2S}}
+  \item \ce{Fe^3+}を含む水溶液に硫化水素を通じると，白く濁るとともに\ce{Fe^3+}が\ce{Fe^2+}に変化する．この反応をイオン反応式で記せ．
+\end{ko}
+
+%---- 第3問
+\omudai{3}{34}
+\noindent\hspace*{1em}次の問1と問2に答えよ．必要であれば次の数値を用いよ．\par
+\noindent\hspace*{1em}原子量：O = 16，Si = 28，アボガドロ定数：$6.0\times10^{23}$ /mol，\par
+\noindent\hspace*{1em}標準状態（0 ℃，$1.013\times10^{5}$ Pa）の気体のモル体積：22.4 L/mol\par
+\toimon{1}{次の文章を読み，(1)～(7)の問いに答えよ．}
+\begin{honbun}
+水素とヨウ素からヨウ化水素が生じる反応は可逆反応である．
+\end{honbun}
+\shiki{\ce{H2}（気） + \ce{I2}（気） \ce{<=> 2HI}（気）\hspace{2em}$\Delta H=-9$ kJ}
+\begin{honbun}
+正反応で\ce{H2}が減少する速度$v_1$と，逆反応で\ce{H2}が生成する速度$v_2$は，速度定数を$k_1$，$k_2$として，$v_1=k_1[\ce{H2}][\ce{I2}]$，$v_2=k_2[\ce{HI}]^2$と表される．
+
+体積10 Lの密閉容器に\ce{H2} 1.0 molと\ce{I2} 1.0 molを入れ，温度$T$に保つと，\ks{①}{平衡状態になり}，\ce{HI}が1.6 mol生じていた．以下の(1)～(5)では温度は$T$とし，容器の体積は変化しないものとする．温度$T$での正反応の速度定数は$k_1=4.8\times10^{-2}$ L/(mol·s)である．
+\end{honbun}
+\begin{ko}
+  \item 温度$T$における，この反応の平衡定数$K$を求めよ．
+  \item 下線部①の実験で，反応開始直後に\ce{HI}が生成する速度は何mol/(L·s)か．有効数字2桁で答えよ．
+  \item 温度$T$における逆反応の速度定数$k_2$は何L/(mol·s)か．有効数字2桁で答えよ．
+  \item 同じ容器に\ce{HI} 1.0 molだけを入れて温度$T$に保つと，平衡状態で\ce{H2}は何mol生じているか．有効数字2桁で答えよ．
+  \item 同じ容器に\ce{H2}と\ce{I2}を$a$ molずつ入れて温度$T$で平衡状態にしたときの\ce{HI}の物質量を，$a$と$K$を用いて表せ．
+  \item この反応の正反応の活性化エネルギーは174 kJ/molである．逆反応の活性化エネルギーは何kJ/molか．
+  \item 次の(ア)～(オ)のうち，正しいものをすべて選び，記号で記せ．
+  \sentakushi{(ア) 触媒を加えると，正反応の活性化エネルギーだけが小さくなる．}
+  \sentakushi{(イ) 触媒を加えても，平衡定数は変わらない．}
+  \sentakushi{(ウ) 温度を上げると，$k_1$と$k_2$はどちらも大きくなる．}
+  \sentakushi{(エ) 温度を上げると，平衡定数は大きくなる．}
+  \sentakushi{(オ) 容器の体積を半分にすると，平衡は\ce{HI}が増える向きに移動する．}
+\end{ko}
+
+\clearpage
+\toimon{2}{次の文章を読み，(1)～(4)の問いに答えよ．}
+\begin{honbun}
+ケイ素は，地殻中に酸素に次いで多く含まれる元素である．単体は天然には存在せず，\ks{①}{二酸化ケイ素を電気炉中で炭素とともに強熱して}つくられる．
+
+二酸化ケイ素を水酸化ナトリウムとともに加熱して融解すると，\kuran{ア}が生じる．\kuran{ア}に水を加えて加熱すると，粘性の大きな液体である\kuran{イ}が得られる．\kuran{イ}に塩酸を加えると白色ゲル状のケイ酸が沈殿し，これを加熱して乾燥させると，乾燥剤に使われる\kuran{ウ}が得られる．また，\ks{②}{二酸化ケイ素はフッ化水素酸に溶ける}．
+
+単体のケイ素は，ダイヤモンドと同じ型の結晶構造をもつ（図3）．この結晶の単位格子は一辺の長さが$a$の立方体である．
+\end{honbun}
+\zu{\begin{tikzpicture}[x={(31mm,0mm)},y={(13mm,9.5mm)},z={(0mm,31mm)},line width=0.5pt]
+  \draw[dashed,line width=0.35pt] (0,0,0)--(0,1,0)--(1,1,0) (0,1,0)--(0,1,1);
+  \draw (0,0,0)--(1,0,0)--(1,1,0)--(1,1,1)--(0,1,1)--(0,0,1)--(0,0,0) (1,0,0)--(1,0,1)--(0,0,1) (1,0,1)--(1,1,1);
+  \foreach \p/\q in {{(.25,.25,.25)}/{(0,0,0)},{(.25,.25,.25)}/{(.5,.5,0)},{(.25,.25,.25)}/{(.5,0,.5)},{(.25,.25,.25)}/{(0,.5,.5)},
+    {(.75,.75,.25)}/{(1,1,0)},{(.75,.75,.25)}/{(.5,.5,0)},{(.75,.75,.25)}/{(1,.5,.5)},{(.75,.75,.25)}/{(.5,1,.5)},
+    {(.75,.25,.75)}/{(1,0,1)},{(.75,.25,.75)}/{(.5,0,.5)},{(.75,.25,.75)}/{(1,.5,.5)},{(.75,.25,.75)}/{(.5,.5,1)},
+    {(.25,.75,.75)}/{(0,1,1)},{(.25,.75,.75)}/{(0,.5,.5)},{(.25,.75,.75)}/{(.5,1,.5)},{(.25,.75,.75)}/{(.5,.5,1)}}
+    {\draw[line width=1pt,black!70] \p -- \q;}
+  \foreach \p in {(0,0,0),(1,0,0),(0,1,0),(1,1,0),(0,0,1),(1,0,1),(0,1,1),(1,1,1),(.5,.5,0),(.5,.5,1),(.5,0,.5),(.5,1,.5),(0,.5,.5),(1,.5,.5),
+    (.25,.25,.25),(.75,.75,.25),(.75,.25,.75),(.25,.75,.75)}
+    {\fill \p circle[radius=1.9pt];}
+  \node[below,font=\sffamily\footnotesize] at (.5,0,0) {$a$};
+\end{tikzpicture}\par\sffamily\footnotesize 図3\quad ケイ素の結晶の単位格子}
+\begin{ko}
+  \item \kuran{ア}～\kuran{ウ}にあてはまる物質の名称を記せ．
+  \item 下線部①の反応を化学反応式で記せ．また，二酸化ケイ素6.0 kgがすべてこのように反応するとき，発生する気体の体積は標準状態で何Lか．有効数字2桁で答えよ．
+  \item 下線部②の反応を化学反応式で記せ．
+  \item 図3の単位格子について，次の(a)～(c)に答えよ．
+  \sentakushi{(a) 単位格子に含まれるケイ素原子の数を記せ．}
+  \sentakushi{(b) 最も近い原子どうしの中心間の距離を，$a$を用いて表せ．}
+  \sentakushi{(c) $a^{3}=1.60\times10^{-22}$ cm\textsuperscript{3}として，ケイ素の結晶の密度は何g/cm\textsuperscript{3}か．有効数字2桁で答えよ．}
+\end{ko}
+
+%================ 解答用紙（大問ごとに1枚，問1・問2）
+\yoshistart{100}
+\setlength{\rantakasa}{9.5mm}
+\ranmidashi{第1問　問1}
+\ranrow{\ran{(1)}{.34\linewidth}\ran{(2)}{.33\linewidth}\ran{(3)}{.33\linewidth}}
+\ranrow{\ran[25mm]{(4) A}{.6\linewidth}\ran[25mm]{B}{.4\linewidth}}
+\ranrow{\ran[20mm]{(5)}{.5\linewidth}\ran[20mm]{}{.5\linewidth}}
+\ranrow{\ranu{(6)}{\linewidth}{個}}
+\ranmidashi{第1問　問2}
+\ranrow{\ran{(1) ア}{.6\linewidth}\ran{イ}{.4\linewidth}}
+\ranrow{\ranu{\shortstack{(2)\\環状}}{.5\linewidth}{個}\ranu{鎖状}{.5\linewidth}{個}}
+\ranrow{\ran{(3)}{\linewidth}}
+\ranrow{\ranu{(4)}{.5\linewidth}{g}\ranu{(5)}{.5\linewidth}{g}}
+\ranrow{\ranu{(6)}{\linewidth}{個}}
+\saiten{第1問}{33}
+
+\clearpage
+\ranmidashi{第2問　問1}
+\ranrow{\ran[11mm]{(1) 負極}{\linewidth}}
+\ranrow{\ran[11mm]{正極}{\linewidth}}
+\ranrow{\ranc{(2) 負極}{.5\linewidth}{\hspace{14mm}g\quad 増加・減少}\ranc{正極}{.5\linewidth}{\hspace{14mm}g\quad 増加・減少}}
+\ranrow{\ranu{(3)}{\linewidth}{\%}}
+\ranrow{\ranu{(4) A}{.5\linewidth}{g}\ranu{B}{.5\linewidth}{L}}
+\ranrow{\ran{(5) pH}{.4\linewidth}\ran{(6)}{.6\linewidth}}
+\ranmidashi{第2問　問2}
+\ranrow{\ran[14mm]{(1)}{.55\linewidth}\ranu[14mm]{(2)}{.45\linewidth}{mol/L}}
+\ranrow{\ran{(3) 化学式}{.4\linewidth}\ranu{濃度}{.6\linewidth}{mol/L}}
+\ranrow{\ran{(4) pH}{.4\linewidth}\ran{(5)}{.6\linewidth}}
+\ranrow{\ran[11mm]{(6)}{\linewidth}}
+\saiten{第2問}{33}
+
+\clearpage
+\ranmidashi{第3問　問1}
+\ranrow{\ran{(1)}{.4\linewidth}\ranu{(2)}{.6\linewidth}{mol/(L·s)}}
+\ranrow{\ranu{(3)}{.6\linewidth}{L/(mol·s)}\ranu{(4)}{.4\linewidth}{mol}}
+\ranrow{\ranu[16mm]{(5)}{\linewidth}{mol}}
+\ranrow{\ranu{(6)}{.5\linewidth}{kJ/mol}\ran{(7)}{.5\linewidth}}
+\ranmidashi{第3問　問2}
+\ranrow{\ran{(1) ア}{.34\linewidth}\ran{イ}{.33\linewidth}\ran{ウ}{.33\linewidth}}
+\ranrow{\ran[11mm]{(2)}{.62\linewidth}\ranu[11mm]{体積}{.38\linewidth}{L}}
+\ranrow{\ran[11mm]{(3)}{\linewidth}}
+\ranrow{\ranu[13mm]{(4) (a)}{.3\linewidth}{個}\ran[13mm]{(b)}{.35\linewidth}\ranu[13mm]{(c)}{.35\linewidth}{g/cm³}}
+\saiten{第3問}{34}
+
+%================ 解答・解説
+\kaisetsustart
+\kaisetsudai{1}{芳香族エステルの構造決定／糖類と多糖}
+\begin{kotae}{第1問　問1　解答（17点）}
+\kl{(1)}{\ce{C12H16O2}（3点）}
+\kl{(2)}{\ce{CHI3}（2点）}
+\kl{(3)}{$p$-キシレン（2点）}
+\kl{(4)}{（各3点）}
+\par\vspace{1mm}\noindent\hspace{1em}A\quad\vc{\chemfig{H_3C-[0]*6(=-=(-[0]C(=[2]O)-[0]O-[0]CH(-[2]CH_3)-[0]CH_2-[0]CH_3)-=-)}}
+\par\vspace{2mm}\noindent\hspace{1em}B\quad\vc{\chemfig{H_3C-[0]*6(=-=(-[0]COOH)-=-)}}
+\par\vspace{2mm}
+\kl{(5)}{（完答2点）}
+\par\vspace{1mm}\noindent\hspace{1em}シス形\quad\vc{\chemfig{C(-[3]H_3C)(-[5]H)=C(-[1]CH_3)(-[7]H)}}
+\qquad トランス形\quad\vc{\chemfig{C(-[3]H_3C)(-[5]H)=C(-[1]H)(-[7]CH_3)}}
+\par\vspace{2mm}
+\kl{(6)}{$6.0\times10^{2}$ 個（2点）}
+\end{kotae}
+\kq{(1)}Cは$132\times\dfrac{12}{44}=36.0$ mg，Hは$36.0\times\dfrac{2.0}{18}=4.0$ mg，Oは残りの8.0 mgです。
+\[\ce{C}:\ce{H}:\ce{O}=\frac{36.0}{12}:\frac{4.0}{1.0}:\frac{8.0}{16}=6:8:1\]
+組成式は\ce{C6H8O}（式量96）で，分子量が150以上200以下なので，分子式は\ce{C12H16O2}（分子量192）です。
+
+\kq{(4)}\textbf{C}は脱水すると\ce{C4H8}になる炭素数4のアルコールで，不斉炭素原子をもち，ヨードホルム反応を示すので2-ブタノールです。よって\textbf{B}は炭素数$12-4=8$のカルボン酸です。酸化するとテレフタル酸（\textbf{D}）になるので，\textbf{B}は$p$-メチル安息香酸です。
+
+\kq{(5)}2-ブタノールの脱水では，1-ブテンと，シス形・トランス形の2-ブテンが生じます。
+
+\kq{(6)}PETの繰り返し単位は\ce{C10H8O4}（式量192）で，エステル結合を2個もちます。重合度は$5.76\times10^{4}\div192=300$なので，エステル結合は600個です。
+\point{先にアルコールの炭素数を決めると，残りのカルボン酸が一つに決まります。}
+
+\clearpage
+\begin{kotae}{第1問　問2　解答（16点）}
+\kl{(1)}{ア：アミロペクチン　イ：$\beta$（各1点）}
+\kl{(2)}{環状の$\alpha$-グルコース：5個　鎖状構造：4個（各1点）}
+\kl{(3)}{(b)，(d)（完答2点）}
+\kl{(4)}{23 g（3点）}
+\kl{(5)}{57.6 g（3点）}
+\kl{(6)}{2.4個（4点）}
+\end{kotae}
+\kq{(2)}環状構造では1～5位の炭素が不斉炭素原子です。鎖状構造では1位がアルデヒド基になるので，2～5位の4個です。
+
+\kq{(3)}スクロースとトレハロースは，還元性を示す部分どうしが結合しているので，還元性を示しません。
+
+\kq{(4)}デンプンの繰り返し単位\ce{C6H10O5}（式量162）1個からグルコース1分子，エタノール2分子ができます。エタノールは$\dfrac{40.5}{162}\times2\times46=23$ gです。
+
+\kq{(5)}セルロースは$32.4\div162=0.200$ mol（繰り返し単位）です。トリアセチルセルロース\ce{[C6H7O2(OCOCH3)3]_{$n$}}の繰り返し単位の式量は288なので，$0.200\times288=57.6$ gです。
+
+\kq{(6)}アセチル基が1個つくと式量は42増えます。残ったアセチル基を$x$個とすると，$162+42x=52.6\div0.200=263$より$x\fallingdotseq2.4$です。
+\point{「全部アセチル化」と「部分的な加水分解」は，繰り返し単位1個あたりの式量で考えると速く解けます。}
+
+\clearpage
+\kaisetsudai{2}{鉛蓄電池と電気分解／硫化水素の電離平衡と沈殿}
+\begin{kotae}{第2問　問1　解答（17点）}
+\kl{(1)}{負極：\ce{Pb + SO4^2- -> PbSO4 + 2e-}（2点）}
+\kl{}{正極：\ce{PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O}（2点）}
+\kl{(2)}{負極：9.6 g増加　正極：6.4 g増加（各1点）}
+\kl{(3)}{27\%（3点）}
+\kl{(4)}{A：6.4 g　B：1.1 L（各2点）}
+\kl{(5)}{1.0（2点）}
+\kl{(6)}{(b)，(d)（完答2点）}
+\end{kotae}
+\kq{(2)}流れた電子は$\dfrac{2.00\times9650}{9.65\times10^{4}}=0.200$ molです。電子2 molあたり，負極は\ce{SO4}の分96 g，正極は\ce{SO2}の分64 g増えます。
+
+\kq{(3)}全体の反応は\ce{Pb + PbO2 + 2H2SO4 -> 2PbSO4 + 2H2O}です。\ce{H2SO4}は19.6 g減り，水は3.6 g増えます。
+\[\frac{150-19.6}{500-19.6+3.6}\times100=\frac{130.4}{484}\times100\fallingdotseq27\]
+
+\kq{(4)}電極Aは陰極で\ce{Cu^2+ + 2e- -> Cu}より銅が0.100 mol，電極Bは陽極で\ce{2H2O -> O2 + 4H+ + 4e-}より酸素が0.0500 mol生じます。
+
+\kq{(5)}\ce{H+}は0.200 mol増え，$[\ce{H+}]=0.200\div2.0=0.10$ mol/Lです。
+\point{希硫酸の濃度は，溶質だけでなく溶液全体の質量の変化も計算に入れます。}
+
+\clearpage
+\begin{kotae}{第2問　問2　解答（16点）}
+\kl{(1)}{$\dfrac{K_1K_2c}{h^{2}}$（3点）}
+\kl{(2)}{$1.0\times10^{-20}$ mol/L（2点）}
+\kl{(3)}{\ce{CuS}（1点），$6.0\times10^{-16}$ mol/L（2点）}
+\kl{(4)}{3.2（3点）}
+\kl{(5)}{(b)，(d)（完答2点）}
+\kl{(6)}{\ce{2Fe^3+ + H2S -> 2Fe^2+ + 2H+ + S}（3点）}
+\end{kotae}
+\kq{(1)}2つの電離定数の積は$K_1K_2=\dfrac{h^{2}[\ce{S^2-}]}{c}$です。
+
+\kq{(3)}\ce{Cu^2+}では$0.010\times1.0\times10^{-20}$が\ce{CuS}の溶解度積を超えますが，\ce{Zn^2+}では超えません。残る\ce{Cu^2+}は$\dfrac{6.0\times10^{-36}}{1.0\times10^{-20}}=6.0\times10^{-16}$ mol/Lです。
+
+\kq{(4)}\ce{ZnS}が沈殿し始めるのは$[\ce{S^2-}]=\dfrac{3.0\times10^{-18}}{0.010}=3.0\times10^{-16}$ mol/Lのときです。
+\[h^{2}=\frac{1.0\times10^{-22}}{3.0\times10^{-16}}=\frac{1}{3.0}\times10^{-6},\quad \text{pH}=\frac{6+\log_{10}3.0}{2}\fallingdotseq3.2\]
+
+\kq{(5)}\ce{ZnS}は白色，\ce{CdS}は黄色です。
+\point{$[\ce{S^2-}]$は$[\ce{H+}]$の2乗に反比例します。酸性が強いほど硫化物は沈殿しにくくなります。}
+
+\clearpage
+\kaisetsudai{3}{ヨウ化水素の反応速度と平衡／ケイ素とその化合物}
+\begin{kotae}{第3問　問1　解答（18点）}
+\kl{(1)}{64（2点）}
+\kl{(2)}{$9.6\times10^{-4}$ mol/(L·s)（3点）}
+\kl{(3)}{$7.5\times10^{-4}$ L/(mol·s)（3点）}
+\kl{(4)}{0.10 mol（3点）}
+\kl{(5)}{$\dfrac{2a\sqrt{K}}{2+\sqrt{K}}$ mol（3点）}
+\kl{(6)}{183 kJ/mol（2点）}
+\kl{(7)}{(イ)，(ウ)（完答2点）}
+\end{kotae}
+\kq{(1)}平衡時は\ce{H2}と\ce{I2}が0.20 mol，\ce{HI}が1.6 molです。$K=\dfrac{1.6^{2}}{0.20\times0.20}=64$（体積は約分されます）。
+
+\kq{(2)}$v_1=4.8\times10^{-2}\times0.10\times0.10=4.8\times10^{-4}$です。\ce{HI}はその2倍の速さで生成します。
+
+\kq{(3)}平衡では$v_1=v_2$なので$K=\dfrac{k_1}{k_2}$，$k_2=\dfrac{4.8\times10^{-2}}{64}$です。
+
+\kq{(4)}生じる\ce{H2}を$x$ molとすると，$\dfrac{(1.0-2x)^{2}}{x^{2}}=64$より$1.0-2x=8x$，$x=0.10$です。
+
+\kq{(6)}発熱反応なので，逆反応の活性化エネルギーは$174+9=183$ kJ/molです。
+
+\kq{(7)}触媒は正逆両方の活性化エネルギーを下げます。発熱反応なので温度を上げると$K$は小さくなり，気体の物質量は変わらないので圧力で平衡は移動しません。
+\point{$v_1$は\ce{H2}の減少速度です。\ce{HI}の生成速度は係数の比で2倍になります。}
+
+\begin{kotae}{第3問　問2　解答（16点）}
+\kl{(1)}{ア：ケイ酸ナトリウム　イ：水ガラス　ウ：シリカゲル（各1点）}
+\kl{(2)}{\ce{SiO2 + 2C -> Si + 2CO}（2点），$4.5\times10^{3}$ L（3点）}
+\kl{(3)}{\ce{SiO2 + 6HF -> H2SiF6 + 2H2O}（2点）}
+\kl{(4)}{(a) 8個（1点）　(b) $\dfrac{\sqrt{3}}{4}a$（2点）　(c) 2.3 g/cm\textsuperscript{3}（3点）}
+\end{kotae}
+\kq{(2)}\ce{SiO2}は100 molなので，\ce{CO}は200 mol（$200\times22.4=4480$ L）です。
+
+\kq{(4)}(a)は頂点$\dfrac18\times8$，面の中心$\dfrac12\times6$，内部4個で8個です。(b)内部の原子は，頂点の原子から立方体の対角線の$\dfrac14$の位置にあります。(c)密度は
+\[\frac{8\times28}{6.0\times10^{23}\times1.60\times10^{-22}}\fallingdotseq2.3\ \text{g/cm}^{3}\]
+\point{炭素で\ce{SiO2}を還元するときに生じる気体は，\ce{CO2}ではなく\ce{CO}です。}
+
+%================ 出題分析
+\bunsekistart
+\komidashi{形式の特徴（前期日程・化学）}
+{\small\linespread{1.25}\selectfont
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt,parsep=0pt]
+  \item 大問は3題で，満点は100点です（33点・33点・34点。34点になる大問は年度で変わります）。
+  \item どの大問も問1と問2の2テーマに分かれ，実質6テーマを解きます。
+  \item 第1問は有機化学です。構造式，化学反応式，電子を含むイオン反応式を書く問題が多く出ます。
+  \item 文字式で答える問題が毎年あります。長い論述はほとんどありません。
+  \item 冒頭に原子量や定数が示され，構造式は例にならって書きます。
+\end{itemize}\par}
+
+\komidashi{直近3年の出題}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{13mm}|Y|Y|Y|}
+\hline 大問 & 2024年度 & 2025年度 & 2026年度 \\ \hline
+1 問1 & ポリ酢酸ビニルと合成高分子 & 芳香族化合物の分離と構造 & 芳香族エステルの構造決定 \\ \hline
+1 問2 & ペプチドの配列 & オゾン分解とメタセシス & 油脂と合成洗剤 \\ \hline
+2 問1 & 電気分解と燃料電池 & ニッケル水素電池 & 中和滴定と塩の加水分解 \\ \hline
+2 問2 & 水の電離と2種の弱酸 & 元素の推定と接触法 & リンと硫黄 \\ \hline
+3 問1 & 原子・結晶・酸化還元 & 蒸気圧 & 溶融塩電解と格子エネルギー \\ \hline
+3 問2 & 凝固点降下 & 分配平衡と緩衝液 & 二酸化炭素の溶解平衡 \\ \hline
+\end{tabularx}\par}
+
+\komidashi{この予想問題でねらったテーマ}
+{\footnotesize\linespread{1.15}\selectfont
+\noindent\begin{tabularx}{\linewidth}{|G{13mm}|G{34mm}|Y|}
+\hline 大問 & テーマ & ねらった理由 \\ \hline
+1 問1 & エステルの構造決定とPET & 第1問の有機は毎年出ます。構造決定に高分子の計算を加えました。 \\ \hline
+1 問2 & 糖類と多糖 & 直近3年に糖を主題にした中問がありません。 \\ \hline
+2 問1 & 鉛蓄電池と電気分解 & 電池・電気分解は3年続けて出ています。鉛蓄電池を主題にした中問は直近3年にありません。 \\ \hline
+2 問2 & 硫化物の沈殿 & 電離平衡とpHは3年続けて出ています。文字式の答えも入れました。 \\ \hline
+3 問1 & 反応速度と平衡 & 直近3年に反応速度を主題にした中問がありません。 \\ \hline
+3 問2 & ケイ素と結晶格子 & 無機と結晶を組み合わせました。 \\ \hline
+\end{tabularx}\par}
+\vspace{2mm}
+{\footnotesize\noindent この分析は，大阪公立大学が公開している2024～2026年度前期日程の化学の問題と解答例をもとにした，まなとび化学の見立てです。試験時間と配点は募集要項で確認してください。\par}
+
+\nijicolophon
+\end{document}

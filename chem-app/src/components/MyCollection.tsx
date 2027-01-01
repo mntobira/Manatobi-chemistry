@@ -35,7 +35,7 @@ const KIND_DESC: Record<string, string> = {
 };
 function describeItem(item: ItemDef): string {
   const print = printOf(item.id);
-  if (print?.description) return `${print.description} セット全${print.pages}ページ。分冊を選んで保存・印刷できます。`;
+  if (print?.description) return print.variants ? `${print.description} セット全${print.pages}ページ。分冊を選んで保存・印刷できます。` : `${print.description} 全${print.pages}ページ。`;
   if (print) return `${print.category}（${print.pages}ページ）。「保存する」で端末にPDFを保存して、いつでも見られます。${print.category === '完全版' ? '本1冊ぶんの完全版です。' : ''}`;
   const how = 'coins' in item.unlock ? `ショップで${item.unlock.coins}マナコインと交換できます。` : shopPriceOf(item) != null ? `ガチャで当てるか、ショップで${shopPriceOf(item)}マナコインと交換できます。` : 'level' in item.unlock ? `Lv.${item.unlock.level}で手に入ります。` : 'badge' in item.unlock ? '称号を手に入れると解放されます。' : 'ガチャで手に入ります。';
   return `${KIND_DESC[item.kind] ?? ''}${how}`;
