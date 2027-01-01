@@ -18,12 +18,12 @@ describe('選択肢の整合', () => {
     expect(all.filter(s => new Set(s.choices).size !== s.choices.length).map(s => s.id)).toEqual([]);
   });
 
-  it('自動で足した組合せ選択肢が、正解と同じ内容にならない', () => {
+  it('組合せの選択肢が、正解と同じ内容にならない', () => {
     const bad = all.filter(s => !s.multiAnswer && s.choices.some((choice, i) => {
-      if (i === s.answer || !s.reasons[i]?.includes('組合せ問題は要素が')) return false;
+      if (i === s.answer) return false;
       const wrong = columns(choice);
       const right = columns(s.choices[s.answer]!);
-      return wrong.length === right.length && wrong.every((v, k) => sameValue(v, right[k]!));
+      return wrong.length > 1 && wrong.length === right.length && wrong.every((v, k) => sameValue(v, right[k]!));
     }));
     expect(bad.map(s => s.id)).toEqual([]);
   });

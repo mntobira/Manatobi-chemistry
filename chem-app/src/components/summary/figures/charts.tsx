@@ -149,20 +149,21 @@ export function GraphAmmonia() {
   );
 }
 
-export function GraphCO2() {
-  const v = (x: number) => Math.min(x, 50) * 0.022;
+export function GraphH2() {
+  // 希硫酸 25 mL で亜鉛がすべて反応し、水素は 560 mL で一定になる
+  const v = (x: number) => Math.min(x, 25) * 22.4;
   return (
     <Card zoom>
-      <Plot h={252} xMax={105} yMax={1.3} xs={[20, 40, 60, 80, 100]} ys={[0.44, 0.88, 1.1]} xl="塩酸の体積（mL）" yl="二酸化炭素の質量（g）" y0={22} yf={n => n.toFixed(2).replace('.', '．')}>
+      <Plot h={252} xMax={55} yMax={660} xs={[10, 20, 30, 40, 50]} ys={[224, 448, 560]} xl="希硫酸の体積（mL）" yl="水素の体積（mL）" y0={22}>
         {(px, py) => (
           <>
-            {[20, 40, 60, 80, 100].map(x => (
+            {[10, 20, 30, 40, 50].map(x => (
               <g key={x}>
                 <path d={`M${px(x)} ${py(0)}V${py(v(x))}H${px(0)}`} fill="none" stroke={C.muted} strokeDasharray="3 3" />
                 <circle cx={px(x)} cy={py(v(x))} r={3.4} fill={BLUE} />
               </g>
             ))}
-            <path d={path([[px(0), py(0)], [px(50), py(1.1)], [px(103), py(1.1)]])} fill="none" stroke={BLUE} strokeWidth={2} />
+            <path d={path([[px(0), py(0)], [px(25), py(560)], [px(53), py(560)]])} fill="none" stroke={BLUE} strokeWidth={2} />
           </>
         )}
       </Plot>

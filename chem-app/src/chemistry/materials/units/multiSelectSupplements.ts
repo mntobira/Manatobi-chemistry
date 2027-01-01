@@ -12,6 +12,8 @@ export interface MultiDef {
   chapter: string;
   title: string;
   stem: string;
+  /** 前置きを出さなくても何を選ぶのか分かる設問文が必要なときに指定する */
+  prompt?: string;
   /** 正解の 0-based index（昇順・2個以上） */
   correct: readonly number[];
   choices: readonly [string, string, string, string];
@@ -46,7 +48,7 @@ function build(def: MultiDef, seq: number): ChemProblemSpec {
       {
         id: `${id}_q1`,
         label: '問1',
-        prompt: `次の記述①〜④のうち、正しいものを${KANSUU[n]}つ選べ。（すべて選べて初めて正解＝完答）`,
+        prompt: `${def.prompt ?? `次の記述①〜④のうち、正しいものを${KANSUU[n]}つ選べ。`}（すべて選べて初めて正解＝完答）`,
         choices: def.choices as readonly [string, string, string, string],
         answer: def.correct[0] as 0 | 1 | 2 | 3,
         multiAnswer: def.correct,
@@ -137,6 +139,7 @@ const DEFS: MultiDef[] = [
   {
     chapter: 'chem_basic_matter_ch03',
     title: '【完答】同素体の組み合わせ（3つ選べ）',
+    prompt: '次の物質の組合せ①〜④のうち、互いに同素体であるものを3つ選べ。',
     stem: '同じ元素からなる単体で性質の異なるものを同素体という。次の組み合わせについて答えよ。',
     correct: [0, 1, 3],
     choices: [
@@ -241,6 +244,7 @@ const DEFS: MultiDef[] = [
   {
     chapter: 'chem_basic_change_ch07',
     title: '【完答】塩の水溶液の液性（塩基性を示すもの・2つ選べ）',
+    prompt: '次の塩①〜④のうち、水溶液が塩基性を示すものを2つ選べ。',
     stem: '次の塩をそれぞれ水に溶かしたときの水溶液の液性について答えよ。',
     correct: [0, 2],
     choices: [
@@ -262,6 +266,7 @@ const DEFS: MultiDef[] = [
   {
     chapter: 'chem_basic_change_ch05',
     title: '【完答】弱酸であるものの選択（2つ選べ）',
+    prompt: '次の酸①〜④のうち、水溶液中で弱酸であるものを2つ選べ。',
     stem: '次の酸のうち、水溶液中での電離度が小さい弱酸について答えよ。',
     correct: [1, 2],
     choices: ['塩酸 HCl', '酢酸 CH₃COOH', '硫化水素 H₂S', '硝酸 HNO₃'],
@@ -953,7 +958,7 @@ const DEFS: MultiDef[] = [
       'エチレンに臭素を付加させると、1,2-ジブロモエタンが得られる。',
       'プロペン CH₂＝CH–CH₃ に水を付加させると、主生成物は 2-プロパノールである（マルコフニコフ則）。',
       'アセチレンに水を付加させると、ビニルアルコールを経て、アセトアルデヒドが得られる。',
-      'エチレンの C＝C 結合の周りは自由に回転できるので、2-ブテンにはシスートランス異性体は存在しない。',
+      'エチレンの C＝C 結合の周りは自由に回転できるので、2-ブテンにはシス-トランス異性体は存在しない。',
     ],
     reasons: [
       '正しい。CH₂＝CH₂ ＋ Br₂ → CH₂Br–CH₂Br。',
@@ -1021,7 +1026,7 @@ const DEFS: MultiDef[] = [
       '誤り。酢酸は炭酸より強い酸なので、NaHCO₃ と反応して CO₂ を発生する（カルボン酸の検出に利用）。',
       '誤り。フタル酸とテレフタル酸はどちらも C₈H₆O₄ で、–COOH の位置が異なる構造異性体（オルト・パラ）である。',
     ],
-    skill: 'カルボン酸の性質・シスートランス異性体',
+    skill: 'カルボン酸の性質・シス-トランス異性体',
     printRule: '酸の強さ：カルボン酸＞炭酸＞フェノール。NaHCO₃ と反応して CO₂ が出ればカルボン酸',
   },
   {

@@ -209,4 +209,31 @@ const clo = (ph: number) => (100 - cl2(ph)) / (1 + 10 ** (7.5 - ph));
 graph('graph-chlorine-fraction', { xl: 'pH', yl: '存在割合〔%〕', xmax: 12, ymax: 110, xt: [2, 4, 6, 8, 10, 12], yt: [20, 40, 60, 80, 100],
   series: [{ pts: frac(ph => 100 - cl2(ph) - clo(ph), 0, 12), label: 'a', at: [5.5, 104] }, { pts: frac(clo, 0, 12), dash: '9 5', label: 'b', at: [10.5, 90] },
     { pts: frac(cl2, 0, 12), dash: '3 4', label: 'c', at: [1, 104] }] });
+/* ── 水銀柱・U字管 ── */
+const HG = '#c4c4c4';
+const rect = (x: number, y: number, w: number, h: number, fill: string) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+const barometer = (x: number, top: number, label: string, above: string) =>
+  rect(x - 50, 300, 130, 36, HG) + L(`M${x - 50} 280V336H${x + 80}V280`) + rect(x, top, 30, 312 - top, HG) +
+  L(`M${x} 320V40Q${x + 15} 24 ${x + 30} 40V320`) + L(`M${x} ${top}H${x + 30}`) + T(x + 15, 362, label, 16) + T(x + 44, top - 16, above, 15, 'start') +
+  A(`M${x - 22} 300V${top}`, 'marker-start="url(#a)"') + L(`M${x - 30} ${top}H${x}`, 'stroke-dasharray="4 4"');
+save('mercury-column', 560, 380,
+  barometer(110, 62, '液体を入れる前', '真空') + T(78, 190, '760 mm', 15, 'end') +
+  barometer(380, 140, '液体を入れた後', '蒸気') + rect(381, 132, 28, 8, '#f0f0f0') + L('M380 132H410') +
+  T(424, 141, '残った液体', 15, 'start') + T(348, 225, 'h mm', 15, 'end') + T(168, 325, '水銀', 15));
+const uTube = (x: number, leftTop: number, rightTop: number) =>
+  `<path d="M${x} ${leftTop}V240A70 70 0 0 0 ${x + 140} 240V${rightTop}H${x + 100}V240A30 30 0 0 1 ${x + 40} 240V${leftTop}Z" fill="#e4e4e4"/>` +
+  L(`M${x} 50V240A70 70 0 0 0 ${x + 140} 240V50M${x + 40} 50V240A30 30 0 0 0 ${x + 100} 240V50`) +
+  L(`M${x} ${leftTop}H${x + 40}M${x + 100} ${rightTop}H${x + 140}`) + L(`M${x + 70} 270V310`, 'stroke-dasharray="4 3"');
+save('utube-osmosis', 640, 380,
+  uTube(60, 130, 130) + T(80, 40, 'X の水溶液', 15) + T(180, 40, '純水', 15) + T(130, 336, '半透膜', 15) + T(130, 364, 'はじめ', 17) +
+  A('M222 190H368') + T(295, 178, '長時間放置', 15) +
+  uTube(390, 105, 155) + L('M430 105H566M530 155H566', 'stroke-dasharray="4 4"') + A('M556 130V105') + A('M556 130V155') +
+  T(568, 135, '10 cm', 14, 'start') + T(460, 336, '半透膜', 15) + T(460, 364, '放置後', 17));
+/* ── 鉄板の上の水滴 ── */
+save('rust-drop', 600, 270,
+  T(150, 34, '断面', 17) + rect(30, 180, 240, 34, '#c4c4c4') + L('M30 180H270V214H30Z') +
+  '<path d="M70 180Q150 60 230 180Z" fill="#eee" stroke="#111" stroke-width="2"/>' + T(150, 150, '食塩水の水滴', 15) + T(150, 203, '鉄板', 15) +
+  T(150, 248, 'まわりは空気', 14) + T(450, 34, '上から見た色', 17) +
+  '<circle cx="450" cy="145" r="85" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="450" cy="145" r="42" fill="#fff" stroke="#111" stroke-width="2" stroke-dasharray="6 5"/>' +
+  T(450, 151, '青色', 17) + T(450, 82, '赤色', 17) + T(450, 252, '中央部と周辺部', 14));
 console.log('ok');

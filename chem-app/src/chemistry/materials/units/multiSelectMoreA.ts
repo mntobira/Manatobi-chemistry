@@ -493,6 +493,7 @@ export const MULTI_DEFS_A: MultiDef[] = [
   {
     chapter: 'chem_theory_ch27',
     title: '【完答】鉛蓄電池の放電・充電（2つ選べ）',
+    prompt: '鉛蓄電池に関する次の記述①〜④のうち、正しいものを2つ選べ。',
     stem: '鉛蓄電池（負極 Pb、正極 PbO₂、電解液 希硫酸）に関する次の記述について答えよ。',
     correct: [0, 1],
     choices: [

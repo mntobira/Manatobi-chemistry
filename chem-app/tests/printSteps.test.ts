@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_CHEM_CHAPTER_SPECS } from '../src/chemistry/curriculumAdapter';
+import { REMOVED_QUESTIONS } from '../src/chemistry/removedQuestions.data';
 import { PRINT_STEPS } from '../src/chemistry/materials/units/printSteps';
 import { diagramOf } from '../src/components/explanation/explainDiagram';
 
@@ -13,7 +14,7 @@ describe('設問ごとの解き方の流れ', () => {
 
   it('書いた解き方は、すべて実在する設問に使われている', () => {
     const unused = Object.entries(PRINT_STEPS)
-      .filter(([id, steps]) => unit.find(s => s.id === id)?.steps?.join() !== steps.join())
+      .filter(([id, steps]) => !(id in REMOVED_QUESTIONS) && unit.find(s => s.id === id)?.steps?.join() !== steps.join())
       .map(([id]) => id);
     expect(unused).toEqual([]);
   });

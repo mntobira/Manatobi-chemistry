@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { QuestionKindBadge } from './QuestionKindBadge';
 import { OptionBody, PromptText } from './ChemText';
 import { breakItems, optionLayout, textWidth, shortHead, splitOption } from './chemOptionLayout';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -563,6 +564,7 @@ export function ChemReadingView({
           )}
           <p className="crq-prompt" data-crq-prompt data-unit-group>
             <span className="crq-qno">{marker(i)}</span>
+            <QuestionKindBadge kind={sub.kind} />
             <span className="crq-ptext">{prompt ? <PromptText text={prompt} units /> : <span data-unit="text">正しいものを選べ。</span>}</span>
           </p>
           {combo && combo.legend.length > 0 && (

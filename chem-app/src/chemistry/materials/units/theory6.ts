@@ -81,7 +81,7 @@ export const THEORY_UNITS_6: readonly ChemChapterSpec[] = [
             id: 'chem_theory_ch22_p1_q2',
             label: '問2',
             difficulty: 'kyotsu_2ji',
-            prompt: '開始（$0\\text{ min}$）から $20\\text{ min}$ までの区間における $\\text{N}_2\\text{O}_5$ の平均分解速度 $\\bar{v}$ と区間の平均濃度 $\\overline{[\\text{N}_2\\text{O}_5]} = \\frac{0.80 + 0.40}{2}$ を用いて、近似式 $\\bar{v} \\approx k \\overline{[\\text{N}_2\\text{O}_5]}$ から温度 $T_1$ の速度定数 $k\\text{ [min}^{-1}\\text{]}$ を見積もった値として最も近いものを 1 つ選べ（なお厳密値 $\\ln 2 / 20 \\approx 0.0347$ に極めて近い値が得られる）。',
+            prompt: '開始（$0\\text{ min}$）から $20\\text{ min}$ までの区間における $\\text{N}_2\\text{O}_5$ の平均分解速度 $\\bar{v}$ と区間の平均濃度 $\\overline{[\\text{N}_2\\text{O}_5]} = \\frac{0.80 + 0.40}{2}$ を用いて、近似式 $\\bar{v} \\approx k \\overline{[\\text{N}_2\\text{O}_5]}$ から温度 $T_1$ の速度定数 $k\\text{ [min}^{-1}\\text{]}$ を見積もった値として最も近いものを 1 つ選べ。',
             choices: [
               '0.017 min⁻¹',
               '0.025 min⁻¹',
@@ -291,7 +291,7 @@ export const THEORY_UNITS_6: readonly ChemChapterSpec[] = [
             id: 'chem_theory_ch23_p1_q4',
             label: '問4',
             difficulty: 'kyotsu_standard',
-            prompt: '電解槽Ⅰ（$\\text{Pt}$ 電極・$\\text{AgNO}_3$ 水溶液 $500\\text{ mL}$）で通電を終えた直後の電解液（体積は $500\\text{ mL}$ で不変、$\\text{Ag}^+$ はまだ十分残っているものとする）をすべて中和するのに必要な $1.0\\text{ mol/L}$ 水酸化ナトリウム水溶液（ただし $\\text{Ag}_2\\text{O}$ 沈殿生成ではなく遊離した $\\text{H}^+$ 分のみに注目した酸の物質量換算）に相当する、通電で新たに生じた $\\text{H}^+$ のモル濃度は何 $\\text{mol/L}$ か。',
+            prompt: '電解槽Ⅰ（Pt 電極・AgNO₃ 水溶液 500 mL）では、通電によって H⁺ が生じた。Ag⁺ は通電後も残っており、電解液の体積は 500 mL のまま変わらないものとすると、通電で生じた H⁺ のモル濃度は何 mol/L か。最も適当なものを①〜④から1つ選べ。',
             choices: [
               '0.10 mol/L',
               '0.20 mol/L',

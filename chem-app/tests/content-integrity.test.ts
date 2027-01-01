@@ -96,3 +96,14 @@ describe('問題データの整合性（全問）', () => {
     expect(hitsOf([['学校名', NAMED_SCHOOL_EXAM]])).toEqual([]);
   });
 });
+
+describe('化学基礎の範囲', () => {
+  it('単位格子（化学の範囲）の図を化学基礎の問題・模試で使わない', () => {
+    const basic = [
+      ...ALL_CHEM_CHAPTER_SPECS.filter((c) => c.id.startsWith('chem_basic')),
+      ...CHEM_MOCK_EXAMS.filter((m) => m.examCategory === 'basic'),
+    ];
+    const used = basic.filter((x) => /crystal-lattices|unitcells/.test(JSON.stringify(x))).map((x) => x.id);
+    expect(used).toEqual([]);
+  });
+});

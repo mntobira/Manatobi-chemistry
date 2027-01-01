@@ -21,7 +21,7 @@ export interface PdfShelfProps {
 }
 
 const BIBLE_DESCRIPTION =
-  'センター試験（1990〜2020）の伝統ひっかけから、2025年過去最低平均点（45.34点）・2026年正答率30.1%のエステル化平衡定数トラップまで、試験直前15分で総点検できる凝縮バイブルPDFです。見開き2ページ表示・高精細印刷に対応しています。';
+  'センター試験（1990〜2020）の伝統ひっかけから、2025年の共テ過去最低平均点（45.34点）・2026年正答率30.1%のエステル化平衡定数トラップまで、試験直前15分で総点検できる凝縮バイブルPDFです。見開き2ページ表示・高精細印刷に対応しています。';
 
 const subjectOf = (entry: ChemPdfEntry) => (entry.examCategory === 'basic' ? '化学基礎' : '化学');
 const roundOf = (entry: ChemPdfEntry) => /第\d+回/.exec(entry.title)?.[0] ?? entry.badge;

@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { QuestionKindBadge } from './QuestionKindBadge';
+import { questionKindOf } from '../chemistry/questionKind';
 import { PrintExcerpt } from './explanation/PrintExcerpt';
 import {
   ArrowLeft,
@@ -28,6 +30,8 @@ import {
 } from 'lucide-react';
 import { DoorMascot } from './DoorMascot';
 import { FigureCarousel } from './ChemMaterials';
+import { essentialSteps } from './explanation/essentialSteps';
+import { MockMobileFit } from './MockMobileFit';
 import { ChemMaterialDeck, MarkableChemTable } from './ChemMaterialDeck';
 import {
   correctText as multiCorrectText,
@@ -39,7 +43,6 @@ import {
   multiBadgeText,
   pickedText,
 } from '../chemistry/multiSelect';
-import { derivePrintRule } from '../chemistry/printMethod';
 import { subjectTheme } from '../data/subjectTheme';
 import { CHEM_COURSES, type ChemCourseId } from '../chemistry/config';
 import { CHEM_MOCK_EXAMS } from '../chemistry/materials/mockExams';
@@ -106,6 +109,8 @@ export function ChemMockExam({
   const [scratchNotes, setScratchNotes] = useState<Record<string, string>>({});
   const [focusedItemId, setFocusedItemId] = useState<string | null>(null);
   const [mobileItemIdx, setMobileItemIdx] = useState(0);
+  /* スマホは「問題」と「資料」を切り替えて、それぞれを1画面で見せる */
+  const [mobileView, setMobileView] = useState<'q' | 'm'>('q');
   const [constantsOpen, setConstantsOpen] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [resultFilter, setResultFilter] = useState<'all' | 'wrong' | 'flagged'>('all');
@@ -539,15 +544,16 @@ export function ChemMockExam({
               <button
                 type="button"
                 onClick={() => setPhase('select')}
+                aria-label="中断保存"
                 className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-slate-50 cursor-pointer shrink-0"
               >
                 <ArrowLeft size={14} aria-hidden="true" />
-                <span>中断保存</span>
+                <span className="hidden sm:inline">中断保存</span>
               </button>
               <span className="hidden md:inline-flex items-center rounded bg-slate-900 px-2 py-0.5 text-[11px] font-black tracking-wider text-white shrink-0">
                 {activeExam.examCategory === 'basic' ? '理科｜化学基礎' : '理科｜化学'}
               </span>
-              <strong className="truncate text-xs sm:text-sm font-extrabold text-slate-900">
+              <strong className="hidden sm:block truncate text-xs sm:text-sm font-extrabold text-slate-900">
                 {activeExam.title}
               </strong>
             </div>
@@ -566,8 +572,8 @@ export function ChemMockExam({
                 {timedMode
                   ? isTimeOver
                     ? `超過 +${formatDuration(elapsedSec - limitSec)}`
-                    : `残り ${formatDuration(remainingSec)}`
-                  : `経過 ${formatDuration(elapsedSec)}`}
+                    : <><span className="hidden sm:inline">残り </span>{formatDuration(remainingSec)}</>
+                  : <><span className="hidden sm:inline">経過 </span>{formatDuration(elapsedSec)}</>}
               </span>
 
               <button
@@ -621,9 +627,10 @@ export function ChemMockExam({
                     : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
                 data-mock-scratch-toggle
+                aria-label="計算メモ"
               >
                 <NotebookPen size={13} aria-hidden="true" />
-                <span>計算メモ</span>
+                <span className="hidden sm:inline">計算メモ</span>
               </button>
 
               <button
@@ -632,7 +639,7 @@ export function ChemMockExam({
                 className="xl:hidden inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-800 cursor-pointer"
               >
                 <FileSpreadsheet size={14} aria-hidden="true" />
-                <span>マーク欄 {answeredTotal}/{flatEntries.length}</span>
+                <span><span className="hidden sm:inline">マーク欄 </span>{answeredTotal}/{flatEntries.length}</span>
               </button>
 
               <button
@@ -642,12 +649,14 @@ export function ChemMockExam({
                 data-mock-submit-trigger
               >
                 <Send size={13} aria-hidden="true" />
-                <span>答案提出・採点</span>
+                <span className="sm:hidden">提出</span>
+                <span className="hidden sm:inline">答案提出・採点</span>
               </button>
             </div>
           </div>
 
           {/* 大問ナビゲーション（目安時間・マーク進捗つき） */}
+          <div className="em-kyotsu-daimon-row">
           <nav className="em-kyotsu-daimon-bar" role="tablist" aria-label="大問切替">
             {activeExam.sections.map((sec, idx) => {
               const secDone = sec.items.filter(it => isItemAnswered(it, answers[it.id])).length;
@@ -664,13 +673,14 @@ export function ChemMockExam({
                   onClick={() => {
                     setSectionIdx(idx);
                     setMobileItemIdx(0);
+                    setMobileView('q');
                     setFocusedItemId(sec.items[0]?.id ?? null);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className={`em-kyotsu-daimon-tab ${idx === sectionIdx ? 'is-active' : ''} ${secAllDone ? 'is-complete' : ''}`}
                 >
                   <span className="font-black">{sec.daimonLabel}</span>
-                  <span className="text-[11px] opacity-85">[{slotRange}]</span>
+                  <span className="hidden sm:inline text-[11px] opacity-85">[{slotRange}]</span>
                   <span className="em-kyotsu-daimon-count">
                     {secDone}/{sec.items.length}
                   </span>
@@ -681,6 +691,20 @@ export function ChemMockExam({
               );
             })}
           </nav>
+          <div className="em-view-seg" role="group" aria-label="表示の切替">
+            {([['q', '問題'], ['m', '資料']] as const).map(([v, label]) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={mobileView === v}
+                onClick={() => setMobileView(v)}
+                data-mock-view={v}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          </div>
         </header>
 
         {/* 計算・構造決定メモ帳ドロワー（冊子余白の代わりにmol表・半反応式・異性体メモを残せる） */}
@@ -859,10 +883,15 @@ export function ChemMockExam({
           return (
             <div
               data-mock-mobile-split
-              className="flex md:hidden flex-1 min-h-0 flex-col overflow-hidden bg-white"
+              data-view={mobileView}
+              className="em-mob-split flex md:hidden flex-1 min-h-0 flex-col overflow-hidden bg-white"
             >
               {/* 上ペイン：大問タイトル1行＋第6問B式 資料切替デッキ */}
-              <div className="flex flex-[1_1_0%] min-h-0 flex-col border-b border-slate-200">
+              <div className="em-mob-material flex flex-[1_1_0%] min-h-0 flex-col border-b border-slate-200">
+                {/* 余白が小さく資料をたたむときだけ出る */}
+                <button type="button" className="em-mob-material-open" onClick={() => setMobileView('m')}>
+                  資料を見る
+                </button>
                 <div className="flex shrink-0 items-center justify-between gap-1.5 border-b border-slate-100 bg-[#FFFDF8] px-2.5 py-1">
                   <div className="flex min-w-0 items-center gap-1.5">
                     <span className="shrink-0 rounded bg-slate-900 px-1.5 py-0.5 text-[11px] font-black text-white">
@@ -897,7 +926,7 @@ export function ChemMockExam({
               </div>
 
               {/* 下ペイン：1問ページャー＋設問文＋全幅4択 */}
-              <div className="flex flex-[0_1_auto] max-h-[58%] min-h-0 flex-col overflow-y-auto overscroll-contain bg-slate-50/70 px-2.5 pb-[calc(0.6rem+env(safe-area-inset-bottom))]">
+              <div className="em-mob-question flex flex-[0_1_auto] max-h-[68%] min-h-0 flex-col overflow-y-auto overscroll-contain bg-slate-50/70 px-2.5 pb-[calc(0.6rem+env(safe-area-inset-bottom))]">
                 <nav
                   aria-label="模試小問ナビ"
                   className="sticky top-0 z-20 flex items-center justify-between gap-1.5 border-b border-slate-200 bg-slate-50/95 py-1"
@@ -964,16 +993,28 @@ export function ChemMockExam({
                   </div>
                 </nav>
 
+                <MockMobileFit
+                  key={mobItem.id}
+                  stem={
+                    <>
                 <p className="mt-1.5 mb-1.5 text-[13.5px] font-bold leading-snug text-slate-900 whitespace-pre-line">
-                  {formatText(mobItem.stem)}
+                  <QuestionKindBadge kind={questionKindOf(mobItem.id)} />{formatText(mobItem.stem)}
                 </p>
                 {multiBadgeText(mobItem) && (
                   <p className="em-multi-badge mb-1.5" role="note">
                     <span aria-hidden="true">☑</span> {multiBadgeText(mobItem)}　タップで複数マーク
                   </p>
                 )}
-
-                <div className="space-y-1.5">
+                    </>
+                  }
+                  choices={
+                <div
+                  className={
+                    mobItem.choices.every(c => c.length <= 9)
+                      ? 'grid grid-cols-2 gap-1.5'
+                      : 'space-y-1.5'
+                  }
+                >
                   {mobItem.choices.map((choice, cIdx) => {
                     const selected = isChoiceSelected(mobItem, mobPicked, cIdx);
                     const isElim = mobElims.includes(cIdx) && !selected;
@@ -1007,6 +1048,8 @@ export function ChemMockExam({
                     );
                   })}
                 </div>
+                  }
+                />
               </div>
             </div>
           );
@@ -1156,6 +1199,7 @@ export function ChemMockExam({
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="em-question-label">{item.label}</span>
+                        <QuestionKindBadge kind={questionKindOf(item.id)} />
                         <span className="text-xs font-extrabold text-slate-800">
                           解答番号 <span className="em-inline-slot-box">{slot}</span>
                         </span>
@@ -1717,58 +1761,36 @@ export function ChemMockExam({
               )}
 
               {(() => {
-                const printRule = derivePrintRule({
-                  printRule: item.printRule,
-                  skill: item.skill,
-                  stem: item.stem,
-                  explanation: item.explanation,
-                });
-                const rawSteps =
-                  item.steps && item.steps.length >= 2
-                    ? [...item.steps]
-                    : item.steps && item.steps.length === 1
-                      ? [
-                          item.steps[0]!,
-                          `検算と選択肢の確定：${multiCorrectText(item)}（${item.reasons[item.answer]}）が条件を満たすことを確認し、他選択肢の誤りを消去する。`,
-                        ]
-                      : item.explanation
-                          .split('\n')
-                          .map(l => l.replace(/^[・●▪■]\s*/, '').trim())
-                          .filter(l => l.length > 0)
-                          .slice(0, 4);
-                const resolvedSteps =
-                  rawSteps.length >= 2
-                    ? rawSteps
-                    : [
-                        `型の適用：${printRule.replace(/^【[^】]+】/, '').trim()}`,
-                        `結論と誤答消去：${multiCorrectText(item)}（${item.reasons[item.answer]}）を選び、他選択肢の数値・条件の誤りを除外する。`,
-                      ];
+                const steps = essentialSteps(item.steps ?? [], [item.reasons[item.answer] ?? '']);
                 return (
                   <>
                     <PrintExcerpt query={{ theme: item.skill, key: multiCorrectText(item), body: `${item.stem ?? ''} ${item.explanation}` }} />
-                    {resolvedSteps.length > 0 && (
-                      <div className="rounded-xl border border-teal-200/90 bg-teal-50/40 p-3 text-xs leading-relaxed">
-                        <strong className="block font-extrabold text-teal-900 mb-1.5">【正解までの道すじ（ステップ解法）】</strong>
-                        <ol className="space-y-1">
-                          {resolvedSteps.map((st, sIdx) => (
-                            <li key={sIdx} className="flex items-start gap-2 text-slate-800">
-                              <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-teal-700 text-[10px] font-extrabold text-white">
-                                {sIdx + 1}
-                              </span>
-                              <span className="min-w-0">{formatText(breakSlashes(st))}</span>
-                            </li>
-                          ))}
-                        </ol>
-                      </div>
-                    )}
+                    <div className="rounded-xl border border-teal-200/90 bg-teal-50/40 p-3 text-sm leading-relaxed" data-mock-explain>
+                      <strong className="block text-xs font-extrabold text-teal-900 mb-1.5">解説</strong>
+                      {steps.length > 0 ? (
+                        <>
+                          <ol className="space-y-1">
+                            {steps.map((st, sIdx) => (
+                              <li key={sIdx} className="flex items-start gap-2 text-slate-800">
+                                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-700 text-[11px] font-extrabold text-white">
+                                  {sIdx + 1}
+                                </span>
+                                <span className="min-w-0">{formatText(breakSlashes(st))}</span>
+                              </li>
+                            ))}
+                          </ol>
+                          <details className="mt-2">
+                            <summary className="cursor-pointer text-xs font-extrabold text-teal-900">くわしい文章を読む</summary>
+                            <div className="mt-1 whitespace-pre-line text-slate-800">{formatText(breakSlashes(item.explanation))}</div>
+                          </details>
+                        </>
+                      ) : (
+                        <div className="whitespace-pre-line text-slate-800">{formatText(breakSlashes(item.explanation))}</div>
+                      )}
+                    </div>
                   </>
                 );
               })()}
-
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 text-sm leading-relaxed">
-                <strong className="block text-xs font-extrabold text-emerald-900 mb-1">【解説・計算プロセス】</strong>
-                <div className="whitespace-pre-line text-slate-800">{formatText(breakSlashes(item.explanation))}</div>
-              </div>
 
               <ul className="space-y-1.5 text-xs leading-relaxed text-slate-700">
                 {item.choices.map((choice, cIdx) => {

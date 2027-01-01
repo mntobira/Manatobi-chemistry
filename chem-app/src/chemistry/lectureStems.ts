@@ -196,6 +196,8 @@ export const LECTURE_STEM_IDS: ReadonlySet<string> = new Set([
   'chem_polymer_ch05_m1',
   'chem_polymer_ch05_p1',
   'chem_polymer_ch05_psup3',
+  'chem_polymer_ch07_psup3',
+  'chem_polymer_ch09_p2',
   'chem_polymer_ch06_h11',
   'chem_polymer_ch06_m1',
   'chem_polymer_ch06_p1',

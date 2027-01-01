@@ -80,7 +80,8 @@ describe('Manatobi Chemistry Common Test Curriculum & Isolation', () => {
     }
     expect(genericFallbackCount).toBe(0);
     expect(printRuleCount).toBeGreaterThanOrEqual(670);
-    expect(multiFigCount).toBeGreaterThanOrEqual(24);
+    // 単位格子の図は「化学」の範囲なので化学基礎から外した（24 → 22）
+    expect(multiFigCount).toBeGreaterThanOrEqual(22);
     expect(tableProbCount).toBeGreaterThanOrEqual(24);
   });
 

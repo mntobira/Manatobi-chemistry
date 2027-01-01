@@ -152,7 +152,7 @@ export const PRINT_STEPS: Readonly<Record<string, readonly string[]>> = {
   ],
   chem_basic_change_ch01_v1_q4: [
     'Mの原子量をMとおくと、M 1 mol（M g）にO 1 mol（16 g）が結びついてMOになる。',
-    '増えた16 gがもとのM gの40％なので、0.40M＝16よりM＝40。',
+    '増えた16 gがもとのM gの25％なので、0.25M＝16よりM＝64。',
   ],
   chem_basic_change_ch02_v1_q1: [
     'それぞれを分子の物質量に直し、1分子中の原子の数をかける。Heは単原子分子。',
@@ -252,7 +252,7 @@ export const PRINT_STEPS: Readonly<Record<string, readonly string[]>> = {
   ],
   chem_basic_change_ch06_v1_q3: [
     '色が変わるpHは指示薬ごとに違う。BTBは中性付近、メチルオレンジは酸性側、フェノールフタレインは塩基性側。',
-    'pH 3〜5で赤色から黄色に変わるのはメチルオレンジなので、これをフェノールフタレインとした組合せが誤り。',
+    'pH 3〜5で変色するのはメチルオレンジ。フェノールフタレインは pH 8〜10で無色から赤色になるので、pH 3〜5とした組合せが誤り。',
   ],
   chem_basic_change_ch06_v1_q4: [
     '酢酸は1価なので、［H⁺］＝0.10×0.010＝1.0×10⁻³ mol/L。',
@@ -299,8 +299,8 @@ export const PRINT_STEPS: Readonly<Record<string, readonly string[]>> = {
     '2×0.10×10＝1×0.10×Vより、V＝20 mL。',
   ],
   chem_basic_change_ch09_v1_q2: [
-    '薄めた水溶液の酢酸の濃度をcとすると、c×10.0＝0.100×7.50より、c＝0.0750 mol/L。',
-    'もとの食酢はその10倍の0.750 mol/L。',
+    '薄めた水溶液の酢酸の濃度をcとすると、c×10.0＝0.100×14.0より、c＝0.140 mol/L。',
+    'もとの食酢はその5倍の0.700 mol/L。',
   ],
   chem_basic_change_ch09_v5_q1: [
     'NaOH 0.40 gは0.40÷40＝0.010 mol。中和には同じ物質量のHClが必要。',

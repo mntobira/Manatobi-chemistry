@@ -64,7 +64,7 @@ export const THEORY_UNITS_3: readonly ChemChapterSpec[] = [
           {
             id: 'chem_theory_ch11_p1_q2',
             label: '問2',
-            prompt: '問1と同じ温度で、[NO] = 0.30 mol/L、[H₂] = 0.20 mol/L で反応を開始した瞬間の「一酸化窒素 NO の消費速度 [mol/(L·s)]」として正しいものを①〜④から選べ（表の v は N₂ の生成速度であることに注意せよ！）。',
+            prompt: '表の実験と同じ温度で、[NO] = 0.30 mol/L、[H₂] = 0.20 mol/L で反応を開始した瞬間の「一酸化窒素 NO の消費速度 [mol/(L·s)]」として正しいものを①〜④から選べ（表の v は N₂ の生成速度であることに注意せよ！）。',
             choices: [
               '1.08×10⁻² mol/(L·s)',
               '2.16×10⁻² mol/(L·s)',
@@ -364,7 +364,8 @@ export const THEORY_UNITS_3: readonly ChemChapterSpec[] = [
           {
             id: 'chem_theory_ch13_p1_q2',
             label: '問2',
-            prompt: '問1②の緩衝液（CH₃COOH 0.010 mol と CH₃COO⁻ 0.010 mol を含む水溶液 100 mL、pH = 4.56）に、強酸である塩酸 HCl を 0.0050 mol（5.0 mmol）だけ加えた後の水溶液の pH として最も近いものを①〜④から選べ（Ka = 2.7×10⁻⁵ mol/L, log₁₀2 = 0.30, log₁₀3 = 0.48）。',
+            prompt: '問1②の緩衝液（CH₃COOH 0.010 mol と CH₃COO⁻ 0.010 mol を含む水溶液 100 mL）に、強酸である塩酸 HCl を 0.0050 mol（5.0 mmol）だけ加えた後の水溶液の pH として最も近いものを①〜④から選べ（Ka = 2.7×10⁻⁵ mol/L, log₁₀2 = 0.30, log₁₀3 = 0.48）。',
+            battlePrompt: '問1②の緩衝液（CH₃COOH 0.010 mol と CH₃COO⁻ 0.010 mol を含む水溶液 100 mL、pH = 4.56）に、強酸である塩酸 HCl を 0.0050 mol（5.0 mmol）だけ加えた後の水溶液の pH として最も近いものを①〜④から選べ（Ka = 2.7×10⁻⁵ mol/L, log₁₀2 = 0.30, log₁₀3 = 0.48）。',
             choices: [
               '1.30',
               '4.08',

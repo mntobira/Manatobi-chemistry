@@ -1,6 +1,6 @@
 /*
- * 「解き方」を図で見せる（2026-12-27）
- *   道すじ → 何が分かれば解けるか（鍵）→ 解くまでの流れ → あなたの分かれ道 → 答え
+ * 解説を1枚で見せる（解き方と解説は1つにまとめた／2026-12-29）
+ *   答えと理由 → 決め手 → 手順 → あなたの分かれ道 → 図 → くわしい文章（押すと開く）
  * 「隠して思い出す」で要の語を赤シートにして、分かったつもりを防ぐ。
  * 入りきらないときは字を小さくせず、実測してページに分ける。
  */
@@ -8,7 +8,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Atom, BookOpen, Calculator, ChevronLeft, ChevronRight, Eye, EyeOff, FileText, Flag, Flame, FlaskConical,
-  Hexagon, HelpCircle, KeyRound, Link2, Maximize2, Scale, Search, Split, Timer, Waypoints, Wind, Zap,
+  Hexagon, KeyRound, Link2, Maximize2, Scale, Search, Split, Timer, Waypoints, Wind, Zap,
 } from 'lucide-react';
 import { formatText } from '../../utils/textFormatter';
 import { guardDivision, isRatio, restoreDivision, roleOf, splitTop, topicOf, type Role } from './solveMap';
@@ -71,14 +71,14 @@ function toStep(text: string, rules: string[]): Step {
   }
   const same = known.indexOf(norm(body));
   if (same >= 0) return { title, role, blocks: [], keys: [same] };
-  return { title, role, blocks: diagramOf(body.replace(/^「([^「」]*)」([！!。]?)$/u, '$1$2')).flatMap(steppable), keys };
+  // 「…、② …、③ …」は1つずつの行にして、ひと目で追えるようにする
+  const parts = body.replace(/^「([^「」]*)」([！!。]?)$/u, '$1$2').split(/(?<=[、；。])\s*(?=[②-⑨])/).map((p) => p.replace(/[、；]$/, ''));
+  return { title, role, blocks: parts.flatMap(diagramOf).flatMap(steppable), keys };
 }
 
 export type Miss = { mark: string; rows: { label?: string; mine?: string; right?: string; reason?: string }[] };
 type Props = {
   theme: string;
-  /** 問われていること */
-  ask: string;
   /** 「誤っているもの」を選ぶ問い */
   negative: boolean;
   options: { mark: string; right: boolean; mine: boolean }[];
@@ -93,13 +93,15 @@ type Props = {
   /** まとめプリントの図の名前 */
   figure?: string;
   extra?: React.ReactNode;
+  /** 長い本文。押したときだけ開く */
+  detail?: React.ReactNode;
 };
 
 const GAP = 10;
 const PAGER = 54;
 const SLACK = 6;
 
-export function SolveMap({ theme, ask, negative, options, rules, steps, miss, answer, why, wide, onPrint, figure, extra }: Props) {
+export function SolveMap({ theme, negative, options, rules, steps, miss, answer, why, wide, onPrint, figure, extra, detail }: Props) {
   const [hide, setHide] = useState(false);
   const [pages, setPages] = useState<number[] | null>(null);
   const [page, setPage] = useState(0);
@@ -107,6 +109,7 @@ export function SolveMap({ theme, ask, negative, options, rules, steps, miss, an
   const [cuts, setCuts] = useState<Record<string, number[]>>({});
   const [crop, setCrop] = useState<Record<string, number>>({});
   const [zoom, setZoom] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const Topic = TOPIC[topicOf(`${theme} ${rules.join(' ')}`)]!;
 
@@ -121,36 +124,15 @@ export function SolveMap({ theme, ask, negative, options, rules, steps, miss, an
   const flowSteps = steps.map((t) => toStep(t, keys.map((k) => k.text)));
   const keyRows = keys.flatMap((k, n) => k.blocks.flatMap(steppable).map((b, i) => ({ b, n, first: i === 0 })));
   const num = (i: number) => CIRCLED[i] ?? String(i + 1);
-  const rightMarks = options.filter((o) => o.right).map((o) => o.mark).join('・');
-
-  // 道すじ：問い → 鍵 → 手順 → 答え を1枚で
-  const route = (
-    <nav className="sm-route" aria-label="解くまでの道すじ" key="route">
-      <span data-k="q"><HelpCircle size={15} aria-hidden="true" />問い</span>
-      {keys.length > 0 && <><i aria-hidden="true">→</i><span data-k="key"><KeyRound size={15} aria-hidden="true" />鍵{keys.length}つ</span></>}
-      {flowSteps.map((t, i) => (
-        <React.Fragment key={i}><i aria-hidden="true">→</i><span>{num(i)}{formatText(t.title || ROLE[t.role].label)}</span></React.Fragment>
-      ))}
-      <i aria-hidden="true">→</i><span data-k="goal"><Flag size={15} aria-hidden="true" />答え{rightMarks && <Veil on={hide}>{rightMarks}</Veil>}</span>
-    </nav>
-  );
 
   const core = ranges('core', keyRows.length).map(({ from, to, j, last }) => (
     <section className="sm-core" data-node="core" key={`core.${j}`}>
-      {j === 0 ? (
-        <header>
-          <span className="sm-art"><Topic size={26} strokeWidth={1.8} aria-hidden="true" /></span>
-          <div>
-            <span className="sm-tag">何が分かれば解ける？</span>
-            {theme && <p>{formatText(theme)}</p>}
-          </div>
-        </header>
-      ) : <span className="sm-tag">何が分かれば解ける？（つづき）</span>}
+      <span className="sm-tag"><Topic size={14} aria-hidden="true" />ここが決め手{more(j)}</span>
       <div>
         <ul>
           {keyRows.slice(from, to).map(({ b, n, first }, i) => (
             <li key={i} data-key={n % 3}>
-              {first && <span className="sm-keyno"><KeyRound size={13} aria-hidden="true" />鍵{num(n)}</span>}
+              {first && keys.length > 1 && <span className="sm-keyno"><KeyRound size={13} aria-hidden="true" />{num(n)}</span>}
               <DBlock b={b} hide={hide} />
             </li>
           ))}
@@ -180,22 +162,36 @@ export function SolveMap({ theme, ask, negative, options, rules, steps, miss, an
 
   const said = norm(steps.join(''));
   const whyBlocks = why.flatMap(diagramOf).filter((b) => !(b.kind === 'flow' && said.includes(norm(b.nodes.map((n) => n.text).join('')))));
+  const goal = answer ? ranges('goal', whyBlocks.length).map(({ from, to, j }) => (
+      <section className="sm-node" data-role="goal" data-node="goal" key={`goal.${j}`}>
+        <span className="sm-badge"><Flag size={18} aria-hidden="true" /><small>答え</small></span>
+        <div>
+          {j === 0 && negative && <p className="sm-neg">「誤っている（当てはまらない）もの」を選ぶ</p>}
+          {j === 0 && options.length > 0 && (
+            <ol className="sm-opts" aria-label="選択肢のうち正解">
+              {options.map((o, i) => (
+                <li key={i} data-right={(o.right && !hide) || undefined} data-mine={(o.mine && !o.right) || undefined}>
+                  <b>{o.mark}</b>{o.right && !hide && <small>正解</small>}{o.mine && !o.right && <small>あなた</small>}
+                </li>
+              ))}
+            </ol>
+          )}
+          {j === 0 && <Veil on={hide} block>{answer}</Veil>}
+          {whyBlocks.length > 0 && <p className="sm-head">理由{more(j)}</p>}
+          {whyBlocks.length > 0 && <ul>{whyBlocks.slice(from, to).map((b, i) => <li key={i}><DBlock b={b} hide={hide} /></li>)}</ul>}
+        </div>
+      </section>
+    )) : [];
   const flow = [
-    <section className="sm-node" data-role="start" key="start">
-      <span className="sm-badge"><HelpCircle size={18} aria-hidden="true" /><small>問い</small></span>
-      <div>
-        <span className="sm-tag">解くまでの流れ</span>
-        <p className="sm-head">{formatText(ask || theme || '正しい答えを選ぶ')}</p>
-        {negative && <p className="sm-neg">「誤っている（当てはまらない）もの」を選ぶ</p>}
-      </div>
-    </section>,
+    ...goal,
+    ...core,
     ...flowSteps.flatMap((step, i) => {
       const { label, Icon } = ROLE[step.role];
       return ranges(`s${i}`, step.blocks.length).map(({ from, to, j, last }) => (
         <section className="sm-node" data-role={step.role} data-node={`s${i}`} key={`s${i}.${j}`}>
           <span className="sm-badge"><Icon size={18} aria-hidden="true" /><small>{label}</small></span>
           <div>
-            <p className="sm-head"><em>手順{num(i)}</em>{formatText(step.title || `${label}段階`)}{more(j)}</p>
+            <p className="sm-head"><em>手順{num(i)}</em>{step.title && formatText(step.title)}{more(j)}</p>
             <ul>{step.blocks.slice(from, to).map((b, k) => <li key={k}><DBlock b={b} hide={hide} /></li>)}</ul>
             {last && step.keys.length > 0 && <p className="sm-use">{step.keys.map((k) => <span key={k}><KeyRound size={13} aria-hidden="true" />鍵{num(k)}を使う</span>)}</p>}
           </div>
@@ -220,25 +216,12 @@ export function SolveMap({ theme, ask, negative, options, rules, steps, miss, an
         </div>
       </section>
     )) : []),
-    ...(answer ? ranges('goal', whyBlocks.length).map(({ from, to, j }) => (
-      <section className="sm-node" data-role="goal" data-node="goal" key={`goal.${j}`}>
-        <span className="sm-badge"><Flag size={18} aria-hidden="true" /><small>答え</small></span>
-        <div>
-          {j === 0 && options.length > 0 && (
-            <ol className="sm-opts" aria-label="選択肢のうち正解">
-              {options.map((o, i) => (
-                <li key={i} data-right={(o.right && !hide) || undefined} data-mine={(o.mine && !o.right) || undefined}>
-                  <b>{o.mark}</b>{o.right && !hide && <small>正解</small>}{o.mine && !o.right && <small>あなた</small>}
-                </li>
-              ))}
-            </ol>
-          )}
-          {j === 0 && <Veil on={hide} block>{answer}</Veil>}
-          {whyBlocks.length > 0 && <p className="sm-head">決め手{more(j)}</p>}
-          {whyBlocks.length > 0 && <ul>{whyBlocks.slice(from, to).map((b, i) => <li key={i}><DBlock b={b} hide={hide} /></li>)}</ul>}
-        </div>
-      </section>
-    )) : []),
+    ...(fig ? [fig] : []),
+    ...(detail ? [(
+      <div className="sm-more" key="detail">
+        <button type="button" data-sm-detail onClick={() => setOpen(true)}><BookOpen size={16} aria-hidden="true" />くわしい文章を読む</button>
+      </div>
+    )] : []),
     ...(extra ? [<div className="sm-extra" key="extra">{extra}</div>] : []),
   ];
 
@@ -257,7 +240,8 @@ export function SolveMap({ theme, ask, negative, options, rules, steps, miss, an
       return Array.from(root.querySelectorAll<HTMLElement>(':scope > .sm-col > .sm-unit')).map((el) => {
         const h = el.offsetHeight;
         if (!h) return slot;
-        if (y && y + GAP + h > height) { slot++; y = 0; }
+        // PC は「答え」を左、決め手から右の列に置く
+        if (y && ((wide && slot === 0 && el.dataset.u === 'core.0') || y + GAP + h > height)) { slot++; y = 0; }
         y += (y ? GAP : 0) + h;
         return slot;
       });
@@ -298,7 +282,7 @@ export function SolveMap({ theme, ask, negative, options, rules, steps, miss, an
   const per = wide ? 2 : 1;
   const count = pages?.length ? Math.floor(Math.max(...pages) / per) + 1 : 1;
   const at = Math.min(page, count - 1);
-  const all = [route, ...core, ...(fig ? [fig] : []), ...flow];
+  const all = flow;
   const slotOf = new Map(all.map((u, i) => [String(u.key), pages?.[i] ?? 0]));
   // 測るときは全部を左の列に置き（幅をそろえる）、測れたら左右に振り分ける
   const columns = !wide ? [all] : [0, 1].map((c) => all.filter((u) => (pages ? slotOf.get(String(u.key))! % 2 === c : c === 0)));
@@ -332,11 +316,18 @@ export function SolveMap({ theme, ask, negative, options, rules, steps, miss, an
         </div>,
         document.body,
       )}
+      {open && createPortal(
+        <div className="sm-zoom" role="dialog" aria-modal="true" aria-label="くわしい文章">
+          <button type="button" data-sm-zoomclose onClick={() => setOpen(false)}>閉じる</button>
+          <div><div className="sm-detail">{detail}</div></div>
+        </div>,
+        document.body,
+      )}
       {count > 1 && (
-        <nav className="sm-pager" aria-label="解き方のページ">
+        <nav className="sm-pager" aria-label="解説のページ">
           <button type="button" data-sm-prev disabled={at === 0} onClick={() => setPage(at - 1)}><ChevronLeft size={18} aria-hidden="true" />前</button>
           <span>{at + 1} / {count}</span>
-          <button type="button" data-sm-next disabled={at === count - 1} onClick={() => setPage(at + 1)}>次の手順<ChevronRight size={18} aria-hidden="true" /></button>
+          <button type="button" data-sm-next disabled={at === count - 1} onClick={() => setPage(at + 1)}>次へ<ChevronRight size={18} aria-hidden="true" /></button>
         </nav>
       )}
     </div>

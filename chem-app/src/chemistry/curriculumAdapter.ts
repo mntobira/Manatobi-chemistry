@@ -1,4 +1,5 @@
 import type { Chapter, Part, Problem, SubQuestion } from '../types/curriculum';
+import { questionKindOf } from './questionKind';
 import { LECTURE_STEM_IDS } from './lectureStems';
 import { SQ_BODY_MARK, SQ_MARK } from '../utils/explanationFormat';
 import { CHEM_COURSES, type ChemCourseId } from './config';
@@ -14,6 +15,7 @@ import { ORGANIC_CHAPTERS } from './materials/organic';
 import { POLYMER_CHAPTERS } from './materials/polymer';
 import { isNegativeAsk } from '../components/explanation/chemExplain';
 import { labProblemsOf } from './materials/units/labAll';
+import { withoutRemoved } from './removedQuestions';
 
 const FORMAT_LABELS: Record<ChemProblemSpec['format'], string> = {
   statement_judge: '正誤判定',
@@ -31,7 +33,7 @@ export const ALL_CHEM_CHAPTER_SPECS: readonly ChemChapterSpec[] = [
   ...INORGANIC_CHAPTERS,
   ...ORGANIC_CHAPTERS,
   ...POLYMER_CHAPTERS,
-].map(ch => ({ ...ch, problems: [...ch.problems, ...labProblemsOf(ch.id)].map(convertProblemToKyotsu) }));
+].map(ch => ({ ...ch, problems: withoutRemoved([...ch.problems, ...labProblemsOf(ch.id)]).map(convertProblemToKyotsu) }));
 
 const CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥'] as const;
 
@@ -171,6 +173,7 @@ function toSubQuestion(
     id: sub.id,
     label: fullLabel,
     type: 'multiple_choice',
+    kind: questionKindOf(sub.id),
     options: sub.choices.map((_, i) => String(i + 1)),
     optionTexts: [...sub.choices],
     correctAnswer: sub.multiAnswer && sub.multiAnswer.length >= 2
@@ -318,7 +321,7 @@ export const FLAT_CHEM_QUESTIONS: readonly FlatBattleItem[] = ALL_CHEM_CHAPTER_S
       // 図や前提条件がないと解けない問題（図読解・追補・実験考察）は、問題の前提文も一緒に出す
       const needsStem = /_(?:[fgh]|lab)\d+$/.test(prob.id);
       const instruction = sub.prompt
-        ? `${needsStem ? `${fullStem}\n` : ''}${sub.prompt.replace(/①〜⑥/g, '①〜④')}`
+        ? `${needsStem ? `${fullStem}\n` : ''}${(sub.battlePrompt ?? sub.prompt).replace(/①〜⑥/g, '①〜④')}`
         : `${compactStem}\n${sub.label}`;
       return {
         id: sub.id,

@@ -47,6 +47,8 @@ export interface SubQuestion {
   options: string[];
   correctAnswer: string;
   correctAnswerRate?: number;
+  /** 化学の分類（知識・理解／思考力）。問題の冒頭に表示する */
+  kind?: 'knowledge' | 'skill' | 'thinking';
   detailedExplanation?: DetailedExplanation | null;
   imageUrl?: string;
   imageCaption?: string;

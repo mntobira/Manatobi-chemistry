@@ -39,8 +39,8 @@ describe('問題文の組版', () => {
 
   it('組合せ問題の自動の誤答理由に、別の項目が混ざらない', () => {
     const broken = ALL_CHEM_CHAPTER_SPECS.flatMap((chapter) => chapter.problems.flatMap((problem) => (
-      problem.subItems.flatMap((sub) => sub.reasons.filter((reason) => (
-        reason.includes('組合せ問題は要素が') && /「[^」]*：[^」]*」(?:ではなく|が正しい)/.test(reason)
+      problem.subItems.flatMap((sub) => sub.reasons.slice(sub.baseChoiceCount ?? sub.reasons.length).filter((reason) => (
+        /「[^」]*：[^」]*」(?:ではなく|が正しい)/.test(reason)
       )))
     )));
     expect(broken).toEqual([]);

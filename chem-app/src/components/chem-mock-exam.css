@@ -1841,10 +1841,7 @@
   :root[data-ad-banner="true"] .em-kyotsu-runner {
     padding-bottom: var(--app-nav-h, 131px);
   }
-  /* 図のタブを開いている間は、低い画面でも図と「拡大」ボタンが切れない高さを上側に確保する */
-  [data-mock-mobile-split] > div:first-child:has([data-fig-frame]) {
-    min-height: min(270px, 72%);
-  }
+  /* 図の欄の高さは確保しない（問題を一画面に置く）。足りないときは図をたたみ、「資料」で全画面に出す */
   [data-mock-mobile-split] [data-fig-frame] {
     min-height: 64px;
   }
@@ -1961,6 +1958,41 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-items: start;
+}
+/* 2026-12-29 スマホでは冊子レイアウトを出さない。
+   ここの display:grid は Tailwind の hidden より強いので、明示的に消さないとスマホにPC用の冊子が出て1画面レイアウトが潰れる */
+@media (max-width: 767px) { .em-booklet-split { display: none; } }
+
+/* 2026-12-29 スマホ模試：上部は「操作1行＋大問タブ」だけにして、残りを問題に使う */
+.em-kyotsu-daimon-row { display: flex; align-items: center; max-width: 1320px; margin: 0 auto; width: 100%; }
+.em-kyotsu-daimon-row > .em-kyotsu-daimon-bar { flex: 1 1 auto; min-width: 0; }
+.em-view-seg { display: none; }
+@media (max-width: 767px) {
+  .em-kyotsu-topbar-inner, .em-kyotsu-topbar-inner > div { flex-wrap: nowrap; gap: 4px; }
+  .em-kyotsu-topbar-inner button, .em-kyotsu-topbar-inner > div > span { white-space: nowrap; min-height: 32px; padding-left: 8px; padding-right: 8px; }
+}
+/* スマホは問題を先に全高で置き、余った場所にだけ資料を出す。「資料」を押すと資料が全画面 */
+@media (max-width: 767px) {
+  .em-view-seg { display: flex; flex: none; margin-right: 8px; border: 1px solid #2c3e50; border-radius: 8px; overflow: hidden; }
+  .em-view-seg button { min-height: 28px; padding: 0 10px; font-size: 12px; font-weight: 800; background: #fff; color: #2c3e50; }
+  .em-view-seg button[aria-pressed="true"] { background: #2c3e50; color: #fff; }
+  .em-mob-split[data-view="q"] > .em-mob-question { flex: 0 1 auto; max-height: 100%; }
+  .em-mob-split[data-view="q"] > .em-mob-material { flex: 1 1 0%; container-type: size; overflow: hidden; }
+  .em-mob-split[data-view="m"] > .em-mob-question { display: none; }
+  /* 問題が下、資料が上。余白が小さいときは資料をたたんで「資料」ボタンから見る */
+  .em-mob-material-open { display: none; }
+  @container (max-height: 179px) {
+    .em-mob-material > * { display: none; }
+    .em-mob-material > .em-mob-material-open { display: block; margin: auto; min-height: 40px; padding: 0 24px; border: 1.5px solid #2c3e50; border-radius: 10px; background: #fff; color: #2c3e50; font-size: 13px; font-weight: 900; }
+  }
+  @container (max-height: 43px) { .em-mob-material > .em-mob-material-open { display: none; } }
+  .em-mob-question .em-booklet-choice { min-height: 40px !important; padding-top: 5px !important; padding-bottom: 5px !important; gap: 6px; }
+  .em-mob-question .em-slash-btn { width: 26px; min-width: 26px; padding: 0; }
+  .em-kyotsu-topbar-inner > div:first-child { flex: none; }
+  .em-kyotsu-topbar-inner > div:last-child { flex: 1 1 auto; justify-content: flex-end; }
+  .em-part-seg { display: flex; margin: 6px 0 0; gap: 4px; }
+  .em-part-seg button { flex: 1; min-height: 32px; border-radius: 8px; border: 1.5px solid #1f5c53; background: #fff; color: #1f5c53; font-size: 12.5px; font-weight: 900; }
+  .em-part-seg button[aria-pressed="true"] { background: #1f5c53; color: #fff; }
 }
 
 @media (min-width: 1280px) {
@@ -3338,3 +3370,10 @@
 .em-grade-pills.em-grade-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; overflow: visible; }
 .em-grade-three .em-grade-pill { min-width: 0; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px; border-radius: 12px; white-space: nowrap; }
 @media (min-width: 640px) { .em-grade-pills.em-grade-three { width: min(520px, 100%); } }
+
+@media (max-width: 359px) {
+  .em-kyotsu-topbar-inner { padding-left: 6px; padding-right: 6px; }
+  .em-kyotsu-topbar-inner button, .em-kyotsu-topbar-inner > div > span { padding-left: 6px !important; padding-right: 6px !important; }
+  .em-kyotsu-topbar-inner [data-mock-submit-trigger] svg,
+  .em-kyotsu-topbar-inner > div > span svg { display: none; }
+}

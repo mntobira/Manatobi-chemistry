@@ -35,7 +35,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_past37_bible.pdf",
     "thumb": "/prints/thumbs/print_chem_past37_bible.webp",
     "pages": 6,
-    "kb": 288
+    "kb": 287
   },
   {
     "id": "print_chem_mock_basic_01",
@@ -147,7 +147,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_adv_01_explanations.pdf",
         "pages": 6,
-        "kb": 205
+        "kb": 204
       }
     ]
   },
@@ -164,7 +164,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_adv_02.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_adv_02.webp",
     "pages": 17,
-    "kb": 779,
+    "kb": 778,
     "variants": [
       {
         "part": "questions",
@@ -185,7 +185,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_adv_02_explanations.pdf",
         "pages": 6,
-        "kb": 216
+        "kb": 215
       }
     ]
   },
@@ -202,7 +202,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_basic_03.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_basic_03.webp",
     "pages": 10,
-    "kb": 617,
+    "kb": 616,
     "variants": [
       {
         "part": "questions",
@@ -223,7 +223,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_basic_03_explanations.pdf",
         "pages": 4,
-        "kb": 192
+        "kb": 191
       }
     ]
   },
@@ -278,7 +278,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_basic_04.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_basic_04.webp",
     "pages": 10,
-    "kb": 622,
+    "kb": 621,
     "variants": [
       {
         "part": "questions",
@@ -354,14 +354,14 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_basic_05.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_basic_05.webp",
     "pages": 10,
-    "kb": 599,
+    "kb": 575,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_basic_05_questions.pdf",
         "pages": 5,
-        "kb": 358
+        "kb": 335
       },
       {
         "part": "answers",
@@ -392,7 +392,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_adv_05.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_adv_05.webp",
     "pages": 20,
-    "kb": 821,
+    "kb": 819,
     "variants": [
       {
         "part": "questions",
@@ -413,7 +413,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_adv_05_explanations.pdf",
         "pages": 8,
-        "kb": 248
+        "kb": 246
       }
     ]
   },
@@ -430,14 +430,14 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_basic_06.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_basic_06.webp",
     "pages": 11,
-    "kb": 616,
+    "kb": 614,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_basic_06_questions.pdf",
         "pages": 5,
-        "kb": 357
+        "kb": 356
       },
       {
         "part": "answers",
@@ -451,7 +451,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_basic_06_explanations.pdf",
         "pages": 5,
-        "kb": 194
+        "kb": 193
       }
     ]
   },
@@ -468,7 +468,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_adv_06.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_adv_06.webp",
     "pages": 19,
-    "kb": 808,
+    "kb": 807,
     "variants": [
       {
         "part": "questions",
@@ -506,14 +506,14 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_basic_07.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_basic_07.webp",
     "pages": 10,
-    "kb": 716,
+    "kb": 669,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_basic_07_questions.pdf",
         "pages": 5,
-        "kb": 456
+        "kb": 411
       },
       {
         "part": "answers",
@@ -527,7 +527,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_basic_07_explanations.pdf",
         "pages": 4,
-        "kb": 195
+        "kb": 194
       }
     ]
   },
@@ -544,7 +544,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_adv_07.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_adv_07.webp",
     "pages": 18,
-    "kb": 925,
+    "kb": 924,
     "variants": [
       {
         "part": "questions",
@@ -565,7 +565,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_adv_07_explanations.pdf",
         "pages": 6,
-        "kb": 241
+        "kb": 240
       }
     ]
   },
@@ -657,15 +657,15 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "badge": "30分・50点",
     "file": "/prints/print_chem_mock_basic_09.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_basic_09.webp",
-    "pages": 11,
-    "kb": 623,
+    "pages": 10,
+    "kb": 573,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_basic_09_questions.pdf",
-        "pages": 6,
-        "kb": 409
+        "pages": 5,
+        "kb": 360
       },
       {
         "part": "answers",
@@ -696,14 +696,14 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_adv_09.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_adv_09.webp",
     "pages": 19,
-    "kb": 1010,
+    "kb": 1009,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_adv_09_questions.pdf",
         "pages": 12,
-        "kb": 728
+        "kb": 727
       },
       {
         "part": "answers",
@@ -717,7 +717,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_adv_09_explanations.pdf",
         "pages": 6,
-        "kb": 216
+        "kb": 215
       }
     ]
   },
@@ -729,19 +729,19 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "round": 10,
     "course": "chem_basic_matter",
     "title": "共通テスト実戦模試『化学基礎』第10回（全単元総決算・満点到達ファイナル編）（本番形式冊子＋A4横マークシート＋詳解）",
-    "subtitle": "第1問：結晶4種マトリックス×配位結合×面心立方密度（25点）／ 第2問：混合気体燃焼×KMnO₄滴定×ダニエル電池探究会話（25点）",
+    "subtitle": "第1問：結晶4種マトリックス×配位結合×化学式（25点）／ 第2問：混合気体燃焼×KMnO₄滴定×ダニエル電池探究会話（25点）",
     "badge": "30分・50点",
     "file": "/prints/print_chem_mock_basic_10.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_basic_10.webp",
-    "pages": 12,
-    "kb": 700,
+    "pages": 11,
+    "kb": 630,
     "variants": [
       {
         "part": "questions",
         "label": "問題冊子（表紙＋図表問題）",
         "file": "/prints/print_chem_mock_basic_10_questions.pdf",
-        "pages": 7,
-        "kb": 442
+        "pages": 6,
+        "kb": 391
       },
       {
         "part": "answers",
@@ -755,7 +755,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_basic_10_explanations.pdf",
         "pages": 4,
-        "kb": 193
+        "kb": 174
       }
     ]
   },
@@ -772,7 +772,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_chem_mock_adv_10.pdf",
     "thumb": "/prints/thumbs/print_chem_mock_adv_10.webp",
     "pages": 19,
-    "kb": 947,
+    "kb": 946,
     "variants": [
       {
         "part": "questions",
@@ -793,7 +793,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
         "label": "正答一覧・ステップ詳解冊子",
         "file": "/prints/print_chem_mock_adv_10_explanations.pdf",
         "pages": 7,
-        "kb": 235
+        "kb": 234
       }
     ]
   },
@@ -807,7 +807,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_summary_chem_basic_matter.pdf",
     "thumb": "/prints/thumbs/print_summary_chem_basic_matter.webp",
     "pages": 25,
-    "kb": 423,
+    "kb": 421,
     "unitPageMap": {
       "chem_basic_matter_ch01": 1,
       "chem_basic_matter_ch02": 2,
@@ -846,7 +846,7 @@ export const CHEM_PDF_CATALOG: readonly ChemPdfEntry[] = [
     "file": "/prints/print_summary_chem_basic_change.pdf",
     "thumb": "/prints/thumbs/print_summary_chem_basic_change.webp",
     "pages": 28,
-    "kb": 417,
+    "kb": 415,
     "unitPageMap": {
       "chem_basic_change_ch01": 1,
       "chem_basic_change_ch02": 2,

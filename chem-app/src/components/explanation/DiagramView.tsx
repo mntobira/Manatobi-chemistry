@@ -88,28 +88,6 @@ export function DBlock({ b, hide = false }: { b: Block; hide?: boolean }) {
   }
 }
 
-/** 解説タブ：PC は図と文章を左右に並べ、スマホは切り替えて1つずつ見る */
-export function ExplainPane({ wide, figure, text }: { wide: boolean; figure: React.ReactNode; text: React.ReactNode }) {
-  const [view, setView] = useState<'fig' | 'text'>('fig');
-  const both = wide || !figure;
-  return (
-    <div className="dg-tab" data-wide={(wide && Boolean(figure)) || undefined}>
-      {!both && (
-        <div className="dg-seg" role="group" aria-label="解説の見かた">
-          <button type="button" data-dg-view="fig" aria-pressed={view === 'fig'} onClick={() => setView('fig')}>図で見る</button>
-          <button type="button" data-dg-view="text" aria-pressed={view === 'text'} onClick={() => setView('text')}>文章で読む</button>
-        </div>
-      )}
-      {figure && (both || view === 'fig') && (
-        <section data-dg-diagram>{both && <h4>図で見る</h4>}{figure}</section>
-      )}
-      {(both || view === 'text') && (
-        <section className="cex-solve" data-dg-text>{both && <h4>文章で読む</h4>}{text}</section>
-      )}
-    </div>
-  );
-}
-
 /** 解説1本分の図解。順番の番号を振り、文に「よって」などがある所だけ矢印でつなぐ */
 export function DiagramView({ blocks }: { blocks: Block[] }) {
   let n = 0;

@@ -4,6 +4,7 @@ import { applyUnitChoiceOrder, commentaryMarks } from '../src/chemistry/unitChoi
 import { UNIT_CHOICE_SWAPS } from '../src/chemistry/unitChoiceOrder.table';
 import { currentNumbers, migrateUnitChoiceStorage } from '../src/chemistry/unitChoiceSaved';
 
+import { REMOVED_QUESTIONS } from '../src/chemistry/removedQuestions.data';
 const problems = ALL_CHEM_CHAPTER_SPECS.flatMap(c => c.problems);
 const subs = problems.flatMap(p => p.subItems);
 const swapped = subs.filter(s => UNIT_CHOICE_SWAPS[s.id.replace(/^chem_/, '')]);
@@ -12,7 +13,9 @@ const [from, to] = [...UNIT_CHOICE_SWAPS[sample.id.replace(/^chem_/, '')]!].map(
 
 describe('単元問題の選択肢の並び替え', () => {
   it('表のすべての行が、いまの問題の正解と対応している', () => {
-    expect(swapped.length).toBe(Object.keys(UNIT_CHOICE_SWAPS).length);
+    // 重複として非表示にした小問の行は、復元できるよう表に残している
+    const shown = Object.keys(UNIT_CHOICE_SWAPS).filter(k => !(`chem_${k}` in REMOVED_QUESTIONS));
+    expect(swapped.length).toBe(shown.length);
     for (const s of swapped) {
       const [a, b] = [...UNIT_CHOICE_SWAPS[s.id.replace(/^chem_/, '')]!].map(Number);
       expect(s.multiAnswer, s.id).toBeUndefined();

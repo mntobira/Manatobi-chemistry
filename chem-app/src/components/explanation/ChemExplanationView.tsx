@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { QuestionKindBadge } from '../QuestionKindBadge';
 import { ArrowLeft, BookOpenCheck, CheckCircle2, ChevronRight, Circle, FileText, Home, Lightbulb, Save, Target, X, XCircle } from 'lucide-react';
 import '../step-explanation.css';
 import './chem-explanation.css';
@@ -17,7 +18,9 @@ import { isAttempted } from './helpers';
 import { PrintExcerpt, excerptQuery } from './PrintExcerpt';
 import { ReasonBox } from './ReasonBox';
 import { SolveMap } from './SolveMap';
-import { DiagramView, ExplainPane } from './DiagramView';
+import { DiagramView } from './DiagramView';
+import { essentialSteps } from './essentialSteps';
+import { ExamHistory } from './ExamHistory';
 import { diagramOf } from './explainDiagram';
 import { pickFigure } from './solveFig';
 import { getSummaryPrintUnits } from '../../chemistry/summaryPrintMap';
@@ -29,7 +32,7 @@ import type { ReviewNav } from './types';
  *  ・選択肢ごとに「〇 正解／× 不正解」と、正しい理由・どこが違うかを直接書く（太字・下線つき）
  *  ・長い条件は、表示中の選択肢に関係する部分だけを抜き出して載せる（全文はボタン）
  *  ・1画面に収める。入らなければ ①②｜③④ のタブに分け、細かい補足はボタンの中へ
- *  ・補足知識・解き方・関連知識は「補足・解き方」ボタンで開く
+ *  ・解説・プリント・共通テスト出題は「解説」ボタンで開く
  *  ・左上の ← で演習をいったん終える（続きから再開できる）
  */
 export interface ChemExplanationViewProps {
@@ -239,7 +242,6 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   const dd = sq?.detailedExplanation;
   const steps = dd?.steps ?? [];
   const points = [...new Set(whys.map((w) => w.point).filter(Boolean) as string[])];
-  const knowledge = question.surroundingKnowledge ?? [];
 
   const hasPrint = getSummaryPrintUnits(chapter.id).length > 0;
   // 解き方の図：急所（プリントの要点）。要点の無い小問は、正解の理由を急所にする
@@ -248,7 +250,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   const essentials = [...new Set([dd?.authoredRule, ...whys.map((w) => w.rule), ...points].filter(Boolean) as string[])];
   const reasons = rightIndexes.slice(0, 2).map(keyText).filter(Boolean);
   const core = essentials.length ? essentials : reasons;
-  const flowSteps = steps.filter((t) => !/^検算と選択肢の確定：[\s\S]*ひっかけを消去する。$/.test(t));
+  const flowSteps = essentialSteps(steps, [...core, ...reasons]);
   const wrongIndex = verdict === 'ng' ? mine.findIndex((m, i) => m && !rights[i]) : -1;
   const wrongDiff = wrongIndex >= 0 && answerIndex >= 0 ? optionDiff(texts[wrongIndex]!, texts[answerIndex]!) : null;
   const miss = wrongIndex < 0 ? null : {
@@ -260,12 +262,11 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
 
   const moreTabs: SheetTab[] = sq ? [
     {
-      id: 'way', label: '解き方', node: (go: (id: string) => void) => (
+      id: 'way', label: '解説', node: (go: (id: string) => void) => (
         <SolveMap
           key={sq.id}
           wide={wide}
           theme={dd?.theme ?? ''}
-          ask={ask || prompt}
           negative={negative}
           options={marks.map((m, i) => ({ mark: m, right: rights[i]!, mine: verdict !== 'none' && mine[i]! }))}
           rules={core}
@@ -277,21 +278,14 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
           )) : null}
           onPrint={hasPrint ? () => go('print') : undefined}
           figure={pickFigure(`${dd?.theme ?? ''} ${prompt}`, question.title ?? '', chapter.id)}
-          extra={isGuest ? null : <ReasonBox chapterId={chapter.id} questionId={question.id} correct={scorePercentage === 100} qNo={qNumber} />}
-        />
-      ),
-    },
-    {
-      id: 'text', label: '解説', node: (
-        <ExplainPane
-          wide={wide}
-          figure={sqSlice ? <DiagramView blocks={diagramOf(sqSlice)} /> : null}
-          text={(
+          detail={sqSlice ? (
             <>
+              <DiagramView blocks={diagramOf(sqSlice)} />
               <RankChains text={[...steps, sqSlice].join('\n')} />
-              {sqSlice && <div className="cex-prose"><ExplanationBody text={breakSentences(breakSlashes(sqSlice))} tone="light" /></div>}
+              <div className="cex-prose"><ExplanationBody text={breakSentences(breakSlashes(sqSlice))} tone="light" /></div>
             </>
-          )}
+          ) : null}
+          extra={isGuest ? null : <ReasonBox chapterId={chapter.id} questionId={question.id} correct={scorePercentage === 100} qNo={qNumber} />}
         />
       ),
     },
@@ -303,18 +297,9 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
         </div>
       ),
     }] : []),
-    ...(knowledge.length ? [{
-      id: 'know', label: '関連知識', node: (
-        <div className="cex-solve">
-          {knowledge.map((k, i) => {
-            const m = k.match(/^(【.*?】)(.*)/s);
-            return m
-              ? <p key={i} className="cex-know"><b>{m[1]!.replace(/[【】]/g, '')}</b><br />{formatText(breakSentences(breakSlashes(m[2]!.trim())))}</p>
-              : <p key={i} className="cex-know">{formatText(breakSentences(breakSlashes(k)))}</p>;
-          })}
-        </div>
-      ),
-    }] : []),
+    {
+      id: 'know', label: '共テ出題', node: <ExamHistory key={question.id} chapterId={chapter.id} problemId={question.id} wide={wide} />,
+    },
   ] : [];
 
   const material = (
@@ -393,7 +378,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
       return (
         <div className="cex-context">
           <p className="cex-ask cex-ask-mini" data-cex-prompt>
-            <i>問い</i><span>{formatText(askExcerpt(ask.split('\n')[0] ?? '', wide ? 90 : 30).text)}</span>
+            <i>問い</i><QuestionKindBadge kind={sq?.kind} /><span>{formatText(askExcerpt(ask.split('\n')[0] ?? '', wide ? 90 : 30).text)}</span>
             <button type="button" data-cex-material onClick={() => setSheet({ kind: 'material' })}><FileText size={13} aria-hidden="true" />全文</button>
           </p>
         </div>
@@ -412,7 +397,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
       <div className="cex-context">
         {ask && (
           <p className="cex-ask" data-cex-prompt>
-            <i>問い</i><PromptText text={askCut.text} />
+            <i>問い</i><QuestionKindBadge kind={sq?.kind} /><PromptText text={askCut.text} />
             {!leadCut && fullBtn}
           </p>
         )}
@@ -441,7 +426,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
 
   const moreBtn = sq ? (
     <button type="button" className="cex-solve-btn" data-cex-solve onClick={() => setSheet({ kind: 'more' })}>
-      <Lightbulb size={16} aria-hidden="true" /><span>補足・解き方</span>
+      <Lightbulb size={16} aria-hidden="true" /><span>解説</span>
     </button>
   ) : null;
 
@@ -548,7 +533,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
         </div>
       </div>
 
-      {sheet?.kind === 'more' && <Sheet tall title={`${marker}の補足・解き方`} onClose={() => setSheet(null)}><SheetTabs tabs={moreTabs} /></Sheet>}
+      {sheet?.kind === 'more' && <Sheet tall title={`${marker}の解説`} onClose={() => setSheet(null)}><SheetTabs tabs={moreTabs} /></Sheet>}
       {sheet?.kind === 'material' && <Sheet title="問題の全文" onClose={() => setSheet(null)}><div className="cex-sheet-body">{material}{ask && <p className="cex-ask"><i>問い</i><PromptText text={prompt} /></p>}</div></Sheet>}
       {sheet?.kind === 'option' && sq && (
         <Sheet title={`${marks[sheet.index]} ${rights[sheet.index] ? '〇 正解' : '× 不正解'}`} onClose={() => setSheet(null)}>

@@ -734,7 +734,7 @@ export const BASIC_CHANGE_UNITS_1: readonly ChemChapterSpec[] = [
           },
         ],
         surroundingKnowledge: [
-          '理論化学（電離平衡）で学ぶオストワルトの希釈律 α = √(Ka/c) により、弱酸を 100倍薄めると α は √100 = 10倍になり、[H⁺] = √(c Ka) は 1/10 になる（pH が 1 だけ上がる）！',
+          '弱酸は水で薄めると電離度が大きくなるので、pH の上がり方は強酸よりゆるやかになる（くわしい計算は「化学」の範囲）。',
         ],
       },
     ],

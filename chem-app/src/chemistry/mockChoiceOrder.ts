@@ -180,7 +180,6 @@ export const MOCK_CHOICE_ORDER: Readonly<Record<string, readonly number[]>> = {
   chem_mock_adv_09_q4: [1, 2, 3, 4, 0, 5],
   chem_mock_basic_10_q8: [0, 2, 3, 1],
   chem_mock_basic_10_q3: [1, 2, 3, 4, 5, 0],
-  chem_mock_basic_10_q4: [1, 2, 3, 0, 4, 5],
   chem_mock_basic_10_q1: [1, 0, 2, 3, 4, 5],
   chem_mock_basic_10_q6: [1, 0, 2, 3, 4, 5],
   chem_mock_adv_10_q6: [1, 2, 3, 0],

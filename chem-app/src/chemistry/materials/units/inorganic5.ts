@@ -1,5 +1,4 @@
 import type { ChemChapterSpec } from '../../types';
-import { FIG_INORGANIC_COLOR_MAP } from '../../figures';
 
 export const INORGANIC_UNITS_5: readonly ChemChapterSpec[] = [
   {
@@ -50,8 +49,6 @@ export const INORGANIC_UNITS_5: readonly ChemChapterSpec[] = [
         id: 'chem_inorganic_ch19_p1',
         title: '実用合金の組成識別とボーキサイト精製・製鉄・銅電解精錬の量的計算',
         format: 'calculation',
-        imageUrl: FIG_INORGANIC_COLOR_MAP,
-        imageCaption: '金属イオンの水溶液に塩基を加える実験',
         stem: `金属の工業的製錬（鉄・アルミニウム・銅）および日常生活で広く使われる合金に関する次の問い（問1〜4）に答えよ（原子量 $\\text{C}=12, \\text{O}=16, \\text{Al}=27, \\text{Fe}=56, \\text{Cu}=64$）。`,
         subItems: [
           {
@@ -270,7 +267,7 @@ export const INORGANIC_UNITS_5: readonly ChemChapterSpec[] = [
             choices: [
               '[H⁺] ≧ 1.0 × 10⁻² mol/L（pH ≦ 2.0）',
               '[H⁺] ≧ 0.10 mol/L（pH ≦ 1.0）',
-              '[H⁺] ≧ 0.010 mol/L ではなく [H⁺] ≦ 0.10 mol/L（pH ≧ 1.0）',
+              '[H⁺] ≦ 0.10 mol/L（pH ≧ 1.0）',
               '[H⁺] ≧ 1.0 × 10⁻⁴ mol/L（pH ≦ 4.0）',
             ],
             answer: 1,

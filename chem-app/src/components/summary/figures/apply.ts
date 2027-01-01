@@ -183,7 +183,7 @@ const RULES: Record<string, Record<number, Rule>> = {
     ]),
     25: then('GraphBoiling'),
   },
-  'c1-2': { 30: inBox({ 3: swap('CoefTable') }), 41: canvas(f => [...f.slice(0, 3).flatMap(clean), fig('GraphCO2'), ...f.slice(6).flatMap(clean)]) },
+  'c1-2': { 30: inBox({ 3: swap('CoefTable') }), 41: canvas(f => [...f.slice(0, 3).flatMap(clean), fig('GraphH2'), ...f.slice(6).flatMap(clean)]) },
   'c2-1': {
     7: inBox({ 0: then('Arrhenius'), 1: drop, 2: drop }),
     9: inBox({ 1: swap('Bronsted'), 2: drop, 3: drop, 4: drop }),

@@ -24,6 +24,8 @@ export interface ChemSubItem {
   label: string;
   /** 小問の問いかけ（単独大問では省略可） */
   prompt?: string;
+  /** 対戦モード用。前の問いを見なくても解ける問題文 */
+  battlePrompt?: string;
   /** 共通テスト本番形式のマーク番号ラベル（例: "ア", "イ", "1", "2"）。省略時は通し番号から自動付与 */
   markSlot?: string;
   /** 4択の選択肢（①〜④） */

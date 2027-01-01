@@ -112,7 +112,9 @@ export function expandCombinationTo6(sub: ChemSubItem): ChemSubItem | null {
     cands.push({ vals, diff });
   }
   if (cands.length < 2) return null;
-  cands.sort((a, b) => a.diff.length - b.diff.length);
+  // 同じ値が 2 欄に入る組（例: B も E も NaCl）は不自然なので、他に候補があれば使わない
+  const repeats = (vals: readonly string[]) => (new Set(vals).size < vals.length ? 1 : 0);
+  cands.sort((a, b) => repeats(a.vals) - repeats(b.vals) || a.diff.length - b.diff.length);
   const chosen = cands.slice(0, 2);
 
   const sepMatch = SEP_RE.exec(sub.choices[sub.answer]!);
@@ -123,7 +125,7 @@ export function expandCombinationTo6(sub: ChemSubItem): ChemSubItem | null {
     const bad = c.diff
       .flatMap(i => describeWrongPart(partText[i]!.get(c.vals[i]!)!, correct.parts[i]!))
       .join('。');
-    return `${bad}。組合せ問題は要素が1つでも誤っていれば不正解になるので、この組は成立しない。`;
+    return `${bad}。`;
   });
 
   return {
