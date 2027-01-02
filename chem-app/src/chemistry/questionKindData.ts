@@ -1,4 +1,7 @@
 // 分類の判定結果（思考力・技能）。ここにない問題は知識。
+import './materials/units/stepAll';
+import { STEP_IDS } from './materials/units/stepKit';
+
 export const THINKING_IDS: readonly string[] = [
   'chem_basic_matter_ch14_p1_q1',
   'chem_basic_matter_ch14_p1_q2',
@@ -100,6 +103,7 @@ export const THINKING_IDS: readonly string[] = [
 ];
 
 export const SKILL_IDS: readonly string[] = [
+  ...STEP_IDS,
   'chem_basic_change_ch02_kn2_q1',
   'chem_basic_matter_ch05_h1_q1',
   'chem_basic_matter_ch07_p1_q1',

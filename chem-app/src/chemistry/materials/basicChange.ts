@@ -11,6 +11,7 @@ import { WAVE3_BASIC_CHANGE_UNITS } from './units/commonTestWave3';
 import { WAVE4_BASIC_CHANGE_UNITS } from './units/commonTestWave4';
 import { WAVE5_BASIC_CHANGE_UNITS } from './units/commonTestWave5';
 import { WAVE6_BASIC_CHANGE_UNITS } from './units/commonTestWave6';
+import { STEP_PROBLEMS } from './units/stepAll';
 import { BASIC_SUPPLEMENT_PROBLEMS } from './units/basicSupplements';
 import { MASTERY_UNIT_SUPPLEMENT_PROBLEMS } from './units/masteryUnitSupplements';
 import { MULTI_SELECT_SUPPLEMENT_PROBLEMS } from './units/multiSelectSupplements';
@@ -36,7 +37,9 @@ export const BASIC_CHANGE_CHAPTERS: readonly ChemChapterSpec[] = RAW_UNITS.map(u
   const extra2 = MASTERY_UNIT_SUPPLEMENT_PROBLEMS[unit.id] ?? [];
   const extra3 = MULTI_SELECT_SUPPLEMENT_PROBLEMS[unit.id] ?? [];
   const extra4 = KYOTSU_NEW_PROBLEMS[unit.id] ?? [];
-  return extra1.length > 0 || extra2.length > 0 || extra3.length > 0 || extra4.length > 0
-    ? { ...unit, problems: [...unit.problems, ...extra1, ...extra2, ...extra3, ...extra4] }
+  // 基本の段階問題は、難しい大問より先に解く
+  const steps = STEP_PROBLEMS[unit.id] ?? [];
+  return steps.length > 0 || extra1.length > 0 || extra2.length > 0 || extra3.length > 0 || extra4.length > 0
+    ? { ...unit, problems: [...steps, ...unit.problems, ...extra1, ...extra2, ...extra3, ...extra4] }
     : unit;
 });

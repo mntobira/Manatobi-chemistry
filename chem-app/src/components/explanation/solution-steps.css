@@ -1,0 +1,27 @@
+/* 解説ページ: 方針・番号つきの手順・答え */
+.sol-plan { padding: 8px 11px; border-radius: 12px; background: #eaf4fd; color: #14416f; font: 700 15px/1.6 var(--mt-font-body, sans-serif); }
+.sol-plan > b, .sol-answer > b { display: inline-block; margin-bottom: 2px; padding: 0 7px; border-radius: 5px; font-size: 12px; line-height: 19px; background: #14416f; color: #fff; }
+.sol-block { font: 800 15px/1.5 var(--mt-font-body, sans-serif); border-bottom: 2px solid #14315f; padding-bottom: 2px; }
+.sol-step { display: flex; gap: 8px; align-items: flex-start; padding: 7px 10px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--cex-line, #e2d9c8); }
+.sol-step > div { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.sol-step b { display: block; font: 800 15px/1.55 var(--mt-font-body, sans-serif); color: #0d2a57; }
+.sol-step p { font: 500 15px/1.7 var(--mt-font-body, sans-serif); overflow-wrap: anywhere; color: #24313f; }
+.sol-no { flex-shrink: 0; font: 800 17px/1.5 var(--mt-font-display, sans-serif); color: var(--cex-ok, #15703f); }
+.sol-answer { padding: 8px 11px; border-radius: 12px; background: #eef9f2; box-shadow: inset 0 0 0 1.5px #8fd0ac; font: 700 15px/1.6 var(--mt-font-body, sans-serif); }
+.sol-answer > b { background: #15703f; }
+.sol-unit { align-self: flex-start; min-height: 30px; padding: 0 12px; border-radius: 99px; border: 1.5px solid #9ec3e8; background: #fff; color: #14416f; font: 800 12.5px/1 var(--mt-font-body, sans-serif); }
+.sol-unitlist { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; }
+
+/* 解説ページの入れ物。1ブロックが画面より高いときだけ、そのページを上下に動かせる */
+.cex-pg[data-ex] { overflow-y: auto; gap: 7px; }
+.cex-measure { position: absolute; inset: 0; overflow: hidden; visibility: hidden; display: flex; flex-direction: column; gap: 7px; pointer-events: none; }
+.cex-measure > * { flex-shrink: 0; }
+@media (min-width: 900px) {
+  .sol-plan, .sol-block, .sol-step b, .sol-step p, .sol-answer { font-size: 16.5px; }
+}
+
+/* まとめプリントの図 */
+.sol-fig { border-radius: 14px; box-shadow: inset 0 0 0 1.5px #d8d0bd; background: #fff; padding: 6px 6px 2px; min-width: 0; }
+.sol-figtag { display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 12.5px; color: #8a4b4b; }
+.sol-fig [data-chem-figure] { margin: 2px 0 !important; border: 0 !important; padding: 0 !important; }
+.sol-fig svg { max-height: 42dvh !important; }

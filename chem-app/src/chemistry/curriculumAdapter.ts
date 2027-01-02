@@ -16,6 +16,7 @@ import { POLYMER_CHAPTERS } from './materials/polymer';
 import { isNegativeAsk } from '../components/explanation/chemExplain';
 import { labProblemsOf } from './materials/units/labAll';
 import { withoutRemoved } from './removedQuestions';
+import { orderBasicToAdvanced } from './problemOrder';
 
 const FORMAT_LABELS: Record<ChemProblemSpec['format'], string> = {
   statement_judge: '正誤判定',
@@ -33,7 +34,7 @@ export const ALL_CHEM_CHAPTER_SPECS: readonly ChemChapterSpec[] = [
   ...INORGANIC_CHAPTERS,
   ...ORGANIC_CHAPTERS,
   ...POLYMER_CHAPTERS,
-].map(ch => ({ ...ch, problems: withoutRemoved([...ch.problems, ...labProblemsOf(ch.id)]).map(convertProblemToKyotsu) }));
+].map(ch => ({ ...ch, problems: orderBasicToAdvanced(ch.id, withoutRemoved([...ch.problems, ...labProblemsOf(ch.id)])).map(convertProblemToKyotsu) }));
 
 const CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥'] as const;
 

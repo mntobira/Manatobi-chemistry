@@ -193,28 +193,28 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第1章 物質量と溶液の濃度｜相対質量・原子量（同位体存在比）・分子量・式量",
         "abstractTitle": "相対質量・原子量（同位体存在比）・分子量・式量",
         "realTitle": "第1章 物質量と溶液の濃度",
-        "problemCount": 5
+        "problemCount": 6
       },
       {
         "id": "chem_basic_change_ch02",
         "title": "第1章 物質量と溶液の濃度｜物質量（mol）・アボガドロの法則・平均分子量と粒子数",
         "abstractTitle": "物質量（mol）・アボガドロの法則・平均分子量と粒子数",
         "realTitle": "第1章 物質量と溶液の濃度",
-        "problemCount": 9
+        "problemCount": 11
       },
       {
         "id": "chem_basic_change_ch03",
         "title": "第1章 物質量と溶液の濃度｜化学反応式・未定係数法と過不足計算・混合物連立計算",
         "abstractTitle": "化学反応式・未定係数法と過不足計算・混合物連立計算",
         "realTitle": "第1章 物質量と溶液の濃度",
-        "problemCount": 15
+        "problemCount": 17
       },
       {
         "id": "chem_basic_change_ch04",
         "title": "第1章 物質量と溶液の濃度｜溶液の濃度（質量%・モル濃度換算）とメスフラスコ溶液調製",
         "abstractTitle": "溶液の濃度（質量%・モル濃度換算）とメスフラスコ溶液調製",
         "realTitle": "第1章 物質量と溶液の濃度",
-        "problemCount": 5
+        "problemCount": 6
       },
       {
         "id": "chem_basic_change_ch16",
@@ -242,7 +242,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第2章 酸・塩基とpH・塩｜水のイオン積 Kw・pH 計算・強酸と強塩基の希釈",
         "abstractTitle": "水のイオン積 Kw・pH 計算・強酸と強塩基の希釈",
         "realTitle": "第2章 酸・塩基とpH・塩",
-        "problemCount": 10
+        "problemCount": 11
       },
       {
         "id": "chem_basic_change_ch07",
@@ -263,7 +263,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第3章 中和滴定と二段階滴定｜中和の量的計算（食酢・固体塩基・混合酸）と逆滴定（NH₃・CO₂）",
         "abstractTitle": "中和の量的計算（食酢・固体塩基・混合酸）と逆滴定（NH₃・CO₂）",
         "realTitle": "第3章 中和滴定と二段階滴定",
-        "problemCount": 5
+        "problemCount": 6
       },
       {
         "id": "chem_basic_change_ch10",
@@ -298,7 +298,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第4章 酸化還元と金属・電池｜半反応式の作り方と酸化還元滴定（過マンガン酸滴定・ヨウ素滴定・COD）",
         "abstractTitle": "半反応式の作り方と酸化還元滴定（過マンガン酸滴定・ヨウ素滴定・COD）",
         "realTitle": "第4章 酸化還元と金属・電池",
-        "problemCount": 6
+        "problemCount": 7
       },
       {
         "id": "chem_basic_change_ch13",
@@ -395,14 +395,14 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第1章 気体の性質と状態図｜ボイル・シャルルの法則と理想気体の状態方程式・連結容器",
         "abstractTitle": "ボイル・シャルルの法則と理想気体の状態方程式・連結容器",
         "realTitle": "第1章 気体の性質と状態図",
-        "problemCount": 4
+        "problemCount": 9
       },
       {
         "id": "chem_theory_ch02",
         "title": "第1章 気体の性質と状態図｜ドルトンの分圧の法則・モル分率・水上置換と気体燃焼",
         "abstractTitle": "ドルトンの分圧の法則・モル分率・水上置換と気体燃焼",
         "realTitle": "第1章 気体の性質と状態図",
-        "problemCount": 4
+        "problemCount": 8
       },
       {
         "id": "chem_theory_ch03",
@@ -423,7 +423,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第2章 固体の結晶格子｜金属結晶の単位格子（体心立方・面心立方・六方最密と密度計算）",
         "abstractTitle": "金属結晶の単位格子（体心立方・面心立方・六方最密と密度計算）",
         "realTitle": "第2章 固体の結晶格子",
-        "problemCount": 3
+        "problemCount": 4
       },
       {
         "id": "chem_theory_ch06",
@@ -437,14 +437,14 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第3章 溶液の性質とコロイド｜固体の溶解度（水和物の析出計算）と気体の溶解度（ヘンリーの法則）",
         "abstractTitle": "固体の溶解度（水和物の析出計算）と気体の溶解度（ヘンリーの法則）",
         "realTitle": "第3章 溶液の性質とコロイド",
-        "problemCount": 7
+        "problemCount": 10
       },
       {
         "id": "chem_theory_ch08",
         "title": "第3章 溶液の性質とコロイド｜希薄溶液の束一的性質（沸点上昇・凝固点降下・冷却曲線・浸透圧）",
         "abstractTitle": "希薄溶液の束一的性質（沸点上昇・凝固点降下・冷却曲線・浸透圧）",
         "realTitle": "第3章 溶液の性質とコロイド",
-        "problemCount": 4
+        "problemCount": 6
       },
       {
         "id": "chem_theory_ch09",
@@ -472,14 +472,14 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第4章 熱化学と反応速度｜反応エンタルピー ΔH・ヘスの法則・結合エネルギーとエネルギー図",
         "abstractTitle": "反応エンタルピー ΔH・ヘスの法則・結合エネルギーとエネルギー図",
         "realTitle": "第4章 熱化学と反応速度",
-        "problemCount": 5
+        "problemCount": 9
       },
       {
         "id": "chem_theory_ch11",
         "title": "第4章 熱化学と反応速度｜化学反応の速さ（反応速度式の実験決定・活性化エネルギー・触媒）",
         "abstractTitle": "化学反応の速さ（反応速度式の実験決定・活性化エネルギー・触媒）",
         "realTitle": "第4章 熱化学と反応速度",
-        "problemCount": 4
+        "problemCount": 6
       },
       {
         "id": "chem_theory_ch18",
@@ -500,21 +500,21 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第5章 化学平衡と電解質平衡｜化学平衡の法則（Kc・Kp・不均一系・解離度）とルシャトリエの原理",
         "abstractTitle": "化学平衡の法則（Kc・Kp・不均一系・解離度）とルシャトリエの原理",
         "realTitle": "第5章 化学平衡と電解質平衡",
-        "problemCount": 5
+        "problemCount": 7
       },
       {
         "id": "chem_theory_ch13",
         "title": "第5章 化学平衡と電解質平衡｜電離平衡（弱酸・弱塩基の電離定数 Ka, Kb・加水分解・緩衝液のpH）",
         "abstractTitle": "電離平衡（弱酸・弱塩基の電離定数 Ka, Kb・加水分解・緩衝液のpH）",
         "realTitle": "第5章 化学平衡と電解質平衡",
-        "problemCount": 7
+        "problemCount": 10
       },
       {
         "id": "chem_theory_ch14",
         "title": "第5章 化学平衡と電解質平衡｜難溶性塩の溶解平衡と溶解度積 Ksp（共通イオン効果・モール法・硫化物分離）",
         "abstractTitle": "難溶性塩の溶解平衡と溶解度積 Ksp（共通イオン効果・モール法・硫化物分離）",
         "realTitle": "第5章 化学平衡と電解質平衡",
-        "problemCount": 4
+        "problemCount": 5
       },
       {
         "id": "chem_theory_ch19",
@@ -556,7 +556,7 @@ export const SUBJECT_INDEX: readonly SubjectIndexEntry[] = [
         "title": "第6章 電気化学（実用電池と電気分解）｜電気分解とファラデーの法則（極反応判定・イオン交換膜法・銅の電解精錬）",
         "abstractTitle": "電気分解とファラデーの法則（極反応判定・イオン交換膜法・銅の電解精錬）",
         "realTitle": "第6章 電気化学（実用電池と電気分解）",
-        "problemCount": 7
+        "problemCount": 10
       },
       {
         "id": "chem_theory_ch23",
@@ -1177,14 +1177,14 @@ export const SUBJECT_STATS: Readonly<Record<string, SubjectStatsEntry>> = {
   "chem_basic_change": {
     "chapters": 28,
     "units": 28,
-    "questions": 126,
-    "marks": 181
+    "questions": 135,
+    "marks": 217
   },
   "chem_theory": {
     "chapters": 32,
     "units": 32,
-    "questions": 122,
-    "marks": 167
+    "questions": 152,
+    "marks": 285
   },
   "chem_inorganic": {
     "chapters": 28,

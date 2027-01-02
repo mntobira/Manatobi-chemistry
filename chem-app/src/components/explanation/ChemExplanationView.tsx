@@ -17,12 +17,15 @@ import { buildExplanationSlices } from './explanationSlices';
 import { isAttempted } from './helpers';
 import { PrintExcerpt, excerptQuery } from './PrintExcerpt';
 import { ReasonBox } from './ReasonBox';
-import { SolveMap } from './SolveMap';
+import { solutionBlocks } from './SolutionSteps';
+import { SOLUTION_FRAMES, UNIT_FRAMES } from '../../chemistry/solutionFrames';
 import { DiagramView } from './DiagramView';
 import { essentialSteps } from './essentialSteps';
 import { ExamHistory } from './ExamHistory';
 import { diagramOf } from './explainDiagram';
 import { pickFigure } from './solveFig';
+import { Figure } from '../summary/figures/registry';
+import { DEFAULT_ENV, EnvContext } from '../summary/summaryEnv';
 import { getSummaryPrintUnits } from '../../chemistry/summaryPrintMap';
 import { ReviewTopNav } from './ReviewTopNav';
 import type { ReviewNav } from './types';
@@ -174,7 +177,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   const verdictOf = (sq: SubQuestion): Verdict => (!isAttempted(answers[sq.id]) ? 'none' : isAnswerCorrect(sq, answers[sq.id]) ? 'ok' : 'ng');
   const firstWrong = subs.findIndex((sq) => verdictOf(sq) === 'ng');
   const [tab, setTab] = useState(() => Math.max(0, focusSubQuestionId ? subs.findIndex((s) => s.id === focusSubQuestionId) : firstWrong));
-  const [sheet, setSheet] = useState<null | { kind: 'more' } | { kind: 'material' } | { kind: 'option'; index: number }>(null);
+  const [sheet, setSheet] = useState<null | { kind: 'more' } | { kind: 'unit' } | { kind: 'material' } | { kind: 'option'; index: number }>(null);
 
   const { sliceForSq } = useMemo(() => buildExplanationSlices(question, focusSubQuestionId ?? null), [question, focusSubQuestionId]);
   const parts = useChemParts(question);
@@ -214,24 +217,22 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   /* ---------- 1画面に収まる分け方を実測で決める ---------- */
   const list = useMemo(() => layouts(options.length), [options.length]);
   const fitKey = `${sq?.id}|${size}`;
-  const [fit, setFit] = useState({ key: fitKey, at: 0, page: 0 });
-  if (fit.key !== fitKey) setFit({ key: fitKey, at: 0, page: 0 });
+  const [fit, setFit] = useState({ key: fitKey, at: 0 });
+  if (fit.key !== fitKey) setFit({ key: fitKey, at: 0 });
   const layout = list[Math.min(fit.at, list.length - 1)]!;
   const groups: number[][] = [];
   layout.split.reduce((from, count) => {
     groups.push(Array.from({ length: count }, (_, k) => from + k));
     return from + count;
   }, 0);
-  const page = Math.min(fit.page, groups.length - 1);
   const pagesRef = useRef<HTMLDivElement>(null);
   const lastResort = fit.at >= list.length - 1;
   useLayoutEffect(() => {
     const root = pagesRef.current;
     if (!root || fit.key !== fitKey || lastResort) return;
-    const over = Array.from(root.children).some((el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
+    const over = Array.from(root.querySelectorAll(':scope > [data-opts]')).some((el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
     if (over) setFit((f) => ({ ...f, at: f.at + 1 }));
   }, [fit.at, fit.key, fitKey, lastResort]);
-  const setPage = (p: number) => setFit((f) => ({ ...f, page: p }));
 
   const level = layout.level;
   const dense = level >= 5;
@@ -251,44 +252,83 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
   const reasons = rightIndexes.slice(0, 2).map(keyText).filter(Boolean);
   const core = essentials.length ? essentials : reasons;
   const flowSteps = essentialSteps(steps, [...core, ...reasons]);
-  const wrongIndex = verdict === 'ng' ? mine.findIndex((m, i) => m && !rights[i]) : -1;
-  const wrongDiff = wrongIndex >= 0 && answerIndex >= 0 ? optionDiff(texts[wrongIndex]!, texts[answerIndex]!) : null;
-  const miss = wrongIndex < 0 ? null : {
-    mark: marks[wrongIndex]!,
-    rows: !negative && wrongDiff
-      ? wrongDiff.slice(0, 3)
-      : [{ reason: keyText(wrongIndex) }].filter((r) => r.reason),
-  };
+  /* ---------- 解説ページ（方針 → ①②③ → 答え）。選択肢の吟味より先に出す ---------- */
+  const frame = sq ? SOLUTION_FRAMES[sq.id] : undefined;
+  const unitFrame = UNIT_FRAMES[chapter.id];
+  // 手順の控え（短い解説の末尾に自動で付くもの）は、番号の手順と重なるので除く
+  const prose = frame ? '' : sqSlice.split('【解き方の流れ】')[0]!.trim();
+  const figure = !frame && sq ? pickFigure(`${dd?.theme ?? ''} ${prompt}`, question.title ?? '', chapter.id) : null;
+  const paragraphs = prose ? breakSentences(breakSlashes(prose)).split(/\n+/).reduce<string[]>((out, line) => {
+    // $$…$$ の途中では切らない
+    const last = out[out.length - 1];
+    if (last !== undefined && (last.split('$').length - 1) % 2) out[out.length - 1] = `${last}\n${line}`;
+    else if (line.trim()) out.push(line);
+    return out;
+  }, []) : [];
+  const answerNode = rightIndexes.length ? rightIndexes.map((i) => (
+    <div className="sm-answer" key={i}><b>{marks[i]}</b><span><OptionBody text={texts[i]!} /></span></div>
+  )) : null;
+  const exBlocks: React.ReactNode[] = !sq ? [] : [
+    <div className="cex-context">
+      <p className="cex-ask" data-cex-prompt>
+        <i>問い</i><QuestionKindBadge kind={sq.kind} /><PromptText text={ask || prompt} />
+        <button type="button" data-cex-material onClick={() => setSheet({ kind: 'material' })}><FileText size={13} aria-hidden="true" />{hasVisuals ? '図表・全文' : '全文'}</button>
+      </p>
+    </div>,
+    ...(unitFrame ? [<button type="button" className="sol-unit" data-cex-unit onClick={() => setSheet({ kind: 'unit' })}>この単元の解き方の型</button>] : []),
+    ...solutionBlocks({ frame, rules: core, steps: flowSteps, answer: answerNode }),
+    ...(figure ? [
+      <section className="sol-fig">
+        <p className="sol-figtag"><FileText size={14} aria-hidden="true" />図で確認（まとめプリント）</p>
+        <EnvContext.Provider value={{ ...DEFAULT_ENV, kf: 1.25 }}><Figure id={figure} /></EnvContext.Provider>
+      </section>,
+    ] : []),
+    ...(paragraphs.length ? [
+      <p className="sol-block">くわしい説明</p>,
+      <DiagramView blocks={diagramOf(prose)} />,
+      <RankChains text={[...steps, prose].join('\n')} />,
+      ...paragraphs.map((t) => <div className="cex-prose"><ExplanationBody text={t} tone="light" /></div>),
+    ] : []),
+    ...(isGuest ? [] : [<ReasonBox chapterId={chapter.id} questionId={question.id} correct={scorePercentage === 100} qNo={qNumber} />]),
+  ];
+
+  const measureRef = useRef<HTMLDivElement>(null);
+  const [split, setSplit] = useState<{ key: string; pages: number[][] }>({ key: '', pages: [] });
+  useLayoutEffect(() => {
+    const box = measureRef.current;
+    const root = pagesRef.current;
+    if (!box || !root) return;
+    const run = () => {
+      const room = root.clientHeight;
+      const pages: number[][] = [];
+      let used = 0;
+      Array.from(box.children).forEach((el, i) => {
+        const h = (el as HTMLElement).offsetHeight;
+        if (!h) return;
+        if (!pages.length || used + 7 + h > room) { pages.push([i]); used = h; }
+        else { pages[pages.length - 1]!.push(i); used += 7 + h; }
+      });
+      // 見出しだけがページの最後に残らないようにする
+      for (let k = 0; k < pages.length - 1; k++) {
+        const last = pages[k]![pages[k]!.length - 1]!;
+        if (pages[k]!.length > 1 && box.children[last]!.classList.contains('sol-block')) pages[k + 1]!.unshift(pages[k]!.pop()!);
+      }
+      setSplit((s) => (s.key === fitKey && JSON.stringify(s.pages) === JSON.stringify(pages) ? s : { key: fitKey, pages }));
+    };
+    run();
+    const watch = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(run);
+    watch?.observe(root);
+    Array.from(box.children).forEach((el) => watch?.observe(el));
+    return () => watch?.disconnect();
+  }, [fitKey, exBlocks.length]);
+  const exPages = split.key === fitKey && split.pages.length ? split.pages : [exBlocks.map((_, i) => i)];
+  const total = exPages.length + groups.length;
+  const [view, setView] = useState({ key: sq?.id, page: 0 });
+  if (view.key !== sq?.id) setView({ key: sq?.id, page: 0 });
+  const page = Math.min(view.key === sq?.id ? view.page : 0, total - 1);
+  const setPage = (p: number) => setView({ key: sq?.id, page: p });
 
   const moreTabs: SheetTab[] = sq ? [
-    {
-      id: 'way', label: '解説', node: (go: (id: string) => void) => (
-        <SolveMap
-          key={sq.id}
-          wide={wide}
-          theme={dd?.theme ?? ''}
-          negative={negative}
-          options={marks.map((m, i) => ({ mark: m, right: rights[i]!, mine: verdict !== 'none' && mine[i]! }))}
-          rules={core}
-          steps={flowSteps}
-          why={essentials.length ? reasons : []}
-          miss={miss?.rows.length ? miss : null}
-          answer={rightIndexes.length ? rightIndexes.map((i) => (
-            <div className="sm-answer" key={i}><b>{marks[i]}</b><span><OptionBody text={texts[i]!} /></span></div>
-          )) : null}
-          onPrint={hasPrint ? () => go('print') : undefined}
-          figure={pickFigure(`${dd?.theme ?? ''} ${prompt}`, question.title ?? '', chapter.id)}
-          detail={sqSlice ? (
-            <>
-              <DiagramView blocks={diagramOf(sqSlice)} />
-              <RankChains text={[...steps, sqSlice].join('\n')} />
-              <div className="cex-prose"><ExplanationBody text={breakSentences(breakSlashes(sqSlice))} tone="light" /></div>
-            </>
-          ) : null}
-          extra={isGuest ? null : <ReasonBox chapterId={chapter.id} questionId={question.id} correct={scorePercentage === 100} qNo={qNumber} />}
-        />
-      ),
-    },
     ...(hasPrint ? [{
       id: 'print', label: 'プリント', node: (
         <div className="cex-solve">
@@ -412,11 +452,12 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
     );
   };
 
-  // 次へ：まだ見ていない選択肢のタブ → 同じ大問の次の問 → 次の問題
-  const hasNextPage = page < groups.length - 1;
+  // 次へ：解説 → 選択肢の吟味 → 同じ大問の次の問 → 次の問題
+  const hasNextPage = page < total - 1;
   const hasNextSub = tab < subs.length - 1;
+  const groupMarks = (k: number) => groups[k]!.map((i) => marks[i]).join('');
   const nextLabel = hasNextPage
-    ? `${groups[page + 1]!.map((i) => marks[i]).join('')}の解説へ`
+    ? page + 1 < exPages.length ? '解説のつづきへ' : page + 1 === exPages.length ? '選択肢の吟味へ' : `${groupMarks(page + 1 - exPages.length)}の吟味へ`
     : hasNextSub ? `${answerCardMarker(subs[tab + 1]!, tab + 1, question)}の解説へ` : isLastQuestion ? '結果を見る' : '次の問題へ';
   const onNext = () => {
     if (hasNextPage) setPage(page + 1);
@@ -426,7 +467,7 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
 
   const moreBtn = sq ? (
     <button type="button" className="cex-solve-btn" data-cex-solve onClick={() => setSheet({ kind: 'more' })}>
-      <Lightbulb size={16} aria-hidden="true" /><span>解説</span>
+      <Lightbulb size={16} aria-hidden="true" /><span>プリント・出題</span>
     </button>
   ) : null;
 
@@ -481,20 +522,31 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
                 {verdict !== 'none' && <span>あなた <strong>{pick(mine) || '—'}</strong></span>}
                 <span>正解 <strong>{pick(rights)}</strong></span>
               </p>}
-              {groups.length > 1 && (
-                <div className="cex-seg" role="tablist" aria-label="選択肢の解説" data-many={groups.length > 3 || undefined}>
-                  {groups.map((g, k) => (
-                    <button key={k} type="button" role="tab" aria-selected={k === page} data-cex-go={k} data-has-right={g.some((i) => rights[i]) || undefined} onClick={() => setPage(k)}>
-                      {g.map((i) => marks[i]).join('')}
-                      {g.some((i) => rights[i]) && <em aria-label="正解">{groups.length > 3 ? '〇' : '正解'}</em>}
-                      {groups.length <= 3 && !g.some((i) => rights[i]) && g.some((i) => mine[i]) && <em data-mine>あなた</em>}
-                    </button>
-                  ))}
-                </div>
-              )}
-              <div className="cex-pages" ref={pagesRef} data-level={level} data-tight={level >= 2 || undefined} data-dense={dense || undefined} data-last={lastResort || undefined} data-cex-choices>
+              <div className="cex-seg" role="tablist" aria-label="解説と選択肢の吟味" data-many={total > 3 || undefined}>
+                {exPages.map((_, k) => (
+                  <button key={`ex${k}`} type="button" role="tab" aria-selected={k === page} data-cex-go={k} data-cex-ex onClick={() => setPage(k)}>
+                    解説{exPages.length > 1 ? k + 1 : ''}
+                  </button>
+                ))}
                 {groups.map((g, k) => (
-                  <section key={`${sq.id}-${fit.at}-${k}`} className="cex-pg" data-on={k === page || undefined} aria-hidden={k !== page}>
+                  <button key={k} type="button" role="tab" aria-selected={exPages.length + k === page} data-cex-go={exPages.length + k} data-has-right={g.some((i) => rights[i]) || undefined} onClick={() => setPage(exPages.length + k)}>
+                    {groupMarks(k)}
+                    {g.some((i) => rights[i]) && <em aria-label="正解">{total > 3 ? '〇' : '正解'}</em>}
+                    {total <= 3 && !g.some((i) => rights[i]) && g.some((i) => mine[i]) && <em data-mine>あなた</em>}
+                  </button>
+                ))}
+              </div>
+              <div className="cex-pages" ref={pagesRef} data-level={level} data-tight={level >= 2 || undefined} data-dense={dense || undefined} data-last={lastResort || undefined} data-cex-choices>
+                <div className="cex-measure" ref={measureRef} key={`m-${sq.id}`} aria-hidden="true" inert>
+                  {exBlocks.map((node, i) => <div key={i} className={React.isValidElement<{ className?: string }>(node) ? node.props.className === 'sol-block' ? 'sol-block-wrap sol-block' : undefined : undefined}>{node}</div>)}
+                </div>
+                {exPages.map((ids, k) => (
+                  <section key={`${sq.id}-ex${k}`} className="cex-pg" data-ex data-on={k === page || undefined} aria-hidden={k !== page}>
+                    {ids.map((i) => <React.Fragment key={i}>{exBlocks[i]}</React.Fragment>)}
+                  </section>
+                ))}
+                {groups.map((g, k) => (
+                  <section key={`${sq.id}-${fit.at}-${k}`} className="cex-pg" data-opts data-on={exPages.length + k === page || undefined} aria-hidden={exPages.length + k !== page}>
                     {renderContext(g)}
                     <ol className="cex-list" data-count={g.length}>{g.map(renderOption)}</ol>
                   </section>
@@ -533,7 +585,14 @@ export function ChemExplanationView(props: ChemExplanationViewProps) {
         </div>
       </div>
 
-      {sheet?.kind === 'more' && <Sheet tall title={`${marker}の解説`} onClose={() => setSheet(null)}><SheetTabs tabs={moreTabs} /></Sheet>}
+      {sheet?.kind === 'unit' && unitFrame && (
+        <Sheet title={unitFrame.title} onClose={() => setSheet(null)}>
+          <div className="cex-sheet-body">
+            <ol className="sol-unitlist">{solutionBlocks({ frame: { plan: '', steps: unitFrame.steps }, rules: [], steps: [], answer: null }).map((node, i) => <li key={i}>{node}</li>)}</ol>
+          </div>
+        </Sheet>
+      )}
+      {sheet?.kind === 'more' && <Sheet tall title={`${marker}のプリント・出題`} onClose={() => setSheet(null)}><SheetTabs tabs={moreTabs} /></Sheet>}
       {sheet?.kind === 'material' && <Sheet title="問題の全文" onClose={() => setSheet(null)}><div className="cex-sheet-body">{material}{ask && <p className="cex-ask"><i>問い</i><PromptText text={prompt} /></p>}</div></Sheet>}
       {sheet?.kind === 'option' && sq && (
         <Sheet title={`${marks[sheet.index]} ${rights[sheet.index] ? '〇 正解' : '× 不正解'}`} onClose={() => setSheet(null)}>
